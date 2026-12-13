@@ -35,11 +35,10 @@
     }
 
     &.opened::after,
-    .mg-dropdown:focus-within > &::after,
-    details[open] > summary.mg-icon-collapse::after,
-    details[open] > summary.mg-icon-dropdown::after,
-    details[open] > summary &.mg-icon-collapse::after,
-    details[open] > summary &.mg-icon-dropdown::after {
+    &[aria-expanded="true"]::after,
+    details[open] > &::after,
+    details[open] > summary &::after,
+    .mg-dropdown:focus-within > &::after {
       top: 45%;
       transform: rotate(-225deg);
     }
@@ -58,7 +57,10 @@
       top: 40%;
     }
 
-    &.opened::after {
+    &.opened::after,
+    &[aria-expanded="true"]::after,
+    details[open] > &::after,
+    details[open] > summary &::after {
       transform: rotate(-225deg);
       top: 45%;
     }

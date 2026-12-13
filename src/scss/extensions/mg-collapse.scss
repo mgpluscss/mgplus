@@ -19,7 +19,7 @@
   // Details Summary Indicator (clean collapse and accordion)
   details.mg-accordion > summary,
   details.mg-collapse.mg-collapse--card > summary,
-  details.mg-collapse > summary:not(.mg-button, .mg-icon-collapse) {
+  details.mg-collapse > summary:not(.mg-button, .mg-icon-collapse, .mg-icon-dropdown) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -44,7 +44,7 @@
 
   details.mg-accordion[open] > summary::after,
   details.mg-collapse.mg-collapse--card[open] > summary::after,
-  details.mg-collapse[open] > summary:not(.mg-button, .mg-icon-collapse)::after {
+  details.mg-collapse[open] > summary:not(.mg-button, .mg-icon-collapse, .mg-icon-dropdown)::after {
     transform: rotate(-135deg);
   }
 
