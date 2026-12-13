@@ -19,8 +19,10 @@
     overflow-y: hidden;
 
     & > code {
+      background: transparent;
       border-radius: 0;
       display: block;
+      margin: 0;
       padding: 1rem 1.5rem;
       white-space: pre;
     }

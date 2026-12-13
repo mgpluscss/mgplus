@@ -66,9 +66,7 @@ export function registerDropdowns() {
 
   document.addEventListener("keydown", (event: KeyboardEvent) => {
     if (event.key === "Escape" && currentDropdown) {
-      const toggleToFocus = currentDropdown;
       closeCurrent();
-      toggleToFocus.focus();
     }
   }, { signal });
 

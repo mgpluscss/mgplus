@@ -6,8 +6,15 @@
   --mg-control-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.2);
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+.mg-theme-dark {
   --mg-color-secondary: #e6e2f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --mg-color-secondary: #e6e2f5;
+  }
 }
 
 html {
@@ -50,6 +57,11 @@ pre.prettyprint {
   font-size: smaller;
   background-color: #081e40 !important;
   border-radius: 0 !important;
+}
+
+pre.prettyprint > code {
+  padding: 0;
+  font-size: inherit;
 }
 
 .waves {

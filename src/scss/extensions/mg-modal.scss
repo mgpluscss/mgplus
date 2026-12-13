@@ -184,6 +184,7 @@
       overflow-y: auto;
 
       // Prevent clipping when a dropdown is open inside modal body
+      &:has(:where(.mg-dropdown:focus-within)),
       &:has(.opened),
       &:has([aria-expanded="true"]) {
         overflow: visible;

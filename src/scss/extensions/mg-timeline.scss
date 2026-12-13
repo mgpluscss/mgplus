@@ -9,8 +9,9 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
   line-height: 1;
 }
 
-.mg-timeline {
-  line-height: normal;
+@layer mg.components {
+  .mg-timeline {
+    line-height: normal;
 
   &.mg-timeline--small {
     --mg-timeline-bullet-size: 2rem;
@@ -188,4 +189,5 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
     border-top: 0.3rem solid transparent;
     flex: 0 1 auto;
   }
+}
 }

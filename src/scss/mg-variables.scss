@@ -26,14 +26,14 @@ $package-version: '' !default;
     --mg-color-secondary: light-dark(oklch(20% 0.015 260), oklch(92% 0.01 260));
     --mg-color-tertiary: light-dark(oklch(40% 0.02 260), oklch(75% 0.015 260));
     --mg-color-quaternary: light-dark(oklch(60% 0.02 260), oklch(55% 0.015 260));
-    --mg-color-quinary: light-dark(oklch(90% 0.01 260), oklch(25% 0.015 260));
+    --mg-color-quinary: light-dark(oklch(90% 0.01 260), oklch(34% 0.015 260));
 
     // dark-colors (legacy and explicit overrides)
     --mg-dark-color-initial: var(--mg-color-dark);
     --mg-dark-color-secondary: oklch(92% 0.01 260);
     --mg-dark-color-tertiary: oklch(75% 0.015 260);
     --mg-dark-color-quaternary: oklch(55% 0.015 260);
-    --mg-dark-color-quinary: oklch(25% 0.015 260);
+    --mg-dark-color-quinary: oklch(34% 0.015 260);
 
     // grid gutter
     --mg-grid-gutter: 0.5rem;

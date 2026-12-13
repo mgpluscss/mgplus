@@ -37,7 +37,6 @@ $icon-prefix: "mg-icon";
 
   // When used with inner text or emojis (without pseudo-icon classes), disable empty pseudo-elements
   &:not([class*="icon-"], [class*="svg-icon-"]) {
-
     &::before,
     &::after {
       content: none;

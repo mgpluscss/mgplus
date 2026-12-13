@@ -1,147 +1,147 @@
 @use "../mg-variables";
 @use "mg-common";
 
-.mg-block {
+@layer mg.utilities {
+  .mg-block {
     display: block;
-}
+  }
 
-.mg-inline {
+  .mg-inline {
     display: inline;
-}
+  }
 
-.mg-inline-block {
+  .mg-inline-block {
     display: inline-block;
-}
+  }
 
-.mg-inline-table {
+  .mg-inline-table {
     display: inline-table;
-}
+  }
 
-.mg-inline-flex {
+  .mg-inline-flex {
     display: inline-flex;
-}
+  }
 
-.mg-wrap {
+  .mg-wrap {
     flex-wrap: wrap;
-}
+  }
 
-.mg-nowrap {
+  .mg-nowrap {
     flex-wrap: nowrap;
-}
+  }
 
-.mg-none {
+  .mg-none {
     display: none;
-}
+  }
 
-.mg-show {
+  .mg-show {
     opacity: 1;
     visibility: visible;
-}
+  }
 
-.mg-clearfix {
+  .mg-clearfix {
     transform: scale(1);
-}
+  }
 
-.mg-clearfix::after,
-.mg-clearfix::before {
+  .mg-clearfix::after,
+  .mg-clearfix::before {
     content: "";
     display: table;
-}
+  }
 
-.mg-clearfix::after {
+  .mg-clearfix::after {
     clear: both;
-}
+  }
 
-.mg-shadow {
+  .mg-shadow {
     box-shadow: mg-variables.$control-shadow;
-}
+  }
 
-.mg-overflow-auto {
+  .mg-overflow-auto {
     overflow: auto;
-}
+  }
 
-.mg-overflow-hidden {
+  .mg-overflow-hidden {
     overflow: hidden;
-}
+  }
 
-.mg-overflow-x-auto {
+  .mg-overflow-x-auto {
     overflow-x: auto;
-}
+  }
 
-.mg-overflow-y-auto {
+  .mg-overflow-y-auto {
     overflow-y: auto;
-}
+  }
 
-.mg-overflow-x-hidden {
+  .mg-overflow-x-hidden {
     overflow-x: hidden;
-}
+  }
 
-.mg-overflow-y-hidden {
+  .mg-overflow-y-hidden {
     overflow-y: hidden;
-}
+  }
 
-.mg-visible {
+  .mg-visible {
     visibility: visible;
-}
+  }
 
-.mg-hidden {
+  .mg-hidden {
     visibility: hidden;
-}
+  }
 
-.mg-rounded {
+  .mg-rounded {
     border-radius: mg-variables.$control-radius;
-}
+  }
 
-@each $key, $value in mg-variables.$rem-map {
-
+  @each $key, $value in mg-variables.$rem-map {
     .mg-rounded#{$key} {
-        border-radius: $value;
+      border-radius: $value;
     }
 
     .mg-rounded-tl#{$key} {
-        border-top-left-radius: $value;
+      border-top-left-radius: $value;
     }
 
     .mg-rounded-tr#{$key} {
-        border-top-right-radius: $value;
+      border-top-right-radius: $value;
     }
 
     .mg-rounded-br#{$key} {
-        border-bottom-right-radius: $value;
+      border-bottom-right-radius: $value;
     }
 
     .mg-rounded-bl#{$key} {
-        border-bottom-left-radius: $value;
+      border-bottom-left-radius: $value;
     }
-}
+  }
 
-@include mg-common.build-none-half-full('mg-rounded', 'border-radius');
+  @include mg-common.build-none-half-full('mg-rounded', 'border-radius');
 
-.mg-border {
+  .mg-border {
     border: 0.07rem solid mg-variables.$color-quaternary;
-}
+  }
 
-.mg-border-none {
+  .mg-border-none {
     border: none;
-}
+  }
 
-.mg-border-t {
+  .mg-border-t {
     border-top: 0.07rem solid mg-variables.$color-quaternary;
+  }
 
-}
-
-.mg-border-r {
+  .mg-border-r {
     border-right: 0.07rem solid mg-variables.$color-quaternary;
-}
+  }
 
-.mg-border-b {
+  .mg-border-b {
     border-bottom: 0.07rem solid mg-variables.$color-quaternary;
-}
+  }
 
-.mg-border-l {
+  .mg-border-l {
     border-left: 0.07rem solid mg-variables.$color-quaternary;
-}
+  }
 
-.mg-pointer {
+  .mg-pointer {
     cursor: pointer;
+  }
 }

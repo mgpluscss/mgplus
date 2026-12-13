@@ -22,51 +22,54 @@
 }
 
 
-.mg-icon-dropdown,
-.mg-icon-collapse {
-  // force padding to container element to reserve space for arrow
-  padding-right: 3rem !important;
-  position: relative;
+@layer mg.components {
+  .mg-icon-dropdown,
+  .mg-icon-collapse {
+    // force padding to container element to reserve space for arrow
+    padding-right: 3rem !important;
+    position: relative;
 
-  &::after {
-    @include mg-inline-css-icon;
-    @include mg-toggle-effect;
+    &::after {
+      @include mg-inline-css-icon;
+      @include mg-toggle-effect;
+    }
+
+    &.opened::after,
+    .mg-dropdown:focus-within > &::after,
+    details[open] > summary.mg-icon-collapse::after,
+    details[open] > summary.mg-icon-dropdown::after,
+    details[open] > summary &.mg-icon-collapse::after,
+    details[open] > summary &.mg-icon-dropdown::after {
+      top: 45%;
+      transform: rotate(-225deg);
+    }
   }
 
-  &.opened::after,
-  details[open] > summary.mg-icon-collapse::after,
-  details[open] > summary.mg-icon-dropdown::after,
-  details[open] > summary &.mg-icon-collapse::after,
-  details[open] > summary &.mg-icon-dropdown::after {
-    top: 45%;
-    transform: rotate(-225deg);
-  }
-}
+  .mg-icon-nav {
+    // force padding to container element to reserve space for arrow
+    padding-right: 3rem !important;
+    position: relative;
 
-.mg-icon-nav {
-  // force padding to container element to reserve space for arrow
-  padding-right: 3rem !important;
-  position: relative;
+    &::after {
+      @include mg-inline-css-icon;
+      @include mg-toggle-effect;
 
-  &::after {
-    @include mg-inline-css-icon;
-    @include mg-toggle-effect;
+      transform: rotate(-135deg);
+      top: 40%;
+    }
 
-    transform: rotate(-135deg);
-    top: 40%;
+    &.opened::after {
+      transform: rotate(-225deg);
+      top: 45%;
+    }
   }
 
-  &.opened::after {
-    transform: rotate(-225deg);
-    top: 45%;
+  .mg-icon--action {
+    cursor: pointer;
+    transition: 0.3s;
   }
-}
 
-.mg-icon--action {
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.mg-icon--action:hover {
-  opacity: 0.7;
+  .mg-icon--action:hover {
+    opacity: 0.7;
+  }
 }

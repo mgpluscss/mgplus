@@ -243,6 +243,9 @@ function closeAllToolbarDropdowns() {
         btn?.classList.remove("opened");
         btn?.setAttribute("aria-expanded", "false");
         content?.classList.remove("opened");
+        if (document.activeElement instanceof HTMLElement && dd.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
     });
 }
 
@@ -262,6 +265,9 @@ function initDemoMode() {
         modeCurrentBtn?.classList.remove("opened");
         modeCurrentBtn?.setAttribute("aria-expanded", "false");
         modeDropdownContent?.classList.remove("opened");
+        if (document.activeElement instanceof HTMLElement && modeDropdown?.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
     }
 
     modeCurrentBtn?.addEventListener("click", (e) => {
@@ -341,7 +347,10 @@ function setDemoMode(mode: "pure-css" | "compat") {
             modeBadge.className = "mg-badge mg-bg-primary";
             modeBadge.innerHTML = "⚡ Active Mode: Pure CSS (Zero-JS)";
         }
-        if (compatInfo) compatInfo.classList.add("mg-hidden");
+        if (compatInfo) {
+            compatInfo.classList.add("mg-none");
+            compatInfo.innerHTML = "";
+        }
     } else if (mode === "compat") {
         modeBtnCompat?.classList.add("active");
         if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">🛡️</i>`;
@@ -352,7 +361,7 @@ function setDemoMode(mode: "pure-css" | "compat") {
 
         const support = checkBrowserSupport();
         if (compatInfo) {
-            compatInfo.classList.remove("mg-hidden");
+            compatInfo.classList.remove("mg-none");
             compatInfo.innerHTML = `
               
                 <div class="mg-col mg-gap1  mg-x--start">

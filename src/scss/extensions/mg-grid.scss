@@ -1,6 +1,67 @@
 @use "../mg-variables";
 @use "sass:math";
 
+@mixin responsive-grid($prefix) {
+  @for $i from 1 through 12 {
+    $pct: math.percentage(math.div($i, 12));
+
+    .#{$prefix}#{$i} {
+      flex: 0 0 calc(#{$pct} - (var(--mg-gap, var(--mg-grid-gutter, 0.5rem)) * #{math.div(12 - $i, 12)}));
+      max-width: #{$pct};
+    }
+
+    .#{$prefix}--offset#{$i} {
+      margin-left: #{$pct};
+    }
+
+    .#{$prefix}--order#{$i} {
+      order: $i;
+    }
+  }
+
+  .#{$prefix}--offset0 {
+    margin-left: 0;
+  }
+
+  .#{$prefix}--order0 {
+    order: 0;
+  }
+
+  .mg-row.#{$prefix}--start { justify-content: flex-start; }
+  .mg-row.#{$prefix}--center { justify-content: center; }
+  .mg-row.#{$prefix}--end { justify-content: flex-end; }
+  .mg-row.#{$prefix}--between { justify-content: space-between; }
+  .mg-row.#{$prefix}--around { justify-content: space-around; }
+  .mg-row.#{$prefix}--evenly { justify-content: space-evenly; }
+  .mg-row.#{$prefix}--top { align-items: flex-start; }
+  .mg-row.#{$prefix}--middle { align-items: center; }
+  .mg-row.#{$prefix}--bottom { align-items: flex-end; }
+  .mg-row.#{$prefix}--stretch { align-items: stretch; }
+  .mg-row.#{$prefix}--baseline { align-items: baseline; }
+  .mg-row.#{$prefix}--reverse { flex-direction: row-reverse; }
+
+  .mg-col.#{$prefix}--start { align-items: flex-start; }
+  .mg-col.#{$prefix}--center { align-items: center; }
+  .mg-col.#{$prefix}--end { align-items: flex-end; }
+  .mg-col.#{$prefix}--between { justify-content: space-between; }
+  .mg-col.#{$prefix}--around { justify-content: space-around; }
+  .mg-col.#{$prefix}--evenly { justify-content: space-evenly; }
+  .mg-col.#{$prefix}--top { justify-content: flex-start; }
+  .mg-col.#{$prefix}--middle { justify-content: center; }
+  .mg-col.#{$prefix}--bottom { justify-content: flex-end; }
+  .mg-col.#{$prefix}--stretch { justify-content: stretch; }
+  .mg-col.#{$prefix}--baseline { justify-content: baseline; }
+  .mg-col.#{$prefix}--reverse { flex-direction: column-reverse; }
+
+  .#{$prefix}--grow {
+    flex: 1 1 auto;
+  }
+
+  .#{$prefix}--ungrow {
+    flex: 0 0 auto;
+  }
+}
+
 @layer mg.utilities {
   // Modern Intrinsic Grid Primitives
   .mg-grid {
@@ -56,41 +117,18 @@
     width: 100%;
 
     // Row alignment modifiers
-    &.mg-row--start,
-    &.mg-x--start { justify-content: flex-start; }
-
-    &.mg-row--center,
-    &.mg-x--center { justify-content: center; }
-
-    &.mg-row--end,
-    &.mg-x--end { justify-content: flex-end; }
-
-    &.mg-row--between,
-    &.mg-x--between { justify-content: space-between; }
-
-    &.mg-row--around,
-    &.mg-x--around { justify-content: space-around; }
-
-    &.mg-row--evenly,
-    &.mg-x--evenly { justify-content: space-evenly; }
-
-    &.mg-row--top,
-    &.mg-x--top { align-items: flex-start; }
-
-    &.mg-row--middle,
-    &.mg-x--middle { align-items: center; }
-
-    &.mg-row--bottom,
-    &.mg-x--bottom { align-items: flex-end; }
-
-    &.mg-row--stretch,
-    &.mg-x--stretch { align-items: stretch; }
-
-    &.mg-row--baseline,
-    &.mg-x--baseline { align-items: baseline; }
-
-    &.mg-row--reverse,
-    &.mg-x--reverse { flex-direction: row-reverse; }
+    &.mg-row--start { justify-content: flex-start; }
+    &.mg-row--center { justify-content: center; }
+    &.mg-row--end { justify-content: flex-end; }
+    &.mg-row--between { justify-content: space-between; }
+    &.mg-row--around { justify-content: space-around; }
+    &.mg-row--evenly { justify-content: space-evenly; }
+    &.mg-row--top { align-items: flex-start; }
+    &.mg-row--middle { align-items: center; }
+    &.mg-row--bottom { align-items: flex-end; }
+    &.mg-row--stretch { align-items: stretch; }
+    &.mg-row--baseline { align-items: baseline; }
+    &.mg-row--reverse { flex-direction: row-reverse; }
   }
 
   .mg-col {
@@ -101,32 +139,18 @@
     max-width: 100%;
 
     // Column alignment modifiers
-    &.mg-col--start,
-    &.mg-x--start { align-items: flex-start; }
-
-    &.mg-col--center,
-    &.mg-x--center { align-items: center; }
-
-    &.mg-col--end,
-    &.mg-x--end { align-items: flex-end; }
-
-    &.mg-col--top,
-    &.mg-x--top { justify-content: flex-start; }
-
-    &.mg-col--middle,
-    &.mg-x--middle { justify-content: center; }
-
-    &.mg-col--bottom,
-    &.mg-x--bottom { justify-content: flex-end; }
-
-    &.mg-col--stretch,
-    &.mg-x--stretch { justify-content: stretch; }
-
-    &.mg-col--baseline,
-    &.mg-x--baseline { justify-content: baseline; }
-
-    &.mg-col--reverse,
-    &.mg-x--reverse { flex-direction: column-reverse; }
+    &.mg-col--start { align-items: flex-start; }
+    &.mg-col--center { align-items: center; }
+    &.mg-col--end { align-items: flex-end; }
+    &.mg-col--between { justify-content: space-between; }
+    &.mg-col--around { justify-content: space-around; }
+    &.mg-col--evenly { justify-content: space-evenly; }
+    &.mg-col--top { justify-content: flex-start; }
+    &.mg-col--middle { justify-content: center; }
+    &.mg-col--bottom { justify-content: flex-end; }
+    &.mg-col--stretch { justify-content: stretch; }
+    &.mg-col--baseline { justify-content: baseline; }
+    &.mg-col--reverse { flex-direction: column-reverse; }
   }
 
   .mg-col-auto {
@@ -135,39 +159,64 @@
     max-width: 100%;
   }
 
-  .mg-x--grow,
   .mg-col--grow {
     flex: 1 1 auto;
   }
 
-  .mg-x--ungrow,
   .mg-col--ungrow {
     flex: 0 0 auto;
   }
 
-  // 12-Column Sizing (Clean & Lightweight)
+  // Mobile-first base: responsive breakpoint columns default to full width below their breakpoint
   @for $i from 1 through 12 {
-    $pct: math.percentage(math.div($i, 12));
-
-    .mg-col-#{$i},
-    .mg-x#{$i},
     .mg-s#{$i},
     .mg-m#{$i},
     .mg-l#{$i},
     .mg-xl#{$i} {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+
+  // Base 12-Column Sizing (all viewports)
+  @for $i from 1 through 12 {
+    $pct: math.percentage(math.div($i, 12));
+
+    .mg-col-#{$i} {
       flex: 0 0 calc(#{$pct} - (var(--mg-gap, var(--mg-grid-gutter, 0.5rem)) * #{math.div(12 - $i, 12)}));
       max-width: #{$pct};
     }
 
-    .mg-x--offset#{$i},
     .mg-col--offset-#{$i} {
       margin-left: #{$pct};
     }
   }
 
-  .mg-x--offset0,
   .mg-col--offset-0 {
     margin-left: 0;
+  }
+
+  // Columns X (all viewports)
+  @include responsive-grid(mg-variables.$name-x);
+
+  // Columns S (>= 481px)
+  @media screen and (min-width: mg-variables.$screen-s) {
+    @include responsive-grid(mg-variables.$name-s);
+  }
+
+  // Columns M (>= 769px)
+  @media screen and (min-width: mg-variables.$screen-m) {
+    @include responsive-grid(mg-variables.$name-m);
+  }
+
+  // Columns L (>= 1025px)
+  @media screen and (min-width: mg-variables.$screen-l) {
+    @include responsive-grid(mg-variables.$name-l);
+  }
+
+  // Columns XL (>= 1441px)
+  @media screen and (min-width: mg-variables.$screen-xl) {
+    @include responsive-grid(mg-variables.$name-xl);
   }
 
   // Adaptive visibility helpers

@@ -66,16 +66,7 @@
 
   .mg-collapse--content:not(.opened, details > *),
   .mg-collapse--content[aria-hidden="true"]:not(details > *),
-  .mg-collapse:not(.opened) + .mg-collapse--content {
-    display: none !important;
-  }
-
-  .mg-collapse.opened + .mg-collapse--content,
-  .mg-collapse--content.opened {
-    display: block;
-
-    &.mg-col {
-      display: flex;
-    }
+  .mg-collapse:not(.opened) + .mg-collapse--content:not(.opened) {
+    display: none;
   }
 }

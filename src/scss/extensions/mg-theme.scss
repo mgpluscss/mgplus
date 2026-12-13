@@ -17,35 +17,49 @@
   --mg-color-quinary: oklch(90% 0.01 260);
 }
 
-:root {
-  color-scheme: light dark;
-}
-
-.mg-theme-dark,
-:root[data-theme='dark'] {
-  @include dark-colors;
-
-  color-scheme: dark;
-
-  .mg-hidden-dark {
-    display: none;
+@layer mg.theme {
+  :root {
+    color-scheme: light dark;
   }
-}
 
-.mg-theme-light,
-:root[data-theme='light'] {
-  @include light-colors;
-
-  color-scheme: light;
-
-  .mg-hidden-light {
-    display: none;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  .mg-theme-dark,
+  :root[data-theme='dark'] {
     @include dark-colors;
+
+    color-scheme: dark;
+
+    .mg-hidden-dark {
+      display: none;
+    }
+  }
+
+  .mg-theme-light,
+  :root[data-theme='light'] {
+    @include light-colors;
+
+    color-scheme: light;
+
+    .mg-hidden-light {
+      display: none;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      @include dark-colors;
+
+      .mg-hidden-dark {
+        display: none;
+      }
+    }
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) {
+      .mg-hidden-light {
+        display: none;
+      }
+    }
   }
 }
 /* stylelint-enable */

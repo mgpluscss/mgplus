@@ -10,8 +10,8 @@
     color: mg-variables.$color-secondary;
     padding: 0.8rem 1.2rem;
     box-shadow: mg-variables.$control-shadow;
-    margin: 0.5rem;
-    inset: auto;
+    margin: auto;
+    inset: 0;
     max-width: 90vw;
     max-height: 60vh;
     overflow-y: auto;
