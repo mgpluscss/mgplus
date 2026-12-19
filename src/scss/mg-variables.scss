@@ -35,9 +35,6 @@ $package-version: '' !default;
     --mg-dark-color-quaternary: oklch(55% 0.015 260);
     --mg-dark-color-quinary: oklch(34% 0.015 260);
 
-    // grid gutter
-    --mg-grid-gutter: 0.5rem;
-
     // timeline
     --mg-timeline-bullet-size: 2.5rem;
 
@@ -90,7 +87,6 @@ $color-green: var(--mg-color-green);
 $color-danger: $color-red;
 $color-warning: $color-orange;
 $color-success: $color-green;
-$grid__gutter: var(--mg-grid-gutter) !default;
 $grid__columns: 12;
 
 

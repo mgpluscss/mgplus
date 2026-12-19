@@ -6,7 +6,7 @@
     $pct: math.percentage(math.div($i, 12));
 
     .#{$prefix}#{$i} {
-      flex: 0 0 calc(#{$pct} - (var(--mg-gap, var(--mg-grid-gutter, 0.5rem)) * #{math.div(12 - $i, 12)}));
+      flex: 0 0 calc(#{$pct} - (var(--mg-gap, 0.5rem) * #{math.div(12 - $i, 12)}));
       max-width: #{$pct};
     }
 
@@ -110,8 +110,7 @@
 
   .mg-row {
     display: flex;
-    flex-flow: row wrap;
-    gap: var(--mg-gap, var(--mg-grid-gutter, 0.5rem));
+    flex-flow: row wrap;    
     margin-right: 0;
     margin-left: 0;
     width: 100%;
@@ -183,7 +182,7 @@
     $pct: math.percentage(math.div($i, 12));
 
     .mg-col-#{$i} {
-      flex: 0 0 calc(#{$pct} - (var(--mg-gap, var(--mg-grid-gutter, 0.5rem)) * #{math.div(12 - $i, 12)}));
+      flex: 0 0 calc(#{$pct} - (var(--mg-gap, 0.5rem) * #{math.div(12 - $i, 12)}));
       max-width: #{$pct};
     }
 
@@ -271,6 +270,11 @@
     .mg-gap#{$key},
     .mg-gap-#{$key} {
       gap: #{$val};
+    }
+
+    .mg-row.mg-gap#{$key},
+    .mg-row.mg-gap-#{$key} {
+      --mg-gap: #{$val};
     }
 
     .mg-row-gap#{$key},
