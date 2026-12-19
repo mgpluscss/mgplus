@@ -1,5 +1,7 @@
 @use "../mg-variables";
 @use "mg-common";
+
+@layer mg.utilities {
 @include mg-common.build-none-half-full('mg-w', 'width');
 @include mg-common.build-none-half-full('mg-h', 'height');
 @include mg-common.build-none-half-full('mg-min-w', 'min-width');
@@ -67,4 +69,5 @@
 
 .mg-box-content {
     box-sizing: content-box;
+}
 }

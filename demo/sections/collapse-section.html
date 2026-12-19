@@ -1,50 +1,33 @@
 <section id="collapse">
   <h2>Collapse</h2>
-  <code>mg-collapse + opened</code>
-  <p>Collapsible elements are used to hide or show content based on user interaction. Below, you will find examples of
-    collapsible elements in their default state, as well as examples of how to trigger the collapse and expand
-    functionality.</p>
-  <p>Place <code>mg-collapse</code> class to a clickable element</p>
-  <p>Place <code>mg-collapse--content</code> just after the clickable element</p>
-  <p>Adding <code>opened</code> class to <code>mg-collapse</code> will toggle visibility of the collapsible content inside
-    <code>mg-collapse--content</code>
+  <p>
+    Mg+ provides collapsible disclosure components using modern <strong>Pure CSS and HTML5</strong>
+    (<code>&lt;details class="mg-collapse"&gt;</code>) with 100% zero JavaScript required.
   </p>
-  <p>Place special inline icon <code>mg-icon-collapse</code> to reflect state of collapsible content</p>
 
+  <h3>Native Collapse (HTML5 <code>&lt;details class="mg-collapse"&gt;</code>)</h3>
+  <p>
+    Wrap your trigger in <code>&lt;summary&gt;</code> and content in <code>&lt;details class="mg-collapse"&gt;</code>.
+    Works natively without any JavaScript, supports keyboard navigation out of the box, and rotates
+    <code>.mg-icon-collapse</code> automatically.
+  </p>
 
   <div class="mg-col mg-m6" data-toggle="htmlpreview">
-    <button class="mg-button mg-button--outline mg-collapse mg-icon-collapse" data-toggle="collapse">collapse
-      Button</button>
-    <div class="mg-collapse--content">
-      Content 1
-    </div>
+    <details class="mg-collapse">
+      <summary class="mg-button mg-button--outline mg-icon-collapse">Pure CSS Button Collapse</summary>
+      <div class="mg-collapse--content">
+        <p>This collapsible section is driven entirely by native HTML5 <code>&lt;details&gt;</code> with zero
+          JavaScript. The button chevron rotates smoothly on open/close.</p>
+      </div>
+    </details>
   </div>
 
   <div data-toggle="htmlpreview">
-    <span class="mg-collapse mg-icon-collapse" data-toggle="collapse">Collapse div</span>
-    <div class="mg-collapse--content">
-      div content
-    </div>
-  </div>
-  </div>
-  <h3>Collapsible navs</h3>
-  Here is a composition of navs and collapse elements
-  <div data-toggle="htmlpreview" data-toggle="nav">
-    <ul class="mg-nav" data-toggle="nav">
-      <li class="active"><a href="#home">Home</a></li>
-      <li><a href="#news">News</a></li>
-      <li class="mg-collapse mg-icon-nav" data-toggle="collapse"><a href="#contact">Contact</a>
-      </li>
+    <details class="mg-collapse mg-x4">
+      <summary class="mg-icon-collapse">Pure CSS Text Collapse</summary>
       <div class="mg-collapse--content">
-        <ul class="mg-nav">
-          <li>Contact sales</li>
-          <li>Contact customer</li>
-          <li>Contact care</li>
-        </ul>
+        <p>A clean text toggle trigger that expands and collapses content natively without JavaScript.</p>
       </div>
-      <li><a href="#about">About</a></li>
-    </ul>
-
+    </details>
   </div>
-
 </section>

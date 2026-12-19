@@ -1,89 +1,333 @@
 @use "../mg-variables";
 
-.mg-modal--content {
-  position: fixed;
-  margin-left: auto;
-  margin-right: auto;
+// Animation Keyframes
+@keyframes mg-modal-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.mg-modal {
-  position: fixed;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  place-items: center center;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  visibility: hidden;
-  backface-visibility: hidden;
-  z-index: calc(mg-variables.$zindex-max + 1);
-  opacity: 0;
-  background: rgb(0 0 0 / 70%);
-  transition: opacity 0.3s;
-
-  &.opened {
+@keyframes mg-modal-fade-out {
+  from {
     opacity: 1;
-    visibility: visible;
+    transform: scale(1);
   }
 
-  &>.mg-modal--content {
-    background-color: mg-variables.$color-initial;
-    border-radius: mg-variables.$control-radius;
-    color: mg-variables.$color-secondary;
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes mg-backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mg-backdrop-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mg-drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mg-drawer-out-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes mg-drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mg-drawer-out-right {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes mg-drawer-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mg-drawer-out-bottom {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes mg-drawer-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mg-drawer-out-top {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@layer mg.components {
+  // Native HTML5 Dialog (Standard Modal Component)
+  dialog.mg-dialog,
+  dialog.mg-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    max-width: min(90vw, 60rem);
+    max-height: 85vh;
     padding: 2rem 1.5rem;
-    margin-top: 0;
-    z-index: calc(mg-variables.$zindex-max + 2);
-    box-shadow: mg-variables.$control-shadow;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-
-  &>.mg-modal--content>.mg-modal--body {
-    max-height: 80vh;
     overflow-y: auto;
-  }
+    color: mg-variables.$color-secondary;
+    background-color: mg-variables.$color-initial;
+    border: none;
+    border-radius: mg-variables.$control-radius;
+    box-shadow: mg-variables.$control-shadow;
 
-  &.mg-modal--bottom>.mg-modal--content {
-    bottom: -100vh;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-  }
+    &:not([open]) {
+      display: none;
+    }
 
-  &.mg-modal--top>.mg-modal--content {
-    top: -100vh;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
+    &[open] {
+      display: block;
+      animation: mg-modal-fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 
-  &.mg-modal--right>.mg-modal--content {
-    right: -100vw;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    margin-right: -1rem;
-  }
+      &::backdrop {
+        animation: mg-backdrop-fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
 
-  &.mg-modal--left>.mg-modal--content {
-    left: -100vw;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    margin-left: -1rem;
-  }
+    &.mg-modal--closing {
+      animation: mg-modal-fade-out 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 
-  &.opened.mg-modal--right>.mg-modal--content {
-    transform: translateX(-100vw);
-  }
+      &::backdrop {
+        animation: mg-backdrop-fade-out 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
 
-  &.opened.mg-modal--left>.mg-modal--content {
-    transform: translateX(100vw);
-  }
+    &::backdrop {
+      background: rgb(0 0 0 / 60%);
+      backdrop-filter: blur(0.4rem);
+    }
 
-  &.opened.mg-modal--top>.mg-modal--content {
-    transform: translateY(100vh);
-  }
+    // Modal sub-elements
+    .mg-modal--header {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
 
-  &.opened.mg-modal--bottom>.mg-modal--content {
-    transform: translateY(-100vh);
+    .mg-modal--body {
+      max-height: 70vh;
+      overflow-y: auto;
+
+      // Prevent clipping when a dropdown is open inside modal body
+      &:has(:where(.mg-dropdown:focus-within)),
+      &:has(.opened),
+      &:has([aria-expanded="true"]) {
+        overflow: visible;
+      }
+    }
+
+    .mg-modal--footer {
+      display: flex;
+      flex-shrink: 0;
+      gap: 1rem;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+
+    // Position / Drawer Variants
+    &.mg-modal--left {
+      inset: 0 auto 0 0;
+      max-width: min(85vw, 40rem);
+      height: 100vh;
+      max-height: 100vh;
+      margin: 0;
+      border-radius: 0;
+      border-top-right-radius: mg-variables.$control-radius;
+      border-bottom-right-radius: mg-variables.$control-radius;
+
+      .mg-modal--body {
+        flex: 1;
+        max-height: none;
+      }
+
+      .mg-modal--footer {
+        margin-top: auto;
+      }
+
+      &[open] {
+        display: flex;
+        flex-direction: column;
+        animation: mg-drawer-in-left 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      &.mg-modal--closing {
+        animation: mg-drawer-out-left 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
+
+    &.mg-modal--right {
+      inset: 0 0 0 auto;
+      max-width: min(85vw, 40rem);
+      height: 100vh;
+      max-height: 100vh;
+      margin: 0;
+      border-radius: 0;
+      border-top-left-radius: mg-variables.$control-radius;
+      border-bottom-left-radius: mg-variables.$control-radius;
+
+      .mg-modal--body {
+        flex: 1;
+        max-height: none;
+      }
+
+      .mg-modal--footer {
+        margin-top: auto;
+      }
+
+      &[open] {
+        display: flex;
+        flex-direction: column;
+        animation: mg-drawer-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      &.mg-modal--closing {
+        animation: mg-drawer-out-right 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
+
+    &.mg-modal--bottom {
+      inset: auto 0 0;
+      width: 100vw;
+      max-width: min(100vw, 70rem);
+      margin: 0 auto;
+      border-radius: 0;
+      border-top-left-radius: mg-variables.$control-radius;
+      border-top-right-radius: mg-variables.$control-radius;
+
+      &[open] {
+        display: block;
+        animation: mg-drawer-in-bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      &.mg-modal--closing {
+        animation: mg-drawer-out-bottom 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
+
+    &.mg-modal--top {
+      inset: 0 0 auto;
+      width: 100vw;
+      max-width: min(100vw, 70rem);
+      margin: 0 auto;
+      border-radius: 0;
+      border-bottom-right-radius: mg-variables.$control-radius;
+      border-bottom-left-radius: mg-variables.$control-radius;
+
+      &[open] {
+        display: block;
+        animation: mg-drawer-in-top 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      &.mg-modal--closing {
+        animation: mg-drawer-out-top 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
+
+    &.mg-modal--fullscreen {
+      inset: 0;
+      width: 100vw;
+      max-width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      margin: 0;
+      border-radius: 0;
+
+      &[open] {
+        display: block;
+        animation: mg-modal-fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      &.mg-modal--closing {
+        animation: mg-modal-fade-out 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      &[open],
+      &.mg-modal--closing {
+        animation: none;
+
+        &::backdrop {
+          animation: none;
+        }
+      }
+    }
   }
 }

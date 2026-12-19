@@ -1,6 +1,7 @@
 @use "../mg-variables";
 @use "mg-common";
 
+@layer mg.utilities {
 // .mg-pad[0-10] { padding: [0-10]rem; }
 @each $key, $value in mg-variables.$rem-map {
 
@@ -227,4 +228,5 @@
 
 .mg-z-max {
   z-index: mg-variables.$zindex-max;
+}
 }

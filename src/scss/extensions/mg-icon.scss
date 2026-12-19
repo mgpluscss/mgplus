@@ -22,47 +22,56 @@
 }
 
 
-.mg-icon-dropdown,
-.mg-icon-collapse {
-  // force padding to container element to reserve space for arrow
-  padding-right: 3rem !important;
-  position: relative;
+@layer mg.components {
+  .mg-icon-dropdown,
+  .mg-icon-collapse {
+    // force padding to container element to reserve space for arrow
+    padding-right: 3rem !important;
+    position: relative;
 
-  &::after {
-    @include mg-inline-css-icon;
-    @include mg-toggle-effect;
+    &::after {
+      @include mg-inline-css-icon;
+      @include mg-toggle-effect;
+    }
+
+    &.opened::after,
+    &[aria-expanded="true"]::after,
+    details[open] > &::after,
+    details[open] > summary &::after,
+    .mg-dropdown:focus-within > &::after {
+      top: 45%;
+      transform: rotate(-225deg);
+    }
   }
 
-  &.opened::after {
-    transform: rotate(-225deg);
-    top: 45%;
+  .mg-icon-nav {
+    // force padding to container element to reserve space for arrow
+    padding-right: 3rem !important;
+    position: relative;
+
+    &::after {
+      @include mg-inline-css-icon;
+      @include mg-toggle-effect;
+
+      transform: rotate(-135deg);
+      top: 40%;
+    }
+
+    &.opened::after,
+    &[aria-expanded="true"]::after,
+    details[open] > &::after,
+    details[open] > summary &::after {
+      transform: rotate(-225deg);
+      top: 45%;
+    }
   }
-}
 
-.mg-icon-nav {
-  // force padding to container element to reserve space for arrow
-  padding-right: 3rem !important;
-  position: relative;
-
-  &::after {
-    @include mg-inline-css-icon;
-    @include mg-toggle-effect;
-
-    transform: rotate(-135deg);
-    top: 40%;
+  .mg-icon--action {
+    cursor: pointer;
+    transition: 0.3s;
   }
 
-  &.opened::after {
-    transform: rotate(-225deg);
-    top: 45%;
+  .mg-icon--action:hover {
+    opacity: 0.7;
   }
-}
-
-.mg-icon--action {
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.mg-icon--action:hover {
-  opacity: 0.7;
 }

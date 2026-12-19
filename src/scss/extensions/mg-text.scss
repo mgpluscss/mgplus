@@ -1,83 +1,85 @@
 @use "../mg-variables";
 
-.mg-text-left {
+@layer mg.utilities {
+  .mg-text-left {
     text-align: left;
-}
+  }
 
-.mg-text-right {
+  .mg-text-right {
     text-align: right;
-}
+  }
 
-.mg-text-center {
+  .mg-text-center {
     text-align: center;
-}
+  }
 
-.mg-text-justify {
+  .mg-text-justify {
     text-align: justify;
-}
+  }
 
-.mg-text-nowrap {
+  .mg-text-nowrap {
     white-space: nowrap;
-}
+  }
 
-.mg-text-lowercase {
+  .mg-text-lowercase {
     text-transform: lowercase;
-}
+  }
 
-.mg-text-uppercase {
+  .mg-text-uppercase {
     text-transform: uppercase;
-}
+  }
 
-.mg-text-capitalize {
+  .mg-text-capitalize {
     text-transform: capitalize;
-}
+  }
 
-.mg-text-underline {
+  .mg-text-underline {
     text-decoration: underline;
-}
+  }
 
-.mg-text-linethrough {
+  .mg-text-linethrough {
     text-decoration: line-through;
-}
+  }
 
-.mg-text-overline {
+  .mg-text-overline {
     text-decoration: overline;
-}
+  }
 
-.mg-text-none {
+  .mg-text-none {
     text-decoration: none;
-}
+  }
 
-.mg-text-break {
+  .mg-text-break {
     word-break: break-all;
-}
+  }
 
-.mg-text-ellipsis {
+  .mg-text-ellipsis {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
+  }
 
-.mg-text-clip {
+  .mg-text-clip {
     overflow: hidden;
     text-overflow: clip;
     white-space: nowrap;
-}
+  }
 
-@each $key, $value in mg-variables.$font-sizes {
+  @each $key, $value in mg-variables.$font-sizes {
     .mg-text-#{$key} {
-        font-size: $value;
+      font-size: $value;
     }
-}
+  }
 
-.mg-text-bold {
+  .mg-text-bold {
     font-weight: bold;
-}
+  }
 
-.mg-text-bolder {
+  .mg-text-bolder {
     font-weight: bolder;
-}
+  }
 
-.mg-text-lighter {
+  .mg-text-lighter {
     font-weight: lighter;
+  }
 }

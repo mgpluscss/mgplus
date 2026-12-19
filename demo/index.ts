@@ -1,9 +1,14 @@
-import { registerPlugins } from '../src/plugins/main.ts';
+import { registerPlugins, unregisterPlugins, registerCompat, checkBrowserSupport, applyTheme } from '../src/plugins/main.ts';
 import iro from '@jaames/iro';
+
+let currentDemoMode: "pure-css" | "compat" = "pure-css";
+
 window.addEventListener("DOMContentLoaded", () => {
     loadDemoSections();
     registerDemoFeatures();
-    registerPlugins(["dropdowns", "modals", "navs", "collapses", "darkmode", "tabs"]);
+    initDemoMode();
+    initThemeSwitcher();
+    initToolbarDropdowns();
 });
 
 function loadDemoSections() {
@@ -44,24 +49,28 @@ function registerDemoFeatures() {
         // Set the initial color to pure red
         color: "#f00",
     });
-    colorPicker.on("color:change", function (color) {
+    colorPicker.on("color:change", function (color: any) {
         // log the current color as a HEX string
         theme?.style.setProperty("--mg-color-primary", color.hexString);
     });
 
-    const inputRadiusSelector = document.querySelector("#input-radius-selector");
-
-    inputRadiusSelector?.addEventListener("change", (ev: any) => {
-        theme.style.setProperty("--mg-input-radius", `${ev.target.value / 10}rem`);
-    });
-    const controlRadiusSelector = document.querySelector(
+    const inputRadiusSelector = document.querySelector<HTMLInputElement>(
+        "#input-radius-selector"
+    );
+    const controlRadiusSelector = document.querySelector<HTMLInputElement>(
         "#control-radius-selector"
     );
-    controlRadiusSelector?.addEventListener("change", (ev: any) => {
-        theme.style.setProperty(
-            "--mg-control-radius",
-            `${ev.target.value / 10}rem`
-        );
+
+    ["input", "change"].forEach((evt) => {
+        inputRadiusSelector?.addEventListener(evt, (ev: any) => {
+            theme.style.setProperty("--mg-input-radius", `${ev.target.value / 10}rem`);
+        });
+        controlRadiusSelector?.addEventListener(evt, (ev: any) => {
+            theme.style.setProperty(
+                "--mg-control-radius",
+                `${ev.target.value / 10}rem`
+            );
+        });
     });
     //loader interaction
     const loader = document.querySelector("#loader-button") as HTMLElement;
@@ -79,7 +88,7 @@ function registerDemoFeatures() {
         },
         false
     );
-    function htmlCodeFormatter(s) {
+    function htmlCodeFormatter(s: string) {
         return s
             .replace(/\n\n/g, "")
             .replace(/\t/g, "")
@@ -91,38 +100,37 @@ function registerDemoFeatures() {
                 '<span class="operative">$&</span>'
             );
     }
-    function buildHtmlPreview(elSource) {
-
+    function buildHtmlPreview(elSource: Element) {
         if (elSource) {
             // this page's own source code
+            var quineHtml = htmlCodeFormatter(elSource.outerHTML);
 
-            var quineHtml = elSource.outerHTML;
-
-            var previewPan = document.createElement("div");
-            var buttonCollapse = document.createElement("button");
+            // Use native HTML5 <details class="mg-collapse"> for 100% zero-JS native collapse
+            var previewPan = document.createElement("details");
+            var buttonCollapse = document.createElement("summary");
             var collapseContent = document.createElement("div");
             const preContent = document.createElement("pre");
             const clipboardButton = document.createElement("button");
             const clipboardButtonIcon = document.createElement("i");
 
-            previewPan.classList.add("mg-pad-b3");
+            previewPan.classList.add("mg-collapse", "mg-pad-b3");
             buttonCollapse.classList.add(
                 "mg-button",
                 "mg-button--clear",
                 "mg-button--primary",
                 "mg-button--small",
-                "mg-icon-dropdown",
-                "mg-collapse"
+                "mg-icon-dropdown"
             );
 
             clipboardButton.classList.add("mg-button--link", "mg-button--small");
 
-            clipboardButton.addEventListener("click", (ev) => {
+            clipboardButton.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
                 navigator.clipboard.writeText(elSource.outerHTML);
             });
             clipboardButtonIcon.classList.add("mg-icon", "svg-icon-clipboard");
 
-            buttonCollapse.setAttribute("data-toggle", "collapse");
             buttonCollapse.textContent = "view html";
 
             collapseContent.classList.add(
@@ -131,7 +139,7 @@ function registerDemoFeatures() {
                 "mg-x--end"
             );
 
-
+            preContent.classList.add("prettyprint", "mg-overflow-x-auto", "mg-max-w-full");
             preContent.innerHTML = quineHtml;
 
             clipboardButton.appendChild(clipboardButtonIcon);
@@ -141,7 +149,7 @@ function registerDemoFeatures() {
             collapseContent.appendChild(clipboardButton);
             collapseContent.appendChild(preContent);
 
-            elSource.parentNode.insertBefore(previewPan, elSource.nextSibling);
+            elSource.parentNode?.insertBefore(previewPan, elSource.nextSibling);
         }
     }
     document
@@ -149,14 +157,225 @@ function registerDemoFeatures() {
         .forEach(buildHtmlPreview);
 
     document.querySelectorAll("pre").forEach((el) => {
-        el.innerHTML = htmlCodeFormatter(el.innerHTML);
         el.classList.add("prettyprint", "mg-overflow-x-auto", "mg-max-w-full");
-
-        document.querySelectorAll("code").forEach((el) => {
-            el.innerHTML = htmlCodeFormatter(el.innerHTML);
-            el.classList.add("prettyprint", "mg-overflow-x-auto", "mg-max-w-full");
-        });
     });
 
     (window as any)?.prettyPrint();
+}
+
+function initThemeSwitcher() {
+    const savedTheme = typeof localStorage !== "undefined" ? localStorage.getItem("mg-theme") : null;
+    if (savedTheme) {
+        applyTheme(savedTheme, false);
+    }
+
+    document.querySelectorAll<HTMLElement>("[data-toggle~=theme]").forEach((el) => {
+        el.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+        });
+        el.addEventListener("click", () => {
+            const targetTheme = el.getAttribute("data-value") || "auto";
+            applyTheme(targetTheme, true);
+            closeAllToolbarDropdowns();
+        });
+        el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                const targetTheme = el.getAttribute("data-value") || "auto";
+                applyTheme(targetTheme, true);
+                closeAllToolbarDropdowns();
+            }
+        });
+    });
+}
+
+function initToolbarDropdowns() {
+    const toolbarDropdowns = document.querySelectorAll<HTMLElement>(
+        "header nav .mg-dropdown:not(#demo-mode-dropdown)"
+    );
+
+    toolbarDropdowns.forEach((dd) => {
+        const btn = dd.querySelector<HTMLElement>("button.mg-icon-dropdown, button[data-toggle=dropdown]");
+        const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");
+        if (!btn || !content) return;
+
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpened = btn.classList.contains("opened");
+
+            // Close all other dropdowns
+            closeAllToolbarDropdowns();
+
+            if (!isOpened) {
+                btn.classList.add("opened");
+                btn.setAttribute("aria-expanded", "true");
+                content.classList.add("opened");
+            }
+        });
+    });
+
+    document.addEventListener("click", (e) => {
+        const target = e.target as Node;
+        toolbarDropdowns.forEach((dd) => {
+            if (!dd.contains(target)) {
+                const btn = dd.querySelector<HTMLElement>("button.mg-icon-dropdown, button[data-toggle=dropdown]");
+                const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");
+                btn?.classList.remove("opened");
+                btn?.setAttribute("aria-expanded", "false");
+                content?.classList.remove("opened");
+            }
+        });
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeAllToolbarDropdowns();
+        }
+    });
+}
+
+function closeAllToolbarDropdowns() {
+    const dropdowns = document.querySelectorAll<HTMLElement>("header nav .mg-dropdown");
+    dropdowns.forEach((dd) => {
+        const btn = dd.querySelector<HTMLElement>("button.mg-icon-dropdown, button[data-toggle=dropdown]");
+        const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");
+        btn?.classList.remove("opened");
+        btn?.setAttribute("aria-expanded", "false");
+        content?.classList.remove("opened");
+        if (document.activeElement instanceof HTMLElement && dd.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
+    });
+}
+
+function initDemoMode() {
+    const savedMode = (typeof localStorage !== "undefined" ? localStorage.getItem("mg-demo-mode") : null) as
+        | "pure-css"
+        | "compat"
+        | null;
+
+    setDemoMode(savedMode === "compat" ? "compat" : "pure-css");
+
+    const modeDropdown = document.getElementById("demo-mode-dropdown");
+    const modeCurrentBtn = document.getElementById("demo-mode-current");
+    const modeDropdownContent = modeDropdown?.querySelector<HTMLElement>(".mg-dropdown--content");
+
+    function closeModeDropdown() {
+        modeCurrentBtn?.classList.remove("opened");
+        modeCurrentBtn?.setAttribute("aria-expanded", "false");
+        modeDropdownContent?.classList.remove("opened");
+        if (document.activeElement instanceof HTMLElement && modeDropdown?.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
+    }
+
+    modeCurrentBtn?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = modeCurrentBtn.classList.contains("opened");
+        closeAllToolbarDropdowns();
+        if (!isOpen) {
+            modeCurrentBtn.classList.add("opened");
+            modeCurrentBtn.setAttribute("aria-expanded", "true");
+            modeDropdownContent?.classList.add("opened");
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!modeDropdown?.contains(e.target as Node)) {
+            closeModeDropdown();
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeModeDropdown();
+        }
+    });
+
+    const bindModeButton = (id: string, mode: "pure-css" | "compat") => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+
+        btn.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+        });
+
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setDemoMode(mode);
+            closeModeDropdown();
+        });
+
+        btn.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setDemoMode(mode);
+                closeModeDropdown();
+            }
+        });
+    };
+
+    bindModeButton("mode-btn-pure", "pure-css");
+    bindModeButton("mode-btn-compat", "compat");
+}
+
+function setDemoMode(mode: "pure-css" | "compat") {
+    currentDemoMode = mode;
+    if (typeof localStorage !== "undefined") {
+        localStorage.setItem("mg-demo-mode", mode);
+    }
+
+    const currentModeBtn = document.getElementById("demo-mode-current");
+    const modeBadge = document.getElementById("active-mode-badge");
+    const compatInfo = document.getElementById("compat-info");
+
+    const modeBtnPure = document.getElementById("mode-btn-pure");
+    const modeBtnCompat = document.getElementById("mode-btn-compat");
+
+    [modeBtnPure, modeBtnCompat].forEach((btn) => btn?.classList.remove("active"));
+
+    // Always unregister existing polyfills first to cleanly tear down old state
+    unregisterPlugins("all");
+
+    if (mode === "pure-css") {
+        modeBtnPure?.classList.add("active");
+        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">⚡</i>`;
+        if (modeBadge) {
+            modeBadge.className = "mg-badge mg-bg-primary";
+            modeBadge.innerHTML = "⚡ Active Mode: Pure CSS (Zero-JS)";
+        }
+        if (compatInfo) {
+            compatInfo.classList.add("mg-none");
+            compatInfo.innerHTML = "";
+        }
+    } else if (mode === "compat") {
+        modeBtnCompat?.classList.add("active");
+        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">🛡️</i>`;
+        if (modeBadge) {
+            modeBadge.className = "mg-badge mg-bg-warning";
+            modeBadge.innerHTML = "🛡️ Compatibility Mode (Polyfills)";
+        }
+
+        const support = checkBrowserSupport();
+        if (compatInfo) {
+            compatInfo.classList.remove("mg-none");
+            compatInfo.innerHTML = `
+              
+                <div class="mg-col mg-gap1  mg-x--start">
+                    <span>Dialog: ${support.dialog ? "Native" : "Polyfilled"}</span>
+                    <span>Popover: ${support.popover ? "Native" : "Polyfilled"}</span>
+                    <span>:has(): ${support.cssHas ? "Native" : "Polyfilled"}</span>
+                    <span>Details: ${support.details ? "Native" : "Polyfilled"}</span>
+                    <span>light-dark: ${support.lightDark ? "Native" : "Polyfilled"}</span>
+                </div>
+            `;
+        }
+        registerCompat({
+            polyfills: true,
+            forcePlugins: ["modal", "dropdown", "tabs", "nav", "collapse", "darkmode"],
+        });
+    }
 }
