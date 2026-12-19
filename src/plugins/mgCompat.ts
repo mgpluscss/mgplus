@@ -160,7 +160,7 @@ function polyfillDialog(): void {
           backdrop.className = "mg-dialog-backdrop";
           backdrop.setAttribute(
             "style",
-            "position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 9998;"
+            "position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); overscroll-behavior: contain; touch-action: none; z-index: 9998;"
           );
           backdrop.addEventListener("click", () => {
             if (typeof anyDialog.close === "function") {

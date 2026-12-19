@@ -134,10 +134,19 @@
     margin: auto;
     width: fit-content;
     height: fit-content;
-    max-width: min(90vw, 60rem);
+    max-width: min(
+      90vw,
+      calc(100vw - env(safe-area-inset-left, 0rem) - env(safe-area-inset-right, 0rem) - 2rem),
+      60rem
+    );
     max-height: 85vh;
+    max-height: min(
+      85dvh,
+      calc(100dvh - env(safe-area-inset-top, 0rem) - env(safe-area-inset-bottom, 0rem) - 2rem)
+    );
     padding: 2rem 1.5rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
     color: mg-variables.$color-secondary;
     background-color: mg-variables.$color-initial;
     border: none;
@@ -166,6 +175,8 @@
     }
 
     &::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
       background: rgb(0 0 0 / 60%);
       backdrop-filter: blur(0.4rem);
     }
@@ -205,8 +216,13 @@
       inset: 0 auto 0 0;
       max-width: min(85vw, 40rem);
       height: 100vh;
+      height: 100dvh;
       max-height: 100vh;
+      max-height: 100dvh;
       margin: 0;
+      padding-top: calc(2rem + env(safe-area-inset-top, 0rem));
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0rem));
+      padding-left: calc(1.5rem + env(safe-area-inset-left, 0rem));
       border-radius: 0;
       border-top-right-radius: mg-variables.$control-radius;
       border-bottom-right-radius: mg-variables.$control-radius;
@@ -235,8 +251,13 @@
       inset: 0 0 0 auto;
       max-width: min(85vw, 40rem);
       height: 100vh;
+      height: 100dvh;
       max-height: 100vh;
+      max-height: 100dvh;
       margin: 0;
+      padding-top: calc(2rem + env(safe-area-inset-top, 0rem));
+      padding-right: calc(1.5rem + env(safe-area-inset-right, 0rem));
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0rem));
       border-radius: 0;
       border-top-left-radius: mg-variables.$control-radius;
       border-bottom-left-radius: mg-variables.$control-radius;
@@ -265,7 +286,12 @@
       inset: auto 0 0;
       width: 100vw;
       max-width: min(100vw, 70rem);
+      max-height: 85vh;
+      max-height: calc(100dvh - env(safe-area-inset-top, 0rem) - 2rem);
       margin: 0 auto;
+      padding-right: calc(1.5rem + env(safe-area-inset-right, 0rem));
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0rem));
+      padding-left: calc(1.5rem + env(safe-area-inset-left, 0rem));
       border-radius: 0;
       border-top-left-radius: mg-variables.$control-radius;
       border-top-right-radius: mg-variables.$control-radius;
@@ -284,7 +310,12 @@
       inset: 0 0 auto;
       width: 100vw;
       max-width: min(100vw, 70rem);
+      max-height: 85vh;
+      max-height: calc(100dvh - env(safe-area-inset-bottom, 0rem) - 2rem);
       margin: 0 auto;
+      padding-top: calc(2rem + env(safe-area-inset-top, 0rem));
+      padding-right: calc(1.5rem + env(safe-area-inset-right, 0rem));
+      padding-left: calc(1.5rem + env(safe-area-inset-left, 0rem));
       border-radius: 0;
       border-bottom-right-radius: mg-variables.$control-radius;
       border-bottom-left-radius: mg-variables.$control-radius;
@@ -302,10 +333,19 @@
     &.mg-modal--fullscreen {
       inset: 0;
       width: 100vw;
+      width: 100dvw;
       max-width: 100vw;
+      max-width: 100dvw;
       height: 100vh;
+      height: 100dvh;
       max-height: 100vh;
+      max-height: 100dvh;
       margin: 0;
+      padding:
+        calc(2rem + env(safe-area-inset-top, 0rem))
+        calc(1.5rem + env(safe-area-inset-right, 0rem))
+        calc(2rem + env(safe-area-inset-bottom, 0rem))
+        calc(1.5rem + env(safe-area-inset-left, 0rem));
       border-radius: 0;
 
       &[open] {

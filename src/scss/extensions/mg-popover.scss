@@ -12,9 +12,17 @@
     box-shadow: mg-variables.$control-shadow;
     margin: auto;
     inset: 0;
-    max-width: 90vw;
+    max-width: min(
+      90vw,
+      calc(100vw - env(safe-area-inset-left, 0rem) - env(safe-area-inset-right, 0rem) - 2rem)
+    );
     max-height: 60vh;
+    max-height: min(
+      60dvh,
+      calc(100dvh - env(safe-area-inset-top, 0rem) - env(safe-area-inset-bottom, 0rem) - 2rem)
+    );
     overflow-y: auto;
+    overscroll-behavior: contain;
 
     &::backdrop {
       background: transparent;

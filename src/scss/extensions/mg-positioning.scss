@@ -2,6 +2,26 @@
 @use "mg-common";
 
 @layer mg.utilities {
+.mg-fixed-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: mg-variables.$zindex-max;
+  padding-top: env(safe-area-inset-top, 0);
+  padding-right: env(safe-area-inset-right, 0);
+  padding-left: env(safe-area-inset-left, 0);
+}
+
+.mg-fixed-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: mg-variables.$zindex-max;
+  padding-right: env(safe-area-inset-right, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-left: env(safe-area-inset-left, 0);
+}
+
 // .mg-pad[0-10] { padding: [0-10]rem; }
 @each $key, $value in mg-variables.$rem-map {
 
@@ -56,18 +76,28 @@
   min-width: 100%;
 }
 
-.mg-fixed-top {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: mg-variables.$zindex-max;
+.mg-safe-top {
+  padding-top: env(safe-area-inset-top, 0);
 }
 
-.mg-fixed-bottom {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  z-index: mg-variables.$zindex-max;
+.mg-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.mg-safe-left {
+  padding-left: env(safe-area-inset-left, 0);
+}
+
+.mg-safe-right {
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+.mg-safe-area {
+  padding:
+    env(safe-area-inset-top, 0)
+    env(safe-area-inset-right, 0)
+    env(safe-area-inset-bottom, 0)
+    env(safe-area-inset-left, 0);
 }
 
 .mg-valign-middle {
