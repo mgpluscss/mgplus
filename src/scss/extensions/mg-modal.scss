@@ -185,9 +185,14 @@
     .mg-modal--header {
       display: flex;
       flex-shrink: 0;
+      gap: 1rem;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1rem;
+
+      > :is(h1, h2, h3, h4, h5, h6) {
+        margin: 0;
+      }
     }
 
     .mg-modal--body {

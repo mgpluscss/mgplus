@@ -95,6 +95,7 @@
     }
 
     &.mg-button--clear {
+      box-shadow: none;
       background-color: transparent;
       color: mg-variables.$color-primary;
       border: none;
@@ -128,6 +129,50 @@
     &.mg-button--transparent {
       background-color: transparent;
       border-color: transparent;
+    }
+
+    &.mg-button--icon,
+    &.mg-button--close {
+      width: 3.2rem;
+      height: 3.2rem;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background-color: transparent;
+      color: mg-variables.$color-tertiary;
+      box-shadow: none;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+      &:focus,
+      &:hover {
+        background-color: color-mix(in oklch, currentcolor 12%, transparent);
+        color: mg-variables.$color-secondary;
+        box-shadow: none;
+      }
+
+      &:active {
+        transform: scale(0.92);
+      }
+    }
+  }
+
+  @media (pointer: coarse) {
+    .mg-button--icon,
+    .mg-button--close {
+      min-width: 4.4rem;
+      min-height: 4.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mg-button--icon,
+    .mg-button--close {
+      transition: none;
+
+      &:active {
+        transform: none;
+      }
     }
   }
 }
