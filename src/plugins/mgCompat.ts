@@ -29,6 +29,8 @@ export interface CompatOptions {
   baseUrl?: string;
   /** Optional callback invoked with the detection results */
   onCheck?: (support: BrowserSupport, missing: (keyof BrowserSupport)[]) => void;
+  /** If true, suppresses console logging when compat mode is enabled. Defaults to false. */
+  silent?: boolean;
 }
 
 export interface CompatResult {
@@ -435,6 +437,19 @@ export function registerCompat(options: CompatOptions = {}): CompatResult {
   }
 
   isCompatInitialized = true;
+
+  if (!options.silent && typeof console !== "undefined") {
+    const summary: string[] = [];
+    if (missing.length > 0) {
+      summary.push(`missing features: ${missing.join(", ")}`);
+    } else {
+      summary.push("all modern features supported natively");
+    }
+    if (loadedPlugins.length > 0) {
+      summary.push(`loaded plugins: ${loadedPlugins.join(", ")}`);
+    }
+    console.info(`mgplus - compat mode enabled (${summary.join("; ")})`);
+  }
 
   return {
     support,
