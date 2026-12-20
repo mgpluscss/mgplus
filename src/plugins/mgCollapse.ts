@@ -61,6 +61,3 @@ export function unregisterCollapses() {
   }
 }
 
-/** @deprecated Use registerCollapses instead */
-export const registergCollapses = registerCollapses;
-

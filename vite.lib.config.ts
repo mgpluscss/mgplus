@@ -32,16 +32,13 @@ export default defineConfig({
       formats: ['es', 'umd'],
     },
     sourcemap: false,
-    cssCodeSplit: true,
-    // rollupOptions: {
-    //   plugins: [
-    //     require('rollup-plugin-postcss')({
-    //       plugins: [
-    //         require('autoprefixer')()
-    //       ]
-    //     })
-    //   ]
-    // }
+    cssCodeSplit: false,
+    rollupOptions: {
+      output: {
+        assetFileNames: (assetInfo) =>
+          assetInfo.name?.endsWith('.css') ? 'mgplus.css' : '[name][extname]',
+      },
+    },
   },
   plugins: [
     dts({

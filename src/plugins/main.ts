@@ -1,4 +1,4 @@
-import { registerCollapses, registergCollapses, unregisterCollapses } from "./mgCollapse";
+import { registerCollapses, unregisterCollapses } from "./mgCollapse";
 import { registerDropdowns, unregisterDropdowns } from "./mgDropdown";
 import { registerModals, unregisterModals, openModal, closeModal } from "./mgModal";
 import { registerNavs, unregisterNavs } from "./mgNav";
@@ -18,7 +18,6 @@ import {
 
 export {
   registerCollapses,
-  registergCollapses,
   unregisterCollapses,
   registerDropdowns,
   unregisterDropdowns,

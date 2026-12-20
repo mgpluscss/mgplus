@@ -39,20 +39,6 @@
     visibility: visible;
   }
 
-  .mg-clearfix {
-    transform: scale(1);
-  }
-
-  .mg-clearfix::after,
-  .mg-clearfix::before {
-    content: "";
-    display: table;
-  }
-
-  .mg-clearfix::after {
-    clear: both;
-  }
-
   .mg-shadow {
     box-shadow: mg-variables.$control-shadow;
   }
