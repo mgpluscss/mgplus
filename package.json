@@ -59,6 +59,7 @@
   },
   "files": [
     "dist",
+    "src/tokens.json",
     "readme.md",
     "LICENSE"
   ]

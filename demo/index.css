@@ -64,6 +64,35 @@ pre.prettyprint > code {
   font-size: inherit;
 }
 
+.demo-code-preview {
+  position: relative;
+  width: 100%;
+}
+
+.demo-code-preview > pre.prettyprint {
+  width: 100% !important;
+  margin: 0;
+  padding-right: 4.5rem;
+}
+
+.demo-copy-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.demo-copy-btn:hover,
+.demo-copy-btn:focus-visible {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.demo-copy-btn.copied {
+  color: var(--mg-color-green);
+}
+
 .waves {
   bottom: 0;
   left: 0;

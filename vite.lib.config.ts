@@ -43,6 +43,7 @@ export default defineConfig({
   plugins: [
     dts({
       tsconfigPath: './tsconfig.lib.json',
+      entryRoot: 'src',
       include: ['src/**/*.ts'],
       outDir: 'dist/types'
     }),

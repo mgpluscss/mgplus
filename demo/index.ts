@@ -88,10 +88,19 @@ function registerDemoFeatures() {
         },
         false
     );
+    function dedentHtml(raw: string): string {
+        const lines = raw.replace(/\r\n/g, "\n").split("\n");
+        while (lines.length && lines[0].trim() === "") lines.shift();
+        while (lines.length && lines[lines.length - 1].trim() === "") lines.pop();
+        const indents = lines
+            .filter((line) => line.trim().length > 0)
+            .map((line) => line.match(/^(\s*)/)?.[1].length ?? 0);
+        const minIndent = indents.length ? Math.min(...indents) : 0;
+        return lines.map((line) => line.slice(minIndent)).join("\n");
+    }
+
     function htmlCodeFormatter(s: string) {
         return s
-            .replace(/\n\n/g, "")
-            .replace(/\t/g, "")
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
@@ -100,15 +109,17 @@ function registerDemoFeatures() {
                 '<span class="operative">$&</span>'
             );
     }
+
     function buildHtmlPreview(elSource: Element) {
         if (elSource) {
-            // this page's own source code
-            var quineHtml = htmlCodeFormatter(elSource.outerHTML);
+            const rawHtml = dedentHtml(elSource.innerHTML);
+            const quineHtml = htmlCodeFormatter(rawHtml);
 
             // Use native HTML5 <details class="mg-collapse"> for 100% zero-JS native collapse
-            var previewPan = document.createElement("details");
-            var buttonCollapse = document.createElement("summary");
-            var collapseContent = document.createElement("div");
+            const previewPan = document.createElement("details");
+            const buttonCollapse = document.createElement("summary");
+            const collapseContent = document.createElement("div");
+            const codeWrapper = document.createElement("div");
             const preContent = document.createElement("pre");
             const clipboardButton = document.createElement("button");
             const clipboardButtonIcon = document.createElement("i");
@@ -122,32 +133,39 @@ function registerDemoFeatures() {
                 "mg-icon-dropdown"
             );
 
-            clipboardButton.classList.add("mg-button--link", "mg-button--small");
+            clipboardButton.type = "button";
+            clipboardButton.title = "Copy HTML";
+            clipboardButton.setAttribute("aria-label", "Copy HTML");
+            clipboardButton.classList.add("mg-button--icon", "demo-copy-btn");
 
             clipboardButton.addEventListener("click", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                navigator.clipboard.writeText(elSource.outerHTML);
+                navigator.clipboard.writeText(rawHtml);
+                clipboardButton.classList.add("copied");
+                clipboardButtonIcon.classList.replace("svg-icon-clipboard", "icon-check");
+                setTimeout(() => {
+                    clipboardButton.classList.remove("copied");
+                    clipboardButtonIcon.classList.replace("icon-check", "svg-icon-clipboard");
+                }, 1500);
             });
             clipboardButtonIcon.classList.add("mg-icon", "svg-icon-clipboard");
 
             buttonCollapse.textContent = "view html";
 
-            collapseContent.classList.add(
-                "mg-collapse--content",
-                "mg-col",
-                "mg-x--end"
-            );
+            collapseContent.classList.add("mg-collapse--content");
+            codeWrapper.classList.add("demo-code-preview");
 
             preContent.classList.add("prettyprint", "mg-overflow-x-auto", "mg-max-w-full");
             preContent.innerHTML = quineHtml;
 
             clipboardButton.appendChild(clipboardButtonIcon);
+            codeWrapper.appendChild(clipboardButton);
+            codeWrapper.appendChild(preContent);
+
             previewPan.appendChild(buttonCollapse);
             previewPan.appendChild(collapseContent);
-
-            collapseContent.appendChild(clipboardButton);
-            collapseContent.appendChild(preContent);
+            collapseContent.appendChild(codeWrapper);
 
             elSource.parentNode?.insertBefore(previewPan, elSource.nextSibling);
         }
