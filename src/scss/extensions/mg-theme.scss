@@ -11,54 +11,52 @@
 @mixin light-colors {
   color-scheme: light;
   --mg-color-initial: var(--mg-color-light);
-  --mg-color-secondary: oklch(20% 0.015 260);
-  --mg-color-tertiary: oklch(40% 0.02 260);
-  --mg-color-quaternary: oklch(60% 0.02 260);
-  --mg-color-quinary: oklch(90% 0.01 260);
+  --mg-color-secondary: #12161d;
+  --mg-color-tertiary: #414853;
+  --mg-color-quaternary: #79818d;
+  --mg-color-quinary: #dadee5;
 }
 
-@layer mg.theme {
-  :root {
-    color-scheme: light dark;
+:root {
+  color-scheme: light dark;
+}
+
+.mg-theme-dark,
+:root[data-theme='dark'] {
+  @include dark-colors;
+
+  color-scheme: dark;
+
+  .mg-hidden-dark {
+    display: none;
   }
+}
 
-  .mg-theme-dark,
-  :root[data-theme='dark'] {
+.mg-theme-light,
+:root[data-theme='light'] {
+  @include light-colors;
+
+  color-scheme: light;
+
+  .mg-hidden-light {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
     @include dark-colors;
-
-    color-scheme: dark;
 
     .mg-hidden-dark {
       display: none;
     }
   }
+}
 
-  .mg-theme-light,
-  :root[data-theme='light'] {
-    @include light-colors;
-
-    color-scheme: light;
-
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
     .mg-hidden-light {
       display: none;
-    }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-      @include dark-colors;
-
-      .mg-hidden-dark {
-        display: none;
-      }
-    }
-  }
-
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme='dark']) {
-      .mg-hidden-light {
-        display: none;
-      }
     }
   }
 }

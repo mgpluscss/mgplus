@@ -9,185 +9,183 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
   line-height: 1;
 }
 
-@layer mg.components {
-  .mg-timeline {
-    line-height: normal;
+.mg-timeline {
+  line-height: normal;
 
-  &.mg-timeline--small {
-    --mg-timeline-bullet-size: 2rem;
-  }
+&.mg-timeline--small {
+  --mg-timeline-bullet-size: 2rem;
+}
 
-  &.mg-timeline--large {
-    --mg-timeline-bullet-size: 3.5rem;
-  }
+&.mg-timeline--large {
+  --mg-timeline-bullet-size: 3.5rem;
+}
 
-  &>ul,
-  &>ol {
-    position: relative;
-    padding-left: 3.6rem;
-    list-style: none;
-  }
+&>ul,
+&>ol {
+  position: relative;
+  padding-left: 3.6rem;
+  list-style: none;
+}
 
-  &>ul::before,
-  &>ol::before {
-    display: inline-block;
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 1.5rem;
-    width: 1rem;
-    height: 100%;
-  }
+&>ul::before,
+&>ol::before {
+  display: inline-block;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  width: 1rem;
+  height: 100%;
+}
 
-  &>ul li,
-  &>ol li {
-    counter-increment: list;
-    position: relative;
-    margin-bottom: 0;
-  }
+&>ul li,
+&>ol li {
+  counter-increment: list;
+  position: relative;
+  margin-bottom: 0;
+}
 
-  &>ul li:not(:last-child),
-  &>ol li:not(:last-child) {
-    padding-bottom: 1rem;
-  }
+&>ul li:not(:last-child),
+&>ol li:not(:last-child) {
+  padding-bottom: 1rem;
+}
 
-  &>ul li::before,
-  &>ol li::before {
-    display: inline-block;
-    content: "";
-    position: absolute;
-    left: -3rem;
-    height: 100%;
-    width: 1rem;
-    border-left: 0.3rem solid mg-variables.$color-quaternary;
-  }
+&>ul li::before,
+&>ol li::before {
+  display: inline-block;
+  content: "";
+  position: absolute;
+  left: -3rem;
+  height: 100%;
+  width: 1rem;
+  border-left: 0.3rem solid mg-variables.$color-quaternary;
+}
 
-  &>ul li:last-child::before,
-  &>ol li:last-child::before {
-    border-color: none;
-  }
+&>ul li:last-child::before,
+&>ol li:last-child::before {
+  border-color: none;
+}
 
-  &>ul li::after,
-  &>ol li::after {
-    content: "";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    top: 0;
-    left: calc(-2.85rem - (var(--mg-timeline-bullet-size, #{$bullet-size}) / 2));
-    width: var(--mg-timeline-bullet-size, #{$bullet-size});
-    height: var(--mg-timeline-bullet-size, #{$bullet-size});
-    border: 0.3rem solid mg-variables.$color-quaternary;
-    border-radius: 50%;
-    background-color: mg-variables.$color-initial;
-    text-align: center;
-  }
+&>ul li::after,
+&>ol li::after {
+  content: "";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  left: calc(-2.85rem - (var(--mg-timeline-bullet-size, #{$bullet-size}) / 2));
+  width: var(--mg-timeline-bullet-size, #{$bullet-size});
+  height: var(--mg-timeline-bullet-size, #{$bullet-size});
+  border: 0.3rem solid mg-variables.$color-quaternary;
+  border-radius: 50%;
+  background-color: mg-variables.$color-initial;
+  text-align: center;
+}
 
-  &>ol li::after {
-    @include bullet-sequence;
-  }
+&>ol li::after {
+  @include bullet-sequence;
+}
 
-  &>ul li.active::before,
-  &>ol li.active::before {
-    border-left: 0.3rem solid mg-variables.$color-primary;
-  }
+&>ul li.active::before,
+&>ol li.active::before {
+  border-left: 0.3rem solid mg-variables.$color-primary;
+}
 
-  &>ul li:last-of-type::before,
-  &>ol li:last-of-type::before {
-    border-color: transparent;
-  }
+&>ul li:last-of-type::before,
+&>ol li:last-of-type::before {
+  border-color: transparent;
+}
 
-  &>ul li.active::after,
-  &>ol li.active::after {
-    border-color: mg-variables.$color-primary;
-    background-color: mg-variables.$color-primary;
-  }
+&>ul li.active::after,
+&>ol li.active::after {
+  border-color: mg-variables.$color-primary;
+  background-color: mg-variables.$color-primary;
+}
 
-  &>ol li.active::after {
-    color: mg-variables.$color-light;
-  }
+&>ol li.active::after {
+  color: mg-variables.$color-light;
+}
 
-  &>ul li.current::after,
-  &>ol li.current::after {
-    border-color: mg-variables.$color-primary;
-  }
+&>ul li.current::after,
+&>ol li.current::after {
+  border-color: mg-variables.$color-primary;
+}
 }
 
 .mg-timeline-inline {
-  line-height: normal;
+line-height: normal;
 
-  &.mg-timeline--small {
-    --mg-timeline-bullet-size: 1.6rem;
-  }
+&.mg-timeline--small {
+  --mg-timeline-bullet-size: 1.6rem;
+}
 
-  &.mg-timeline--large {
-    --mg-timeline-bullet-size: 2.6rem;
-  }
+&.mg-timeline--large {
+  --mg-timeline-bullet-size: 2.6rem;
+}
 
-  &>ul,
-  &>ol {
-    list-style: none;
-    display: flex;
-    flex-flow: row nowrap;
-  }
+&>ul,
+&>ol {
+  list-style: none;
+  display: flex;
+  flex-flow: row nowrap;
+}
 
-  /* stylelint-disable */
-  &>ul li,
-  &>ol li {
-    counter-increment: list;
-    padding-right: 0.15rem;
-    border-top: 0.3rem solid mg-variables.$color-quaternary;
-    flex: 1 1 0;
-  }
+/* stylelint-disable */
+&>ul li,
+&>ol li {
+  counter-increment: list;
+  padding-right: 0.15rem;
+  border-top: 0.3rem solid mg-variables.$color-quaternary;
+  flex: 1 1 0;
+}
 
-  &>ul li::before,
-  &>ol li::before {
-    content: "";
-    left: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    vertical-align: text-top;
-    bottom: calc((var(--mg-timeline-bullet-size, #{$bullet-size}) / 2) + 0.15rem);
-    width: var(--mg-timeline-bullet-size, #{$bullet-size});
-    height: var(--mg-timeline-bullet-size, #{$bullet-size});
-    border: 0.3rem solid mg-variables.$color-quaternary;
-    border-radius: 50%;
-    background-color: mg-variables.$color-initial;
-    text-align: center;
-  }
+&>ul li::before,
+&>ol li::before {
+  content: "";
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  vertical-align: text-top;
+  bottom: calc((var(--mg-timeline-bullet-size, #{$bullet-size}) / 2) + 0.15rem);
+  width: var(--mg-timeline-bullet-size, #{$bullet-size});
+  height: var(--mg-timeline-bullet-size, #{$bullet-size});
+  border: 0.3rem solid mg-variables.$color-quaternary;
+  border-radius: 50%;
+  background-color: mg-variables.$color-initial;
+  text-align: center;
+}
 
-  &>ol li::before {
-    @include bullet-sequence();
-  }
+&>ol li::before {
+  @include bullet-sequence();
+}
 
-  /* stylelint-enable */
-  &>ul li.active,
-  &>ol li.active {
-    border-color: mg-variables.$color-primary;
-  }
+/* stylelint-enable */
+&>ul li.active,
+&>ol li.active {
+  border-color: mg-variables.$color-primary;
+}
 
-  &>ul li.active::before,
-  &>ol li.active::before {
-    border-color: mg-variables.$color-primary;
-    background-color: mg-variables.$color-primary;
-  }
+&>ul li.active::before,
+&>ol li.active::before {
+  border-color: mg-variables.$color-primary;
+  background-color: mg-variables.$color-primary;
+}
 
-  &>ol li.active::before {
-    color: mg-variables.$color-light;
-  }
+&>ol li.active::before {
+  color: mg-variables.$color-light;
+}
 
-  &>ul li.current::before,
-  &>ol li.current::before {
-    border-color: mg-variables.$color-primary;
-  }
+&>ul li.current::before,
+&>ol li.current::before {
+  border-color: mg-variables.$color-primary;
+}
 
-  &>ul li:last-of-type,
-  &>ol li:last-of-type {
-    border-top: 0.3rem solid transparent;
-    flex: 0 1 auto;
-  }
+&>ul li:last-of-type,
+&>ol li:last-of-type {
+  border-top: 0.3rem solid transparent;
+  flex: 0 1 auto;
 }
 }

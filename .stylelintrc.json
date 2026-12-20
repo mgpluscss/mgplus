@@ -8,6 +8,7 @@
       }
     ],
     "property-no-vendor-prefix": null,
+    "declaration-block-no-redundant-longhand-properties": null,
     "scss/operator-no-unspaced": null,
     "unit-allowed-list": ["rem", "em", "%", "deg", "s", "ms", "vw", "vh", "dvh", "dvw", "cqw", "cqh", "fr", "ch"],
     "max-nesting-depth": 3,

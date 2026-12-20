@@ -1,210 +1,209 @@
 @use "../mg-variables";
 @use "mg-common";
 
-@layer mg.utilities {
 .mg-fixed-top {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: mg-variables.$zindex-max;
-  padding-top: env(safe-area-inset-top, 0);
-  padding-right: env(safe-area-inset-right, 0);
-  padding-left: env(safe-area-inset-left, 0);
+position: fixed;
+top: 0;
+left: 0;
+z-index: mg-variables.$zindex-max;
+padding-top: env(safe-area-inset-top, 0);
+padding-right: env(safe-area-inset-right, 0);
+padding-left: env(safe-area-inset-left, 0);
 }
 
 .mg-fixed-bottom {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  z-index: mg-variables.$zindex-max;
-  padding-right: env(safe-area-inset-right, 0);
-  padding-bottom: env(safe-area-inset-bottom, 0);
-  padding-left: env(safe-area-inset-left, 0);
+position: fixed;
+bottom: 0;
+left: 0;
+z-index: mg-variables.$zindex-max;
+padding-right: env(safe-area-inset-right, 0);
+padding-bottom: env(safe-area-inset-bottom, 0);
+padding-left: env(safe-area-inset-left, 0);
 }
 
 // .mg-pad[0-10] { padding: [0-10]rem; }
 @each $key, $value in mg-variables.$rem-map {
 
-  .mg-pad#{$key} {
-    padding: $value;
-  }
+.mg-pad#{$key} {
+  padding: $value;
+}
 
-  .mg-pad-l#{$key} {
-    padding-left: $value;
-  }
+.mg-pad-l#{$key} {
+  padding-left: $value;
+}
 
-  .mg-pad-r#{$key} {
-    padding-right: $value;
-  }
+.mg-pad-r#{$key} {
+  padding-right: $value;
+}
 
-  .mg-pad-t#{$key} {
-    padding-top: $value;
-  }
+.mg-pad-t#{$key} {
+  padding-top: $value;
+}
 
-  .mg-pad-b#{$key} {
-    padding-bottom: $value;
-  }
+.mg-pad-b#{$key} {
+  padding-bottom: $value;
+}
 
-  .mg-marg#{$key} {
-    margin: $value;
-  }
+.mg-marg#{$key} {
+  margin: $value;
+}
 
-  .mg-marg-l#{$key} {
-    margin-left: $value;
-  }
+.mg-marg-l#{$key} {
+  margin-left: $value;
+}
 
-  .mg-marg-r#{$key} {
-    margin-right: $value;
-  }
+.mg-marg-r#{$key} {
+  margin-right: $value;
+}
 
-  .mg-marg-t#{$key} {
-    margin-top: $value;
-  }
+.mg-marg-t#{$key} {
+  margin-top: $value;
+}
 
-  .mg-marg-b#{$key} {
-    margin-bottom: $value;
-  }
+.mg-marg-b#{$key} {
+  margin-bottom: $value;
+}
 
 }
 
 .mg-marg-auto {
-  margin: auto;
+margin: auto;
 }
 
 
 .mg-fit {
-  min-width: 100%;
+min-width: 100%;
 }
 
 .mg-safe-top {
-  padding-top: env(safe-area-inset-top, 0);
+padding-top: env(safe-area-inset-top, 0);
 }
 
 .mg-safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 0);
+padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
 .mg-safe-left {
-  padding-left: env(safe-area-inset-left, 0);
+padding-left: env(safe-area-inset-left, 0);
 }
 
 .mg-safe-right {
-  padding-right: env(safe-area-inset-right, 0);
+padding-right: env(safe-area-inset-right, 0);
 }
 
 .mg-safe-area {
-  padding:
-    env(safe-area-inset-top, 0)
-    env(safe-area-inset-right, 0)
-    env(safe-area-inset-bottom, 0)
-    env(safe-area-inset-left, 0);
+padding:
+  env(safe-area-inset-top, 0)
+  env(safe-area-inset-right, 0)
+  env(safe-area-inset-bottom, 0)
+  env(safe-area-inset-left, 0);
 }
 
 .mg-valign-middle {
-  vertical-align: middle;
+vertical-align: middle;
 }
 
 .mg-relative {
-  position: relative;
+position: relative;
 }
 
 .mg-absolute {
-  position: absolute;
+position: absolute;
 }
 
 .mg-fixed {
-  position: fixed;
+position: fixed;
 }
 
 .mg-static {
-  position: static;
+position: static;
 }
 
 .mg-sticky {
-  position: sticky;
+position: sticky;
 }
 
 
 .mg-top {
-  top: 0;
+top: 0;
 }
 
 .mg-bottom {
-  bottom: 0;
+bottom: 0;
 }
 
 .mg-right {
-  float: right;
-  right: 0;
+float: right;
+right: 0;
 }
 
 .mg-left {
-  float: left;
-  left: 0;
+float: left;
+left: 0;
 }
 
 .mg-center {
-  left: 50%;
-  transform: translateX(-50%);
+left: 50%;
+transform: translateX(-50%);
 }
 
 .mg-middle {
-  top: 50%;
-  transform: translateY(-50%);
+top: 50%;
+transform: translateY(-50%);
 }
 
 
 .mg-top-left {
-  top: 0;
-  left: 0;
+top: 0;
+left: 0;
 }
 
 .mg-top-right {
-  top: 0;
-  right: 0;
+top: 0;
+right: 0;
 }
 
 .mg-bottom-left {
-  bottom: 0;
-  left: 0;
+bottom: 0;
+left: 0;
 }
 
 .mg-bottom-right {
-  bottom: 0;
-  right: 0;
+bottom: 0;
+right: 0;
 }
 
 .mg-text-center {
-  text-align: center;
+text-align: center;
 }
 
 .mg-text-right {
-  text-align: right;
+text-align: right;
 }
 
 .mg-text-left {
-  text-align: left;
+text-align: left;
 }
 
 
 // .mg-pad[0-10] { padding: [0-10]rem; }
 @each $key, $value in mg-variables.$rem-map {
 
-  .mg-top#{$key} {
-    top: #{$value};
-  }
+.mg-top#{$key} {
+  top: #{$value};
+}
 
-  .mg-left#{$key} {
-    left: #{$value};
-  }
+.mg-left#{$key} {
+  left: #{$value};
+}
 
-  .mg-right#{$key} {
-    right: #{$value};
-  }
+.mg-right#{$key} {
+  right: #{$value};
+}
 
-  .mg-bottom#{$key} {
-    bottom: #{$value};
-  }
+.mg-bottom#{$key} {
+  bottom: #{$value};
+}
 }
 
 @include mg-common.build-none-half-full('mg-top', 'top');
@@ -213,30 +212,29 @@
 @include mg-common.build-none-half-full('mg-bottom', 'bottom');
 
 .mg-z0 {
-  z-index: mg-variables.$zindex-0;
+z-index: mg-variables.$zindex-0;
 }
 
 .mg-z1 {
-  z-index: mg-variables.$zindex-1;
+z-index: mg-variables.$zindex-1;
 }
 
 .mg-z2 {
-  z-index: mg-variables.$zindex-2;
+z-index: mg-variables.$zindex-2;
 }
 
 .mg-z3 {
-  z-index: mg-variables.$zindex-3;
+z-index: mg-variables.$zindex-3;
 }
 
 .mg-z4 {
-  z-index: mg-variables.$zindex-4;
+z-index: mg-variables.$zindex-4;
 }
 
 .mg-z5 {
-  z-index: mg-variables.$zindex-5;
+z-index: mg-variables.$zindex-5;
 }
 
 .mg-z-max {
-  z-index: mg-variables.$zindex-max;
-}
+z-index: mg-variables.$zindex-max;
 }

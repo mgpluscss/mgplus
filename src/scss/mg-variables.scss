@@ -1,52 +1,54 @@
 $package-version: '' !default;
 
 /*! mgplus.css #{$package-version} | MIT License | github.com/mgpluscss/mgplus */
-@layer mg.reset, mg.base, mg.theme, mg.components, mg.utilities;
 
 // exposed variables  
 /* stylelint-disable */
-@layer mg.theme {
-  :root {
-    color-scheme: light dark;
-    --mg-color-dark: oklch(25% 0.015 260);
-    --mg-color-light: oklch(98% 0.005 260);
-    --mg-color-primary: oklch(55% 0.22 264);
-    --mg-control-radius: 1rem;
-    --mg-input-radius: 1rem;
-    --mg-color-red: oklch(60% 0.22 25);
-    --mg-color-orange: oklch(70% 0.18 55);
-    --mg-color-blue: oklch(60% 0.2 250);
-    --mg-color-green: oklch(62% 0.18 145);
-    --mg-control-shadow: 0 0 2px rgb(0 0 0 / 20%), 0 3px 4px rgb(0 0 0 / 15%);
-    --mg-control-active-shadow: inset 0 0 100px 100px rgb(0 0 0 / 10%);
-    --mg-base-font-size: 1.6rem;
+:root {
+  color-scheme: light dark;
+  --mg-color-dark: #1d2229;
+  --mg-color-light: #f6f9fc;
+  --mg-color-primary: #2b62ef;
+  --mg-control-radius: 1rem;
+  --mg-input-radius: 1rem;
+  --mg-color-red: #e62b34;
+  --mg-color-orange: #f07900;
+  --mg-color-blue: #0081f1;
+  --mg-color-green: #23a136;
+  --mg-control-shadow: 0 0 2px rgb(0 0 0 / 20%), 0 3px 4px rgb(0 0 0 / 15%);
+  --mg-control-active-shadow: inset 0 0 100px 100px rgb(0 0 0 / 10%);
+  --mg-base-font-size: 1.6rem;
 
-    // default secondary colors using light-dark()
-    --mg-color-initial: light-dark(var(--mg-color-light), var(--mg-color-dark));
-    --mg-color-secondary: light-dark(oklch(20% 0.015 260), oklch(92% 0.01 260));
-    --mg-color-tertiary: light-dark(oklch(40% 0.02 260), oklch(75% 0.015 260));
-    --mg-color-quaternary: light-dark(oklch(60% 0.02 260), oklch(55% 0.015 260));
-    --mg-color-quinary: light-dark(oklch(90% 0.01 260), oklch(34% 0.015 260));
+  // default secondary colors (hex fallbacks for legacy browsers, light-dark() for modern browsers)
+  --mg-color-initial: var(--mg-color-light);
+  --mg-color-secondary: #12161d;
+  --mg-color-tertiary: #414853;
+  --mg-color-quaternary: #79818d;
+  --mg-color-quinary: #dadee5;
+  --mg-color-initial: light-dark(var(--mg-color-light), var(--mg-color-dark));
+  --mg-color-secondary: light-dark(#12161d, #e1e5eb);
+  --mg-color-tertiary: light-dark(#414853, #a8aeb8);
+  --mg-color-quaternary: light-dark(#79818d, #6c727b);
+  --mg-color-quinary: light-dark(#dadee5, #333840);
 
-    // dark-colors (legacy and explicit overrides)
-    --mg-dark-color-initial: var(--mg-color-dark);
-    --mg-dark-color-secondary: oklch(92% 0.01 260);
-    --mg-dark-color-tertiary: oklch(75% 0.015 260);
-    --mg-dark-color-quaternary: oklch(55% 0.015 260);
-    --mg-dark-color-quinary: oklch(34% 0.015 260);
+  // dark-colors (legacy and explicit overrides)
+  --mg-dark-color-initial: var(--mg-color-dark);
+  --mg-dark-color-secondary: #e1e5eb;
+  --mg-dark-color-tertiary: #a8aeb8;
+  --mg-dark-color-quaternary: #6c727b;
+  --mg-dark-color-quinary: #333840;
 
-    // timeline
-    --mg-timeline-bullet-size: 2.5rem;
+  // timeline
+  --mg-timeline-bullet-size: 2.5rem;
 
-    // z-index
-    --mg-zindex-0: 1;
-    --mg-zindex-1: 100;
-    --mg-zindex-2: 200;
-    --mg-zindex-3: 300;
-    --mg-zindex-4: 400;
-    --mg-zindex-5: 500;
-    --mg-zindex-max: 999;
-  }
+  // z-index
+  --mg-zindex-0: 1;
+  --mg-zindex-1: 100;
+  --mg-zindex-2: 200;
+  --mg-zindex-3: 300;
+  --mg-zindex-4: 400;
+  --mg-zindex-5: 500;
+  --mg-zindex-max: 999;
 }
 
 

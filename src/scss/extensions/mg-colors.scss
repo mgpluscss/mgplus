@@ -1,7 +1,4 @@
 @use "mg-common";
-
-@layer mg.utilities {
-  @include mg-common.build-for-colors('mg', 'color');
-  @include mg-common.build-for-colors('mg-bg', 'background-color');
-  @include mg-common.build-for-colors('mg-border', 'border-color');
-}
+@include mg-common.build-for-colors('mg', 'color');
+@include mg-common.build-for-colors('mg-bg', 'background-color');
+@include mg-common.build-for-colors('mg-border', 'border-color');

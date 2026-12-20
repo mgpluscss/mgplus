@@ -160,7 +160,7 @@ function polyfillDialog(): void {
           backdrop.className = "mg-dialog-backdrop";
           backdrop.setAttribute(
             "style",
-            "position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); overscroll-behavior: contain; touch-action: none; z-index: 9998;"
+            "position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0, 0, 0, 0.4); overscroll-behavior: contain; touch-action: none; z-index: 9998;"
           );
           backdrop.addEventListener("click", () => {
             if (typeof anyDialog.close === "function") {
@@ -338,21 +338,26 @@ function polyfillLightDark(): void {
     const root = document.documentElement;
     if (isDark) {
       root.style.setProperty("--mg-color-initial", "var(--mg-color-dark)");
-      root.style.setProperty("--mg-color-secondary", "oklch(92% 0.01 260)");
-      root.style.setProperty("--mg-color-tertiary", "oklch(75% 0.015 260)");
-      root.style.setProperty("--mg-color-quaternary", "oklch(55% 0.015 260)");
-      root.style.setProperty("--mg-color-quinary", "oklch(25% 0.015 260)");
+      root.style.setProperty("--mg-color-secondary", "#e1e5eb");
+      root.style.setProperty("--mg-color-tertiary", "#a8aeb8");
+      root.style.setProperty("--mg-color-quaternary", "#6c727b");
+      root.style.setProperty("--mg-color-quinary", "#333840");
     } else {
       root.style.setProperty("--mg-color-initial", "var(--mg-color-light)");
-      root.style.setProperty("--mg-color-secondary", "oklch(20% 0.015 260)");
-      root.style.setProperty("--mg-color-tertiary", "oklch(40% 0.02 260)");
-      root.style.setProperty("--mg-color-quaternary", "oklch(60% 0.02 260)");
-      root.style.setProperty("--mg-color-quinary", "oklch(90% 0.01 260)");
+      root.style.setProperty("--mg-color-secondary", "#12161d");
+      root.style.setProperty("--mg-color-tertiary", "#414853");
+      root.style.setProperty("--mg-color-quaternary", "#79818d");
+      root.style.setProperty("--mg-color-quinary", "#dadee5");
     }
   };
 
   applyColors();
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyColors);
+  const mql = window.matchMedia("(prefers-color-scheme: dark)");
+  if (typeof mql.addEventListener === "function") {
+    mql.addEventListener("change", applyColors);
+  } else if (typeof mql.addListener === "function") {
+    mql.addListener(applyColors);
+  }
 }
 
 /**
