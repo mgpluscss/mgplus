@@ -1,67 +1,61 @@
 @use "../mg-variables";
 
- /* Hide the browser's default radio button */
- .mg-radio input {
-   position: absolute;
-   opacity: 0;
-   cursor: pointer;
-   height: 0;
-   width: 0;
- }
+.mg-radio {
+  padding-left: 0;
+  gap: 0.8rem;
+}
 
- /* Create a custom radio button */
- .mg-radio .mg-radio--icon {
-   position: absolute;
-   top: calc(50% - 1.2rem);
-   left: 0;
-   height: 2.4rem;
-   width: 2.4rem;
-   border-radius: 50%;
-   border-style: solid;
-   border-color: mg-variables.$color-quaternary;
-   border-width: thin;
-   transition: all 0.4s;
- }
+.mg-radio input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin: 0;
+  border-radius: 50%;
+  border: 0.15rem solid mg-variables.$color-quaternary;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, border-width 0.2s ease;
 
- /* On mouse-over, add a grey background color */
- .mg-radio:hover input~.mg-radio--icon {
-   background-color: mg-variables.$color-secondary;
- }
+  &:checked {
+    background-color: mg-variables.$color-light;
+    border: 0.75rem solid mg-variables.$color-primary;
+  }
 
- /* When the radio button is checked, add a blue background */
- .mg-radio input:checked~.mg-radio--icon {
-   background-color: mg-variables.$color-primary;
- }
+  &:disabled {
+    cursor: not-allowed;
+    background-color: mg-variables.$color-quinary;
+    border-color: mg-variables.$color-quinary;
+    opacity: 0.6;
+  }
 
- /* Style the indicator (dot/circle) */
- .mg-radio .mg-radio--icon::after {
-   top: 0.8rem;
-   left: 0.8rem;
-   width: 0.64rem;
-   height: 0.64rem;
-   border-radius: 50%;
-   background-color: mg-variables.$color-light;
-   content: "";
-   position: absolute;
-   display: none;
- }
+  &:focus-visible {
+    outline: 0.2rem solid mg-variables.$color-primary;
+    outline-offset: 0.2rem;
+  }
 
- /* Show the indicator (dot/circle) when checked */
- .mg-radio input:checked~.mg-radio--icon::after {
-   display: block;
- }
+  &:hover:not(:disabled, :checked) {
+    border-color: mg-variables.$color-secondary;
+  }
 
+  &:checked:disabled {
+    background-color: mg-variables.$color-light;
+    border-color: mg-variables.$color-quaternary;
+  }
+}
 
- .mg-radio input:disabled~.mg-radio--icon {
-   background-color: mg-variables.$color-quinary;
- }
+// Hide legacy icon span if present for backward compatibility
+.mg-radio .mg-radio--icon {
+  display: none;
+}
 
- .mg-radio input:focus~.mg-radio--icon {
-   border-color: mg-variables.$color-primary;
-   border-style: dotted;
-   border-width: thin;
- }
+.mg-label--inline {
+  font-weight: 400;
+}
 
- .mg-label--inline {
-   font-weight: 400;
- }
+@media (prefers-reduced-motion: reduce) {
+  .mg-radio input[type="radio"] {
+    transition: none;
+  }
+}

@@ -1,67 +1,75 @@
 @use "../mg-variables";
 
-/* Hide the browser's default checkbox */
-.mg-check input {
-  position: absolute;
-  opacity: 0;
-  cursor: pointer;
-  height: 0;
-  width: 0;
+.mg-check {
+  padding-left: 0;
+  gap: 0.8rem;
 }
 
-/* Create a custom checkbox */
-.mg-check .mg-check--icon {
-  position: absolute;
-  top: calc(50% - 1.2rem);
-  left: 0;
-  height: 2.4rem;
+.mg-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
   width: 2.4rem;
-  border-style: solid;
-  border-color: mg-variables.$color-quaternary;
-  border-width: thin;
-  transition: all 0.3s;
+  height: 2.4rem;
+  margin: 0;
   border-radius: 0.3rem;
+  border: 0.15rem solid mg-variables.$color-quaternary;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  &::after {
+    content: "";
+    width: 0.7rem;
+    height: 1.3rem;
+    margin-bottom: 0.2rem;
+    border: solid mg-variables.$color-light;
+    border-width: 0 0.25rem 0.25rem 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.15s ease;
+  }
+
+  &:checked {
+    background-color: mg-variables.$color-primary;
+    border-color: mg-variables.$color-primary;
+
+    &::after {
+      transform: rotate(45deg) scale(1);
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: mg-variables.$color-quinary;
+    border-color: mg-variables.$color-quinary;
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 0.2rem solid mg-variables.$color-primary;
+    outline-offset: 0.2rem;
+  }
+
+  &:hover:not(:disabled, :checked) {
+    border-color: mg-variables.$color-secondary;
+  }
+
+  &:checked:disabled {
+    background-color: mg-variables.$color-quaternary;
+    border-color: mg-variables.$color-quaternary;
+  }
 }
 
-/* On mouse-over, add a grey background color */
-.mg-check:hover input~.mg-check--icon {
-  background-color: mg-variables.$color-secondary;
-}
-
-/* When the checkbox is checked, add a blue background */
-.mg-check input:checked~.mg-check--icon {
-  background-color: mg-variables.$color-primary;
-}
-
-/* Create the mg-check--icon/indicator (hidden when not checked) */
-.mg-check .mg-check--icon::after {
-  content: "";
-  position: absolute;
+// Hide legacy icon span if present for backward compatibility
+.mg-check .mg-check--icon {
   display: none;
-  left: 0.8rem;
-  top: 0.16rem;
-  width: 0.8rem;
-  height: 1.6rem;
-  border: solid mg-variables.$color-light;
-  border-width: 0 0.25rem 0.3rem 0;
-  transform: rotate(45deg);
 }
 
-
-/* Show the mg-check--icon when checked */
-.mg-check input:checked~.mg-check--icon::after {
-  display: block;
-}
-
-
-
-/* disabled state */
-.mg-check input:disabled~.mg-check--icon {
-  background-color: mg-variables.$color-quinary;
-}
-
-.mg-check input:focus~.mg-check--icon {
-  border-color: mg-variables.$color-primary;
-  border-style: dotted;
-  border-width: thin;
+@media (prefers-reduced-motion: reduce) {
+  .mg-check input[type="checkbox"],
+  .mg-check input[type="checkbox"]::after {
+    transition: none;
+  }
 }
