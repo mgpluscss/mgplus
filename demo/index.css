@@ -40,7 +40,7 @@ header {
   background: linear-gradient(360deg, transparent 1%, #34237a 0%, #0cd4ef 90%);
 }
 
-.grid-cel {
+.blue-cel {
   font-weight: bold;
   width: 100%;
   background-color: var(--mg-color-primary);
