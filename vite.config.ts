@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import fs from 'fs';
+import legacy from '@vitejs/plugin-legacy';
 import htmlIncludePlugin from './vite-plugin-html-include.ts';
 import dotenv from 'dotenv';
 
@@ -29,7 +30,10 @@ export default defineConfig({
       transformIndexHtml(html) {
         return html.replace(/\$PACKAGE_VERSION/g, packageVersion);
       }
-    }
+    },
+    legacy({
+      targets: ['chrome >= 60']
+    })
   ],
   esbuild: {
     target: 'chrome66'

@@ -285,15 +285,19 @@ $offset-selectors: (".mg-col--offset-0");
 // Containers
 .mg-container {
   width: 100%;
-  max-width: min(100% - 2rem, mg-variables.$screen-l);
-  margin-inline: auto;
-  padding-inline: 1rem;
+  max-width: mg-variables.$screen-l;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 .mg-container-fluid {
   width: 100%;
-  margin-inline: auto;
-  padding-inline: 1rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 // Modern Container Queries
