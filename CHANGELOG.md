@@ -1,7 +1,41 @@
 # Changelog
 
-All notable changes to this library will be documented in github releases page.
+All notable changes to **MgPlus** are documented in this file.
+For earlier releases, see the [GitHub Releases](https://github.com/mgpluscss/mgplus/releases) page.
 
-[Releases](https://github.com/mgpluscss/mgplus/releases)
-[Portal](https://www.mgpluscss.com)
-[Repo](https://github.com/mgpluscss/mgplus)
+- [Portal & Demo](https://www.mgpluscss.com)
+- [Repository](https://github.com/mgpluscss/mgplus)
+
+---
+
+## [1.6.0] — Modern CSS Foundation
+
+### Added
+- **Card component (`.mg-card`):** Semantic, container-aware `<article class="mg-card">` with direct media/header/footer styling, modifiers (`--flat`, `--outlined`, `--compact`, `--interactive`, `--horizontal`), stretched primary link (`.mg-card--link`), and zero-JS choice cards (`<label class="mg-card">` with `:has(:checked)`).
+- **Zero-JS native components:** Native `<dialog>` modals and drawers, `<details name="...">` mutually-exclusive accordions, `[popover]` dropdowns/tooltips, and `:has()` radio tabs and form validation states.
+- **Mobile safe-area & dynamic viewport support:** Added `env(safe-area-inset-*)`, `dvh`/`dvw` sizing, and backdrop scroll containment (`overscroll-behavior: contain`) for modals, drawers, popovers, and fixed utilities, plus `.mg-safe-*` helpers.
+- **Icon & close button modifiers:** Added `.mg-button--icon` and `.mg-button--close` circular shadowless icon buttons and rounded `.icon-close` strokes.
+- **Timeline size modifiers:** Added `.mg-timeline--small` and `.mg-timeline--large`.
+- **Compat mode logging:** `registerCompat()` now logs detected missing features and loaded plugins to the console (with an optional `{ silent: true }` flag).
+- **Playwright compatibility test suite (`npm run test:compat`):** Automated tests and per-component screenshots across emulated Chrome 12, 37, 90, 99, 105, 114, and 123, plus a GitHub Actions PR workflow.
+
+### Changed
+- **Simplified `.mg-radio` and `.mg-check`:** Styled `<input type="radio">` and `<input type="checkbox">` directly with `appearance: none` — `<span class="mg-radio--icon">` and `<span class="mg-check--icon">` are no longer required (legacy markup remains compatible).
+- **Lean UMD bundle (~85% smaller):** Extracted `dist/mgplus.css` cleanly instead of inlining CSS into `dist/mgplus-vanilla.umd.cjs` (reduced from ~118 kB to ~18.5 kB).
+- **Unified grid gap token:** Standardized grid spacing on `--mg-gap` (replacing `--mg-grid-gutter` / `$grid__gutter`) and synced `.mg-row.mg-gap*` with column width calculations.
+- **Adaptive `light-dark()` with legacy fallback:** Wrapped `light-dark(...)` custom property overrides in `@supports (color: light-dark(#000, #fff))` so legacy browsers keep hex fallbacks instead of transparent backgrounds.
+- **Build & packaging:** Added `src/tokens.json` (`mgplus/tokens`) to npm `files`, fixed TypeScript declaration output (`dist/types/mgplus.d.ts`), added `package.json` version fallback for Vercel/local Vite builds, and targeted `chrome66` for JS transpilation.
+- **Demo improvements:** Code previews now show dedented inner HTML with a top-right copy button, updated variable documentation, singularized component titles, and split Modern Intrinsic CSS Grid examples.
+
+### Fixed
+- **Legacy Chrome / Android 9 WebView (Chrome 66) compatibility:**
+  - Replaced all comma-separated `:not(a, b)` selectors with chained `:not(a):not(b)` (enforced via Stylelint `selector-not-notation: "simple"`).
+  - Replaced two-value `overflow: hidden auto` in `.mg-dropdown--content` with `overflow-x: hidden; overflow-y: auto;`.
+  - Removed default orange tap focus outline on `<details>` / `<summary>` while preserving `:focus-visible`.
+- **Compat polyfills:** Fixed `@layer` detection (`CSSLayerBlockRule`) and fixed `.mg-dialog-backdrop` cleanup when closing polyfilled dialogs via `<form method="dialog">`.
+- **Vertical timelines:** Fixed bullet/line alignment and left-edge overflow across default, `--small`, and `--large` sizes.
+- **Buttons:** Removed stray drop shadow on `.mg-button--clear`.
+
+### Removed
+- Removed broken `.mg-top/left/right/bottom*vh` positioning classes.
+- Removed legacy `.mg-clearfix`, unused `mg-grid-utilities.scss`, legacy IE normalize rules, and deprecated typo alias `registergCollapses` (use `registerCollapses`).

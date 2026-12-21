@@ -62,6 +62,7 @@
   "files": [
     "dist",
     "src/tokens.json",
+    "CHANGELOG.md",
     "readme.md",
     "LICENSE"
   ]
