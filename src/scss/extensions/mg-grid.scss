@@ -98,11 +98,7 @@
 .mg-flex-nowrap {
   flex-wrap: nowrap;
 }
-
-// Modern Container Queries
-.mg-container-inline {
-  container-type: inline-size;
-}
+ 
 
 // Pure modern Flexbox Row & Column System
 // ---------------------------------------------
@@ -262,6 +258,10 @@
   width: 100%;
   margin-inline: auto;
   padding-inline: 1rem;
+}
+// Modern Container Queries
+.mg-container-inline {
+  container-type: inline-size;
 }
 
 // Gap utilities
