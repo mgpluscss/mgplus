@@ -26,7 +26,10 @@
     border-radius: mg-variables.$control-radius;
     max-width: 90vw;
     z-index: mg-variables.$zindex-max;
-    overflow: hidden auto;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     max-height: 60vh;
   }
 }

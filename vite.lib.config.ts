@@ -24,7 +24,11 @@ export default defineConfig({
       }
     }
   },
+  esbuild: {
+    target: 'chrome66'
+  },
   build: {
+    target: 'chrome66',
     lib: {
       entry: resolve(__dirname, 'src/mgplus.ts'),
       name: 'mgplusPlugins',

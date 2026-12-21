@@ -31,7 +31,11 @@ export default defineConfig({
       }
     }
   ],
+  esbuild: {
+    target: 'chrome66'
+  },
   build: {
+    target: 'chrome66',
     sourcemap: true
   }
 });
