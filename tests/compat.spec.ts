@@ -236,14 +236,20 @@ for (const profile of CHROME_PROFILES) {
         expect(compatLog).toContain("all modern features supported natively");
       }
 
-      // 1. light-dark() fallback CSS variables
+      // 1. Dark mode theme switching via CSS [data-theme] rules (no inline color overrides)
       if (!profile.supports.lightDark) {
-        const rootInitial = await page.evaluate(() =>
-          document.documentElement.style
-            .getPropertyValue("--mg-color-initial")
-            .trim(),
-        );
-        expect(rootInitial.length).toBeGreaterThan(0);
+        const themeResult = await page.evaluate(() => {
+          const root = document.documentElement;
+          const prevTheme = root.getAttribute("data-theme");
+          root.setAttribute("data-theme", "light");
+          const lightBg = getComputedStyle(document.body).backgroundColor;
+          root.setAttribute("data-theme", "dark");
+          const darkBg = getComputedStyle(document.body).backgroundColor;
+          if (prevTheme) root.setAttribute("data-theme", prevTheme);
+          else root.removeAttribute("data-theme");
+          return { lightBg, darkBg };
+        });
+        expect(themeResult.darkBg).not.toBe(themeResult.lightBg);
       }
 
       // 2. Modal open & close

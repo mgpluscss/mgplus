@@ -334,43 +334,6 @@ function polyfillDetails(): void {
 }
 
 /**
- * Fallback for CSS light-dark() by injecting resolved custom properties on :root.
- */
-function polyfillLightDark(): void {
-  if (typeof document === "undefined" || typeof window === "undefined") return;
-
-  const applyColors = () => {
-    const isDark =
-      document.documentElement.getAttribute("data-theme") === "dark" ||
-      (document.documentElement.getAttribute("data-theme") !== "light" &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-    const root = document.documentElement;
-    if (isDark) {
-      root.style.setProperty("--mg-color-initial", "var(--mg-color-dark)");
-      root.style.setProperty("--mg-color-secondary", "#e1e5eb");
-      root.style.setProperty("--mg-color-tertiary", "#a8aeb8");
-      root.style.setProperty("--mg-color-quaternary", "#6c727b");
-      root.style.setProperty("--mg-color-quinary", "#333840");
-    } else {
-      root.style.setProperty("--mg-color-initial", "var(--mg-color-light)");
-      root.style.setProperty("--mg-color-secondary", "#12161d");
-      root.style.setProperty("--mg-color-tertiary", "#414853");
-      root.style.setProperty("--mg-color-quaternary", "#79818d");
-      root.style.setProperty("--mg-color-quinary", "#dadee5");
-    }
-  };
-
-  applyColors();
-  const mql = window.matchMedia("(prefers-color-scheme: dark)");
-  if (typeof mql.addEventListener === "function") {
-    mql.addEventListener("change", applyColors);
-  } else if (typeof mql.addListener === "function") {
-    mql.addListener(applyColors);
-  }
-}
-
-/**
  * Dynamically loads an external JavaScript file into the document head.
  */
 export function loadScript(url: string): Promise<void> {
@@ -444,9 +407,8 @@ export function registerCompat(options: CompatOptions = {}): CompatResult {
     loadedPlugins.push("collapse");
   }
 
-  // 5. CSS light-dark() support (theme & dark mode)
+  // 5. CSS light-dark() support (theme & dark mode via CSS [data-theme] rules)
   if (!support.lightDark || force.includes("theme") || force.includes("darkmode")) {
-    if (enablePolyfills) polyfillLightDark();
     registerDarkMode();
     loadedPlugins.push("darkmode");
   }
