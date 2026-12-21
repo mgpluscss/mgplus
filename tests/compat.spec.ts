@@ -271,9 +271,9 @@ for (const profile of CHROME_PROFILES) {
       await expect(popoverEl).not.toBeVisible();
 
       // 4. Tabs switching (native :has() or polyfillCssHas)
-      const secondTabLabel = page.locator(
-        '#tabs-zerojs-example label[for="tab-z2"]',
-      );
+      const secondTabLabel = page
+        .locator("#tabs-zerojs-example .mg-tabs--item label")
+        .nth(1);
       const secondTabPanel = page
         .locator("#tabs-zerojs-example .mg-tabs--content")
         .nth(1);
