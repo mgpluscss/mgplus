@@ -51,27 +51,22 @@
   </div>
   <h4>Row alignment</h4>
   <div class="mg-container" id="grid-example3" data-toggle="htmlpreview">
-    <div class="mg-row ">
-      <div class="mg-col mg-x--start">
-        start
-        <div class="grid-cel mg-row mg-x4">x4</div>
-        <div class="grid-cel mg-row mg-x3">x3</div>
-        <div class="grid-cel mg-row mg-x2">x2</div>
-        <div class="grid-cel mg-row mg-x1">x1</div>
+    <div class="mg-col mg-gap1">
+      <div class="mg-row mg-x--start">
+        <div class="grid-cel mg-x3">start</div>
+        <div class="grid-cel mg-x3">start</div>
       </div>
-      <div class="mg-col mg-x--center">
-        center
-        <div class="grid-cel mg-row mg-x4">x4</div>
-        <div class="grid-cel mg-row mg-x3">x3</div>
-        <div class="grid-cel mg-row mg-x2">x2</div>
-        <div class="grid-cel mg-row mg-x1">x1</div>
+      <div class="mg-row mg-x--center">
+        <div class="grid-cel mg-x3">center</div>
+        <div class="grid-cel mg-x3">center</div>
       </div>
-      <div class="mg-col mg-x--end">
-        end
-        <div class="grid-cel mg-row mg-x4">x4</div>
-        <div class="grid-cel mg-row mg-x3">x3</div>
-        <div class="grid-cel mg-row mg-x2">x2</div>
-        <div class="grid-cel mg-row mg-x1">x1</div>
+      <div class="mg-row mg-x--end">
+        <div class="grid-cel mg-x3">end</div>
+        <div class="grid-cel mg-x3">end</div>
+      </div>
+      <div class="mg-row mg-x--between">
+        <div class="grid-cel mg-x3">between</div>
+        <div class="grid-cel mg-x3">between</div>
       </div>
     </div>
   </div>
@@ -174,10 +169,10 @@
 
   <h3>Container Queries</h3>
   <p>
-    Add <code>mg-container-query</code> to declare an element as an inline-size container, enabling modular responsive layouts independent of viewport width.
+    Add <code>mg-container-inline</code> to declare an element as an inline-size container, enabling modular responsive layouts independent of viewport width.
   </p>
   <div class="mg-container" id="grid-cq-example" data-toggle="htmlpreview">
-    <div class="mg-container-query">
+    <div class="mg-container-inline">
       <div class="mg-row">
         <div class="mg-col grid-cel">Container Query Child 1</div>
         <div class="mg-col grid-cel">Container Query Child 2</div>
