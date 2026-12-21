@@ -23,7 +23,7 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
 &>ul,
 &>ol {
   position: relative;
-  padding-left: 3.6rem;
+  padding-left: calc(var(--mg-timeline-bullet-size, #{$bullet-size}) + 1.2rem);
   list-style: none;
 }
 
@@ -33,8 +33,8 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
   content: "";
   position: absolute;
   top: 0;
-  left: 1.5rem;
-  width: 1rem;
+  left: 0;
+  width: 0;
   height: 100%;
 }
 
@@ -47,7 +47,7 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
 
 &>ul li:not(:last-child),
 &>ol li:not(:last-child) {
-  padding-bottom: 1rem;
+  padding-bottom: 1.5rem;
 }
 
 &>ul li::before,
@@ -55,15 +55,16 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
   display: inline-block;
   content: "";
   position: absolute;
-  left: -3rem;
+  top: 0;
+  left: calc((var(--mg-timeline-bullet-size, #{$bullet-size}) * -0.5) - 1.2rem - 0.15rem);
   height: 100%;
-  width: 1rem;
+  width: 0;
   border-left: 0.3rem solid mg-variables.$color-quaternary;
 }
 
 &>ul li:last-child::before,
 &>ol li:last-child::before {
-  border-color: none;
+  border-color: transparent;
 }
 
 &>ul li::after,
@@ -74,7 +75,7 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
   justify-content: center;
   position: absolute;
   top: 0;
-  left: calc(-2.85rem - (var(--mg-timeline-bullet-size, #{$bullet-size}) / 2));
+  left: calc((var(--mg-timeline-bullet-size, #{$bullet-size}) * -1) - 1.2rem);
   width: var(--mg-timeline-bullet-size, #{$bullet-size});
   height: var(--mg-timeline-bullet-size, #{$bullet-size});
   border: 0.3rem solid mg-variables.$color-quaternary;
