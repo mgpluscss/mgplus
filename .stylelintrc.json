@@ -11,6 +11,7 @@
     "declaration-block-no-redundant-longhand-properties": null,
     "scss/operator-no-unspaced": null,
     "unit-allowed-list": ["rem", "em", "%", "deg", "s", "ms", "vw", "vh", "dvh", "dvw", "cqw", "cqh", "fr", "ch"],
+    "selector-not-notation": "simple",
     "max-nesting-depth": 3,
     "selector-max-id": 0
   }

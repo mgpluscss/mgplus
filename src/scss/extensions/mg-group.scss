@@ -22,13 +22,13 @@
 }
 
 /*inner group styling*/
-.mg-group>select:not(:nth-child(1), :nth-last-child(1)),
-.mg-group>input:not(:nth-child(1), :nth-last-child(1)),
-.mg-group>button:not(:nth-child(1), :nth-last-child(1)),
-.mg-group>textarea:not(:nth-child(1), :nth-last-child(1)),
-.mg-group>.mg-button:not(:nth-child(1), :nth-last-child(1)),
-.mg-group>.mg-dropdown:not(:nth-child(1), :nth-last-child(1))>button,
-.mg-group>.mg-select:not(:nth-child(1), :nth-last-child(1))>select {
+.mg-group>select:not(:first-child):not(:last-child),
+.mg-group>input:not(:first-child):not(:last-child),
+.mg-group>button:not(:first-child):not(:last-child),
+.mg-group>textarea:not(:first-child):not(:last-child),
+.mg-group>.mg-button:not(:first-child):not(:last-child),
+.mg-group>.mg-dropdown:not(:first-child):not(:last-child)>button,
+.mg-group>.mg-select:not(:first-child):not(:last-child)>select {
   border-radius: 0;
 }
 

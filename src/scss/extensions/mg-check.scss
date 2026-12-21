@@ -52,13 +52,13 @@
     outline-offset: 0.2rem;
   }
 
-  &:hover:not(:disabled, :checked) {
-    border-color: mg-variables.$color-secondary;
-  }
-
   &:checked:disabled {
     background-color: mg-variables.$color-quaternary;
     border-color: mg-variables.$color-quaternary;
+  }
+
+  &:hover:not(:disabled):not(:checked) {
+    border-color: mg-variables.$color-secondary;
   }
 }
 

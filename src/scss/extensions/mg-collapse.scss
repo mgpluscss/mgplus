@@ -17,8 +17,7 @@ details.mg-accordion {
 
 // Details Summary Indicator (clean collapse and accordion)
 details.mg-accordion > summary,
-details.mg-collapse.mg-collapse--card > summary,
-details.mg-collapse > summary:not(.mg-button, .mg-icon-collapse, .mg-icon-dropdown) {
+details.mg-collapse.mg-collapse--card > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -42,8 +41,29 @@ details.mg-collapse.mg-collapse--card[open] > summary {
 }
 
 details.mg-accordion[open] > summary::after,
-details.mg-collapse.mg-collapse--card[open] > summary::after,
-details.mg-collapse[open] > summary:not(.mg-button, .mg-icon-collapse, .mg-icon-dropdown)::after {
+details.mg-collapse.mg-collapse--card[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+details.mg-collapse > summary:not(.mg-button):not(.mg-icon-collapse):not(.mg-icon-dropdown) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  color: mg-variables.$color-secondary;
+
+  &::after {
+    width: 0.8rem;
+    height: 0.8rem;
+    content: "";
+    border-right: 0.2rem solid currentcolor;
+    border-bottom: 0.2rem solid currentcolor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+}
+
+details.mg-collapse[open] > summary:not(.mg-button):not(.mg-icon-collapse):not(.mg-icon-dropdown)::after {
   transform: rotate(-135deg);
 }
 
@@ -63,8 +83,15 @@ details.mg-collapse.mg-collapse--card {
   cursor: pointer;
 }
 
-.mg-collapse--content:not(.opened, details > *),
-.mg-collapse--content[aria-hidden="true"]:not(details > *),
+.mg-collapse--content:not(.opened),
+.mg-collapse--content[aria-hidden="true"] {
+  display: none;
+}
+
+details[open] > .mg-collapse--content:not(.opened) {
+  display: block;
+}
+
 .mg-collapse:not(.opened) + .mg-collapse--content:not(.opened) {
   display: none;
 }

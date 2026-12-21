@@ -186,7 +186,7 @@
       margin: -1.5rem 0 -1.5rem -1.5rem;
     }
 
-    .mg-card--horizontal > :not(img, picture, video, .mg-card--media) {
+    .mg-card--horizontal > :not(img):not(picture):not(video):not(.mg-card--media) {
       grid-column: 2;
     }
   }
