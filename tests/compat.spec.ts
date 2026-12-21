@@ -1,0 +1,321 @@
+import fs from "fs";
+import path from "path";
+import { test, expect } from "@playwright/test";
+import type { CompatResult } from "../src/plugins/mgCompat";
+
+interface ChromeProfile {
+  name: string;
+  version: number;
+  supports: {
+    dialog: boolean;
+    popover: boolean;
+    cssHas: boolean;
+    details: boolean;
+    lightDark: boolean;
+    cascadeLayers: boolean;
+  };
+  expectedMissing: string[];
+  expectedPlugins: string[];
+}
+
+const CHROME_PROFILES: ChromeProfile[] = [
+  {
+    name: "chrome-12",
+    version: 12,
+    supports: {
+      dialog: false,
+      popover: false,
+      cssHas: false,
+      details: true,
+      lightDark: false,
+      cascadeLayers: false,
+    },
+    expectedMissing: ["dialog", "popover", "cssHas", "lightDark", "cascadeLayers"],
+    expectedPlugins: ["modal", "dropdown", "tabs", "nav", "darkmode"],
+  },
+  {
+    name: "chrome-37",
+    version: 37,
+    supports: {
+      dialog: true,
+      popover: false,
+      cssHas: false,
+      details: true,
+      lightDark: false,
+      cascadeLayers: false,
+    },
+    expectedMissing: ["popover", "cssHas", "lightDark", "cascadeLayers"],
+    expectedPlugins: ["dropdown", "tabs", "nav", "darkmode"],
+  },
+  {
+    name: "chrome-90",
+    version: 90,
+    supports: {
+      dialog: true,
+      popover: false,
+      cssHas: false,
+      details: true,
+      lightDark: false,
+      cascadeLayers: false,
+    },
+    expectedMissing: ["popover", "cssHas", "lightDark", "cascadeLayers"],
+    expectedPlugins: ["dropdown", "tabs", "nav", "darkmode"],
+  },
+  {
+    name: "chrome-99",
+    version: 99,
+    supports: {
+      dialog: true,
+      popover: false,
+      cssHas: false,
+      details: true,
+      lightDark: false,
+      cascadeLayers: true,
+    },
+    expectedMissing: ["popover", "cssHas", "lightDark"],
+    expectedPlugins: ["dropdown", "tabs", "nav", "darkmode"],
+  },
+  {
+    name: "chrome-105",
+    version: 105,
+    supports: {
+      dialog: true,
+      popover: false,
+      cssHas: true,
+      details: true,
+      lightDark: false,
+      cascadeLayers: true,
+    },
+    expectedMissing: ["popover", "lightDark"],
+    expectedPlugins: ["dropdown", "darkmode"],
+  },
+  {
+    name: "chrome-114",
+    version: 114,
+    supports: {
+      dialog: true,
+      popover: true,
+      cssHas: true,
+      details: true,
+      lightDark: false,
+      cascadeLayers: true,
+    },
+    expectedMissing: ["lightDark"],
+    expectedPlugins: ["darkmode"],
+  },
+  {
+    name: "chrome-123",
+    version: 123,
+    supports: {
+      dialog: true,
+      popover: true,
+      cssHas: true,
+      details: true,
+      lightDark: true,
+      cascadeLayers: true,
+    },
+    expectedMissing: [],
+    expectedPlugins: [],
+  },
+];
+
+const SCREENSHOT_DIR = path.resolve("test-results/compat");
+
+test.beforeAll(() => {
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+});
+
+for (const profile of CHROME_PROFILES) {
+  test.describe(`Emulated ${profile.name} (Chrome ${profile.version})`, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.addInitScript((supports) => {
+        const originalCssSupports = CSS.supports.bind(CSS);
+        CSS.supports = ((...args: [string] | [string, string]) => {
+          const joined = args.join(" ");
+          if (!supports.cssHas && joined.includes(":has(")) return false;
+          if (!supports.lightDark && joined.includes("light-dark("))
+            return false;
+          return originalCssSupports(...(args as [string, string]));
+        }) as typeof CSS.supports;
+
+        if (!supports.cascadeLayers) {
+          Object.defineProperty(window, "CSSLayerBlockRule", {
+            value: undefined,
+            configurable: true,
+          });
+          Object.defineProperty(window, "CSSLayerStatementRule", {
+            value: undefined,
+            configurable: true,
+          });
+        }
+
+        if (!supports.dialog) {
+          try {
+            delete (HTMLDialogElement.prototype as { showModal?: unknown }).showModal;
+            delete (HTMLDialogElement.prototype as { close?: unknown }).close;
+          } catch {
+            Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
+              value: undefined,
+              configurable: true,
+            });
+            Object.defineProperty(HTMLDialogElement.prototype, "close", {
+              value: undefined,
+              configurable: true,
+            });
+          }
+          Object.defineProperty(window, "HTMLDialogElement", {
+            value: undefined,
+            configurable: true,
+          });
+        }
+
+        if (!supports.popover) {
+          try {
+            delete (HTMLElement.prototype as { showPopover?: unknown })
+              .showPopover;
+            delete (HTMLElement.prototype as { hidePopover?: unknown })
+              .hidePopover;
+            delete (HTMLElement.prototype as { togglePopover?: unknown })
+              .togglePopover;
+            delete (HTMLElement.prototype as { popover?: unknown }).popover;
+          } catch {
+            Object.defineProperty(HTMLElement.prototype, "showPopover", {
+              value: undefined,
+              configurable: true,
+            });
+          }
+        }
+      }, profile.supports);
+    });
+
+    test("detects features, logs compat mode, and runs interactive components", async ({
+      page,
+    }, testInfo) => {
+      const saveScreenshot = async (component: string) => {
+        const componentDir = path.join(SCREENSHOT_DIR, component);
+        fs.mkdirSync(componentDir, { recursive: true });
+        const filePath = path.join(componentDir, `${profile.name}.png`);
+        await page.screenshot({ path: filePath });
+        await testInfo.attach(`${component}/${profile.name}`, {
+          path: filePath,
+          contentType: "image/png",
+        });
+      };
+      const consoleLogs: string[] = [];
+      page.on("console", (msg) => {
+        if (msg.type() === "info" || msg.type() === "log") {
+          consoleLogs.push(msg.text());
+        }
+      });
+
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+
+      // Run autoCompat / registerCompat directly against the emulated environment
+      const result = await page.evaluate(async (): Promise<CompatResult> => {
+        const compatUrl = "/src/plugins/mgCompat.ts";
+        const mod = (await import(compatUrl)) as { registerCompat: () => CompatResult };
+        return mod.registerCompat();
+      });
+
+      expect(result.missingFeatures).toEqual(profile.expectedMissing);
+      expect(result.loadedPlugins).toEqual(profile.expectedPlugins);
+
+      // Verify console log message
+      const compatLog = consoleLogs.find((line) =>
+        line.includes("mgplus - compat mode enabled"),
+      );
+      expect(compatLog).toBeDefined();
+      if (profile.expectedMissing.length > 0) {
+        expect(compatLog).toContain(
+          `missing features: ${profile.expectedMissing.join(", ")}`,
+        );
+        expect(compatLog).toContain(
+          `loaded plugins: ${profile.expectedPlugins.join(", ")}`,
+        );
+      } else {
+        expect(compatLog).toContain("all modern features supported natively");
+      }
+
+      // 1. light-dark() fallback CSS variables
+      if (!profile.supports.lightDark) {
+        const rootInitial = await page.evaluate(() =>
+          document.documentElement.style
+            .getPropertyValue("--mg-color-initial")
+            .trim(),
+        );
+        expect(rootInitial.length).toBeGreaterThan(0);
+      }
+
+      // 2. Modal open & close
+      const openModalBtn = page.locator(
+        "#modal-default-example button.mg-button--primary",
+      );
+      await openModalBtn.scrollIntoViewIfNeeded();
+      await openModalBtn.click();
+      const dialog = page.locator("#dialog-default");
+      await expect(dialog).toHaveAttribute("open", "");
+      await saveScreenshot("modal");
+      await dialog.locator('button[data-action="close"]').first().click();
+      await expect(dialog).not.toHaveAttribute("open", "");
+
+      // 3. Popover toggle & Escape dismiss
+      const popoverTrigger = page.locator(
+        'button[popovertarget="native-popover-demo"]',
+      );
+      const popoverEl = page.locator("#native-popover-demo");
+      await popoverTrigger.scrollIntoViewIfNeeded();
+      await popoverTrigger.click();
+      await expect(popoverEl).toBeVisible();
+      await saveScreenshot("popover");
+      await page.keyboard.press("Escape");
+      await expect(popoverEl).not.toBeVisible();
+
+      // 4. Tabs switching (native :has() or polyfillCssHas)
+      const secondTabLabel = page.locator(
+        '#tabs-zerojs-example label[for="tab-z2"]',
+      );
+      const secondTabPanel = page
+        .locator("#tabs-zerojs-example .mg-tabs--content")
+        .nth(1);
+      await secondTabLabel.scrollIntoViewIfNeeded();
+      await secondTabLabel.click();
+      await expect(secondTabPanel).toBeVisible();
+      await saveScreenshot("tabs");
+
+      // 5. Accordions (<details name="..."> mutually exclusive grouping)
+      const firstAccordion = page
+        .locator('#accordions details[name="demo-accordion-group"]')
+        .nth(0);
+      const secondAccordion = page
+        .locator('#accordions details[name="demo-accordion-group"]')
+        .nth(1);
+      await expect(firstAccordion).toHaveAttribute("open", "");
+      await secondAccordion.locator("summary").scrollIntoViewIfNeeded();
+      await secondAccordion.locator("summary").click();
+      await expect(secondAccordion).toHaveAttribute("open", "");
+      await expect(firstAccordion).not.toHaveAttribute("open", "");
+      await saveScreenshot("accordions");
+
+      // 6. Selectable Choice Cards (<label class="mg-card"> + .mg-radio)
+      const choiceCards = page.locator("#card label.mg-card");
+      const starterCard = choiceCards.nth(0);
+      const proCard = choiceCards.nth(1);
+      const starterRadio = starterCard.locator('input[type="radio"]');
+      const proRadio = proCard.locator('input[type="radio"]');
+
+      await proCard.scrollIntoViewIfNeeded();
+      await expect(starterRadio).toBeChecked();
+      await expect(proRadio).not.toBeChecked();
+
+      await proCard.click();
+      await expect(proRadio).toBeChecked();
+      await expect(starterRadio).not.toBeChecked();
+
+      const proBoxShadow = await proCard.evaluate(
+        (el) => getComputedStyle(el).boxShadow,
+      );
+      expect(proBoxShadow).not.toBe("none");
+      await saveScreenshot("cards");
+    });
+  });
+}

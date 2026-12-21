@@ -37,11 +37,13 @@
     "lint:css:fix": "stylelint **/*.scss --fix",
     "lint:js": "eslint src/",
     "lint": "npm run lint:css && npm run lint:js",
-    "test": "npm run typecheck && npm run lint && npm run build:lib"
+    "test": "npm run typecheck && npm run lint && npm run build:lib",
+    "test:compat": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@jaames/iro": "^5.5.2",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.13.9",
     "autoprefixer": "^10.4.20",
     "dotenv": "^16.4.7",

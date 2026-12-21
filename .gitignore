@@ -34,6 +34,8 @@ Generated\ Files/
 
 # MSTest test Results
 [Tt]est[Rr]esult*/
+test-results/
+playwright-report/
 [Bb]uild[Ll]og.*
 
 # NUNIT

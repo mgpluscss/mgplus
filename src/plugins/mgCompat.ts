@@ -101,15 +101,9 @@ export function checkBrowserSupport(): BrowserSupport {
   }
 
   // 6. CSS Cascade Layers (@layer)
-  let cascadeLayers: boolean;
-  try {
-    cascadeLayers =
-      typeof CSS !== "undefined" &&
-      typeof CSS.supports === "function" &&
-      CSS.supports("@layer");
-  } catch {
-    cascadeLayers = false;
-  }
+  const cascadeLayers =
+    typeof (window as unknown as { CSSLayerBlockRule?: unknown }).CSSLayerBlockRule !== "undefined" ||
+    typeof (window as unknown as { CSSLayerStatementRule?: unknown }).CSSLayerStatementRule !== "undefined";
 
   return {
     dialog,
@@ -173,13 +167,29 @@ function polyfillDialog(): void {
       };
     }
 
+    const removeBackdrop = () => {
+      document.querySelector(".mg-dialog-backdrop")?.remove();
+    };
+
     if (typeof anyDialog.close !== "function") {
       anyDialog.close = function () {
         dialog.removeAttribute("open");
-        const backdrop = document.querySelector(".mg-dialog-backdrop");
-        if (backdrop) backdrop.remove();
+        removeBackdrop();
       };
     }
+
+    dialog.addEventListener("close", removeBackdrop);
+    dialog.querySelectorAll<HTMLFormElement>('form[method="dialog"]').forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (typeof anyDialog.close === "function") {
+          anyDialog.close();
+        } else {
+          dialog.removeAttribute("open");
+          removeBackdrop();
+        }
+      });
+    });
   };
 
   document.querySelectorAll<HTMLElement>("dialog").forEach(patchDialog);
