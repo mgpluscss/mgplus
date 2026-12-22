@@ -32,7 +32,7 @@ export default defineConfig({
       }
     },
     legacy({
-      targets: ['chrome >= 49', 'firefox >= 52', 'safari >= 11']
+      targets: ['chrome >= 49', 'firefox >= 45', 'safari >= 10']
     })
   ],
   esbuild: {

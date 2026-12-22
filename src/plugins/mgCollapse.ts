@@ -1,4 +1,4 @@
-import { createListenerGroup, type ListenerGroup } from "./listenerGroup";
+import { createListenerGroup, queryAll, type ListenerGroup } from "./listenerGroup";
 
 let collapsesListeners: ListenerGroup | null = null;
 
@@ -8,7 +8,7 @@ export function registerCollapses() {
   unregisterCollapses();
   collapsesListeners = createListenerGroup();
 
-  document.querySelectorAll<HTMLElement>("[data-toggle~=collapse]").forEach(setupCollapse);
+  queryAll(document, "[data-toggle~=collapse]").forEach(setupCollapse);
 
   function setupCollapse(collapseToggle: HTMLElement) {
     if (collapseToggle.dataset.mgCollapseInitialized === "true") {
@@ -56,7 +56,7 @@ export function unregisterCollapses() {
     collapsesListeners = null;
   }
   if (typeof document !== "undefined") {
-    document.querySelectorAll<HTMLElement>("[data-toggle~=collapse]").forEach((el) => {
+    queryAll(document, "[data-toggle~=collapse]").forEach((el) => {
       delete el.dataset.mgCollapseInitialized;
     });
   }

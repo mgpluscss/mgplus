@@ -1,3 +1,5 @@
+import { queryAll } from "./listenerGroup";
+
 let isDarkModeInitialized = false;
 
 export function getPreferredTheme(): "dark" | "light" {
@@ -56,7 +58,7 @@ export function registerDarkMode() {
     }
   }
 
-  document.querySelectorAll<HTMLElement>("[data-toggle~=theme]").forEach((el) => {
+  queryAll(document, "[data-toggle~=theme]").forEach((el) => {
     if (el.dataset.mgThemeInitialized === "true") return;
     el.dataset.mgThemeInitialized = "true";
 

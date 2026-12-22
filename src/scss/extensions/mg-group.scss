@@ -5,6 +5,17 @@
   align-items: stretch;
   flex-wrap: nowrap;
   height: auto;
+
+  > input,
+  > select,
+  > .mg-select {
+    min-width: 0;
+  }
+
+  > .mg-dropdown > button,
+  > .mg-dropdown > .mg-button {
+    margin-bottom: 0;
+  }
 }
 
 /* stylelint-disable */

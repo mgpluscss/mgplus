@@ -1,4 +1,4 @@
-import { createListenerGroup, type ListenerGroup } from "./listenerGroup";
+import { createListenerGroup, queryAll, type ListenerGroup } from "./listenerGroup";
 
 let navListeners: ListenerGroup | null = null;
 
@@ -8,13 +8,13 @@ export function registerNavs() {
   unregisterNavs();
   navListeners = createListenerGroup();
 
-  document.querySelectorAll<HTMLElement>("[data-toggle~=nav]").forEach(setupNav);
+  queryAll(document, "[data-toggle~=nav]").forEach(setupNav);
 
   function setupNav(nav: HTMLElement) {
     if (nav.dataset.mgNavInitialized === "true") return;
     nav.dataset.mgNavInitialized = "true";
 
-    const items = nav.querySelectorAll<HTMLElement>("li");
+    const items = queryAll(nav, "li");
 
     items.forEach((item) => {
       if (item.classList.contains("active") || item.getAttribute("data-active") === "true") {
@@ -51,7 +51,7 @@ export function unregisterNavs() {
     navListeners = null;
   }
   if (typeof document !== "undefined") {
-    document.querySelectorAll<HTMLElement>("[data-toggle~=nav]").forEach((el) => {
+    queryAll(document, "[data-toggle~=nav]").forEach((el) => {
       delete el.dataset.mgNavInitialized;
     });
   }

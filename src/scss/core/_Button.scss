@@ -53,9 +53,20 @@ input[type="submit"] {
       border-color: mg-variables.$color-primary;
     }
   }
+
+  &::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+  }
 }
 
 /* stylelint-disable no-descending-specificity */
+// Firefox < 66 (Bug 1089326): ensure clicks on icons inside buttons always dispatch click on the button
+button > .mg-icon,
+.mg-button > .mg-icon {
+  pointer-events: none;
+}
+
 .mg-button--outline,
 input.mg-button--outline {
   background-color: transparent;

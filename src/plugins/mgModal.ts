@@ -1,4 +1,4 @@
-import { createListenerGroup, type ListenerGroup } from "./listenerGroup";
+import { createListenerGroup, queryAll, type ListenerGroup } from "./listenerGroup";
 
 function isDialogElement(el: unknown): el is HTMLDialogElement {
   return Boolean(el && typeof (el as Element).tagName === "string" && (el as Element).tagName === "DIALOG");
@@ -125,7 +125,7 @@ export function registerModals() {
     }
   });
 
-  document.querySelectorAll<HTMLElement>("[data-toggle~=modal]").forEach(setupModal);
+  queryAll(document, "[data-toggle~=modal]").forEach(setupModal);
 
   function setupModal(trigger: HTMLElement) {
     if (trigger.dataset.mgModalInitialized === "true") return;
@@ -150,7 +150,7 @@ export function unregisterModals() {
     modalListeners = null;
   }
   if (typeof document !== "undefined") {
-    document.querySelectorAll<HTMLElement>("[data-toggle~=modal]").forEach((el) => {
+    queryAll(document, "[data-toggle~=modal]").forEach((el) => {
       delete el.dataset.mgModalInitialized;
     });
   }

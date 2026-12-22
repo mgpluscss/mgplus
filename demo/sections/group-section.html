@@ -10,10 +10,10 @@
 
   <div class="mg-group" id="group-example" data-toggle="htmlpreview">
     <div class="mg-dropdown" data-value="bmw" id="car-dropdown">
-      <button title="dropdown" class="mg-icon-dropdown">
+      <button title="dropdown" class="mg-icon-dropdown" data-toggle="dropdown">
         <i class="mg-icon svg-icon-gears"></i>
       </button>
-      <div class="mg-dropdown--content mg-dropdown--content-left">
+      <div class="mg-dropdown--content mg-left">
         <ul class="mg-nav">
           <li data-value="fr"><i class="mg-icon svg-icon-fr"></i>France</li>
           <li data-value="es"><i class="mg-icon svg-icon-sp"></i>Spain</li>
@@ -28,10 +28,10 @@
   </div>
   <div class="mg-group" id="group-example4" data-toggle="htmlpreview">
     <div class="mg-dropdown" data-value="bmw" id="car-dropdown2">
-      <button title="dropdown" class="mg-icon-dropdown mg-button--small" data-toggle="dropdown" >
+      <button title="dropdown" class="mg-icon-dropdown mg-button--small" data-toggle="dropdown">
         <i class="mg-icon svg-icon-gears"></i>
       </button>
-      <div class="mg-dropdown--content mg-dropdown--content-left">
+      <div class="mg-dropdown--content mg-left">
         <ul class="mg-nav">
           <li data-value="fr">
             <span class="mg-icon svg-icon-fr"></span>France
@@ -48,8 +48,8 @@
     <a class="mg-button mg-button--small" href="#group"><span class="mg-icon svg-icon-search"></span></a>
   </div>
   <div class="mg-group" id="group-example5" data-toggle="htmlpreview">
-    <input class="mg-button--small" type="number" min="1" max="31" maxlength="2" title="day" value="01" />
-    <div class="mg-select mg-x6 mg-pad0">
+    <input class="mg-w6 mg-button--small" type="number" min="1" max="31" maxlength="2" title="day" value="01" />
+    <div class="mg-select mg-pad0">
       <select aria-label="Month" title="Month" data-value="0">
         <option value="0" disabled="">Month</option>
         <option value="1">January</option>
@@ -66,6 +66,6 @@
         <option value="12">December</option>
       </select>
     </div>
-    <input class="mg-x4 mg-button--small" type="number" min="1900" max="2025" maxlength="4" title="year" value="2025" />
+    <input class="mg-w8 mg-button--small" type="number" min="1900" max="2025" maxlength="4" title="year" value="2025" />
   </div>
 </section>

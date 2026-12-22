@@ -27,6 +27,40 @@ export interface ListenerGroup {
 }
 
 /**
+ * Array-converted querySelectorAll compatible with pre-Firefox-50 browsers
+ * where NodeList.prototype.forEach is unavailable.
+ */
+export function queryAll<T extends Element = HTMLElement>(
+  root: ParentNode,
+  selector: string
+): T[] {
+  return Array.prototype.slice.call(root.querySelectorAll<T>(selector));
+}
+
+/**
+ * Safe Element.closest traversal with fallback for legacy engines and non-Element targets.
+ */
+export function closestElement<T extends Element = HTMLElement>(
+  target: EventTarget | null,
+  selector: string
+): T | null {
+  if (!target || typeof (target as Node).nodeType !== "number") return null;
+  let el: Element | null =
+    (target as Node).nodeType === 1 ? (target as Element) : (target as Node).parentElement;
+  if (!el) return null;
+  if (typeof el.closest === "function") {
+    return el.closest<T>(selector);
+  }
+  while (el) {
+    if (typeof el.matches === "function" && el.matches(selector)) {
+      return el as T;
+    }
+    el = el.parentElement;
+  }
+  return null;
+}
+
+/**
  * Lightweight event listener registry compatible with pre-AbortController browsers
  * (e.g. Firefox < 57, Chrome < 66, Safari < 12.1).
  */

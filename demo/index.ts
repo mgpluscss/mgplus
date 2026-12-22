@@ -3,6 +3,10 @@ import iro from '@jaames/iro';
 
 type DemoMode = "auto" | "pure-css" | "compat";
 
+function qsa<T extends Element = HTMLElement>(selector: string): T[] {
+    return Array.prototype.slice.call(document.querySelectorAll<T>(selector));
+}
+
 function bootstrapDemo() {
     loadDemoSections();
     initDemoMode();
@@ -18,8 +22,8 @@ if (document.readyState === "loading") {
 }
 
 function loadDemoSections() {
-    const sections = document.querySelectorAll("section");
-    const navLinksToggles = document.querySelectorAll("[data-toggle~=navlinks]");
+    const sections = qsa("section");
+    const navLinksToggles = qsa("[data-toggle~=navlinks]");
     navLinksToggles.forEach((navLinks) => {
         sections.forEach((section) => {
             //ignore section not marked with id
@@ -177,11 +181,9 @@ function registerDemoFeatures() {
             elSource.parentNode?.insertBefore(previewPan, elSource.nextSibling);
         }
     }
-    document
-        .querySelectorAll("[data-toggle~=htmlpreview]")
-        .forEach(buildHtmlPreview);
+    qsa("[data-toggle~=htmlpreview]").forEach(buildHtmlPreview);
 
-    document.querySelectorAll("pre").forEach((el) => {
+    qsa("pre").forEach((el) => {
         el.classList.add("prettyprint", "mg-overflow-x-auto", "mg-max-w-full");
     });
 
@@ -197,7 +199,7 @@ function initThemeSwitcher() {
         applyTheme(savedTheme, false);
     }
 
-    document.querySelectorAll<HTMLElement>("[data-toggle~=theme]").forEach((el) => {
+    qsa("[data-toggle~=theme]").forEach((el) => {
         el.addEventListener("mousedown", (e) => {
             e.preventDefault();
         });
@@ -218,7 +220,7 @@ function initThemeSwitcher() {
 }
 
 function initToolbarDropdowns() {
-    const toolbarDropdowns = document.querySelectorAll<HTMLElement>(
+    const toolbarDropdowns = qsa(
         "header nav .mg-dropdown:not(#demo-mode-dropdown)"
     );
 
@@ -264,7 +266,7 @@ function initToolbarDropdowns() {
 }
 
 function closeAllToolbarDropdowns() {
-    const dropdowns = document.querySelectorAll<HTMLElement>("header nav .mg-dropdown");
+    const dropdowns = qsa("header nav .mg-dropdown");
     dropdowns.forEach((dd) => {
         const btn = dd.querySelector<HTMLElement>("button.mg-icon-dropdown, button[data-toggle=dropdown]");
         const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");

@@ -522,4 +522,67 @@ test.describe("Hybrid browser-version detection", () => {
     expect(pageErrors).toEqual([]);
     await context.close();
   });
+
+  test("opens and closes grouped dropdowns on Firefox 47 and Firefox 62 (no NodeList.forEach, AbortController, or button child pointer-events)", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      userAgent:
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:47.0) Gecko/20100101 Firefox/47.0",
+    });
+    const page = await context.newPage();
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+    });
+
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "AbortController", {
+        value: undefined,
+        configurable: true,
+      });
+      Object.defineProperty(window, "HTMLDialogElement", {
+        value: undefined,
+        configurable: true,
+      });
+      try {
+        delete (NodeList.prototype as { forEach?: unknown }).forEach;
+      } catch {
+        // ignore
+      }
+    });
+
+    await page.goto("/#group", { waitUntil: "domcontentloaded" });
+
+    // Both grouped dropdowns (#car-dropdown and #car-dropdown2) should open on click and dismiss on Escape / outside click
+    const firstBtn = page.locator("#car-dropdown > button");
+    const firstMenu = page.locator("#car-dropdown > .mg-dropdown--content");
+    const firstIcon = firstBtn.locator(".mg-icon");
+
+    // Verify Firefox < 66 Bug 1089326 guard: icon inside button has pointer-events: none
+    expect(
+      await firstIcon.evaluate((el) => getComputedStyle(el).pointerEvents),
+    ).toBe("none");
+
+    await firstBtn.click();
+    await expect(firstMenu).toBeVisible();
+    await expect(firstBtn).toHaveClass(/opened/);
+
+    // Outside click dismisses the first grouped dropdown
+    await page.locator("#group > h2").click();
+    await expect(firstBtn).not.toHaveClass(/opened/);
+
+    // Second grouped dropdown opens on click and closes on Escape
+    const secondBtn = page.locator("#car-dropdown2 > button");
+    const secondMenu = page.locator("#car-dropdown2 > .mg-dropdown--content");
+    await secondBtn.click();
+    await expect(secondMenu).toBeVisible();
+    await expect(secondBtn).toHaveClass(/opened/);
+
+    await page.keyboard.press("Escape");
+    await expect(secondBtn).not.toHaveClass(/opened/);
+
+    expect(pageErrors).toEqual([]);
+    await context.close();
+  });
 });

@@ -9,6 +9,8 @@
   & > .mg-dropdown--content {
     -webkit-overflow-scrolling: touch;
     width: 100%;
+    /* stylelint-disable-next-line value-no-vendor-prefix */
+    min-width: -moz-max-content;
     min-width: max-content;
     box-shadow: mg-variables.$control-shadow;
     margin-left: auto;
@@ -34,7 +36,14 @@
   }
 }
 
+// Kept separate from :focus-within so pre-Firefox-52 / pre-Chrome-60 browsers don't drop .opened
 .opened + .mg-dropdown--content,
+.mg-dropdown > .mg-dropdown--content.opened {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
+
 .mg-dropdown:focus-within > .mg-dropdown--content {
   display: block;
   opacity: 1;

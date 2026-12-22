@@ -36,10 +36,23 @@
   &.opened::after,
   &[aria-expanded="true"]::after,
   details[open] > &::after,
-  details[open] > summary &::after,
+  details[open] > summary &::after {
+    top: 45%;
+    transform: rotate(-225deg);
+  }
+
   .mg-dropdown:focus-within > &::after {
     top: 45%;
     transform: rotate(-225deg);
+  }
+
+  &.mg-button--small {
+    padding-left: 1rem;
+  }
+
+  > .mg-icon:only-child {
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 

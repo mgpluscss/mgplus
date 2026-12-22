@@ -4,6 +4,7 @@ import { registerModals } from "./mgModal";
 import { registerNavs } from "./mgNav";
 import { registerTabs } from "./mgTabs";
 import { registerDarkMode } from "./mgDarkMode";
+import { closestElement as closestEl, queryAll } from "./listenerGroup";
 
 export type BrowserEngine = "chromium" | "gecko" | "webkit" | "unknown";
 
@@ -208,23 +209,6 @@ let isCompatInitialized = false;
 const compatCleanups: Array<() => void> = [];
 const patchedDialogs = typeof WeakSet !== "undefined" ? new WeakSet<HTMLElement>() : null;
 
-function closestEl<T extends Element = HTMLElement>(target: EventTarget | null, selector: string): T | null {
-  if (!target || typeof (target as Element).nodeType !== "number") return null;
-  let el: Element | null =
-    (target as Node).nodeType === 1 ? (target as Element) : (target as Node).parentElement;
-  if (!el) return null;
-  if (typeof el.closest === "function") {
-    return el.closest<T>(selector);
-  }
-  while (el) {
-    if (typeof el.matches === "function" && el.matches(selector)) {
-      return el as T;
-    }
-    el = el.parentElement;
-  }
-  return null;
-}
-
 function escapeAttrValue(val: string): string {
   if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
     return CSS.escape(val);
@@ -407,7 +391,7 @@ function polyfillDialog(): void {
     dialog.addEventListener("close", cleanupDialogState);
   };
 
-  document.querySelectorAll<HTMLElement>("dialog").forEach(patchDialog);
+  queryAll(document, "dialog").forEach(patchDialog);
 
   // Lazy-patch dynamically mounted <dialog> elements before modal triggers open them
   const onModalTriggerCapture = (e: MouseEvent) => {
@@ -471,7 +455,7 @@ function polyfillPopover(): void {
   }
 
   const openPopovers = new Set<HTMLElement>();
-  document.querySelectorAll<HTMLElement>("[popover][data-open]").forEach((el) => {
+  queryAll(document, "[popover][data-open]").forEach((el) => {
     openPopovers.add(el);
   });
 
@@ -560,17 +544,11 @@ function polyfillCssHas(): void {
   // 1. Tabs fallback: sync radio checked states to direct tab items and content panels
   const syncTabs = (container: HTMLElement) => {
     const belongsToContainer = (el: Element) => closestEl(el, ".mg-tabs") === container;
-    const radios = Array.from(
-      container.querySelectorAll<HTMLInputElement>(".mg-tabs--radio")
-    ).filter(belongsToContainer);
+    const radios = queryAll<HTMLInputElement>(container, ".mg-tabs--radio").filter(belongsToContainer);
     if (radios.length === 0) return;
 
-    const tabItems = Array.from(
-      container.querySelectorAll<HTMLElement>(".mg-tabs > ul > li")
-    ).filter(belongsToContainer);
-    const tabContents = Array.from(
-      container.querySelectorAll<HTMLElement>(".mg-tabs--content")
-    ).filter(belongsToContainer);
+    const tabItems = queryAll(container, ".mg-tabs > ul > li").filter(belongsToContainer);
+    const tabContents = queryAll(container, ".mg-tabs--content").filter(belongsToContainer);
 
     const activeIndex = radios.findIndex((r) => r.checked);
     if (activeIndex === -1) return;
@@ -583,23 +561,23 @@ function polyfillCssHas(): void {
     });
   };
 
-  document.querySelectorAll<HTMLElement>(".mg-tabs").forEach(syncTabs);
+  queryAll(document, ".mg-tabs").forEach(syncTabs);
 
   // 2. Navigation fallback: single targeted query for active links instead of scanning all <li>s
-  document
-    .querySelectorAll<HTMLAnchorElement>('.mg-nav li > a[aria-current="page"], .mg-nav li > a.active')
-    .forEach((link) => {
-      link.parentElement?.classList.add("active");
-    });
+  queryAll<HTMLAnchorElement>(
+    document,
+    '.mg-nav li > a[aria-current="page"], .mg-nav li > a.active'
+  ).forEach((link) => {
+    link.parentElement?.classList.add("active");
+  });
 
   // 3. Choice Cards fallback: single targeted query for checked inputs at init
-  document
-    .querySelectorAll<HTMLInputElement>(
-      '.mg-card input[type="radio"]:checked, .mg-card input[type="checkbox"]:checked'
-    )
-    .forEach((input) => {
-      closestEl(input, ".mg-card")?.classList.add("active");
-    });
+  queryAll<HTMLInputElement>(
+    document,
+    '.mg-card input[type="radio"]:checked, .mg-card input[type="checkbox"]:checked'
+  ).forEach((input) => {
+    closestEl(input, ".mg-card")?.classList.add("active");
+  });
 
   // Single delegated change handler for both .mg-tabs--radio and .mg-card inputs
   const onChange = (e: Event) => {
@@ -617,13 +595,12 @@ function polyfillCssHas(): void {
       if (!card) return;
 
       if (target.type === "radio" && target.name) {
-        document
-          .querySelectorAll<HTMLInputElement>(
-            `input[type="radio"][name="${escapeAttrValue(target.name)}"]`
-          )
-          .forEach((radio) => {
-            closestEl(radio, ".mg-card")?.classList.toggle("active", radio.checked);
-          });
+        queryAll<HTMLInputElement>(
+          document,
+          `input[type="radio"][name="${escapeAttrValue(target.name)}"]`
+        ).forEach((radio) => {
+          closestEl(radio, ".mg-card")?.classList.toggle("active", radio.checked);
+        });
       } else {
         card.classList.toggle("active", target.checked);
       }
@@ -655,11 +632,9 @@ function polyfillDetails(): void {
     } else {
       const groupName = details.getAttribute("name");
       if (groupName) {
-        document
-          .querySelectorAll(`details[name="${escapeAttrValue(groupName)}"][open]`)
-          .forEach((d) => {
-            d.removeAttribute("open");
-          });
+        queryAll(document, `details[name="${escapeAttrValue(groupName)}"][open]`).forEach((d) => {
+          d.removeAttribute("open");
+        });
       }
       details.setAttribute("open", "");
     }
@@ -687,13 +662,14 @@ function polyfillExclusiveDetails(): void {
     const groupName = details.getAttribute("name");
     if (!groupName) return;
 
-    document
-      .querySelectorAll<HTMLDetailsElement>(`details[name="${escapeAttrValue(groupName)}"][open]`)
-      .forEach((d) => {
-        if (d !== details) {
-          d.removeAttribute("open");
-        }
-      });
+    queryAll<HTMLDetailsElement>(
+      document,
+      `details[name="${escapeAttrValue(groupName)}"][open]`
+    ).forEach((d) => {
+      if (d !== details) {
+        d.removeAttribute("open");
+      }
+    });
   };
 
   // `toggle` does not bubble, so capture phase delegates cleanly across the document

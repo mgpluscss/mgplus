@@ -1,4 +1,4 @@
-import { createListenerGroup, type ListenerGroup } from "./listenerGroup";
+import { createListenerGroup, queryAll, type ListenerGroup } from "./listenerGroup";
 
 let tabsListeners: ListenerGroup | null = null;
 
@@ -8,13 +8,13 @@ export function registerTabs() {
   unregisterTabs();
   tabsListeners = createListenerGroup();
 
-  document.querySelectorAll<HTMLElement>("[data-toggle~=tabs]").forEach(setupTabs);
+  queryAll(document, "[data-toggle~=tabs]").forEach(setupTabs);
 
   function setupTabs(tabs: HTMLElement) {
     if (tabs.dataset.mgTabsInitialized === "true") return;
     tabs.dataset.mgTabsInitialized = "true";
 
-    const items = tabs.querySelectorAll<HTMLElement>(".mg-tabs--item");
+    const items = queryAll(tabs, ".mg-tabs--item");
 
     items.forEach((item) => {
       item.setAttribute("role", "tab");
@@ -101,7 +101,7 @@ export function unregisterTabs() {
     tabsListeners = null;
   }
   if (typeof document !== "undefined") {
-    document.querySelectorAll<HTMLElement>("[data-toggle~=tabs]").forEach((el) => {
+    queryAll(document, "[data-toggle~=tabs]").forEach((el) => {
       delete el.dataset.mgTabsInitialized;
     });
   }
