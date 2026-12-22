@@ -468,6 +468,25 @@ function polyfillCssHas(): void {
       li.classList.add("active");
     }
   });
+
+  // 3. Choice Cards fallback: sync .active class on .mg-card containing checked radio/checkbox
+  const syncChoiceCards = () => {
+    document.querySelectorAll<HTMLElement>(".mg-card").forEach((card) => {
+      const input = card.querySelector<HTMLInputElement>(
+        'input[type="radio"], input[type="checkbox"]'
+      );
+      if (input) {
+        card.classList.toggle("active", input.checked);
+      }
+    });
+  };
+  syncChoiceCards();
+  document.addEventListener("change", (e) => {
+    const target = e.target as HTMLElement | null;
+    if (target && target.closest(".mg-card")) {
+      syncChoiceCards();
+    }
+  });
 }
 
 /**
