@@ -1,11 +1,12 @@
-let tabsController: AbortController | null = null;
+import { createListenerGroup, type ListenerGroup } from "./listenerGroup";
+
+let tabsListeners: ListenerGroup | null = null;
 
 export function registerTabs() {
   if (typeof document === "undefined") return;
 
   unregisterTabs();
-  tabsController = new AbortController();
-  const { signal } = tabsController;
+  tabsListeners = createListenerGroup();
 
   document.querySelectorAll<HTMLElement>("[data-toggle~=tabs]").forEach(setupTabs);
 
@@ -50,9 +51,9 @@ export function registerTabs() {
       }
     });
 
-    tabs.addEventListener("click", (e: MouseEvent) => {
+    tabsListeners?.add(tabs, "click", ((e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      if (!target) return;
+      if (!target || typeof target.closest !== "function") return;
 
       const tabItem = target.closest<HTMLElement>(".mg-tabs--item");
       if (!tabItem || !tabs.contains(tabItem)) return;
@@ -90,14 +91,14 @@ export function registerTabs() {
           }
         }
       }
-    }, { signal });
+    }) as EventListener);
   }
 }
 
 export function unregisterTabs() {
-  if (tabsController) {
-    tabsController.abort();
-    tabsController = null;
+  if (tabsListeners) {
+    tabsListeners.clear();
+    tabsListeners = null;
   }
   if (typeof document !== "undefined") {
     document.querySelectorAll<HTMLElement>("[data-toggle~=tabs]").forEach((el) => {

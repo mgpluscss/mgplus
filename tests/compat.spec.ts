@@ -202,6 +202,10 @@ for (const profile of CHROME_PROFILES) {
         });
       };
       const consoleLogs: string[] = [];
+      const pageErrors: string[] = [];
+      page.on("pageerror", (err) => {
+        pageErrors.push(err.message);
+      });
       page.on("console", (msg) => {
         if (msg.type() === "info" || msg.type() === "log") {
           consoleLogs.push(msg.text());
@@ -322,6 +326,7 @@ for (const profile of CHROME_PROFILES) {
       );
       expect(proBoxShadow).not.toBe("none");
       await saveScreenshot("cards");
+      expect(pageErrors).toEqual([]);
     });
   });
 }
@@ -455,6 +460,66 @@ test.describe("Hybrid browser-version detection", () => {
       version: null,
     });
 
+    await context.close();
+  });
+
+  test("bootstraps demo nav menu and compat plugins cleanly on Firefox 55 (no AbortController, HTMLDialogElement, or prettyPrint)", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      userAgent:
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:55.0) Gecko/20100101 Firefox/55.0",
+    });
+    const page = await context.newPage();
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+    });
+
+    // Block external prettify CDN so window.prettyPrint is undefined at bootstrap
+    await page.route("**/prettify.js**", (route) => route.abort());
+
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "AbortController", {
+        value: undefined,
+        configurable: true,
+      });
+      try {
+        delete (HTMLDialogElement.prototype as { showModal?: unknown }).showModal;
+        delete (HTMLDialogElement.prototype as { close?: unknown }).close;
+      } catch {
+        // ignore
+      }
+      Object.defineProperty(window, "HTMLDialogElement", {
+        value: undefined,
+        configurable: true,
+      });
+    });
+
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    // Both header mobile nav and floating sidebar nav should be populated
+    const navMenus = page.locator("[data-toggle~=navlinks]");
+    await expect(navMenus).toHaveCount(2);
+    expect(await navMenus.nth(0).locator("li").count()).toBeGreaterThan(15);
+    expect(await navMenus.nth(1).locator("li").count()).toBeGreaterThan(15);
+
+    // Auto-Compat should activate automatically for Firefox 55
+    await expect(page.locator("#active-mode-badge")).toContainText(
+      "Auto-Compat (firefox 55",
+    );
+
+    // Modal trigger and close should work without HTMLDialogElement or AbortController
+    const openModalBtn = page.locator(
+      "#modal-default-example button.mg-button--primary",
+    );
+    await openModalBtn.click();
+    const dialog = page.locator("#dialog-default");
+    await expect(dialog).toHaveAttribute("open", "");
+    await dialog.locator('button[data-action="close"]').first().click();
+    await expect(dialog).not.toHaveAttribute("open", "");
+
+    expect(pageErrors).toEqual([]);
     await context.close();
   });
 });

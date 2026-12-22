@@ -1,11 +1,12 @@
-let navController: AbortController | null = null;
+import { createListenerGroup, type ListenerGroup } from "./listenerGroup";
+
+let navListeners: ListenerGroup | null = null;
 
 export function registerNavs() {
   if (typeof document === "undefined") return;
 
   unregisterNavs();
-  navController = new AbortController();
-  const { signal } = navController;
+  navListeners = createListenerGroup();
 
   document.querySelectorAll<HTMLElement>("[data-toggle~=nav]").forEach(setupNav);
 
@@ -22,9 +23,9 @@ export function registerNavs() {
       }
     });
 
-    nav.addEventListener("click", (e: MouseEvent) => {
+    navListeners?.add(nav, "click", ((e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      if (!target) return;
+      if (!target || typeof target.closest !== "function") return;
 
       const listItem = target.closest("li");
       if (!listItem || !nav.contains(listItem)) return;
@@ -40,14 +41,14 @@ export function registerNavs() {
         listItem.classList.add("active");
         listItem.setAttribute("data-active", "true");
       }
-    }, { signal });
+    }) as EventListener);
   }
 }
 
 export function unregisterNavs() {
-  if (navController) {
-    navController.abort();
-    navController = null;
+  if (navListeners) {
+    navListeners.clear();
+    navListeners = null;
   }
   if (typeof document !== "undefined") {
     document.querySelectorAll<HTMLElement>("[data-toggle~=nav]").forEach((el) => {

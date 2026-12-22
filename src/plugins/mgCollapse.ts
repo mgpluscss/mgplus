@@ -1,11 +1,12 @@
-let collapsesController: AbortController | null = null;
+import { createListenerGroup, type ListenerGroup } from "./listenerGroup";
+
+let collapsesListeners: ListenerGroup | null = null;
 
 export function registerCollapses() {
   if (typeof document === "undefined") return;
 
   unregisterCollapses();
-  collapsesController = new AbortController();
-  const { signal } = collapsesController;
+  collapsesListeners = createListenerGroup();
 
   document.querySelectorAll<HTMLElement>("[data-toggle~=collapse]").forEach(setupCollapse);
 
@@ -29,7 +30,7 @@ export function registerCollapses() {
       collapseContent.setAttribute("aria-hidden", "true");
     }
 
-    collapseToggle.addEventListener("click", toggleCollapse, { signal });
+    collapsesListeners?.add(collapseToggle, "click", toggleCollapse);
 
     function toggleCollapse(e: Event) {
       e.preventDefault();
@@ -50,9 +51,9 @@ export function registerCollapses() {
 }
 
 export function unregisterCollapses() {
-  if (collapsesController) {
-    collapsesController.abort();
-    collapsesController = null;
+  if (collapsesListeners) {
+    collapsesListeners.clear();
+    collapsesListeners = null;
   }
   if (typeof document !== "undefined") {
     document.querySelectorAll<HTMLElement>("[data-toggle~=collapse]").forEach((el) => {

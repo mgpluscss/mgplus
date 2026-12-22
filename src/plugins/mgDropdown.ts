@@ -1,4 +1,6 @@
-let dropdownController: AbortController | null = null;
+import { createListenerGroup, type ListenerGroup } from "./listenerGroup";
+
+let dropdownListeners: ListenerGroup | null = null;
 let currentDropdown: HTMLElement | null = null;
 
 function closeDropdown(toggle: HTMLElement, content: HTMLElement | null) {
@@ -44,10 +46,9 @@ export function registerDropdowns() {
   if (typeof document === "undefined") return;
 
   unregisterDropdowns();
-  dropdownController = new AbortController();
-  const { signal } = dropdownController;
+  dropdownListeners = createListenerGroup();
 
-  document.addEventListener("click", (event: Event) => {
+  dropdownListeners.add(document, "click", (event: Event) => {
     const element = event.target as Node;
     if (!currentDropdown) return;
 
@@ -62,13 +63,13 @@ export function registerDropdowns() {
     ) {
       closeCurrent();
     }
-  }, { signal });
+  });
 
-  document.addEventListener("keydown", (event: KeyboardEvent) => {
+  dropdownListeners.add(document, "keydown", ((event: KeyboardEvent) => {
     if (event.key === "Escape" && currentDropdown) {
       closeCurrent();
     }
-  }, { signal });
+  }) as EventListener);
 
   document.querySelectorAll<HTMLElement>("[data-toggle~=dropdown]").forEach(setupDropdown);
 
@@ -90,7 +91,7 @@ export function registerDropdowns() {
       dropdownContent.setAttribute("aria-hidden", "true");
     }
 
-    dropdownToggle.addEventListener("click", (e: Event) => {
+    dropdownListeners?.add(dropdownToggle, "click", (e: Event) => {
       e.preventDefault();
       e.stopPropagation();
 
@@ -101,15 +102,15 @@ export function registerDropdowns() {
         closeCurrent();
         openDropdown(dropdownToggle, dropdownContent);
       }
-    }, { signal });
+    });
   }
 }
 
 export function unregisterDropdowns() {
   closeCurrent();
-  if (dropdownController) {
-    dropdownController.abort();
-    dropdownController = null;
+  if (dropdownListeners) {
+    dropdownListeners.clear();
+    dropdownListeners = null;
   }
   if (typeof document !== "undefined") {
     document.querySelectorAll<HTMLElement>("[data-toggle~=dropdown]").forEach((el) => {

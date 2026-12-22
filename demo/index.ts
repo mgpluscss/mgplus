@@ -4,13 +4,19 @@ import iro from '@jaames/iro';
 type DemoMode = "auto" | "pure-css" | "compat";
 let currentDemoMode: DemoMode = "auto";
 
-window.addEventListener("DOMContentLoaded", () => {
+function bootstrapDemo() {
     loadDemoSections();
-    registerDemoFeatures();
     initDemoMode();
     initThemeSwitcher();
     initToolbarDropdowns();
-});
+    registerDemoFeatures();
+}
+
+if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", bootstrapDemo, { once: true });
+} else {
+    bootstrapDemo();
+}
 
 function loadDemoSections() {
     const sections = document.querySelectorAll("section");
@@ -27,7 +33,7 @@ function loadDemoSections() {
             const navLink = document.createElement("li");
             const navLinkTitle = section.querySelector("h2");
 
-            navLink.innerHTML = `<a href="#${section.id}">${navLinkTitle?.innerText}</a>`;
+            navLink.innerHTML = `<a href="#${section.id}">${navLinkTitle?.textContent ?? ""}</a>`;
             navLinks.appendChild(navLink);
         }
     });
@@ -44,16 +50,17 @@ function registerDemoFeatures() {
     const theme = document.querySelector(":root") as HTMLElement;
 
     //color picker interaction
-    const colorPicker = iro.ColorPicker("#picker", {
-        // Set the size of the color picker
-        width: 120,
-        // Set the initial color to pure red
-        color: "#f00",
-    });
-    colorPicker.on("color:change", function (color: any) {
-        // log the current color as a HEX string
-        theme?.style.setProperty("--mg-color-primary", color.hexString);
-    });
+    try {
+        const colorPicker = iro.ColorPicker("#picker", {
+            width: 120,
+            color: "#f00",
+        });
+        colorPicker.on("color:change", function (color: { hexString: string }) {
+            theme?.style.setProperty("--mg-color-primary", color.hexString);
+        });
+    } catch {
+        // Ignore color picker failures on legacy canvas/SVG engines
+    }
 
     const inputRadiusSelector = document.querySelector<HTMLInputElement>(
         "#input-radius-selector"
@@ -142,12 +149,14 @@ function registerDemoFeatures() {
             clipboardButton.addEventListener("click", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                navigator.clipboard.writeText(rawHtml);
+                navigator.clipboard?.writeText?.(rawHtml);
                 clipboardButton.classList.add("copied");
-                clipboardButtonIcon.classList.replace("svg-icon-clipboard", "icon-check");
+                clipboardButtonIcon.classList.remove("svg-icon-clipboard");
+                clipboardButtonIcon.classList.add("icon-check");
                 setTimeout(() => {
                     clipboardButton.classList.remove("copied");
-                    clipboardButtonIcon.classList.replace("icon-check", "svg-icon-clipboard");
+                    clipboardButtonIcon.classList.remove("icon-check");
+                    clipboardButtonIcon.classList.add("svg-icon-clipboard");
                 }, 1500);
             });
             clipboardButtonIcon.classList.add("mg-icon", "svg-icon-clipboard");
@@ -179,7 +188,10 @@ function registerDemoFeatures() {
         el.classList.add("prettyprint", "mg-overflow-x-auto", "mg-max-w-full");
     });
 
-    (window as any)?.prettyPrint();
+    const win = window as Window & { prettyPrint?: () => void };
+    if (typeof win.prettyPrint === "function") {
+        win.prettyPrint();
+    }
 }
 
 function initThemeSwitcher() {
