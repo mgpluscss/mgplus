@@ -52,8 +52,12 @@
   [popover].mg-dropdown--content[data-open] {
     display: block;
     position: fixed;
-    width: fit-content;
-    height: fit-content;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    transform: translate(-50%, -50%);
     z-index: mg-variables.$zindex-max;
   }
 }

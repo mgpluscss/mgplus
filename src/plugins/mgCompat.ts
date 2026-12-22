@@ -213,11 +213,23 @@ function polyfillPopover(): void {
   });
 
   const show = (el: HTMLElement) => {
+    // Match native auto-popover behavior: close other open auto popovers first
+    if (el.getAttribute("popover") !== "manual") {
+      document.querySelectorAll<HTMLElement>("[popover][data-open]").forEach((p) => {
+        if (p !== el && p.getAttribute("popover") !== "manual") {
+          hide(p);
+        }
+      });
+    }
     el.setAttribute("data-open", "true");
     el.style.display = "block";
     el.style.position = "fixed";
-    el.style.width = "fit-content";
-    el.style.height = "fit-content";
+    el.style.top = "50%";
+    el.style.left = "50%";
+    el.style.right = "auto";
+    el.style.bottom = "auto";
+    el.style.margin = "0";
+    el.style.transform = "translate(-50%, -50%)";
     el.style.zIndex = "999";
   };
 
