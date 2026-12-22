@@ -7,9 +7,13 @@
   height: auto;
 
   > input,
-  > select,
-  > .mg-select {
+  > select {
     min-width: 0;
+  }
+
+  > .mg-select {
+    width: auto;
+    flex-shrink: 0;
   }
 
   > .mg-dropdown > button,
