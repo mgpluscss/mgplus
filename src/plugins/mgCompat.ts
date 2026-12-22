@@ -5,6 +5,14 @@ import { registerNavs } from "./mgNav";
 import { registerTabs } from "./mgTabs";
 import { registerDarkMode } from "./mgDarkMode";
 
+export type BrowserEngine = "chromium" | "gecko" | "webkit" | "unknown";
+
+export interface BrowserInfo {
+  name: string;
+  engine: BrowserEngine;
+  version: number | null;
+}
+
 export interface BrowserSupport {
   /** Native HTML5 <dialog> and showModal() support */
   dialog: boolean;
@@ -34,9 +42,137 @@ export interface CompatOptions {
 }
 
 export interface CompatResult {
+  browser: BrowserInfo;
   support: BrowserSupport;
   missingFeatures: (keyof BrowserSupport)[];
   loadedPlugins: string[];
+}
+
+/**
+ * Minimum engine versions known to ship stable native support for each feature.
+ * Used alongside runtime feature probes in hybrid detection.
+ */
+const MIN_ENGINE_VERSIONS: Record<
+  keyof BrowserSupport,
+  Record<Exclude<BrowserEngine, "unknown">, number>
+> = {
+  dialog: { chromium: 37, gecko: 98, webkit: 15.4 },
+  popover: { chromium: 114, gecko: 125, webkit: 17 },
+  cssHas: { chromium: 105, gecko: 121, webkit: 15.4 },
+  details: { chromium: 12, gecko: 49, webkit: 6 },
+  lightDark: { chromium: 123, gecko: 120, webkit: 17.5 },
+  cascadeLayers: { chromium: 99, gecko: 97, webkit: 15.4 },
+};
+
+function parseVersionNumber(majorStr: string, minorStr?: string): number | null {
+  const major = Number(majorStr);
+  if (Number.isNaN(major)) return null;
+  if (!minorStr) return major;
+  const minor = Number(minorStr);
+  if (Number.isNaN(minor) || minor === 0) return major;
+  return Number(`${major}.${minor}`);
+}
+
+function meetsMinVersion(browser: BrowserInfo, feature: keyof BrowserSupport): boolean {
+  if (browser.engine === "unknown" || browser.version === null) return true;
+  return browser.version >= MIN_ENGINE_VERSIONS[feature][browser.engine];
+}
+
+/**
+ * Detects browser name, rendering engine, and version using User-Agent Client Hints
+ * with a User-Agent string fallback. Unknown browsers return engine "unknown"
+ * so compat mode falls back purely to runtime feature probes.
+ */
+export function detectBrowser(userAgentOverride?: string): BrowserInfo {
+  if (typeof navigator === "undefined" && !userAgentOverride) {
+    return { name: "unknown", engine: "unknown", version: null };
+  }
+
+  const ua = userAgentOverride ?? (typeof navigator !== "undefined" ? navigator.userAgent || "" : "");
+
+  // 1. iOS browsers (Safari, CriOS, FxiOS, EdgiOS, OPiOS) all run on Apple WebKit
+  if (/iP(?:hone|ad|od)/.test(ua)) {
+    const versionMatch = ua.match(/Version\/(\d+)(?:\.(\d+))?/) || ua.match(/OS (\d+)[_.](\d+)/);
+    return {
+      name: "safari",
+      engine: "webkit",
+      version: versionMatch ? parseVersionNumber(versionMatch[1], versionMatch[2]) : null,
+    };
+  }
+
+  // 2. Firefox (Gecko)
+  const firefoxMatch = ua.match(/Firefox\/(\d+)(?:\.(\d+))?/);
+  if (firefoxMatch) {
+    return {
+      name: "firefox",
+      engine: "gecko",
+      version: parseVersionNumber(firefoxMatch[1], firefoxMatch[2]),
+    };
+  }
+
+  // 3. Desktop Safari (WebKit) — must exclude Chromium-based UAs that include "Safari/"
+  const isChromiumUa = /(?:Chrome|Chromium|CriOS|Edg|OPR|SamsungBrowser)\//.test(ua);
+  if (!isChromiumUa && /Safari\//.test(ua)) {
+    const safariMatch = ua.match(/Version\/(\d+)(?:\.(\d+))?/);
+    return {
+      name: "safari",
+      engine: "webkit",
+      version: safariMatch ? parseVersionNumber(safariMatch[1], safariMatch[2]) : null,
+    };
+  }
+
+  // 4. Chromium-based browsers — prefer UA-CH brands when UA wasn't explicitly overridden
+  if (!userAgentOverride && typeof navigator !== "undefined") {
+    const uaData = (navigator as Navigator & {
+      userAgentData?: { brands?: Array<{ brand: string; version: string }> };
+    }).userAgentData;
+    if (uaData?.brands?.length) {
+      const edgeBrand = uaData.brands.find((b) => /Microsoft Edge/i.test(b.brand));
+      const operaBrand = uaData.brands.find((b) => /Opera/i.test(b.brand));
+      const chromeBrand = uaData.brands.find((b) => /Google Chrome|Chromium/i.test(b.brand));
+      const matched = edgeBrand || operaBrand || chromeBrand;
+      if (matched) {
+        const version = parseVersionNumber(matched.version);
+        if (version !== null) {
+          const name = edgeBrand ? "edge" : operaBrand ? "opera" : "chrome";
+          return { name, engine: "chromium", version };
+        }
+      }
+    }
+  }
+
+  // 5. Chromium UA string fallback (Edge, Opera, Chrome, Chromium, Android WebView)
+  const edgeMatch = ua.match(/EdgA?\/(\d+)(?:\.(\d+))?/);
+  if (edgeMatch) {
+    return {
+      name: "edge",
+      engine: "chromium",
+      version: parseVersionNumber(edgeMatch[1], edgeMatch[2]),
+    };
+  }
+
+  const operaMatch = ua.match(/OPR\/(\d+)(?:\.(\d+))?/);
+  if (operaMatch) {
+    const chromeMatch = ua.match(/Chrome\/(\d+)(?:\.(\d+))?/);
+    return {
+      name: "opera",
+      engine: "chromium",
+      version: chromeMatch
+        ? parseVersionNumber(chromeMatch[1], chromeMatch[2])
+        : parseVersionNumber(operaMatch[1], operaMatch[2]),
+    };
+  }
+
+  const chromeMatch = ua.match(/(?:Chrome|Chromium)\/(\d+)(?:\.(\d+))?/);
+  if (chromeMatch) {
+    return {
+      name: "chrome",
+      engine: "chromium",
+      version: parseVersionNumber(chromeMatch[1], chromeMatch[2]),
+    };
+  }
+
+  return { name: "unknown", engine: "unknown", version: null };
 }
 
 let isCompatInitialized = false;
@@ -51,8 +187,9 @@ export function isCompatActive(): boolean {
 
 /**
  * Checks the current browser's support for modern HTML5 and CSS features required by MgPlus.
+ * Uses hybrid detection: runtime feature probes combined with per-feature engine version floors.
  */
-export function checkBrowserSupport(): BrowserSupport {
+export function checkBrowserSupport(browserOverride?: BrowserInfo): BrowserSupport {
   if (typeof window === "undefined" || typeof document === "undefined") {
     return {
       dialog: true,
@@ -64,16 +201,20 @@ export function checkBrowserSupport(): BrowserSupport {
     };
   }
 
+  const browser = browserOverride ?? detectBrowser();
+
   // 1. Native <dialog> and showModal()
   const dialog =
     typeof window.HTMLDialogElement !== "undefined" &&
-    typeof HTMLDialogElement.prototype.showModal === "function";
+    typeof HTMLDialogElement.prototype.showModal === "function" &&
+    meetsMinVersion(browser, "dialog");
 
   // 2. Native Popover API
   const popover =
     typeof HTMLElement !== "undefined" &&
     "popover" in HTMLElement.prototype &&
-    typeof (HTMLElement.prototype as { showPopover?: () => void }).showPopover === "function";
+    typeof (HTMLElement.prototype as { showPopover?: () => void }).showPopover === "function" &&
+    meetsMinVersion(browser, "popover");
 
   // 3. CSS :has() selector
   let cssHas: boolean;
@@ -81,14 +222,18 @@ export function checkBrowserSupport(): BrowserSupport {
     cssHas =
       typeof CSS !== "undefined" &&
       typeof CSS.supports === "function" &&
-      (CSS.supports("selector(:has(*))") || CSS.supports("selector(:has(a))"));
+      (CSS.supports("selector(:has(*))") || CSS.supports("selector(:has(a))")) &&
+      meetsMinVersion(browser, "cssHas");
   } catch {
     cssHas = false;
   }
 
   // 4. Native <details> disclosure element
   const detailsEl = document.createElement("details");
-  const details = "open" in detailsEl && typeof detailsEl.open === "boolean";
+  const details =
+    "open" in detailsEl &&
+    typeof detailsEl.open === "boolean" &&
+    meetsMinVersion(browser, "details");
 
   // 5. CSS light-dark() color function
   let lightDark: boolean;
@@ -96,15 +241,17 @@ export function checkBrowserSupport(): BrowserSupport {
     lightDark =
       typeof CSS !== "undefined" &&
       typeof CSS.supports === "function" &&
-      CSS.supports("color", "light-dark(#000, #fff)");
+      CSS.supports("color", "light-dark(#000, #fff)") &&
+      meetsMinVersion(browser, "lightDark");
   } catch {
     lightDark = false;
   }
 
   // 6. CSS Cascade Layers (@layer)
   const cascadeLayers =
-    typeof (window as unknown as { CSSLayerBlockRule?: unknown }).CSSLayerBlockRule !== "undefined" ||
-    typeof (window as unknown as { CSSLayerStatementRule?: unknown }).CSSLayerStatementRule !== "undefined";
+    (typeof (window as unknown as { CSSLayerBlockRule?: unknown }).CSSLayerBlockRule !== "undefined" ||
+      typeof (window as unknown as { CSSLayerStatementRule?: unknown }).CSSLayerStatementRule !== "undefined") &&
+    meetsMinVersion(browser, "cascadeLayers");
 
   return {
     dialog,
@@ -381,7 +528,8 @@ export function loadScript(url: string): Promise<void> {
  * If the browser natively supports modern CSS and HTML5 features, zero unnecessary plugins are executed.
  */
 export function registerCompat(options: CompatOptions = {}): CompatResult {
-  const support = checkBrowserSupport();
+  const browser = detectBrowser();
+  const support = checkBrowserSupport(browser);
   const missing = getMissingFeatures(support);
   const loadedPlugins: string[] = [];
 
@@ -435,6 +583,9 @@ export function registerCompat(options: CompatOptions = {}): CompatResult {
 
   if (!options.silent && typeof console !== "undefined") {
     const summary: string[] = [];
+    if (browser.name !== "unknown" && browser.version !== null) {
+      summary.push(`browser: ${browser.name} ${browser.version}`);
+    }
     if (missing.length > 0) {
       summary.push(`missing features: ${missing.join(", ")}`);
     } else {
@@ -447,6 +598,7 @@ export function registerCompat(options: CompatOptions = {}): CompatResult {
   }
 
   return {
+    browser,
     support,
     missingFeatures: missing,
     loadedPlugins,

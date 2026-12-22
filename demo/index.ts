@@ -1,7 +1,8 @@
-import { registerPlugins, unregisterPlugins, registerCompat, checkBrowserSupport, applyTheme } from '../src/plugins/main.ts';
+import { unregisterPlugins, registerCompat, applyTheme } from '../src/plugins/main.ts';
 import iro from '@jaames/iro';
 
-let currentDemoMode: "pure-css" | "compat" = "pure-css";
+type DemoMode = "auto" | "pure-css" | "compat";
+let currentDemoMode: DemoMode = "auto";
 
 window.addEventListener("DOMContentLoaded", () => {
     loadDemoSections();
@@ -269,11 +270,10 @@ function closeAllToolbarDropdowns() {
 
 function initDemoMode() {
     const savedMode = (typeof localStorage !== "undefined" ? localStorage.getItem("mg-demo-mode") : null) as
-        | "pure-css"
-        | "compat"
+        | DemoMode
         | null;
 
-    setDemoMode(savedMode === "compat" ? "compat" : "pure-css");
+    setDemoMode(savedMode === "pure-css" || savedMode === "compat" ? savedMode : "auto");
 
     const modeDropdown = document.getElementById("demo-mode-dropdown");
     const modeCurrentBtn = document.getElementById("demo-mode-current");
@@ -312,7 +312,7 @@ function initDemoMode() {
         }
     });
 
-    const bindModeButton = (id: string, mode: "pure-css" | "compat") => {
+    const bindModeButton = (id: string, mode: DemoMode) => {
         const btn = document.getElementById(id);
         if (!btn) return;
 
@@ -336,11 +336,33 @@ function initDemoMode() {
         });
     };
 
+    bindModeButton("mode-btn-auto", "auto");
     bindModeButton("mode-btn-pure", "pure-css");
     bindModeButton("mode-btn-compat", "compat");
 }
 
-function setDemoMode(mode: "pure-css" | "compat") {
+function renderCompatInfo(compatInfo: HTMLElement | null, result: ReturnType<typeof registerCompat>) {
+    if (!compatInfo) return;
+    const { browser, support } = result;
+    const browserLabel =
+        browser.name !== "unknown" && browser.version !== null
+            ? `${browser.name} ${browser.version}`
+            : browser.name;
+
+    compatInfo.classList.remove("mg-none");
+    compatInfo.innerHTML = `
+        <div class="mg-col mg-gap1 mg-x--start">
+            <span><strong>Browser:</strong> ${browserLabel}</span>
+            <span>Dialog: ${support.dialog ? "Native" : "Polyfilled"}</span>
+            <span>Popover: ${support.popover ? "Native" : "Polyfilled"}</span>
+            <span>:has(): ${support.cssHas ? "Native" : "Polyfilled"}</span>
+            <span>Details: ${support.details ? "Native" : "Polyfilled"}</span>
+            <span>light-dark: ${support.lightDark ? "Native" : "Polyfilled"}</span>
+        </div>
+    `;
+}
+
+function setDemoMode(mode: DemoMode) {
     currentDemoMode = mode;
     if (typeof localStorage !== "undefined") {
         localStorage.setItem("mg-demo-mode", mode);
@@ -350,15 +372,41 @@ function setDemoMode(mode: "pure-css" | "compat") {
     const modeBadge = document.getElementById("active-mode-badge");
     const compatInfo = document.getElementById("compat-info");
 
+    const modeBtnAuto = document.getElementById("mode-btn-auto");
     const modeBtnPure = document.getElementById("mode-btn-pure");
     const modeBtnCompat = document.getElementById("mode-btn-compat");
 
-    [modeBtnPure, modeBtnCompat].forEach((btn) => btn?.classList.remove("active"));
+    [modeBtnAuto, modeBtnPure, modeBtnCompat].forEach((btn) => btn?.classList.remove("active"));
 
     // Always unregister existing polyfills first to cleanly tear down old state
     unregisterPlugins("all");
 
-    if (mode === "pure-css") {
+    if (mode === "auto") {
+        modeBtnAuto?.classList.add("active");
+        const result = registerCompat({ polyfills: true });
+        const hasPolyfills = result.loadedPlugins.length > 0;
+        const browserLabel =
+            result.browser.name !== "unknown" && result.browser.version !== null
+                ? `${result.browser.name} ${result.browser.version}`
+                : "";
+
+        if (currentModeBtn) {
+            currentModeBtn.innerHTML = `<i class="mg-icon">${hasPolyfills ? "🛡️" : "⚡"}</i>`;
+        }
+        if (modeBadge) {
+            if (hasPolyfills) {
+                modeBadge.className = "mg-badge mg-bg-warning";
+                const detail = browserLabel
+                    ? `${browserLabel} — ${result.missingFeatures.join(", ")}`
+                    : result.missingFeatures.join(", ");
+                modeBadge.innerHTML = `🛡️ Auto-Compat (${detail})`;
+            } else {
+                modeBadge.className = "mg-badge mg-bg-primary";
+                modeBadge.innerHTML = "⚡ Active Mode: Pure CSS (Auto)";
+            }
+        }
+        renderCompatInfo(compatInfo, result);
+    } else if (mode === "pure-css") {
         modeBtnPure?.classList.add("active");
         if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">⚡</i>`;
         if (modeBadge) {
@@ -374,26 +422,13 @@ function setDemoMode(mode: "pure-css" | "compat") {
         if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">🛡️</i>`;
         if (modeBadge) {
             modeBadge.className = "mg-badge mg-bg-warning";
-            modeBadge.innerHTML = "🛡️ Compatibility Mode (Polyfills)";
+            modeBadge.innerHTML = "🛡️ Compatibility Mode (Forced)";
         }
 
-        const support = checkBrowserSupport();
-        if (compatInfo) {
-            compatInfo.classList.remove("mg-none");
-            compatInfo.innerHTML = `
-              
-                <div class="mg-col mg-gap1  mg-x--start">
-                    <span>Dialog: ${support.dialog ? "Native" : "Polyfilled"}</span>
-                    <span>Popover: ${support.popover ? "Native" : "Polyfilled"}</span>
-                    <span>:has(): ${support.cssHas ? "Native" : "Polyfilled"}</span>
-                    <span>Details: ${support.details ? "Native" : "Polyfilled"}</span>
-                    <span>light-dark: ${support.lightDark ? "Native" : "Polyfilled"}</span>
-                </div>
-            `;
-        }
-        registerCompat({
+        const result = registerCompat({
             polyfills: true,
             forcePlugins: ["modal", "dropdown", "tabs", "nav", "collapse", "darkmode"],
         });
+        renderCompatInfo(compatInfo, result);
     }
 }

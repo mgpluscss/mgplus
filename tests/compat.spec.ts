@@ -325,3 +325,102 @@ for (const profile of CHROME_PROFILES) {
     });
   });
 }
+
+test.describe("Hybrid browser-version detection", () => {
+  test("detects Firefox 76 via UA and auto-activates compat mode on the demo page", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      userAgent:
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:76.0) Gecko/20100101 Firefox/76.0",
+    });
+    const page = await context.newPage();
+
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    // Demo should auto-activate compat mode in Auto (default) mode
+    const badgeText = await page.locator("#active-mode-badge").textContent();
+    expect(badgeText).toContain("Auto-Compat");
+    expect(badgeText).toContain("firefox 76");
+
+    const result = await page.evaluate(async (): Promise<CompatResult> => {
+      const compatUrl = "/src/plugins/mgCompat.ts";
+      const mod = (await import(compatUrl)) as {
+        registerCompat: (opts?: { silent?: boolean }) => CompatResult;
+      };
+      return mod.registerCompat({ silent: true });
+    });
+
+    expect(result.browser).toEqual({
+      name: "firefox",
+      engine: "gecko",
+      version: 76,
+    });
+    expect(result.missingFeatures).toEqual([
+      "dialog",
+      "popover",
+      "cssHas",
+      "lightDark",
+      "cascadeLayers",
+    ]);
+    expect(result.loadedPlugins).toEqual([
+      "modal",
+      "dropdown",
+      "tabs",
+      "nav",
+      "darkmode",
+    ]);
+
+    await context.close();
+  });
+
+  test("detects Safari 16 and iOS WebKit via UA and flags popover + lightDark", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      userAgent:
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Safari/605.1.15",
+    });
+    const page = await context.newPage();
+
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const { safariResult, iosBrowser, unknownBrowser } = await page.evaluate(
+      async () => {
+        const compatUrl = "/src/plugins/mgCompat.ts";
+        const mod = (await import(compatUrl)) as {
+          detectBrowser: (ua?: string) => CompatResult["browser"];
+          registerCompat: (opts?: { silent?: boolean }) => CompatResult;
+        };
+        return {
+          safariResult: mod.registerCompat({ silent: true }),
+          iosBrowser: mod.detectBrowser(
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/125.0.0.0 Mobile/15E148 Safari/604.1",
+          ),
+          unknownBrowser: mod.detectBrowser("CustomBot/1.0"),
+        };
+      },
+    );
+
+    expect(safariResult.browser).toEqual({
+      name: "safari",
+      engine: "webkit",
+      version: 16.6,
+    });
+    expect(safariResult.missingFeatures).toEqual(["popover", "lightDark"]);
+    expect(safariResult.loadedPlugins).toEqual(["dropdown", "darkmode"]);
+
+    expect(iosBrowser).toEqual({
+      name: "safari",
+      engine: "webkit",
+      version: 16.5,
+    });
+    expect(unknownBrowser).toEqual({
+      name: "unknown",
+      engine: "unknown",
+      version: null,
+    });
+
+    await context.close();
+  });
+});
