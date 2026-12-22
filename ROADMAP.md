@@ -32,6 +32,7 @@ For architectural details, see [ARCHITECTURE.md](./ARCHITECTURE.md).
 | **1. Agentic-Oriented Library** | First-class AI code generation & zero-hallucination ergonomics | Semantic token aliases & unified class naming, synced W3C `tokens.json`, `llms.txt`, bundled `SKILL.md` / agent guide, and machine-readable component manifest. |
 | **2. Hybrid Core + UnoCSS Preset** | Lean semantic core paired with on-demand atomic CSS | Sub-8 kB (gzip/brotli) semantic core (`mgplus.css`), official `mgplus/unocss` preset wired to MgPlus tokens, and optional standalone utilities bundle for zero-build CDN usage. |
 | **3. Headless UI Adaptation** | Seamless drop-in styling for headless UI frameworks (e.g. Ark UI) | Styling adapters targeting standard `data-scope` / `data-part` / `data-state` and `aria-*` attributes so headless primitives inherit MgPlus design out of the box. |
+| **4. Print & HTML Email Support** | Clean paper output and email-safe static rendering | Built-in `@media print` stylesheet & helpers (`.mg-print-hidden`, `.mg-print-only`, page-break controls), plus an optional HTML email adapter/build pipeline (resolved tokens + inlined CSS). |
 
 ### 1. Agentic-Oriented Library
 - **Semantic Tokens & Naming:** Expose role-based CSS variables (`--mg-surface`, `--mg-text`, `--mg-border`, `--mg-accent`, etc.) alongside unified, predictable component/modifier naming.
@@ -47,3 +48,7 @@ For architectural details, see [ARCHITECTURE.md](./ARCHITECTURE.md).
 - **Ark UI & Headless Primitives:** Provide lightweight CSS bindings for headless UI kits (starting with **Ark UI** / Zag.js patterns) using attribute selectors (`[data-part]`, `[data-state="open"]`, `[aria-expanded]`, `[aria-selected]`).
 - **Zero-Friction Styling:** Let developers combine headless accessibility/state machines with MgPlus's visual design system without rewriting component CSS or fighting specificity.
 - **Future Components:** Expand component coverage (toasts, breadcrumbs, pagination, avatars, skeletons) aligned with both native HTML and headless UI patterns.
+
+### 4. Print & HTML Email Support
+- **Print Stylesheet (`@media print`):** Force ink-friendly light tokens on paper, reset `overflow` clipping, hide non-printable chrome/overlays (`.mg-fixed-*`, `<dialog>`, `[popover]`, `.mg-dropdown--content`), apply pagination hygiene (`break-inside: avoid`, `break-after: avoid`, repeating `thead`), and ship `.mg-print-hidden` / `.mg-print-only` / page-break helpers.
+- **HTML Email Adapter:** Provide an opt-in build-time email pipeline (resolving `var(--mg-*)` custom properties and `calc()` into static values + CSS inlining) covering email-safe visual primitives (typography, buttons, badges, alerts, cards, and spacing) compatible with Gmail, Outlook, and Apple Mail.
