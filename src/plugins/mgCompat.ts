@@ -40,6 +40,7 @@ export interface CompatResult {
 }
 
 let isCompatInitialized = false;
+let isPopoverPolyfillBound = false;
 
 /**
  * Returns whether the compatibility layer has already been initialized.
@@ -215,6 +216,8 @@ function polyfillPopover(): void {
     el.setAttribute("data-open", "true");
     el.style.display = "block";
     el.style.position = "fixed";
+    el.style.width = "fit-content";
+    el.style.height = "fit-content";
     el.style.zIndex = "999";
   };
 
@@ -222,6 +225,9 @@ function polyfillPopover(): void {
     el.removeAttribute("data-open");
     el.style.display = "none";
   };
+
+  if (isPopoverPolyfillBound) return;
+  isPopoverPolyfillBound = true;
 
   document.addEventListener("click", (e: MouseEvent) => {
     const trigger = (e.target as HTMLElement)?.closest<HTMLElement>("[popovertarget]");

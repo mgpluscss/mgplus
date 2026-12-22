@@ -40,3 +40,20 @@
   color: mg-variables.$color-initial;
   border: none;
 }
+
+// Fallback for browsers without native Popover API (e.g. Firefox < 125, Safari < 17, Chrome < 114)
+@supports not selector(:popover-open) {
+  [popover].mg-popover:not([data-open]),
+  [popover].mg-dropdown--content:not([data-open]) {
+    display: none;
+  }
+
+  [popover].mg-popover[data-open],
+  [popover].mg-dropdown--content[data-open] {
+    display: block;
+    position: fixed;
+    width: fit-content;
+    height: fit-content;
+    z-index: mg-variables.$zindex-max;
+  }
+}
