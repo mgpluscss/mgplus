@@ -1,21 +1,7 @@
 @use "../mg-variables";
 
-.mg-radio {
-  padding-left: 0;
-  gap: 0.8rem;
-}
-
 .mg-radio input[type="radio"] {
-  appearance: none;
-  -webkit-appearance: none;
-  flex-shrink: 0;
-  width: 2.4rem;
-  height: 2.4rem;
-  margin: 0;
   border-radius: 50%;
-  border: 0.15rem solid mg-variables.$color-quaternary;
-  background-color: transparent;
-  cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, border-width 0.2s ease;
 
   &:checked {
@@ -23,39 +9,12 @@
     border: 0.75rem solid mg-variables.$color-primary;
   }
 
-  &:disabled {
-    cursor: not-allowed;
-    background-color: mg-variables.$color-quinary;
-    border-color: mg-variables.$color-quinary;
-    opacity: 0.6;
-  }
-
-  &:focus-visible {
-    outline: 0.2rem solid mg-variables.$color-primary;
-    outline-offset: 0.2rem;
-  }
-
   &:checked:disabled {
     background-color: mg-variables.$color-light;
     border-color: mg-variables.$color-quaternary;
   }
-
-  &:hover:not(:disabled):not(:checked) {
-    border-color: mg-variables.$color-secondary;
-  }
-}
-
-// Hide legacy icon span if present for backward compatibility
-.mg-radio .mg-radio--icon {
-  display: none;
 }
 
 .mg-label--inline {
   font-weight: 400;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mg-radio input[type="radio"] {
-    transition: none;
-  }
 }

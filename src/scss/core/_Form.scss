@@ -60,23 +60,32 @@ select {
     outline: 0.2rem solid mg-variables.$color-primary;
     outline-offset: -0.2rem;
   }
-
-  &:user-invalid {
-    border-color: mg-variables.$color-danger;
-  }
-
-  &.mg-input--small {
-    font-size: mg-variables.$font-size-s;
-    height: mg-variables.$control-height-small;
-    padding: 0 1rem;
-  }
-
-  &.mg-input--large {
-    font-size: mg-variables.$font-size-l;
-    height: mg-variables.$control-height-large;
-    padding: 0 1.2rem;
-  }
 }
+
+/* stylelint-disable no-descending-specificity */
+:is(
+  .mg-input,
+  textarea,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="reset"]):not([type="submit"]):not([type="range"])
+):user-invalid {
+  border-color: mg-variables.$color-danger;
+}
+
+.mg-input--small,
+input.mg-input--small {
+  font-size: mg-variables.$font-size-s;
+  height: mg-variables.$control-height-small;
+  padding: 0 1rem;
+}
+
+.mg-input--large,
+input.mg-input--large {
+  font-size: mg-variables.$font-size-l;
+  height: mg-variables.$control-height-large;
+  padding: 0 1.2rem;
+}
+/* stylelint-enable no-descending-specificity */
 
 /* stylelint-disable */
 select {

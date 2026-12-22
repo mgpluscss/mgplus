@@ -16,9 +16,11 @@ details.mg-accordion {
   }
 }
 
+/* stylelint-disable no-descending-specificity */
 // Details Summary Indicator (clean collapse and accordion)
 details.mg-accordion > summary,
-details.mg-collapse.mg-collapse--card > summary {
+details.mg-collapse.mg-collapse--card > summary,
+details.mg-collapse > summary:not(.mg-button):not(.mg-icon-collapse):not(.mg-icon-dropdown) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -49,31 +51,11 @@ details.mg-collapse.mg-collapse--card[open] > summary {
 }
 
 details.mg-accordion[open] > summary::after,
-details.mg-collapse.mg-collapse--card[open] > summary::after {
-  transform: rotate(-135deg);
-}
-
-details.mg-collapse > summary:not(.mg-button):not(.mg-icon-collapse):not(.mg-icon-dropdown) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 600;
-  color: mg-variables.$color-secondary;
-
-  &::after {
-    width: 0.8rem;
-    height: 0.8rem;
-    content: "";
-    border-right: 0.2rem solid currentcolor;
-    border-bottom: 0.2rem solid currentcolor;
-    transform: rotate(45deg);
-    transition: transform 0.2s ease;
-  }
-}
-
+details.mg-collapse.mg-collapse--card[open] > summary::after,
 details.mg-collapse[open] > summary:not(.mg-button):not(.mg-icon-collapse):not(.mg-icon-dropdown)::after {
   transform: rotate(-135deg);
 }
+/* stylelint-enable no-descending-specificity */
 
 // Accordion / Card Boxed Panel Styling
 details.mg-accordion,

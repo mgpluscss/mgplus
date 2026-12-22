@@ -70,15 +70,17 @@
 }
 
 // Modern Intrinsic Grid Primitives
-.mg-grid {
+.mg-grid,
+.mg-grid--auto {
   display: grid;
   gap: var(--mg-gap, 1.5rem);
+}
+
+.mg-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--mg-col-min, 24rem)), 1fr));
 }
 
 .mg-grid--auto {
-  display: grid;
-  gap: var(--mg-gap, 1.5rem);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mg-col-min, 18rem)), 1fr));
 }
 
@@ -115,20 +117,6 @@
   margin-right: 0;
   margin-left: 0;
   width: 100%;
-
-  // Row alignment modifiers
-  &.mg-row--start { justify-content: flex-start; }
-  &.mg-row--center { justify-content: center; }
-  &.mg-row--end { justify-content: flex-end; }
-  &.mg-row--between { justify-content: space-between; }
-  &.mg-row--around { justify-content: space-around; }
-  &.mg-row--evenly { justify-content: space-evenly; }
-  &.mg-row--top { align-items: flex-start; }
-  &.mg-row--middle { align-items: center; }
-  &.mg-row--bottom { align-items: flex-end; }
-  &.mg-row--stretch { align-items: stretch; }
-  &.mg-row--baseline { align-items: baseline; }
-  &.mg-row--reverse { flex-direction: row-reverse; }
 }
 
 .mg-col {
@@ -137,21 +125,44 @@
   flex: 1 1 0;
   min-width: 0;
   max-width: 100%;
-
-  // Column alignment modifiers
-  &.mg-col--start { align-items: flex-start; }
-  &.mg-col--center { align-items: center; }
-  &.mg-col--end { align-items: flex-end; }
-  &.mg-col--between { justify-content: space-between; }
-  &.mg-col--around { justify-content: space-around; }
-  &.mg-col--evenly { justify-content: space-evenly; }
-  &.mg-col--top { justify-content: flex-start; }
-  &.mg-col--middle { justify-content: center; }
-  &.mg-col--bottom { justify-content: flex-end; }
-  &.mg-col--stretch { justify-content: stretch; }
-  &.mg-col--baseline { justify-content: baseline; }
-  &.mg-col--reverse { flex-direction: column-reverse; }
 }
+
+// Row & Column alignment modifiers
+.mg-row.mg-row--start,
+.mg-col.mg-col--top { justify-content: flex-start; }
+
+.mg-row.mg-row--center,
+.mg-col.mg-col--middle { justify-content: center; }
+
+.mg-row.mg-row--end,
+.mg-col.mg-col--bottom { justify-content: flex-end; }
+
+.mg-row.mg-row--between,
+.mg-col.mg-col--between { justify-content: space-between; }
+
+.mg-row.mg-row--around,
+.mg-col.mg-col--around { justify-content: space-around; }
+
+.mg-row.mg-row--evenly,
+.mg-col.mg-col--evenly { justify-content: space-evenly; }
+
+.mg-row.mg-row--top,
+.mg-col.mg-col--start { align-items: flex-start; }
+
+.mg-row.mg-row--middle,
+.mg-col.mg-col--center { align-items: center; }
+
+.mg-row.mg-row--bottom,
+.mg-col.mg-col--end { align-items: flex-end; }
+
+.mg-row.mg-row--stretch { align-items: stretch; }
+.mg-col.mg-col--stretch { justify-content: stretch; }
+
+.mg-row.mg-row--baseline { align-items: baseline; }
+.mg-col.mg-col--baseline { justify-content: baseline; }
+
+.mg-row.mg-row--reverse { flex-direction: row-reverse; }
+.mg-col.mg-col--reverse { flex-direction: column-reverse; }
 
 .mg-col-auto {
   flex: 0 0 auto;
@@ -283,21 +294,17 @@ $offset-selectors: (".mg-col--offset-0");
 }
 
 // Containers
-.mg-container {
-  width: 100%;
-  max-width: mg-variables.$screen-l;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-}
-
+.mg-container,
 .mg-container-fluid {
   width: 100%;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
+}
+
+.mg-container {
+  max-width: mg-variables.$screen-l;
 }
 
 // Modern Container Queries

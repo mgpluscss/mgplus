@@ -17,15 +17,9 @@
   --mg-color-quinary: #dadee5;
 }
 
-:root {
-  color-scheme: light dark;
-}
-
 .mg-theme-dark,
 :root[data-theme='dark'] {
   @include dark-colors;
-
-  color-scheme: dark;
 
   .mg-hidden-dark {
     display: none;
@@ -35,8 +29,6 @@
 .mg-theme-light,
 :root[data-theme='light'] {
   @include light-colors;
-
-  color-scheme: light;
 
   .mg-hidden-light {
     display: none;

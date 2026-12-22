@@ -113,11 +113,6 @@
 
     &.mg-card--interactive {
       cursor: pointer;
-
-      &:hover {
-        border-color: mg-variables.$color-primary;
-        transform: translateY(-0.2rem);
-      }
     }
   }
 
@@ -126,11 +121,6 @@
     display: block;
     color: inherit;
     text-decoration: none;
-  }
-
-  a:hover > .mg-card {
-    border-color: mg-variables.$color-primary;
-    transform: translateY(-0.2rem);
   }
 
   // Choice cards (direct radio/checkbox or mg-radio / mg-check)
@@ -145,10 +135,18 @@
     z-index: 1;
   }
 
+  /* stylelint-disable no-descending-specificity */
+  .mg-card.mg-card--interactive:hover,
+  a:hover > .mg-card {
+    border-color: mg-variables.$color-primary;
+    transform: translateY(-0.2rem);
+  }
+
   .mg-card:has(a.mg-card--link:hover) {
     border-color: mg-variables.$color-primary;
     transform: translateY(-0.2rem);
   }
+  /* stylelint-enable no-descending-specificity */
 
   .mg-card:has(a.mg-card--link:focus-visible) {
     outline: 0.2rem solid mg-variables.$color-primary;

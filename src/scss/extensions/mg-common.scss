@@ -38,11 +38,62 @@
 .mg-radio,
 .mg-toggle {
   position: relative;
-  padding-left: 3rem;
   margin-right: 2.5rem;
   margin-bottom: 1.5rem;
   cursor: pointer;
   user-select: none;
   display: inline-flex;
   align-items: center;
+}
+
+.mg-toggle {
+  padding-left: 3rem;
+}
+
+.mg-check,
+.mg-radio {
+  padding-left: 0;
+  gap: 0.8rem;
+}
+
+.mg-check input[type="checkbox"],
+.mg-radio input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin: 0;
+  border: 0.15rem solid mg-variables.$color-quaternary;
+  background-color: transparent;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: mg-variables.$color-quinary;
+    border-color: mg-variables.$color-quinary;
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 0.2rem solid mg-variables.$color-primary;
+    outline-offset: 0.2rem;
+  }
+
+  &:hover:not(:disabled):not(:checked) {
+    border-color: mg-variables.$color-secondary;
+  }
+}
+
+.mg-check .mg-check--icon,
+.mg-radio .mg-radio--icon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-check input[type="checkbox"],
+  .mg-check input[type="checkbox"]::after,
+  .mg-radio input[type="radio"] {
+    transition: none;
+  }
 }

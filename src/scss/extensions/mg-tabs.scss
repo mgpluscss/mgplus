@@ -1,4 +1,5 @@
 @use "../mg-variables";
+@use "sass:list";
 
 // Tabs
 // ––––––––––––––––––––––––––––––––––––––––––––––––––
@@ -40,8 +41,7 @@
     transition: all 0.3s;
   }
 
-  & > li.active,
-  & > li:has(.mg-tabs--radio:checked) {
+  & > li.active {
     color: mg-variables.$color-primary;
     border-color: mg-variables.$color-primary;
     opacity: 1;
@@ -80,26 +80,46 @@
 }
 
 // Native Zero-JS Tab Content Display (Radio input-driven via :has())
-@for $i from 1 through 8 {
-  .mg-tabs:has(> .mg-tabs--radio:nth-of-type(#{$i}):checked) > ul > li:nth-child(#{$i}) {
-    color: mg-variables.$color-primary;
-    border-color: mg-variables.$color-primary;
-    opacity: 1;
-    overflow-y: hidden;
-  }
+// Kept separate from .active / :target so legacy browsers without :has() don't drop fallback rules
+$tab-active-selectors: (".mg-tabs > ul > li:has(.mg-tabs--radio:checked)");
+$tab-panel-selectors: ();
 
-  .mg-tabs:has(> ul > li:nth-child(#{$i}) .mg-tabs--radio:checked) > .mg-tabs--content:nth-of-type(#{$i}),
-  .mg-tabs:has(> .mg-tabs--radio:nth-of-type(#{$i}):checked) > .mg-tabs--content:nth-of-type(#{$i}) {
-    display: block;
-    opacity: 1;
-  }
+@for $i from 1 through 8 {
+  $tab-active-selectors: list.append(
+    $tab-active-selectors,
+    ".mg-tabs:has(> .mg-tabs--radio:nth-of-type(#{$i}):checked) > ul > li:nth-child(#{$i})",
+    comma
+  );
+  $tab-panel-selectors: list.append(
+    $tab-panel-selectors,
+    ".mg-tabs:has(> ul > li:nth-child(#{$i}) .mg-tabs--radio:checked) > .mg-tabs--content:nth-of-type(#{$i})",
+    comma
+  );
+  $tab-panel-selectors: list.append(
+    $tab-panel-selectors,
+    ".mg-tabs:has(> .mg-tabs--radio:nth-of-type(#{$i}):checked) > .mg-tabs--content:nth-of-type(#{$i})",
+    comma
+  );
 }
 
-// Native Zero-JS Tab Content Display (Anchor-driven via :target)
+/* stylelint-disable no-descending-specificity */
+#{$tab-active-selectors} {
+  color: mg-variables.$color-primary;
+  border-color: mg-variables.$color-primary;
+  opacity: 1;
+  overflow-y: hidden;
+}
+
+#{$tab-panel-selectors} {
+  display: block;
+  opacity: 1;
+}
+
 .mg-tabs--content:target {
   display: block;
   opacity: 1;
 }
+/* stylelint-enable no-descending-specificity */
 
 .mg-tabs:has(.mg-tabs--content:target) > .mg-tabs--content.active:not(:target) {
   display: none;

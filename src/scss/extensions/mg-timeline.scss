@@ -4,7 +4,7 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
 
 @mixin bullet-sequence {
   content: counter(list);
-  font-size: calc(var(--mg-timeline-bullet-size, #{$bullet-size}) * 0.55);
+  font-size: calc(#{$bullet-size} * 0.55);
   font-weight: 600;
   line-height: 1;
 }
@@ -23,7 +23,7 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
 &>ul,
 &>ol {
   position: relative;
-  padding-left: calc(var(--mg-timeline-bullet-size, #{$bullet-size}) + 1.2rem);
+  padding-left: calc(#{$bullet-size} + 1.2rem);
   list-style: none;
 }
 
@@ -56,7 +56,7 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
   content: "";
   position: absolute;
   top: 0;
-  left: calc((var(--mg-timeline-bullet-size, #{$bullet-size}) * -0.5) - 1.2rem - 0.15rem);
+  left: calc((#{$bullet-size} * -0.5) - 1.35rem);
   height: 100%;
   width: 0;
   border-left: 0.3rem solid mg-variables.$color-quaternary;
@@ -75,9 +75,9 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
   justify-content: center;
   position: absolute;
   top: 0;
-  left: calc((var(--mg-timeline-bullet-size, #{$bullet-size}) * -1) - 1.2rem);
-  width: var(--mg-timeline-bullet-size, #{$bullet-size});
-  height: var(--mg-timeline-bullet-size, #{$bullet-size});
+  left: calc((#{$bullet-size} * -1) - 1.2rem);
+  width: #{$bullet-size};
+  height: #{$bullet-size};
   border: 0.3rem solid mg-variables.$color-quaternary;
   border-radius: 50%;
   background-color: mg-variables.$color-initial;
@@ -91,11 +91,6 @@ $bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
 &>ul li.active::before,
 &>ol li.active::before {
   border-left: 0.3rem solid mg-variables.$color-primary;
-}
-
-&>ul li:last-of-type::before,
-&>ol li:last-of-type::before {
-  border-color: transparent;
 }
 
 &>ul li.active::after,
@@ -150,9 +145,9 @@ line-height: normal;
   justify-content: center;
   position: relative;
   vertical-align: text-top;
-  bottom: calc((var(--mg-timeline-bullet-size, #{$bullet-size}) / 2) + 0.15rem);
-  width: var(--mg-timeline-bullet-size, #{$bullet-size});
-  height: var(--mg-timeline-bullet-size, #{$bullet-size});
+  bottom: calc((#{$bullet-size} / 2) + 0.15rem);
+  width: #{$bullet-size};
+  height: #{$bullet-size};
   border: 0.3rem solid mg-variables.$color-quaternary;
   border-radius: 50%;
   background-color: mg-variables.$color-initial;
