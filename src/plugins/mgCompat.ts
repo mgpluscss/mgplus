@@ -64,6 +64,12 @@ const MIN_ENGINE_VERSIONS: Record<
   cascadeLayers: { chromium: 99, gecko: 97, webkit: 15.4 },
 };
 
+const MIN_EXCLUSIVE_DETAILS_VERSIONS: Record<Exclude<BrowserEngine, "unknown">, number> = {
+  chromium: 120,
+  gecko: 130,
+  webkit: 17.2,
+};
+
 function parseVersionNumber(majorStr: string, minorStr?: string): number | null {
   const major = Number(majorStr);
   if (Number.isNaN(major)) return null;
@@ -78,6 +84,17 @@ function meetsMinVersion(browser: BrowserInfo, feature: keyof BrowserSupport): b
   return browser.version >= MIN_ENGINE_VERSIONS[feature][browser.engine];
 }
 
+function supportsExclusiveDetails(browser: BrowserInfo): boolean {
+  if (typeof HTMLDetailsElement === "undefined" || !("name" in HTMLDetailsElement.prototype)) {
+    return false;
+  }
+  if (browser.engine === "unknown" || browser.version === null) return true;
+  return browser.version >= MIN_EXCLUSIVE_DETAILS_VERSIONS[browser.engine];
+}
+
+let cachedUa: string | null = null;
+let cachedBrowser: BrowserInfo | null = null;
+
 /**
  * Detects browser name, rendering engine, and version using User-Agent Client Hints
  * with a User-Agent string fallback. Unknown browsers return engine "unknown"
@@ -89,36 +106,47 @@ export function detectBrowser(userAgentOverride?: string): BrowserInfo {
   }
 
   const ua = userAgentOverride ?? (typeof navigator !== "undefined" ? navigator.userAgent || "" : "");
+  if (!userAgentOverride && cachedBrowser && cachedUa === ua) {
+    return cachedBrowser;
+  }
+
+  const cacheAndReturn = (info: BrowserInfo): BrowserInfo => {
+    if (!userAgentOverride) {
+      cachedUa = ua;
+      cachedBrowser = info;
+    }
+    return info;
+  };
 
   // 1. iOS browsers (Safari, CriOS, FxiOS, EdgiOS, OPiOS) all run on Apple WebKit
   if (/iP(?:hone|ad|od)/.test(ua)) {
     const versionMatch = ua.match(/Version\/(\d+)(?:\.(\d+))?/) || ua.match(/OS (\d+)[_.](\d+)/);
-    return {
+    return cacheAndReturn({
       name: "safari",
       engine: "webkit",
       version: versionMatch ? parseVersionNumber(versionMatch[1], versionMatch[2]) : null,
-    };
+    });
   }
 
   // 2. Firefox (Gecko)
   const firefoxMatch = ua.match(/Firefox\/(\d+)(?:\.(\d+))?/);
   if (firefoxMatch) {
-    return {
+    return cacheAndReturn({
       name: "firefox",
       engine: "gecko",
       version: parseVersionNumber(firefoxMatch[1], firefoxMatch[2]),
-    };
+    });
   }
 
   // 3. Desktop Safari (WebKit) — must exclude Chromium-based UAs that include "Safari/"
   const isChromiumUa = /(?:Chrome|Chromium|CriOS|Edg|OPR|SamsungBrowser)\//.test(ua);
   if (!isChromiumUa && /Safari\//.test(ua)) {
     const safariMatch = ua.match(/Version\/(\d+)(?:\.(\d+))?/);
-    return {
+    return cacheAndReturn({
       name: "safari",
       engine: "webkit",
       version: safariMatch ? parseVersionNumber(safariMatch[1], safariMatch[2]) : null,
-    };
+    });
   }
 
   // 4. Chromium-based browsers — prefer UA-CH brands when UA wasn't explicitly overridden
@@ -135,7 +163,7 @@ export function detectBrowser(userAgentOverride?: string): BrowserInfo {
         const version = parseVersionNumber(matched.version);
         if (version !== null) {
           const name = edgeBrand ? "edge" : operaBrand ? "opera" : "chrome";
-          return { name, engine: "chromium", version };
+          return cacheAndReturn({ name, engine: "chromium", version });
         }
       }
     }
@@ -144,39 +172,76 @@ export function detectBrowser(userAgentOverride?: string): BrowserInfo {
   // 5. Chromium UA string fallback (Edge, Opera, Chrome, Chromium, Android WebView)
   const edgeMatch = ua.match(/EdgA?\/(\d+)(?:\.(\d+))?/);
   if (edgeMatch) {
-    return {
+    return cacheAndReturn({
       name: "edge",
       engine: "chromium",
       version: parseVersionNumber(edgeMatch[1], edgeMatch[2]),
-    };
+    });
   }
 
   const operaMatch = ua.match(/OPR\/(\d+)(?:\.(\d+))?/);
   if (operaMatch) {
     const chromeMatch = ua.match(/Chrome\/(\d+)(?:\.(\d+))?/);
-    return {
+    return cacheAndReturn({
       name: "opera",
       engine: "chromium",
       version: chromeMatch
         ? parseVersionNumber(chromeMatch[1], chromeMatch[2])
         : parseVersionNumber(operaMatch[1], operaMatch[2]),
-    };
+    });
   }
 
   const chromeMatch = ua.match(/(?:Chrome|Chromium)\/(\d+)(?:\.(\d+))?/);
   if (chromeMatch) {
-    return {
+    return cacheAndReturn({
       name: "chrome",
       engine: "chromium",
       version: parseVersionNumber(chromeMatch[1], chromeMatch[2]),
-    };
+    });
   }
 
-  return { name: "unknown", engine: "unknown", version: null };
+  return cacheAndReturn({ name: "unknown", engine: "unknown", version: null });
 }
 
 let isCompatInitialized = false;
-let isPopoverPolyfillBound = false;
+const compatCleanups: Array<() => void> = [];
+const patchedDialogs = typeof WeakSet !== "undefined" ? new WeakSet<HTMLElement>() : null;
+
+function closestEl<T extends Element = HTMLElement>(target: EventTarget | null, selector: string): T | null {
+  if (!target || typeof (target as Element).nodeType !== "number") return null;
+  let el: Element | null =
+    (target as Node).nodeType === 1 ? (target as Element) : (target as Node).parentElement;
+  if (!el) return null;
+  if (typeof el.closest === "function") {
+    return el.closest<T>(selector);
+  }
+  while (el) {
+    if (typeof el.matches === "function" && el.matches(selector)) {
+      return el as T;
+    }
+    el = el.parentElement;
+  }
+  return null;
+}
+
+function escapeAttrValue(val: string): string {
+  if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
+    return CSS.escape(val);
+  }
+  return val.replace(/["\\]/g, "\\$&");
+}
+
+/**
+ * Tears down all event listeners, temporary stylesheets, and transient attributes
+ * installed by registerCompat().
+ */
+export function unregisterCompat(): void {
+  while (compatCleanups.length > 0) {
+    const cleanup = compatCleanups.pop();
+    cleanup?.();
+  }
+  isCompatInitialized = false;
+}
 
 /**
  * Returns whether the compatibility layer has already been initialized.
@@ -281,16 +346,32 @@ export function getMissingFeatures(support?: BrowserSupport): (keyof BrowserSupp
 }
 
 /**
- * Shims HTMLDialogElement methods and backdrop for older browsers.
+ * Shims HTMLDialogElement methods and backdrop for older browsers using
+ * WeakSet tracking and delegated form[method="dialog"] handling.
  */
 function polyfillDialog(): void {
   if (typeof document === "undefined") return;
 
+  const removeBackdrop = () => {
+    document.querySelector(".mg-dialog-backdrop")?.remove();
+  };
+
   const patchDialog = (dialog: HTMLElement) => {
+    if (patchedDialogs?.has(dialog)) return;
+    patchedDialogs?.add(dialog);
+
     const anyDialog = dialog as unknown as {
       showModal?: () => void;
       close?: () => void;
       open?: boolean;
+    };
+
+    const prevZIndex = dialog.style.zIndex;
+    const cleanupDialogState = () => {
+      removeBackdrop();
+      if (dialog.style.zIndex === "9999") {
+        dialog.style.zIndex = prevZIndex;
+      }
     };
 
     if (typeof anyDialog.showModal !== "function") {
@@ -315,81 +396,102 @@ function polyfillDialog(): void {
       };
     }
 
-    const removeBackdrop = () => {
-      document.querySelector(".mg-dialog-backdrop")?.remove();
-    };
-
     if (typeof anyDialog.close !== "function") {
       anyDialog.close = function () {
         dialog.removeAttribute("open");
-        removeBackdrop();
+        cleanupDialogState();
       };
     }
 
-    dialog.addEventListener("close", removeBackdrop);
-    dialog.querySelectorAll<HTMLFormElement>('form[method="dialog"]').forEach((form) => {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (typeof anyDialog.close === "function") {
-          anyDialog.close();
-        } else {
-          dialog.removeAttribute("open");
-          removeBackdrop();
-        }
-      });
-    });
+    dialog.addEventListener("close", cleanupDialogState);
   };
 
   document.querySelectorAll<HTMLElement>("dialog").forEach(patchDialog);
+
+  // Lazy-patch dynamically mounted <dialog> elements before modal triggers open them
+  const onModalTriggerCapture = (e: MouseEvent) => {
+    const trigger = closestEl(e.target, "[data-toggle~=modal]");
+    if (!trigger) return;
+    const targetId = trigger.getAttribute("data-target");
+    if (!targetId) return;
+    const dialog = document.getElementById(targetId);
+    if (dialog && dialog.tagName === "DIALOG") {
+      patchDialog(dialog);
+    }
+  };
+
+  // Single delegated submit handler for <form method="dialog">
+  const onDialogFormSubmit = (e: Event) => {
+    const form = e.target as HTMLFormElement | null;
+    if (!form || form.tagName !== "FORM" || form.getAttribute("method") !== "dialog") return;
+    const dialog = closestEl(form, "dialog");
+    if (!dialog) return;
+
+    e.preventDefault();
+    const anyDialog = dialog as unknown as { close?: () => void };
+    if (typeof anyDialog.close === "function") {
+      anyDialog.close();
+    } else {
+      dialog.removeAttribute("open");
+      removeBackdrop();
+    }
+  };
+
+  document.addEventListener("click", onModalTriggerCapture, true);
+  document.addEventListener("submit", onDialogFormSubmit);
+
+  compatCleanups.push(() => {
+    document.removeEventListener("click", onModalTriggerCapture, true);
+    document.removeEventListener("submit", onDialogFormSubmit);
+    removeBackdrop();
+  });
 }
+
+const POPOVER_COMPAT_STYLE_ID = "mg-compat-popover-style";
 
 /**
  * Fallback for HTML5 Popover API attributes ([popover], [popovertarget]).
+ * Uses a single lightweight stylesheet instead of mutating inline element styles,
+ * and tracks open popovers in a Set for O(1) outside-click / Escape handling.
  */
 function polyfillPopover(): void {
   if (typeof document === "undefined") return;
 
-  // Ensure un-opened popovers are hidden
-  document.querySelectorAll<HTMLElement>("[popover]").forEach((el) => {
-    if (!el.dataset.mgPopoverCompat) {
-      el.dataset.mgPopoverCompat = "true";
-      if (!el.hasAttribute("data-open")) {
-        el.style.display = "none";
-      }
-    }
-  });
+  let styleEl = document.getElementById(POPOVER_COMPAT_STYLE_ID) as HTMLStyleElement | null;
+  if (!styleEl) {
+    styleEl = document.createElement("style");
+    styleEl.id = POPOVER_COMPAT_STYLE_ID;
+    styleEl.textContent =
+      "[popover]:not([data-open]){display:none}" +
+      "[popover][data-open]{display:block;position:fixed;top:50%;left:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%);z-index:999}";
+    document.head.appendChild(styleEl);
+  }
 
-  const show = (el: HTMLElement) => {
-    // Match native auto-popover behavior: close other open auto popovers first
-    if (el.getAttribute("popover") !== "manual") {
-      document.querySelectorAll<HTMLElement>("[popover][data-open]").forEach((p) => {
-        if (p !== el && p.getAttribute("popover") !== "manual") {
-          hide(p);
-        }
-      });
-    }
-    el.setAttribute("data-open", "true");
-    el.style.display = "block";
-    el.style.position = "fixed";
-    el.style.top = "50%";
-    el.style.left = "50%";
-    el.style.right = "auto";
-    el.style.bottom = "auto";
-    el.style.margin = "0";
-    el.style.transform = "translate(-50%, -50%)";
-    el.style.zIndex = "999";
-  };
+  const openPopovers = new Set<HTMLElement>();
+  document.querySelectorAll<HTMLElement>("[popover][data-open]").forEach((el) => {
+    openPopovers.add(el);
+  });
 
   const hide = (el: HTMLElement) => {
     el.removeAttribute("data-open");
-    el.style.display = "none";
+    openPopovers.delete(el);
   };
 
-  if (isPopoverPolyfillBound) return;
-  isPopoverPolyfillBound = true;
+  const show = (el: HTMLElement) => {
+    // Match native auto-popover behavior: close other open auto popovers first
+    if (el.getAttribute("popover") !== "manual" && openPopovers.size > 0) {
+      for (const openEl of Array.from(openPopovers)) {
+        if (openEl !== el && openEl.getAttribute("popover") !== "manual") {
+          hide(openEl);
+        }
+      }
+    }
+    el.setAttribute("data-open", "true");
+    openPopovers.add(el);
+  };
 
-  document.addEventListener("click", (e: MouseEvent) => {
-    const trigger = (e.target as HTMLElement)?.closest<HTMLElement>("[popovertarget]");
+  const onClick = (e: MouseEvent) => {
+    const trigger = closestEl(e.target, "[popovertarget]");
     if (trigger) {
       e.preventDefault();
       const targetId = trigger.getAttribute("popovertarget");
@@ -397,7 +499,7 @@ function polyfillPopover(): void {
       const popoverEl = document.getElementById(targetId);
       if (!popoverEl) return;
 
-      const isOpen = popoverEl.style.display !== "none" && popoverEl.hasAttribute("data-open");
+      const isOpen = openPopovers.has(popoverEl) || popoverEl.hasAttribute("data-open");
       const action = trigger.getAttribute("popovertargetaction") || "toggle";
 
       if (action === "toggle") {
@@ -411,81 +513,123 @@ function polyfillPopover(): void {
       return;
     }
 
-    // Light dismiss: click outside open popovers
-    document.querySelectorAll<HTMLElement>("[popover][data-open]").forEach((p) => {
-      if (!p.contains(e.target as Node)) {
+    // O(1) early exit when no popovers are open
+    if (openPopovers.size === 0) return;
+
+    const targetNode = e.target as Node | null;
+    for (const p of Array.from(openPopovers)) {
+      if (p.getAttribute("popover") !== "manual" && (!targetNode || !p.contains(targetNode))) {
         hide(p);
       }
-    });
-  });
-
-  document.addEventListener("keydown", (e: KeyboardEvent) => {
-    if (e.key === "Escape") {
-      document.querySelectorAll<HTMLElement>("[popover][data-open]").forEach(hide);
     }
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key !== "Escape" || openPopovers.size === 0) return;
+    for (const p of Array.from(openPopovers)) {
+      if (p.getAttribute("popover") !== "manual") {
+        hide(p);
+      }
+    }
+  };
+
+  document.addEventListener("click", onClick);
+  document.addEventListener("keydown", onKeyDown);
+
+  compatCleanups.push(() => {
+    document.removeEventListener("click", onClick);
+    document.removeEventListener("keydown", onKeyDown);
+    for (const p of Array.from(openPopovers)) {
+      p.removeAttribute("data-open");
+    }
+    openPopovers.clear();
+    document.getElementById(POPOVER_COMPAT_STYLE_ID)?.remove();
   });
 }
 
 /**
- * Fallback for zero-JS CSS :has() selectors in tabs and navigation.
+ * Fallback for zero-JS CSS :has() selectors in tabs, navigation, and choice cards.
+ * Uses a single delegated change listener, direct queries, and class toggles (no inline styles).
  */
 function polyfillCssHas(): void {
   if (typeof document === "undefined") return;
 
-  // 1. Tabs fallback: sync radio checked states to tab items and content
+  // 1. Tabs fallback: sync radio checked states to direct tab items and content panels
   const syncTabs = (container: HTMLElement) => {
-    const radios = container.querySelectorAll<HTMLInputElement>(".mg-tabs--radio");
-    const tabItems = container.querySelectorAll<HTMLElement>(".mg-tabs > ul > li");
-    const tabContents = container.querySelectorAll<HTMLElement>(".mg-tabs--content");
+    const belongsToContainer = (el: Element) => closestEl(el, ".mg-tabs") === container;
+    const radios = Array.from(
+      container.querySelectorAll<HTMLInputElement>(".mg-tabs--radio")
+    ).filter(belongsToContainer);
+    if (radios.length === 0) return;
 
-    radios.forEach((radio, index) => {
-      if (radio.checked) {
-        tabItems.forEach((item, i) => {
-          item.classList.toggle("active", i === index);
-        });
-        tabContents.forEach((content, i) => {
-          content.classList.toggle("active", i === index);
-          content.style.display = i === index ? "block" : "none";
-        });
-      }
+    const tabItems = Array.from(
+      container.querySelectorAll<HTMLElement>(".mg-tabs > ul > li")
+    ).filter(belongsToContainer);
+    const tabContents = Array.from(
+      container.querySelectorAll<HTMLElement>(".mg-tabs--content")
+    ).filter(belongsToContainer);
+
+    const activeIndex = radios.findIndex((r) => r.checked);
+    if (activeIndex === -1) return;
+
+    tabItems.forEach((item, i) => {
+      item.classList.toggle("active", i === activeIndex);
+    });
+    tabContents.forEach((content, i) => {
+      content.classList.toggle("active", i === activeIndex);
     });
   };
 
-  document.querySelectorAll<HTMLElement>(".mg-tabs").forEach((tabsContainer) => {
-    syncTabs(tabsContainer);
-    tabsContainer.addEventListener("change", (e) => {
-      const target = e.target as HTMLElement | null;
-      if (target && target.classList.contains("mg-tabs--radio")) {
-        syncTabs(tabsContainer);
-      }
-    });
-  });
+  document.querySelectorAll<HTMLElement>(".mg-tabs").forEach(syncTabs);
 
-  // 2. Navigation fallback: highlight li when child link has aria-current or .active
-  document.querySelectorAll<HTMLElement>(".mg-nav li").forEach((li) => {
-    const hasCurrent = li.querySelector('a[aria-current="page"], a.active');
-    if (hasCurrent) {
-      li.classList.add("active");
+  // 2. Navigation fallback: single targeted query for active links instead of scanning all <li>s
+  document
+    .querySelectorAll<HTMLAnchorElement>('.mg-nav li > a[aria-current="page"], .mg-nav li > a.active')
+    .forEach((link) => {
+      link.parentElement?.classList.add("active");
+    });
+
+  // 3. Choice Cards fallback: single targeted query for checked inputs at init
+  document
+    .querySelectorAll<HTMLInputElement>(
+      '.mg-card input[type="radio"]:checked, .mg-card input[type="checkbox"]:checked'
+    )
+    .forEach((input) => {
+      closestEl(input, ".mg-card")?.classList.add("active");
+    });
+
+  // Single delegated change handler for both .mg-tabs--radio and .mg-card inputs
+  const onChange = (e: Event) => {
+    const target = e.target as HTMLInputElement | null;
+    if (!target) return;
+
+    if (target.classList?.contains("mg-tabs--radio")) {
+      const tabsContainer = closestEl(target, ".mg-tabs");
+      if (tabsContainer) syncTabs(tabsContainer);
+      return;
     }
-  });
 
-  // 3. Choice Cards fallback: sync .active class on .mg-card containing checked radio/checkbox
-  const syncChoiceCards = () => {
-    document.querySelectorAll<HTMLElement>(".mg-card").forEach((card) => {
-      const input = card.querySelector<HTMLInputElement>(
-        'input[type="radio"], input[type="checkbox"]'
-      );
-      if (input) {
-        card.classList.toggle("active", input.checked);
+    if (target.tagName === "INPUT" && (target.type === "radio" || target.type === "checkbox")) {
+      const card = closestEl(target, ".mg-card");
+      if (!card) return;
+
+      if (target.type === "radio" && target.name) {
+        document
+          .querySelectorAll<HTMLInputElement>(
+            `input[type="radio"][name="${escapeAttrValue(target.name)}"]`
+          )
+          .forEach((radio) => {
+            closestEl(radio, ".mg-card")?.classList.toggle("active", radio.checked);
+          });
+      } else {
+        card.classList.toggle("active", target.checked);
       }
-    });
+    }
   };
-  syncChoiceCards();
-  document.addEventListener("change", (e) => {
-    const target = e.target as HTMLElement | null;
-    if (target && target.closest(".mg-card")) {
-      syncChoiceCards();
-    }
+
+  document.addEventListener("change", onChange);
+  compatCleanups.push(() => {
+    document.removeEventListener("change", onChange);
   });
 }
 
@@ -495,10 +639,10 @@ function polyfillCssHas(): void {
 function polyfillDetails(): void {
   if (typeof document === "undefined") return;
 
-  document.addEventListener("click", (e: MouseEvent) => {
-    const summary = (e.target as HTMLElement)?.closest<HTMLElement>("summary");
+  const onClick = (e: MouseEvent) => {
+    const summary = closestEl(e.target, "summary");
     if (!summary) return;
-    const details = summary.closest<HTMLDetailsElement>("details");
+    const details = closestEl<HTMLDetailsElement>(summary, "details");
     if (!details) return;
 
     e.preventDefault();
@@ -508,12 +652,49 @@ function polyfillDetails(): void {
     } else {
       const groupName = details.getAttribute("name");
       if (groupName) {
-        document.querySelectorAll(`details[name="${groupName}"]`).forEach((d) => {
-          d.removeAttribute("open");
-        });
+        document
+          .querySelectorAll(`details[name="${escapeAttrValue(groupName)}"][open]`)
+          .forEach((d) => {
+            d.removeAttribute("open");
+          });
       }
       details.setAttribute("open", "");
     }
+  };
+
+  document.addEventListener("click", onClick);
+  compatCleanups.push(() => {
+    document.removeEventListener("click", onClick);
+  });
+}
+
+/**
+ * Non-intrusive exclusivity fallback for <details name="..."> accordions on browsers
+ * that support native <details> but not the HTML5 `name` grouping attribute
+ * (e.g. Safari < 17.2, Firefox < 130, Chrome < 120).
+ */
+function polyfillExclusiveDetails(): void {
+  if (typeof document === "undefined") return;
+
+  const onToggle = (e: Event) => {
+    const details = e.target as HTMLDetailsElement | null;
+    if (!details || details.tagName !== "DETAILS" || !details.hasAttribute("open")) return;
+    const groupName = details.getAttribute("name");
+    if (!groupName) return;
+
+    document
+      .querySelectorAll<HTMLDetailsElement>(`details[name="${escapeAttrValue(groupName)}"][open]`)
+      .forEach((d) => {
+        if (d !== details) {
+          d.removeAttribute("open");
+        }
+      });
+  };
+
+  // `toggle` does not bubble, so capture phase delegates cleanly across the document
+  document.addEventListener("toggle", onToggle, true);
+  compatCleanups.push(() => {
+    document.removeEventListener("toggle", onToggle, true);
   });
 }
 
@@ -547,6 +728,9 @@ export function loadScript(url: string): Promise<void> {
  * If the browser natively supports modern CSS and HTML5 features, zero unnecessary plugins are executed.
  */
 export function registerCompat(options: CompatOptions = {}): CompatResult {
+  // Cleanly tear down previous compat listeners before re-initializing
+  unregisterCompat();
+
   const browser = detectBrowser();
   const support = checkBrowserSupport(browser);
   const missing = getMissingFeatures(support);
@@ -590,6 +774,8 @@ export function registerCompat(options: CompatOptions = {}): CompatResult {
     if (enablePolyfills) polyfillDetails();
     registerCollapses();
     loadedPlugins.push("collapse");
+  } else if (enablePolyfills && !supportsExclusiveDetails(browser)) {
+    polyfillExclusiveDetails();
   }
 
   // 5. CSS light-dark() support (theme & dark mode via CSS [data-theme] rules)

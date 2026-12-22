@@ -371,6 +371,40 @@ test.describe("Hybrid browser-version detection", () => {
       "darkmode",
     ]);
 
+    // Verify non-intrusive popover & tab toggles (zero inline style attributes left on DOM)
+    const popoverTrigger = page.locator(
+      'button[popovertarget="native-popover-demo"]',
+    );
+    const popoverEl = page.locator("#native-popover-demo");
+    await popoverTrigger.click();
+    await expect(popoverEl).toBeVisible();
+    expect(await popoverEl.getAttribute("style")).toBeNull();
+    await page.keyboard.press("Escape");
+    await expect(popoverEl).not.toBeVisible();
+    expect(await popoverEl.getAttribute("style")).toBeNull();
+
+    const secondTabPanel = page
+      .locator("#tabs-zerojs-example .mg-tabs--content")
+      .nth(1);
+    expect(await secondTabPanel.getAttribute("style")).toBeNull();
+
+    // Verify clean teardown via unregisterCompat()
+    const teardownState = await page.evaluate(async () => {
+      const compatUrl = "/src/plugins/mgCompat.ts";
+      const mod = (await import(compatUrl)) as {
+        unregisterCompat: () => void;
+        isCompatActive: () => boolean;
+      };
+      mod.unregisterCompat();
+      return {
+        active: mod.isCompatActive(),
+        hasCompatStyle: Boolean(
+          document.getElementById("mg-compat-popover-style"),
+        ),
+      };
+    });
+    expect(teardownState).toEqual({ active: false, hasCompatStyle: false });
+
     await context.close();
   });
 

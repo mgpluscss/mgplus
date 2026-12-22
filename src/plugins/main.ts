@@ -6,6 +6,7 @@ import { registerTabs, unregisterTabs } from "./mgTabs";
 import { registerDarkMode, applyTheme, getCurrentTheme, getPreferredTheme } from "./mgDarkMode";
 import {
   registerCompat,
+  unregisterCompat,
   detectBrowser,
   checkBrowserSupport,
   getMissingFeatures,
@@ -37,6 +38,7 @@ export {
   getCurrentTheme,
   getPreferredTheme,
   registerCompat,
+  unregisterCompat,
   detectBrowser,
   checkBrowserSupport,
   getMissingFeatures,
@@ -139,6 +141,7 @@ export function unregisterPlugins(plugins?: string[] | string) {
     const normalized = pluginName.toLowerCase().trim();
     switch (normalized) {
       case "all":
+        unregisterCompat();
         unregisterDropdowns();
         unregisterModals();
         unregisterNavs();
@@ -164,6 +167,10 @@ export function unregisterPlugins(plugins?: string[] | string) {
       case "collapses":
       case "collapse":
         unregisterCollapses();
+        break;
+      case "compat":
+      case "autocompat":
+        unregisterCompat();
         break;
       default:
         break;
