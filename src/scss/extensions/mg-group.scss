@@ -45,6 +45,20 @@
   border-left: 0;
 }
 
+/* Keep focused controls cleanly inside the group bounds */
+.mg-group > :focus,
+.mg-group > .mg-select > select:focus,
+.mg-group > .mg-dropdown > button:focus {
+  position: relative;
+  z-index: 1;
+}
+
+.mg-group > :focus-visible,
+.mg-group > .mg-select > select:focus-visible,
+.mg-group > .mg-dropdown > button:focus-visible {
+  outline-offset: -0.2rem;
+}
+
 /* stylelint-enable */
 .mg-group .mg-group--outline {
   box-shadow: mg-variables.$control-shadow;
