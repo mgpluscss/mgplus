@@ -32,10 +32,10 @@
     "build:demo": "vite build --outDir demo_build",
     "build:lib": "vite build --config vite.lib.config.ts",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.lib.json && tsc --noEmit -p tsconfig.node.json",
     "lint:css": "stylelint **/*.scss",
     "lint:css:fix": "stylelint **/*.scss --fix",
-    "lint:js": "eslint src/",
+    "lint:js": "eslint src/ demo/ tests/",
     "lint": "npm run lint:css && npm run lint:js",
     "test": "npm run typecheck && npm run lint && npm run build:lib",
     "test:compat": "playwright test"

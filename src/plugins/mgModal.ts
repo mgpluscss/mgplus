@@ -65,7 +65,7 @@ export function registerModals() {
   modalListeners = createListenerGroup();
 
   // Close native dialog when clicking on its backdrop
-  modalListeners.add(document, "click", ((e: MouseEvent) => {
+  modalListeners.add(document, "click", (e: MouseEvent) => {
     const target = e.target;
     if (
       isDialogElement(target) &&
@@ -82,12 +82,12 @@ export function registerModals() {
         closeModal(target);
       }
     }
-  }) as EventListener);
+  });
 
   // Close on any element with data-action="close"
-  modalListeners.add(document, "click", ((e: MouseEvent) => {
-    const target = e.target as Element | null;
-    if (!target || typeof target.closest !== "function") return;
+  modalListeners.add(document, "click", (e: MouseEvent) => {
+    const target = e.target;
+    if (!(target instanceof Element) || typeof target.closest !== "function") return;
     const closeBtn = target.closest<HTMLElement>("[data-action=close]");
     if (!closeBtn) return;
     const dialog = closeBtn.closest<HTMLDialogElement>("dialog.mg-modal, dialog.mg-dialog");
@@ -95,12 +95,12 @@ export function registerModals() {
       e.stopPropagation();
       closeModal(dialog);
     }
-  }) as EventListener);
+  });
 
   // Close on <form method="dialog"> submission with exit animation
-  modalListeners.add(document, "submit", ((e: Event) => {
-    const form = e.target as HTMLFormElement | null;
-    if (form && form.tagName === "FORM" && form.getAttribute("method") === "dialog") {
+  modalListeners.add(document, "submit", (e: SubmitEvent) => {
+    const form = e.target;
+    if (form instanceof HTMLFormElement && form.getAttribute("method") === "dialog") {
       const dialog = typeof form.closest === "function"
         ? form.closest<HTMLDialogElement>("dialog.mg-modal, dialog.mg-dialog")
         : null;
@@ -109,23 +109,21 @@ export function registerModals() {
         closeModal(dialog);
       }
     }
-  }) as EventListener);
+  });
 
   // Close on Escape key with exit animation
-  modalListeners.add(document, "keydown", ((e: KeyboardEvent) => {
+  modalListeners.add(document, "keydown", (e: KeyboardEvent) => {
     if (e.key === "Escape") {
       const openDialogs = document.querySelectorAll<HTMLDialogElement>(
         "dialog.mg-modal[open], dialog.mg-dialog[open]"
       );
-      if (openDialogs.length > 0) {
-        const topDialog = openDialogs[openDialogs.length - 1];
-        if (!topDialog.classList.contains("mg-modal--closing")) {
-          e.preventDefault();
-          closeModal(topDialog);
-        }
+      const topDialog = openDialogs[openDialogs.length - 1];
+      if (topDialog && !topDialog.classList.contains("mg-modal--closing")) {
+        e.preventDefault();
+        closeModal(topDialog);
       }
     }
-  }) as EventListener);
+  });
 
   document.querySelectorAll<HTMLElement>("[data-toggle~=modal]").forEach(setupModal);
 

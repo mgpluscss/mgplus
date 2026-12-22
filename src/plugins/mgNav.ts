@@ -23,9 +23,9 @@ export function registerNavs() {
       }
     });
 
-    navListeners?.add(nav, "click", ((e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target || typeof target.closest !== "function") return;
+    navListeners?.add(nav, "click", (e: MouseEvent) => {
+      const target = e.target;
+      if (!(target instanceof Element) || typeof target.closest !== "function") return;
 
       const listItem = target.closest("li");
       if (!listItem || !nav.contains(listItem)) return;
@@ -41,7 +41,7 @@ export function registerNavs() {
         listItem.classList.add("active");
         listItem.setAttribute("data-active", "true");
       }
-    }) as EventListener);
+    });
   }
 }
 

@@ -205,7 +205,7 @@ function getQueryParam(name: string, url: string | null): string {
     const escaped = name.replace(/[[\]]/g, "\\[$&]");
     const regex = new RegExp("[?&]" + escaped + "=([^&#]*)");
     const results = regex.exec(url);
-    return results ? decodeURIComponent(results[1]) : "";
+    return results && results[1] ? decodeURIComponent(results[1]) : "";
   }
 }
 

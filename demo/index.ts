@@ -2,7 +2,6 @@ import { unregisterPlugins, registerCompat, applyTheme } from '../src/plugins/ma
 import iro from '@jaames/iro';
 
 type DemoMode = "auto" | "pure-css" | "compat";
-let currentDemoMode: DemoMode = "auto";
 
 function bootstrapDemo() {
     loadDemoSections();
@@ -22,12 +21,10 @@ function loadDemoSections() {
     const sections = document.querySelectorAll("section");
     const navLinksToggles = document.querySelectorAll("[data-toggle~=navlinks]");
     navLinksToggles.forEach((navLinks) => {
-        for (let i = 0; i < sections.length; i++) {
-            const section = sections[i];
-
+        sections.forEach((section) => {
             //ignore section not marked with id
             if (!section.id) {
-                continue;
+                return;
             }
 
             const navLink = document.createElement("li");
@@ -35,7 +32,7 @@ function loadDemoSections() {
 
             navLink.innerHTML = `<a href="#${section.id}">${navLinkTitle?.textContent ?? ""}</a>`;
             navLinks.appendChild(navLink);
-        }
+        });
     });
     const download_button = document.getElementById("download_button");
 
@@ -70,23 +67,23 @@ function registerDemoFeatures() {
     );
 
     ["input", "change"].forEach((evt) => {
-        inputRadiusSelector?.addEventListener(evt, (ev: any) => {
-            theme.style.setProperty("--mg-input-radius", `${ev.target.value / 10}rem`);
+        inputRadiusSelector?.addEventListener(evt, (ev: Event) => {
+            const val = Number((ev.target as HTMLInputElement | null)?.value ?? 0);
+            theme.style.setProperty("--mg-input-radius", `${val / 10}rem`);
         });
-        controlRadiusSelector?.addEventListener(evt, (ev: any) => {
-            theme.style.setProperty(
-                "--mg-control-radius",
-                `${ev.target.value / 10}rem`
-            );
+        controlRadiusSelector?.addEventListener(evt, (ev: Event) => {
+            const val = Number((ev.target as HTMLInputElement | null)?.value ?? 0);
+            theme.style.setProperty("--mg-control-radius", `${val / 10}rem`);
         });
     });
     //loader interaction
-    const loader = document.querySelector("#loader-button") as HTMLElement;
+    const loader = document.querySelector<HTMLElement>("#loader-button");
 
-    loader.addEventListener(
+    loader?.addEventListener(
         "click",
         function (el: MouseEvent) {
-            var element = (el.target as HTMLElement).parentNode as HTMLElement;
+            const element = (el.target as HTMLElement | null)?.parentElement;
+            if (!element) return;
             element.classList.add("mg-loader--loading");
             element.classList.remove("mg-loader--loaded");
             setTimeout(function () {
@@ -98,11 +95,11 @@ function registerDemoFeatures() {
     );
     function dedentHtml(raw: string): string {
         const lines = raw.replace(/\r\n/g, "\n").split("\n");
-        while (lines.length && lines[0].trim() === "") lines.shift();
-        while (lines.length && lines[lines.length - 1].trim() === "") lines.pop();
+        while (lines.length && (lines[0]?.trim() ?? "") === "") lines.shift();
+        while (lines.length && (lines[lines.length - 1]?.trim() ?? "") === "") lines.pop();
         const indents = lines
             .filter((line) => line.trim().length > 0)
-            .map((line) => line.match(/^(\s*)/)?.[1].length ?? 0);
+            .map((line) => line.match(/^(\s*)/)?.[1]?.length ?? 0);
         const minIndent = indents.length ? Math.min(...indents) : 0;
         return lines.map((line) => line.slice(minIndent)).join("\n");
     }
@@ -375,7 +372,6 @@ function renderCompatInfo(compatInfo: HTMLElement | null, result: ReturnType<typ
 }
 
 function setDemoMode(mode: DemoMode) {
-    currentDemoMode = mode;
     if (typeof localStorage !== "undefined") {
         localStorage.setItem("mg-demo-mode", mode);
     }

@@ -51,9 +51,9 @@ export function registerTabs() {
       }
     });
 
-    tabsListeners?.add(tabs, "click", ((e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target || typeof target.closest !== "function") return;
+    tabsListeners?.add(tabs, "click", (e: MouseEvent) => {
+      const target = e.target;
+      if (!(target instanceof Element) || typeof target.closest !== "function") return;
 
       const tabItem = target.closest<HTMLElement>(".mg-tabs--item");
       if (!tabItem || !tabs.contains(tabItem)) return;
@@ -91,7 +91,7 @@ export function registerTabs() {
           }
         }
       }
-    }) as EventListener);
+    });
   }
 }
 

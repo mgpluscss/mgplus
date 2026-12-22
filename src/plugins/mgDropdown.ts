@@ -65,11 +65,11 @@ export function registerDropdowns() {
     }
   });
 
-  dropdownListeners.add(document, "keydown", ((event: KeyboardEvent) => {
+  dropdownListeners.add(document, "keydown", (event: KeyboardEvent) => {
     if (event.key === "Escape" && currentDropdown) {
       closeCurrent();
     }
-  }) as EventListener);
+  });
 
   document.querySelectorAll<HTMLElement>("[data-toggle~=dropdown]").forEach(setupDropdown);
 

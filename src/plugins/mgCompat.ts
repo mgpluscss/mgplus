@@ -70,7 +70,8 @@ const MIN_EXCLUSIVE_DETAILS_VERSIONS: Record<Exclude<BrowserEngine, "unknown">, 
   webkit: 17.2,
 };
 
-function parseVersionNumber(majorStr: string, minorStr?: string): number | null {
+function parseVersionNumber(majorStr: string | undefined, minorStr?: string): number | null {
+  if (!majorStr) return null;
   const major = Number(majorStr);
   if (Number.isNaN(major)) return null;
   if (!minorStr) return major;
@@ -422,8 +423,10 @@ function polyfillDialog(): void {
 
   // Single delegated submit handler for <form method="dialog">
   const onDialogFormSubmit = (e: Event) => {
-    const form = e.target as HTMLFormElement | null;
-    if (!form || form.tagName !== "FORM" || form.getAttribute("method") !== "dialog") return;
+    const form = e.target;
+    if (!(form instanceof Element) || form.tagName !== "FORM" || form.getAttribute("method") !== "dialog") {
+      return;
+    }
     const dialog = closestEl(form, "dialog");
     if (!dialog) return;
 
@@ -600,16 +603,16 @@ function polyfillCssHas(): void {
 
   // Single delegated change handler for both .mg-tabs--radio and .mg-card inputs
   const onChange = (e: Event) => {
-    const target = e.target as HTMLInputElement | null;
-    if (!target) return;
+    const target = e.target;
+    if (!(target instanceof Element)) return;
 
-    if (target.classList?.contains("mg-tabs--radio")) {
+    if (target.classList.contains("mg-tabs--radio")) {
       const tabsContainer = closestEl(target, ".mg-tabs");
       if (tabsContainer) syncTabs(tabsContainer);
       return;
     }
 
-    if (target.tagName === "INPUT" && (target.type === "radio" || target.type === "checkbox")) {
+    if (target instanceof HTMLInputElement && (target.type === "radio" || target.type === "checkbox")) {
       const card = closestEl(target, ".mg-card");
       if (!card) return;
 
@@ -677,8 +680,10 @@ function polyfillExclusiveDetails(): void {
   if (typeof document === "undefined") return;
 
   const onToggle = (e: Event) => {
-    const details = e.target as HTMLDetailsElement | null;
-    if (!details || details.tagName !== "DETAILS" || !details.hasAttribute("open")) return;
+    const details = e.target;
+    if (!(details instanceof HTMLElement) || details.tagName !== "DETAILS" || !details.hasAttribute("open")) {
+      return;
+    }
     const groupName = details.getAttribute("name");
     if (!groupName) return;
 
