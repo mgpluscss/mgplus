@@ -689,7 +689,7 @@ export function loadScript(url: string): Promise<void> {
       return;
     }
 
-    const existing = document.querySelector(`script[src="${url}"]`);
+    const existing = document.querySelector(`script[src="${escapeAttrValue(url)}"]`);
     if (existing) {
       resolve();
       return;

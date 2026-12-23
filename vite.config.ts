@@ -39,7 +39,6 @@ export default defineConfig({
     target: 'chrome66'
   },
   build: {
-    target: 'chrome66',
     sourcemap: true
   }
 });

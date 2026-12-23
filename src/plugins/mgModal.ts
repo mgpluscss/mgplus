@@ -114,7 +114,8 @@ export function registerModals() {
   // Close on Escape key with exit animation
   modalListeners.add(document, "keydown", (e: KeyboardEvent) => {
     if (e.key === "Escape") {
-      const openDialogs = document.querySelectorAll<HTMLDialogElement>(
+      const openDialogs = queryAll<HTMLDialogElement>(
+        document,
         "dialog.mg-modal[open], dialog.mg-dialog[open]"
       );
       const topDialog = openDialogs[openDialogs.length - 1];

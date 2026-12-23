@@ -10,9 +10,9 @@ export default function htmlIncludePlugin(): Plugin {
 
     // “transformIndexHtml” is part of Vite’s HTML transforms
     transformIndexHtml: {
-      enforce: "pre",
+      order: "pre",
 
-      transform(html, { filename }) {
+      handler(html, { filename }) {
         let result = html;
 
         // Look for tags of the form: <include src="partials/header.html" />

@@ -473,6 +473,9 @@ test.describe("Hybrid browser-version detection", () => {
     const page = await context.newPage();
     const pageErrors: string[] = [];
     page.on("pageerror", (err) => {
+      // Vite's dev-only HMR client calls document.querySelectorAll(...).forEach at boot
+      // (not present in production builds); ignore only errors originating from /@vite/client.
+      if (err.stack?.includes("/@vite/client")) return;
       pageErrors.push(err.message);
     });
 
@@ -532,6 +535,9 @@ test.describe("Hybrid browser-version detection", () => {
     const page = await context.newPage();
     const pageErrors: string[] = [];
     page.on("pageerror", (err) => {
+      // Vite's dev-only HMR client calls document.querySelectorAll(...).forEach at boot
+      // (not present in production builds); ignore only errors originating from /@vite/client.
+      if (err.stack?.includes("/@vite/client")) return;
       pageErrors.push(err.message);
     });
 
@@ -590,6 +596,9 @@ test.describe("Hybrid browser-version detection", () => {
   }) => {
     const pageErrors: string[] = [];
     page.on("pageerror", (err) => {
+      // Vite's dev-only HMR client calls document.querySelectorAll(...).forEach at boot
+      // (not present in production builds); ignore only errors originating from /@vite/client.
+      if (err.stack?.includes("/@vite/client")) return;
       pageErrors.push(err.message);
     });
 
