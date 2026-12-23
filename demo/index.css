@@ -1,18 +1,18 @@
 :root {
   --mg-color-primary: #475dca;
-  --mg-color-secondary: #34237a; 
+  --mg-color-secondary: #34237a;
   --mg-control-radius: 1.5rem;
   --mg-input-radius: 1.5rem;
   --mg-control-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.2);
 }
 
-:root[data-theme='dark'],
+:root[data-theme="dark"],
 .mg-theme-dark {
   --mg-color-secondary: #e6e2f5;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme="light"]) {
     --mg-color-secondary: #e6e2f5;
   }
 }
@@ -26,8 +26,8 @@ section > h2 {
   border-bottom: var(--mg-color-primary) 3px solid;
 }
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 nav {
   transition: all 1s ease-in-out;
@@ -47,48 +47,44 @@ header nav .mg-dropdown > button {
   margin-bottom: 0;
 }
 
-#demo-toolbar {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-#demo-toolbar > .mg-dropdown {
-  display: flex;
-}
-
 #demo-toolbar > .mg-dropdown > button {
-  width: 100%;
-  padding: 0 0.8rem;
+  background-color: var(--mg-color-primary);
+  border-color: transparent;
 }
 
-#demo-toolbar > .mg-dropdown > button > .icon-more {
-  min-width: 1rem;
-  margin-left: 0.2rem;
-  margin-right: 0;
+#demo-toolbar .mg-dropdown--content {
+  font-size: 1.3rem;
+  line-height: 1.35;
 }
 
-#demo-toolbar > .mg-dropdown:first-child > button {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  border-bottom: 0;
+#demo-toolbar .mg-dropdown--content .demo-toolbar-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+  color: var(--mg-color-tertiary);
+  padding: 0.2rem 0.6rem 0.5rem;
 }
 
-#demo-toolbar > .mg-dropdown:not(:first-child):not(:last-child) > button {
-  border-radius: 0;
-  border-bottom: 0;
+#demo-toolbar .mg-dropdown--content label {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
 }
 
-#demo-toolbar > .mg-dropdown:last-child > button {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+#demo-toolbar .mg-dropdown--content .mg-nav li {
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 0.45rem 0.8rem;
 }
 
-#demo-toolbar > .mg-dropdown > .mg-dropdown--content {
-  top: 0;
-  left: calc(100% + 0.5rem);
-  right: auto;
-  max-width: calc(100vw - 9rem);
+#demo-toolbar #compat-info {
+  font-size: 1.15rem;
+  padding: 0.6rem 0.6rem 0.2rem;
+}
+
+#demo-toolbar #compat-info > .mg-col {
+  gap: 0.25rem;
 }
 
 #demo-global-menu > button {
@@ -299,11 +295,8 @@ pre.prettyprint > code {
   position: fixed;
   left: 0;
   top: 30vh;
-  background: linear-gradient(
-        90deg,
-        var(--mg-color-quinary) 1px,
-        transparent 1px 10vmin
-      )
+  background:
+    linear-gradient(90deg, var(--mg-color-quinary) 1px, transparent 1px 10vmin)
       0 10vmin / 10vmin 10vmin,
     linear-gradient(var(--mg-color-quinary) 1px, transparent 1px 10vmin) 0
       10vmin / 10vmin 10vmin;

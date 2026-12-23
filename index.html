@@ -22,13 +22,14 @@
     <nav class="mg-fixed-top mg-w-full mg-pad-t1">
       <div class="mg-container">
         <div class="mg-row mg-x--between mg-x--top mg-flex-nowrap">
-          <div id="demo-toolbar" class="demo-toolbar">
+          <div id="demo-toolbar" class="mg-group mg-group--col mg-w6">
             <div class="mg-dropdown">
-              <button title="theme-switcher" class="mg-button--small mg-w6">
+              <button title="theme-switcher" class="mg-button--small mg-pad0">
                 <i class="mg-icon svg-icon-darkmode"></i>
                 <i class="mg-icon icon-more"></i>
               </button>
-              <div class="mg-dropdown--content">
+              <div class="mg-dropdown--content mg-pad1">
+                <div class="demo-toolbar-title">Theme</div>
                 <ul class="mg-nav" role="menu">
                   <li data-toggle="theme" data-value="light" role="menuitem" tabindex="0" style="cursor: pointer;">Light
                   </li>
@@ -40,12 +41,13 @@
               </div>
             </div>
             <div class="mg-dropdown">
-              <button title="controls" class="mg-button--small mg-w6">
+              <button title="controls" class="mg-button--small mg-pad0">
                 <i class="mg-icon svg-icon-gears"></i>
                 <i class="mg-icon icon-more"></i>
               </button>
-              <div class="mg-dropdown--content mg-pad-r3 mg-pad-l1">
-                <div class="mg-col mg-x--start">
+              <div class="mg-dropdown--content mg-pad1">
+                <div class="demo-toolbar-title">Radius</div>
+                <div class="mg-col mg-x--start mg-pad-l1 mg-pad-r1">
                   <label for="control-radius-selector">Control radius</label>
                   <input type="range" min="0" max="20" value="2" id="control-radius-selector" />
                   <label for="input-radius-selector">Input radius</label>
@@ -54,11 +56,12 @@
               </div>
             </div>
             <div class="mg-dropdown">
-              <button title="color-picker" class="mg-button--small mg-w6">
+              <button title="color-picker" class="mg-button--small mg-pad0">
                 <i class="mg-icon svg-icon-colors"></i>
                 <i class="mg-icon icon-more"></i>
               </button>
-              <div class="mg-dropdown--content">
+              <div class="mg-dropdown--content mg-pad1">
+                <div class="demo-toolbar-title">Primary Color</div>
                 <div class="mg-row">
                   <div id="picker"></div>
                 </div>
@@ -66,24 +69,24 @@
             </div>
 
             <div class="mg-dropdown" id="demo-mode-dropdown">
-              <button id="demo-mode-current" title="Demo Runtime Mode" class="mg-button--small mg-w6">
+              <button id="demo-mode-current" title="Demo Runtime Mode" class="mg-button--small mg-pad0">
                 <i class="mg-icon mg-icon--l">✨</i>
                 <i class="mg-icon icon-more"></i>
               </button>
               <div class="mg-dropdown--content mg-pad1">
-                <div class="mg-text-xs mg-text-bold mg-text-tertiary mg-pad-b1">DEMO RUNTIME MODE</div>
+                <div class="demo-toolbar-title">Runtime Mode</div>
                 <ul class="mg-nav" role="menu">
                   <li id="mode-btn-auto" class="active" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <strong><i class="mg-icon mg-icon--2xl">✨</i> Auto</strong>
+                    <i class="mg-icon mg-icon--l">✨</i> Auto
                   </li>
                   <li id="mode-btn-pure" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <strong><i class="mg-icon mg-icon--2xl icon-css"></i> Pure CSS</strong>
+                    <i class="mg-icon mg-icon--l icon-css"></i> Pure CSS
                   </li>
                   <li id="mode-btn-compat" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <strong><i class="mg-icon mg-icon--2xl icon-js"></i> Compat Mode (Forced)</strong>
+                    <i class="mg-icon mg-icon--l icon-js"></i> Compat (Forced)
                   </li>
                 </ul>
-                <div id="compat-info" class="mg-text-xs mg-pad-t1 mg-border-t mg-none"></div>
+                <div id="compat-info" class="mg-border-t mg-none"></div>
               </div>
             </div>
           </div>
