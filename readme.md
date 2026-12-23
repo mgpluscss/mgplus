@@ -40,8 +40,9 @@ MgPlus is specially designed to quickly create a website or a small page with mi
 
 * Theming with `oklch()` CSS variables and native `light-dark()` dark mode
 * Native `<dialog>` modals, drawers, and bottom/top sheets
-* Native `<details>` / `<summary>` accordions & collapses
-* Native `[popover]` dropdowns & tooltips
+* Native `<details>` / `<summary>` accordions, collapses, and pure-CSS dropdowns
+* Native `[popover]` popovers & tooltips
+* Semantic `.mg-card` cards & zero-JS selectable choice cards
 * Zero-JS tabs & navigation via `:has()`
 * Form inputs, toggles, checkboxes, radios, ranges, and validation states
 * Badges, alerts, loaders, progress bars, and timelines
@@ -125,7 +126,7 @@ Clone the repository
 git clone https://github.com/mgpluscss/mgplus.git
 ```
 
-Install packages (with yarn, npm, on pnpm)
+Install packages (with yarn, npm, or pnpm)
 
 ```sh
 npm install

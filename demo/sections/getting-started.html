@@ -18,8 +18,8 @@
     <h3>Customizable CSS Variables</h3>
     <p>To customize Mg+ variables, simply override the root variables in your CSS:</p>
     <pre><code>:root {
-    --mg-primary-color: #3498db;
-    --mg-secondary-color: #2ecc71;
+    --mg-color-primary: #3498db;
+    --mg-color-secondary: #2ecc71;
     --mg-control-radius: 1.5rem;
     --mg-input-radius: 1.5rem;
     --mg-control-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.2);
@@ -32,9 +32,9 @@
     <ul>
         <li><strong>Accordions &amp; Collapses:</strong> Native HTML5 <code>&lt;details class="mg-collapse"&gt;</code> and <code>&lt;details class="mg-accordion"&gt;</code></li>
         <li><strong>Modals &amp; Drawers:</strong> Native HTML5 <code>&lt;dialog class="mg-modal"&gt;</code> with blurred <code>::backdrop</code> and <code>&lt;form method="dialog"&gt;</code></li>
-        <li><strong>Popovers &amp; Dropdowns:</strong> HTML5 Popover API <code>&lt;div popover class="mg-popover"&gt;</code> with <code>popovertarget</code></li>
+        <li><strong>Popovers &amp; Dropdowns:</strong> HTML5 Popover API <code>&lt;div popover class="mg-popover"&gt;</code> with <code>popovertarget</code>, plus pure-CSS <code>&lt;details class="mg-dropdown"&gt;</code></li>
         <li><strong>Tabs:</strong> CSS <code>:has()</code>-driven tabs with hidden radio inputs</li>
-        <li><strong>Responsive Grids:</strong> Modern intrinsic CSS Grid (<code>.mg-grid</code>)/li>
+        <li><strong>Responsive Grids:</strong> Modern intrinsic CSS Grid (<code>.mg-grid</code>)</li>
         <li><strong>Dark Mode:</strong> CSS <code>light-dark()</code> color functions matching system or <code>data-theme</code> attribute</li>
     </ul>
 
