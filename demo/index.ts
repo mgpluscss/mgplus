@@ -405,7 +405,7 @@ function setDemoMode(mode: DemoMode) {
                 : "";
 
         if (currentModeBtn) {
-            currentModeBtn.innerHTML = `<i class="mg-icon">${hasPolyfills ? "🛡️" : "⚡"}</i>`;
+            currentModeBtn.innerHTML = `<i class="mg-icon">${hasPolyfills ? "🛡️" : "⚡"}</i><i class="mg-icon icon-more"></i>`;
         }
         if (modeBadge) {
             if (hasPolyfills) {
@@ -422,7 +422,7 @@ function setDemoMode(mode: DemoMode) {
         renderCompatInfo(compatInfo, result);
     } else if (mode === "pure-css") {
         modeBtnPure?.classList.add("active");
-        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">⚡</i>`;
+        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">⚡</i><i class="mg-icon icon-more"></i>`;
         if (modeBadge) {
             modeBadge.className = "mg-badge mg-bg-primary";
             modeBadge.innerHTML = "⚡ Active Mode: Pure CSS (Zero-JS)";
@@ -433,7 +433,7 @@ function setDemoMode(mode: DemoMode) {
         }
     } else if (mode === "compat") {
         modeBtnCompat?.classList.add("active");
-        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">🛡️</i>`;
+        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">🛡️</i><i class="mg-icon icon-more"></i>`;
         if (modeBadge) {
             modeBadge.className = "mg-badge mg-bg-warning";
             modeBadge.innerHTML = "🛡️ Compatibility Mode (Forced)";

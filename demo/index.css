@@ -59,6 +59,13 @@ header nav .mg-dropdown > button {
 
 #demo-toolbar > .mg-dropdown > button {
   width: 100%;
+  padding: 0 0.8rem;
+}
+
+#demo-toolbar > .mg-dropdown > button > .icon-more {
+  min-width: 1rem;
+  margin-left: 0.2rem;
+  margin-right: 0;
 }
 
 #demo-toolbar > .mg-dropdown:first-child > button {
