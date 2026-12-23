@@ -33,6 +33,22 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     max-height: 60vh;
+    scrollbar-width: thin;
+    scrollbar-color: mg-variables.$color-quaternary transparent;
+
+    &::-webkit-scrollbar {
+      width: 0.6rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 0.6rem 0;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: mg-variables.$color-quaternary;
+      border-radius: 999rem;
+    }
   }
 }
 
