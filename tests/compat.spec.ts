@@ -585,4 +585,52 @@ test.describe("Hybrid browser-version detection", () => {
     expect(pageErrors).toEqual([]);
     await context.close();
   });
+
+  test("pure CSS <details class='mg-dropdown'> toggles open, closes on summary click (despite focus), and light-dismisses on outside click", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+    });
+
+    await page.goto("/#dropdown", { waitUntil: "domcontentloaded" });
+
+    const details = page.locator("#details-dropdown-cars");
+    const summary = details.locator("summary");
+    const menu = details.locator(".mg-dropdown--content");
+
+    await summary.scrollIntoViewIfNeeded();
+    await expect(details).not.toHaveAttribute("open", "");
+    await expect(menu).not.toBeVisible();
+
+    // Open by clicking summary
+    await summary.click();
+    await expect(details).toHaveAttribute("open", "");
+    await expect(menu).toBeVisible();
+
+    // Clicking summary again closes it even though summary still has focus
+    await summary.click();
+    await expect(details).not.toHaveAttribute("open", "");
+    await expect(menu).not.toBeVisible();
+
+    // Re-open and verify pure-CSS click-outside light-dismiss via summary::before
+    await summary.click();
+    await expect(details).toHaveAttribute("open", "");
+    await expect(menu).toBeVisible();
+
+    // Click outside the dropdown menu (to the right of the trigger, below the fixed header)
+    const summaryBox = await summary.boundingBox();
+    expect(summaryBox).not.toBeNull();
+    if (summaryBox) {
+      await page.mouse.click(
+        summaryBox.x + summaryBox.width + 200,
+        summaryBox.y + 10,
+      );
+    }
+    await expect(details).not.toHaveAttribute("open", "");
+    await expect(menu).not.toBeVisible();
+
+    expect(pageErrors).toEqual([]);
+  });
 });

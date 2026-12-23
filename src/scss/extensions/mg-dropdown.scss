@@ -44,8 +44,46 @@
   visibility: visible;
 }
 
-.mg-dropdown:focus-within > .mg-dropdown--content {
+.mg-dropdown:not(details):focus-within > .mg-dropdown--content {
   display: block;
   opacity: 1;
   visibility: visible;
+}
+
+// Native HTML5 <details> / <summary> Pure CSS Dropdown (Zero-JS)
+details.mg-dropdown {
+  & > summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid mg-variables.$color-primary;
+      outline-offset: 0.2rem;
+      border-radius: mg-variables.$control-radius;
+    }
+  }
+
+  &[open] > .mg-dropdown--content {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // Pure CSS click-outside-to-close backdrop (light dismiss)
+  &[open] > summary::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: calc(#{mg-variables.$zindex-max} - 1);
+    background: transparent;
+    cursor: default;
+  }
 }

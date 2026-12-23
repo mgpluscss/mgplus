@@ -41,7 +41,7 @@
     transform: rotate(-225deg);
   }
 
-  .mg-dropdown:focus-within > &::after {
+  .mg-dropdown:not(details):focus-within > &::after {
     top: 45%;
     transform: rotate(-225deg);
   }

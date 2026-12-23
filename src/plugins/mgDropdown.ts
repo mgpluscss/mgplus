@@ -9,7 +9,7 @@ let dropdownListeners: ListenerGroup | null = null;
 let currentDropdown: HTMLElement | null = null;
 
 const DROPDOWN_SELECTOR =
-  "[data-toggle~=dropdown], .mg-dropdown > button, .mg-dropdown > .mg-button";
+  "[data-toggle~=dropdown], .mg-dropdown:not(details) > button, .mg-dropdown:not(details) > .mg-button";
 
 function findDirectDropdownContent(container: Element): HTMLElement | null {
   const children = container.children;
