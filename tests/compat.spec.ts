@@ -498,11 +498,10 @@ test.describe("Hybrid browser-version detection", () => {
 
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
-    // Both header mobile nav and floating sidebar nav should be populated
+    // Unified responsive nav menu should be populated once (dropdown on mobile, sidebar on desktop)
     const navMenus = page.locator("[data-toggle~=navlinks]");
-    await expect(navMenus).toHaveCount(2);
-    expect(await navMenus.nth(0).locator("li").count()).toBeGreaterThan(15);
-    expect(await navMenus.nth(1).locator("li").count()).toBeGreaterThan(15);
+    await expect(navMenus).toHaveCount(1);
+    expect(await navMenus.first().locator("li").count()).toBeGreaterThan(15);
 
     // Auto-Compat should activate automatically for Firefox 55
     await expect(page.locator("#active-mode-badge")).toContainText(

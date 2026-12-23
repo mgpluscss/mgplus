@@ -247,6 +247,10 @@ function initToolbarDropdowns() {
 
     document.addEventListener("click", (e) => {
         const target = e.target as Node;
+        if (target instanceof Element && target.closest("#demo-global-menu a")) {
+            closeAllToolbarDropdowns();
+            return;
+        }
         toolbarDropdowns.forEach((dd) => {
             if (!dd.contains(target)) {
                 const btn = dd.querySelector<HTMLElement>("button.mg-icon-dropdown, button[data-toggle=dropdown]");

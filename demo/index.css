@@ -33,6 +33,27 @@ nav {
   transition: all 1s ease-in-out;
 }
 
+header nav .mg-dropdown,
+header nav .mg-dropdown > button {
+  margin-bottom: 0;
+}
+
+@media screen and (min-width: 1441px) {
+  #demo-global-menu > .demo-global-nav {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    position: fixed;
+    top: 5rem;
+    right: 1rem;
+    width: auto;
+    max-height: 80vh;
+    padding: 1rem;
+    border: 0.07rem solid var(--mg-color-quaternary);
+    box-shadow: none;
+  }
+}
+
 header {
   padding-top: 10vh;
   position: relative;
