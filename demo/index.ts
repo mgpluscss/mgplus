@@ -225,7 +225,7 @@ function initToolbarDropdowns() {
     );
 
     toolbarDropdowns.forEach((dd) => {
-        const btn = dd.querySelector<HTMLElement>("button.mg-icon-dropdown, button[data-toggle=dropdown]");
+        const btn = dd.querySelector<HTMLElement>("button");
         const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");
         if (!btn || !content) return;
 
@@ -253,7 +253,7 @@ function initToolbarDropdowns() {
         }
         toolbarDropdowns.forEach((dd) => {
             if (!dd.contains(target)) {
-                const btn = dd.querySelector<HTMLElement>("button.mg-icon-dropdown, button[data-toggle=dropdown]");
+                const btn = dd.querySelector<HTMLElement>("button");
                 const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");
                 btn?.classList.remove("opened");
                 btn?.setAttribute("aria-expanded", "false");
@@ -272,7 +272,7 @@ function initToolbarDropdowns() {
 function closeAllToolbarDropdowns() {
     const dropdowns = qsa("header nav .mg-dropdown");
     dropdowns.forEach((dd) => {
-        const btn = dd.querySelector<HTMLElement>("button.mg-icon-dropdown, button[data-toggle=dropdown]");
+        const btn = dd.querySelector<HTMLElement>("button");
         const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");
         btn?.classList.remove("opened");
         btn?.setAttribute("aria-expanded", "false");

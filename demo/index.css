@@ -33,9 +33,59 @@ nav {
   transition: all 1s ease-in-out;
 }
 
+header nav {
+  pointer-events: none;
+}
+
+#demo-toolbar,
+#demo-global-menu {
+  pointer-events: auto;
+}
+
 header nav .mg-dropdown,
 header nav .mg-dropdown > button {
   margin-bottom: 0;
+}
+
+#demo-toolbar {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+#demo-toolbar > .mg-dropdown {
+  display: flex;
+}
+
+#demo-toolbar > .mg-dropdown > button {
+  width: 100%;
+}
+
+#demo-toolbar > .mg-dropdown:first-child > button {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: 0;
+}
+
+#demo-toolbar > .mg-dropdown:not(:first-child):not(:last-child) > button {
+  border-radius: 0;
+  border-bottom: 0;
+}
+
+#demo-toolbar > .mg-dropdown:last-child > button {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+#demo-toolbar > .mg-dropdown > .mg-dropdown--content {
+  top: 0;
+  left: calc(100% + 0.5rem);
+  right: auto;
+  max-width: calc(100vw - 9rem);
+}
+
+#demo-global-menu > button {
+  padding: 0;
 }
 
 @media screen and (min-width: 1441px) {

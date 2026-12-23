@@ -21,8 +21,8 @@
   <header class="grid-bg">
     <nav class="mg-fixed-top mg-w-full mg-pad-t1">
       <div class="mg-container">
-        <div class="mg-row mg-x--between mg-x--middle mg-flex-nowrap">
-          <div class="mg-group">
+        <div class="mg-row mg-x--between mg-x--top mg-flex-nowrap">
+          <div id="demo-toolbar" class="demo-toolbar">
             <div class="mg-dropdown">
               <button title="theme-switcher" class="mg-button--small mg-icon-dropdown mg-w6">
                 <i class="mg-icon svg-icon-darkmode"></i>
@@ -55,7 +55,7 @@
               <button title="color-picker" class="mg-button--small mg-icon-dropdown mg-w6">
                 <i class="mg-icon svg-icon-colors"></i>
               </button>
-              <div class="mg-dropdown--content mg-right">
+              <div class="mg-dropdown--content">
                 <div class="mg-row">
                   <div id="picker"></div>
                 </div>
@@ -66,7 +66,7 @@
               <button id="demo-mode-current" title="Demo Runtime Mode" class="mg-button--small mg-icon-dropdown mg-w6">
                 <i class="mg-icon mg-icon--l">✨</i>
               </button>
-              <div class="mg-dropdown--content mg-pad1 mg-right">
+              <div class="mg-dropdown--content mg-pad1">
                 <div class="mg-text-xs mg-text-bold mg-text-tertiary mg-pad-b1">DEMO RUNTIME MODE</div>
                 <ul class="mg-nav" role="menu">
                   <li id="mode-btn-auto" class="active" role="menuitem" tabindex="0" style="cursor: pointer;">
@@ -84,8 +84,8 @@
             </div>
           </div>
           <div id="demo-global-menu" class="mg-dropdown">
-            <button title="menu" class="mg-button--small mg-w6 mg-icon-dropdown mg-xl-display">
-              <i class="mg-icon mg-icon--xl icon-menu"></i>
+            <button title="menu" class="mg-w7 mg-xl-display">
+              <i class="mg-icon mg-icon--2xl icon-menu"></i>
             </button>
             <div class="mg-dropdown--content mg-right demo-global-nav">
               <ul data-toggle="navlinks" class="mg-nav mg-text-bold"></ul>
