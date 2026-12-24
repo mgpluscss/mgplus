@@ -78,6 +78,10 @@ header nav .mg-dropdown > button {
   padding: 0.45rem 0.8rem;
 }
 
+#demo-toolbar .mg-dropdown--content .mg-nav li.active {
+  font-weight: 700;
+}
+
 #demo-toolbar #compat-info {
   font-size: 1.15rem;
   padding: 0.6rem 0.6rem 0.2rem;

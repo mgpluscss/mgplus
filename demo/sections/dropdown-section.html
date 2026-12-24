@@ -15,7 +15,8 @@
     clicking outside.
   </p>
 
-  <div class="mg-flex mg-gap2" id="details-dropdown-example" data-toggle="htmlpreview">
+  <div id="details-dropdown-example" data-toggle="htmlpreview">
+    <div class="mg-flex mg-gap2">
     <details class="mg-dropdown" id="details-dropdown-cars">
       <summary class="mg-button mg-icon-dropdown">Choose a car</summary>
       <div class="mg-dropdown--content">
@@ -45,13 +46,15 @@
         </ul>
       </div>
     </details>
+    </div>
   </div>
 
   <h3>Classic Button Dropdown</h3>
   <p>Place <code>mg-dropdown</code> as container class with a button trigger and <code>mg-dropdown--content</code>.</p>
 
   <div>
-    <div class="mg-dropdown" role="menu" data-toggle="htmlpreview">
+    <div data-toggle="htmlpreview">
+      <div class="mg-dropdown" role="menu">
       <button title="choose a car" class="mg-icon-dropdown" data-toggle="dropdown">
         Choose a car
       </button>
@@ -70,6 +73,7 @@
           <li data-value="volvo">Volvo</li>
         </ul>
       </div>
+      </div>
     </div>
     <div>
       <h3>Positioning options</h3>
@@ -79,7 +83,8 @@
         <code>mg-right</code> to adjust left or right content according to the
         button position
       </p>
-      <div class="mg-row mg-x--between" data-toggle="htmlpreview">
+      <div data-toggle="htmlpreview">
+        <div class="mg-row mg-x--between">
         <details class="mg-dropdown">
           <summary class="mg-button mg-icon-dropdown">left side</summary>
           <div class="mg-dropdown--content mg-left">
@@ -100,6 +105,7 @@
             </ul>
           </div>
         </details>
+        </div>
       </div>
     </div>
   </div>
