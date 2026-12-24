@@ -43,8 +43,8 @@ textarea,
 select {
   appearance: none;
   -webkit-appearance: none;
-  background-color: transparent;
-  border: 0.1rem solid mg-variables.$color-quaternary;
+  background-color: mg-variables.$input-bg;
+  border: mg-variables.$input-border;
   border-radius: mg-variables.$input-radius;
   box-shadow: none;
   box-sizing: inherit;

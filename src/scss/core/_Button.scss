@@ -8,8 +8,8 @@ button,
 input[type="button"],
 input[type="reset"],
 input[type="submit"] {
-  background-color: mg-variables.$color-primary;
-  border: 0.2rem solid mg-variables.$color-primary;
+  background-color: mg-variables.$control-bg;
+  border: mg-variables.$control-border;
   border-radius: mg-variables.$control-radius;
   color: mg-variables.$color-light;
   cursor: pointer;
