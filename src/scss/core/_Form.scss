@@ -90,9 +90,14 @@ input.mg-input--large {
 
 /* stylelint-disable */
 select {
-  background-color: mg-variables.$color-initial;
   padding-top: 0.1rem;
   padding-bottom: 0.1rem;
+
+  option,
+  optgroup {
+    background-color: mg-variables.$color-initial;
+    color: mg-variables.$color-secondary;
+  }
 }
 /* stylelint-enable */
 

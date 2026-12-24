@@ -60,7 +60,7 @@
   height: 2.4rem;
   margin: 0 0.8rem 0 0;
   border: 0.15rem solid mg-variables.$color-quaternary;
-  background-color: transparent;
+  background-color: mg-variables.$input-bg;
   cursor: pointer;
 
   &:disabled {
