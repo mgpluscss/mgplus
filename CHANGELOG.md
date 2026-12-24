@@ -10,6 +10,8 @@ For earlier releases, see the [GitHub Releases](https://github.com/mgpluscss/mgp
 
 ## [1.6.0] — Modern CSS Foundation
 
+### Now mgplus works in pure CSS, provided js pluging only required for legacy browsers compatibility with polyfills and no native support for some components
+
 ### Breaking Changes
 
 - **Native `<dialog>` modals replace legacy `<div>` modals:** `.mg-modal` now targets `dialog.mg-modal` / `dialog.mg-dialog` with native `::backdrop` instead of `<div class="mg-modal">` + `.mg-modal--content` + `.opened`. `registerModals()` only binds to `<dialog>` elements. Migrate modal markup to `<dialog class="mg-modal">` (use `registerCompat()` for `<dialog>` polyfill support in legacy browsers).
