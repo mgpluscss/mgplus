@@ -40,23 +40,16 @@
   position: relative;
   margin-right: 2.5rem;
   margin-bottom: 1.5rem;
+  padding-left: 0;
   cursor: pointer;
   user-select: none;
   display: inline-flex;
   align-items: center;
 }
 
-.mg-toggle {
-  padding-left: 3rem;
-}
-
-.mg-check,
-.mg-radio {
-  padding-left: 0;
-}
-
 .mg-check input[type="checkbox"],
-.mg-radio input[type="radio"] {
+.mg-radio input[type="radio"],
+.mg-toggle input[type="checkbox"] {
   /* stylelint-disable property-no-vendor-prefix */
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -88,14 +81,17 @@
 }
 
 .mg-check .mg-check--icon,
-.mg-radio .mg-radio--icon {
+.mg-radio .mg-radio--icon,
+.mg-toggle .mg-toggle--icon {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mg-check input[type="checkbox"],
   .mg-check input[type="checkbox"]::after,
-  .mg-radio input[type="radio"] {
+  .mg-radio input[type="radio"],
+  .mg-toggle input[type="checkbox"],
+  .mg-toggle input[type="checkbox"]::after {
     transition: none;
   }
 }

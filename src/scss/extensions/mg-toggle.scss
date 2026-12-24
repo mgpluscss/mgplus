@@ -1,70 +1,38 @@
 @use "../mg-variables";
 
-.mg-toggle {
-  padding-left: 5.6rem;
-}
-
-/* Hide the browser's default checkbox */
-.mg-toggle input {
-  opacity: 0;
-  display: none;
-  position: absolute;
-  height: 0;
-  width: 0;
-}
-
-/* Create a custom checkbox */
-.mg-toggle .mg-toggle--icon {
-  border-radius: mg-variables.$control-radius;
-  position: absolute;
-  top: calc(50% - 1.2rem);
-  left: 0;
-  height: 2.72rem;
+.mg-toggle input[type="checkbox"] {
+  position: relative;
   width: 4.8rem;
-  border-style: solid;
-  border-color: mg-variables.$color-quaternary;
-  border-width: thin;
-  transition: all 0.3s;
-}
-
-/* On mouse-over, add a grey background color */
-.mg-toggle input~.mg-toggle--icon {
-  background-color: mg-variables.$color-quaternary;
-}
-
-/* When the checkbox is checked, add a blue background */
-.mg-toggle input:checked~.mg-toggle--icon {
-  background-color: mg-variables.$color-primary;
-}
-
-/* Create the mg-toggle--icon/indicator (hidden when not checked) */
-.mg-toggle .mg-toggle--icon::after {
-  border: none;
+  height: 2.72rem;
   border-radius: mg-variables.$control-radius;
-  position: absolute;
-  content: "";
-  height: 2.08rem;
-  width: 2.24rem;
-  top: 0.2rem;
-  left: 0.2rem;
-  background-color: mg-variables.$color-light;
-  transition: 0.3s;
-  box-shadow: mg-variables.$control-shadow;
-}
+  background-color: mg-variables.$color-quaternary;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 
-/* Show the mg-toggle-icon when checked */
-.mg-toggle input:checked~.mg-toggle--icon::after {
-  left: 2.08rem;
-}
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.2rem;
+    width: 2.24rem;
+    height: 2.08rem;
+    border-radius: mg-variables.$control-radius;
+    background-color: mg-variables.$color-light;
+    box-shadow: mg-variables.$control-shadow;
+    transform: translateY(-50%);
+    transition: transform 0.3s ease;
+  }
 
-/* disabled state */
-.mg-toggle input:disabled~.mg-toggle--icon {
-  background-color: mg-variables.$color-quinary;
-  opacity: 0.6;
-}
+  &:checked {
+    background-color: mg-variables.$color-primary;
+    border-color: mg-variables.$color-primary;
 
-.mg-toggle input:focus~.mg-toggle--icon {
-  border-color: mg-variables.$color-primary;
-  border-style: dotted;
-  border-width: thin;
+    &::after {
+      transform: translate(1.86rem, -50%);
+    }
+  }
+
+  &:checked:disabled {
+    background-color: mg-variables.$color-quaternary;
+    border-color: mg-variables.$color-quaternary;
+  }
 }
