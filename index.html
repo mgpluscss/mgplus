@@ -21,12 +21,11 @@
   <header class="grid-bg">
     <nav class="mg-fixed-top mg-w-full mg-pad-t1">
       <div class="mg-container">
-        <div class="mg-row mg-x--between mg-x--top mg-flex-nowrap">
-          <div id="demo-toolbar" class="mg-group mg-group--col mg-w6">
+        <div class="mg-row mg-x--between mg-x--middle mg-flex-nowrap">
+          <div id="demo-toolbar" class="mg-group">
             <div class="mg-dropdown">
-              <button title="theme-switcher" class="mg-button--small mg-pad0">
+              <button title="theme-switcher" class="mg-button--small mg-w5 mg-pad0">
                 <i class="mg-icon svg-icon-darkmode"></i>
-                <i class="mg-icon icon-more"></i>
               </button>
               <div class="mg-dropdown--content mg-pad1">
                 <div class="demo-toolbar-title">Theme</div>
@@ -41,9 +40,8 @@
               </div>
             </div>
             <div class="mg-dropdown">
-              <button title="controls" class="mg-button--small mg-pad0">
+              <button title="settings" class="mg-button--small mg-w5 mg-pad0">
                 <i class="mg-icon svg-icon-gears"></i>
-                <i class="mg-icon icon-more"></i>
               </button>
               <div class="mg-dropdown--content mg-pad1">
                 <div class="demo-toolbar-title">Radius</div>
@@ -53,25 +51,16 @@
                   <label for="input-radius-selector">Input radius</label>
                   <input type="range" min="0" max="20" value="2" id="input-radius-selector" />
                 </div>
-              </div>
-            </div>
-            <div class="mg-dropdown">
-              <button title="color-picker" class="mg-button--small mg-pad0">
-                <i class="mg-icon svg-icon-colors"></i>
-                <i class="mg-icon icon-more"></i>
-              </button>
-              <div class="mg-dropdown--content mg-pad1">
-                <div class="demo-toolbar-title">Primary Color</div>
-                <div class="mg-row">
+                <div class="demo-toolbar-title mg-border-t mg-pad-t1">Primary Color</div>
+                <div class="mg-row mg-x--center">
                   <div id="picker"></div>
                 </div>
               </div>
             </div>
 
             <div class="mg-dropdown" id="demo-mode-dropdown">
-              <button id="demo-mode-current" title="Demo Runtime Mode" class="mg-button--small mg-pad0">
+              <button id="demo-mode-current" title="Demo Runtime Mode" class="mg-button--small mg-w5 mg-pad0">
                 <i class="mg-icon mg-icon--l">✨</i>
-                <i class="mg-icon icon-more"></i>
               </button>
               <div class="mg-dropdown--content mg-pad1">
                 <div class="demo-toolbar-title">Runtime Mode</div>
