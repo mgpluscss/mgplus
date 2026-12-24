@@ -57,8 +57,9 @@ select {
   }
 
   &:focus-visible {
-    outline: 0.2rem solid mg-variables.$color-primary;
+    outline: 0.2rem solid transparent;
     outline-offset: -0.2rem;
+    box-shadow: inset 0 0 0 0.1rem mg-variables.$color-primary;
   }
 }
 
@@ -169,8 +170,9 @@ input[type="radio"] {
 }
 
 .mg-input:has(:focus-visible) {
-  outline: 0.2rem solid mg-variables.$color-primary;
+  outline: 0.2rem solid transparent;
   outline-offset: -0.2rem;
+  box-shadow: inset 0 0 0 0.1rem mg-variables.$color-primary;
 }
 
 .mg-input:has(:user-invalid) {
