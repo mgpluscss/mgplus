@@ -415,7 +415,7 @@ function setDemoMode(mode: DemoMode) {
                 : "";
 
         if (currentModeBtn) {
-            currentModeBtn.innerHTML = `<i class="mg-icon">${hasPolyfills ? "🛡️" : "⚡"}</i><i class="mg-icon icon-more"></i>`;
+            currentModeBtn.innerHTML = `<i class="mg-icon">${hasPolyfills ? "🛡️" : "⚡"}</i>`;
         }
         if (modeBadge) {
             if (hasPolyfills) {
