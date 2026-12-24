@@ -258,7 +258,7 @@ for (const profile of CHROME_PROFILES) {
 
       // 2. Modal open & close
       const openModalBtn = page.locator(
-        "#modal-default-example button.mg-button--primary",
+        '#modal button[onclick*="dialog-default"]',
       );
       await openModalBtn.scrollIntoViewIfNeeded();
       await openModalBtn.click();
@@ -282,10 +282,10 @@ for (const profile of CHROME_PROFILES) {
 
       // 4. Tabs switching (native :has() or polyfillCssHas)
       const secondTabLabel = page
-        .locator("#tabs-zerojs-example .mg-tabs--item label")
+        .locator("#tabs-section .mg-tabs--item label")
         .nth(1);
       const secondTabPanel = page
-        .locator("#tabs-zerojs-example .mg-tabs--content")
+        .locator("#tabs-section .mg-tabs--content")
         .nth(1);
       await secondTabLabel.scrollIntoViewIfNeeded();
       await secondTabLabel.click();
@@ -389,7 +389,7 @@ test.describe("Hybrid browser-version detection", () => {
     expect(await popoverEl.getAttribute("style")).toBeNull();
 
     const secondTabPanel = page
-      .locator("#tabs-zerojs-example .mg-tabs--content")
+      .locator("#tabs-section .mg-tabs--content")
       .nth(1);
     expect(await secondTabPanel.getAttribute("style")).toBeNull();
 
@@ -513,7 +513,7 @@ test.describe("Hybrid browser-version detection", () => {
 
     // Modal trigger and close should work without HTMLDialogElement or AbortController
     const openModalBtn = page.locator(
-      "#modal-default-example button.mg-button--primary",
+      '#modal button[onclick*="dialog-default"]',
     );
     await openModalBtn.click();
     const dialog = page.locator("#dialog-default");
