@@ -25,15 +25,18 @@ th {
   }
 }
 
-table.table--responsive {
-  display: inline-block;
+table.mg-table { 
   overflow-x: auto;
+}
+table.mg-table--responsive {
+   display: inline-block;
 }
 
 table.mg-table--striped tbody tr:nth-child(even) {
-  background-color: color-mix(in oklch, var(--mg-color-quinary) 50%, transparent);
+  background-color: var(--mg-color-quinary);
 }
 
 table.mg-table--hover tbody tr:hover {
-  background-color: color-mix(in oklch, var(--mg-color-primary) 8%, transparent);
+  color:var(--mg-color-initial);
+  background-color: var(--mg-color-primary);
 }
