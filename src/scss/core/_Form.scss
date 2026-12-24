@@ -4,19 +4,14 @@
 // Form
 // ––––––––––––––––––––––––––––––––––––––––––––––––––
 
-
-// Mozilla
-input[type="number"] {
-  /* stylelint-disable-next-line property-no-vendor-prefix */
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
-
 .mg-input {
   display: inline-flex;
   align-items: center;
   margin-bottom: 1.5rem;
-  gap: 0.5rem;
+
+  > * + * {
+    margin-left: 0.5rem;
+  }
 }
 
 textarea {
@@ -41,8 +36,11 @@ input[type="week"],
 input:not([type]),
 textarea,
 select {
-  appearance: none;
+  /* stylelint-disable property-no-vendor-prefix */
   -webkit-appearance: none;
+  -moz-appearance: none;
+  /* stylelint-enable property-no-vendor-prefix */
+  appearance: none;
   background-color: mg-variables.$input-bg;
   border: mg-variables.$input-border;
   border-radius: mg-variables.$input-radius;
@@ -143,11 +141,21 @@ select:-webkit-autofill:focus {
 }
 /* stylelint-enable no-descending-specificity */
 
-// Hide spin to input numbers
+// Hide spin to input numbers (placed after base input appearance: none so textfield wins in Firefox)
+/* stylelint-disable-next-line no-descending-specificity */
+input[type="number"] {
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-  appearance: none;
+  /* stylelint-disable property-no-vendor-prefix */
   -webkit-appearance: none;
+  -moz-appearance: none;
+  /* stylelint-enable property-no-vendor-prefix */
+  appearance: none;
 }
 
 input[type="checkbox"],

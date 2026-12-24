@@ -53,17 +53,19 @@
 .mg-check,
 .mg-radio {
   padding-left: 0;
-  gap: 0.8rem;
 }
 
 .mg-check input[type="checkbox"],
 .mg-radio input[type="radio"] {
-  appearance: none;
+  /* stylelint-disable property-no-vendor-prefix */
   -webkit-appearance: none;
+  -moz-appearance: none;
+  /* stylelint-enable property-no-vendor-prefix */
+  appearance: none;
   flex-shrink: 0;
   width: 2.4rem;
   height: 2.4rem;
-  margin: 0;
+  margin: 0 0.8rem 0 0;
   border: 0.15rem solid mg-variables.$color-quaternary;
   background-color: transparent;
   cursor: pointer;

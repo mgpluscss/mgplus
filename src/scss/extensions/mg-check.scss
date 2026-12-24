@@ -1,8 +1,9 @@
 @use "../mg-variables";
 
 .mg-check input[type="checkbox"] {
-  display: inline-grid;
-  place-content: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 0.3rem;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 

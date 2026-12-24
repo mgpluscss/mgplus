@@ -336,3 +336,28 @@ $offset-selectors: (".mg-col--offset-0");
     column-gap: #{$val};
   }
 }
+
+// Fallback for flex containers in browsers without Flexbox gap (Firefox < 63, Chrome < 84, Safari < 14.1)
+@supports not (inset: 0) {
+  .mg-flex > * + * {
+    margin-left: var(--mg-gap, 1rem);
+  }
+
+  @each $key, $val in mg-variables.$rem-map {
+    @if $key != 0 {
+      .mg-inline-flex.mg-gap#{$key} > * + *,
+      .mg-inline-flex.mg-gap-#{$key} > * + *,
+      .mg-flex.mg-gap#{$key} > * + *,
+      .mg-flex.mg-gap-#{$key} > * + *,
+      .mg-row.mg-gap#{$key} > * + *,
+      .mg-row.mg-gap-#{$key} > * + * {
+        margin-left: #{$val};
+      }
+
+      .mg-col.mg-gap#{$key} > * + *,
+      .mg-col.mg-gap-#{$key} > * + * {
+        margin-top: #{$val};
+      }
+    }
+  }
+}
