@@ -16,7 +16,7 @@
 ## 🎯 Project Vision
 
 * **Lightweight & Zero-JS by default**: Native HTML5 `<dialog>`, `<details>`, `[popover]`, and CSS `:has()` power interactive components with zero runtime JS framework dependencies.
-* **Modern CSS Foundation**: Built on CSS Cascade Layers (`@layer`), perceptual `oklch()` colors, native `light-dark()` dark mode, dynamic viewport (`dvh`) and mobile safe-area insets.
+* **Modern CSS Foundation**: Uses CSS custom properties, native `light-dark()` dark mode (with hex fallbacks for legacy browsers), dynamic viewport (`dvh`) and mobile safe-area insets.
 * **Works everywhere**: A single codebase powering static HTML, SSR, and reactive frontend frameworks (React, Vue, Svelte, Angular, Solid, Astro).
 * **Optional Auto-Compat**: Drop-in vanilla JS compatibility script (`?autocompat`) for legacy browsers lacking native `<dialog>`, Popover API, `:has()`, or `light-dark()`.
 * **Developer Friendly**: Seamless CDN standalone usage and modern npm package exports (`mgplus/css`, `mgplus/tokens`).
@@ -31,14 +31,14 @@ MgPlus is specially designed to quickly create a website or a small page with mi
 
 * Easy to use: components are semantic HTML markups, no CSS skills required
 * Easy to integrate: just add one CSS file to your page
-* Easy to extend through CSS variables and Cascade Layers (`@layer`)
+* Easy to extend through CSS custom properties
 * Lightweight with essential components and layout primitives
 * Responsive, mobile-first, and safe-area aware
 * Pure CSS first; optional JS only for legacy browser compatibility
 
 ### Features
 
-* Theming with `oklch()` CSS variables and native `light-dark()` dark mode
+* Theming with CSS variables and native `light-dark()` dark mode (with legacy hex fallbacks)
 * Native `<dialog>` modals, drawers, and bottom/top sheets
 * Native `<details>` / `<summary>` accordions, collapses, and pure-CSS dropdowns
 * Native `[popover]` popovers & tooltips
@@ -92,25 +92,39 @@ import { autoCompat } from "mgplus";
 ```css
 :root {
   color-scheme: light dark;
-  --mg-color-dark: oklch(25% 0.015 260);
-  --mg-color-light: oklch(98% 0.005 260);
-  --mg-color-primary: oklch(55% 0.22 264);
+  --mg-color-dark: #1d2229;
+  --mg-color-light: #f6f9fc;
+  --mg-color-primary: #2b62ef;
   --mg-control-radius: 1rem;
+  --mg-control-border: 0.2rem solid var(--mg-color-primary);
+  --mg-control-bg: var(--mg-color-primary);
   --mg-input-radius: 1rem;
-  --mg-color-red: oklch(60% 0.22 25);
-  --mg-color-orange: oklch(70% 0.18 55);
-  --mg-color-blue: oklch(60% 0.2 250);
-  --mg-color-green: oklch(62% 0.18 145);
+  --mg-input-border: 0.1rem solid var(--mg-color-quaternary);
+  --mg-input-bg: transparent;
+  --mg-color-red: #e62b34;
+  --mg-color-orange: #f07900;
+  --mg-color-blue: #0081f1;
+  --mg-color-green: #23a136;
   --mg-control-shadow: 0 0 2px rgb(0 0 0 / 20%), 0 3px 4px rgb(0 0 0 / 15%);
   --mg-control-active-shadow: inset 0 0 100px 100px rgb(0 0 0 / 10%);
   --mg-base-font-size: 1.6rem;
 
-  /* Adaptive colors using light-dark() */
-  --mg-color-initial: light-dark(var(--mg-color-light), var(--mg-color-dark));
-  --mg-color-secondary: light-dark(oklch(20% 0.015 260), oklch(92% 0.01 260));
-  --mg-color-tertiary: light-dark(oklch(40% 0.02 260), oklch(75% 0.015 260));
-  --mg-color-quaternary: light-dark(oklch(60% 0.02 260), oklch(55% 0.015 260));
-  --mg-color-quinary: light-dark(oklch(90% 0.01 260), oklch(34% 0.015 260));
+  /* Default light colors (legacy fallbacks) */
+  --mg-color-initial: var(--mg-color-light);
+  --mg-color-secondary: #12161d;
+  --mg-color-tertiary: #414853;
+  --mg-color-quaternary: #79818d;
+  --mg-color-quinary: #dadee5;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --mg-color-initial: light-dark(var(--mg-color-light), var(--mg-color-dark));
+    --mg-color-secondary: light-dark(#12161d, #e1e5eb);
+    --mg-color-tertiary: light-dark(#414853, #a8aeb8);
+    --mg-color-quaternary: light-dark(#79818d, #6c727b);
+    --mg-color-quinary: light-dark(#dadee5, #333840);
+  }
 }
 ```
 
