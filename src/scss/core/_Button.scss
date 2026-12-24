@@ -137,9 +137,7 @@ input.mg-button--transparent {
 }
 
 .mg-button--icon,
-input.mg-button--icon,
-.mg-button--close,
-input.mg-button--close {
+input.mg-button--icon {
   width: 3.2rem;
   height: 3.2rem;
   padding: 0;
@@ -153,7 +151,7 @@ input.mg-button--close {
 
   &:focus,
   &:hover {
-    background-color: color-mix(in oklch, currentcolor 12%, transparent);
+    background-color: mg-variables.$color-quinary;
     color: mg-variables.$color-secondary;
     box-shadow: none;
   }
@@ -165,16 +163,14 @@ input.mg-button--close {
 /* stylelint-enable no-descending-specificity */
 
 @media (pointer: coarse) {
-  .mg-button--icon,
-  .mg-button--close {
+  .mg-button--icon {
     min-width: 4.4rem;
     min-height: 4.4rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mg-button--icon,
-  .mg-button--close {
+  .mg-button--icon {
     transition: none;
 
     &:active {
