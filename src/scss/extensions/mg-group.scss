@@ -21,54 +21,19 @@
   > .mg-dropdown > summary {
     margin-bottom: 0;
   }
-}
-
-.mg-group.mg-group--col {
-  flex-direction: column;
-
-  > button,
-  > .mg-button,
-  > input,
-  > select,
-  > textarea,
-  > .mg-select {
-    margin-bottom: 0;
-    width: 100%;
-  }
-
-  > .mg-dropdown {
-    display: flex;
-    margin-bottom: 0;
-
-    > button,
-    > .mg-button,
-    > summary {
-      width: 100%;
-    }
-
-    > .mg-dropdown--content {
-      top: 0;
-      left: calc(100% + 0.5rem);
-      right: auto;
-    }
-
-    > .mg-dropdown--content.mg-right {
-      left: auto;
-      right: calc(100% + 0.5rem);
-    }
-  }
+  
 }
 
 /* stylelint-disable */
-/*left group styling (horizontal)*/
-.mg-group:not(.mg-group--col)>select:nth-child(1),
-.mg-group:not(.mg-group--col)>input:nth-child(1),
-.mg-group:not(.mg-group--col)>button:nth-child(1),
-.mg-group:not(.mg-group--col)>textarea:nth-child(1),
-.mg-group:not(.mg-group--col)>.mg-button:nth-child(1),
-.mg-group:not(.mg-group--col)>.mg-dropdown:nth-child(1)>button,
-.mg-group:not(.mg-group--col)>.mg-dropdown:nth-child(1)>summary,
-.mg-group:not(.mg-group--col)>.mg-select:nth-child(1)>select {
+/*left group styling*/
+.mg-group>select:nth-child(1),
+.mg-group>input:nth-child(1),
+.mg-group>button:nth-child(1),
+.mg-group>textarea:nth-child(1),
+.mg-group>.mg-button:nth-child(1),
+.mg-group>.mg-dropdown:nth-child(1)>button,
+.mg-group>.mg-dropdown:nth-child(1)>summary,
+.mg-group>.mg-select:nth-child(1)>select {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
   border-right: 0;
@@ -86,57 +51,18 @@
   border-radius: 0;
 }
 
-/*right group styling (horizontal)*/
-.mg-group:not(.mg-group--col)>.mg-select:last-child>select,
-.mg-group:not(.mg-group--col)>input:last-child,
-.mg-group:not(.mg-group--col)>button:last-child,
-.mg-group:not(.mg-group--col)>textarea:last-child,
-.mg-group:not(.mg-group--col)>.mg-button:last-child,
-.mg-group:not(.mg-group--col)>.mg-dropdown:last-child>button,
-.mg-group:not(.mg-group--col)>.mg-dropdown:last-child>summary,
-.mg-group:not(.mg-group--col)>select:last-child {
+/*right group styling*/
+.mg-group>.mg-select:last-child>select,
+.mg-group>input:last-child,
+.mg-group>button:last-child,
+.mg-group>textarea:last-child,
+.mg-group>.mg-button:last-child,
+.mg-group>.mg-dropdown:last-child>button,
+.mg-group>.mg-dropdown:last-child>summary,
+.mg-group>select:last-child {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
   border-left: 0;
-}
-
-/*top group styling (vertical)*/
-.mg-group.mg-group--col>select:first-child,
-.mg-group.mg-group--col>input:first-child,
-.mg-group.mg-group--col>button:first-child,
-.mg-group.mg-group--col>textarea:first-child,
-.mg-group.mg-group--col>.mg-button:first-child,
-.mg-group.mg-group--col>.mg-dropdown:first-child>button,
-.mg-group.mg-group--col>.mg-dropdown:first-child>summary,
-.mg-group.mg-group--col>.mg-select:first-child>select {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  border-bottom: 0;
-}
-
-/*inner group border collapse (vertical)*/
-.mg-group.mg-group--col>select:not(:first-child):not(:last-child),
-.mg-group.mg-group--col>input:not(:first-child):not(:last-child),
-.mg-group.mg-group--col>button:not(:first-child):not(:last-child),
-.mg-group.mg-group--col>textarea:not(:first-child):not(:last-child),
-.mg-group.mg-group--col>.mg-button:not(:first-child):not(:last-child),
-.mg-group.mg-group--col>.mg-dropdown:not(:first-child):not(:last-child)>button,
-.mg-group.mg-group--col>.mg-dropdown:not(:first-child):not(:last-child)>summary,
-.mg-group.mg-group--col>.mg-select:not(:first-child):not(:last-child)>select {
-  border-bottom: 0;
-}
-
-/*bottom group styling (vertical)*/
-.mg-group.mg-group--col>.mg-select:last-child>select,
-.mg-group.mg-group--col>input:last-child,
-.mg-group.mg-group--col>button:last-child,
-.mg-group.mg-group--col>textarea:last-child,
-.mg-group.mg-group--col>.mg-button:last-child,
-.mg-group.mg-group--col>.mg-dropdown:last-child>button,
-.mg-group.mg-group--col>.mg-dropdown:last-child>summary,
-.mg-group.mg-group--col>select:last-child {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
 }
 
 /* Keep focused controls cleanly inside the group bounds */
