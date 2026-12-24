@@ -4,7 +4,7 @@
   &::before {
     background: currentcolor;
     box-shadow: 0 -0.6rem, 0 0.6rem;
-    border: calc(mg-variables.$icon-border-width/3) solid currentcolor;
-    width: 75%;
+    height: mg-variables.$icon-border-width;
+    width: 85%;
   }
 }

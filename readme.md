@@ -108,6 +108,7 @@ import { autoCompat } from "mgplus";
   --mg-control-shadow: 0 0 2px rgb(0 0 0 / 20%), 0 3px 4px rgb(0 0 0 / 15%);
   --mg-control-active-shadow: inset 0 0 100px 100px rgb(0 0 0 / 10%);
   --mg-base-font-size: 1.6rem;
+  --mg-icon-border-width: 0.2rem;
 
   /* Default light colors (legacy fallbacks) */
   --mg-color-initial: var(--mg-color-light);

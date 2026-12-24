@@ -1,6 +1,5 @@
 @use "../mg-variables";
 
-$icon-border-width: 0.2rem;
 $icon-prefix: "mg-icon";
 
 .#{$icon-prefix} {
@@ -41,6 +40,10 @@ $icon-prefix: "mg-icon";
       content: none;
       display: none;
     }
+  }
+
+  &.#{$icon-prefix}--bold {
+    --mg-icon-border-width: 0.3rem;
   }
 
   @each $key, $value in mg-variables.$font-sizes {
