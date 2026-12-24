@@ -1,8 +1,7 @@
 @mixin mg-inline-css-icon {
   vertical-align: middle;
   box-sizing: border-box;
-  border: 0.25rem solid transparent;
-  border-color: currentcolor;
+  border: 0.25rem solid currentcolor;
   right: 1rem;
   border-right: 0;
   border-top: 0;
@@ -63,7 +62,6 @@
 
   &::after {
     @include mg-inline-css-icon;
-    @include mg-toggle-effect;
 
     transform: rotate(-135deg);
     top: 40%;
