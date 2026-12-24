@@ -1,6 +1,5 @@
 @use "../mg-variables";
 
-
 // Table (native)
 // ––––––––––––––––––––––––––––––––––––––––––––––––––
 
@@ -25,11 +24,12 @@ th {
   }
 }
 
-table.mg-table { 
+table.mg-table {
   overflow-x: auto;
 }
+
 table.mg-table--responsive {
-   display: inline-block;
+  display: inline-block;
 }
 
 table.mg-table--striped tbody tr:nth-child(even) {
@@ -37,6 +37,6 @@ table.mg-table--striped tbody tr:nth-child(even) {
 }
 
 table.mg-table--hover tbody tr:hover {
-  color:var(--mg-color-initial);
+  color: var(--mg-color-initial);
   background-color: var(--mg-color-primary);
 }
