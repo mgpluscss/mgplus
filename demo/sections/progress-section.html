@@ -1,11 +1,15 @@
 <section id="progress">
-    <h2>Progress</h2>
-    <p>Progress bars are used to
-        indicate the progress of a process. Below, you will find examples of how to use the progress system to create
-        a variety of progress states.</p>
-    <div class="mg-row" id="progress-example" data-toggle="htmlpreview">
-        <div class="mg-progress">
-            <div class="mg-progress--bar mg-bg-secondary" style="width: 75%;"></div>
-        </div>
-    </div>
+  <h2>Progress</h2>
+  <p>
+    Use native HTML5 <code>&lt;progress&gt;</code> for single-element, accessible progress bars. Add
+    <code>mg-progress</code> for full width and color utilities (<code>mg-secondary</code>, <code>mg-success</code>,
+    <code>mg-warning</code>, <code>mg-danger</code>) to change the bar color.
+  </p>
+  <div id="progress-example" data-toggle="htmlpreview">
+    <progress class="mg-progress" value="75" max="100"></progress>
+    <progress class="mg-progress mg-secondary" value="60" max="100"></progress>
+    <progress class="mg-progress mg-success" value="90" max="100"></progress>
+    <progress class="mg-progress mg-warning" value="45" max="100"></progress>
+    <progress class="mg-progress mg-danger" value="25" max="100"></progress>
+  </div>
 </section>

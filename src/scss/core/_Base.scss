@@ -98,23 +98,6 @@ button,
   appearance: button;
 }
 
-progress {
-  vertical-align: baseline;
-  border-radius: mg-variables.$input-radius;
-  height: mg-variables.$font-size-s;
-}
-
-progress::-webkit-progress-bar {
-  background-color: mg-variables.$color-quaternary;
-  border-radius: mg-variables.$input-radius;
-}
-
-progress::-webkit-progress-value {
-  background-color: mg-variables.$color-primary;
-  border-radius: mg-variables.$input-radius;
-  min-width: calc(mg-variables.$input-radius);
-}
-
 [type="number"]::-webkit-inner-spin-button,
 [type="number"]::-webkit-outer-spin-button {
   height: auto;
