@@ -43,11 +43,11 @@ header nav {
 }
 
 header nav .mg-dropdown,
-header nav .mg-dropdown > button {
+header nav .mg-dropdown > summary {
   margin-bottom: 0;
 }
 
-#demo-toolbar > .mg-dropdown > button {
+#demo-toolbar > .mg-dropdown > summary {
   background-color: var(--mg-color-primary);
   border-color: transparent;
 }
@@ -91,7 +91,7 @@ header nav .mg-dropdown > button {
   gap: 0.25rem;
 }
 
-#demo-global-menu > button {
+#demo-global-menu > summary {
   padding: 0;
 }
 

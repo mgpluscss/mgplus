@@ -1,0 +1,52 @@
+@use "mg-variables";
+@use "extensions/mg-colors";
+@use "extensions/mg-positioning";
+@use "extensions/mg-sizing";
+@use "extensions/mg-display";
+@use "extensions/mg-text";
+
+/*! @mgplus/core utilities.css | MIT License | github.com/mgpluscss/mgplus */
+
+// Gap utilities
+@each $key, $val in mg-variables.$rem-map {
+  .mg-gap#{$key},
+  .mg-gap-#{$key} {
+    gap: #{$val};
+  }
+
+  .mg-row.mg-gap#{$key},
+  .mg-row.mg-gap-#{$key} {
+    --mg-gap: #{$val};
+  }
+
+  .mg-row-gap#{$key},
+  .mg-row-gap-#{$key} {
+    row-gap: #{$val};
+  }
+
+  .mg-col-gap#{$key},
+  .mg-col-gap-#{$key} {
+    column-gap: #{$val};
+  }
+}
+
+// Fallback for flex containers in browsers without Flexbox gap (Firefox < 63, Chrome < 84, Safari < 14.1)
+@supports not (inset: 0) {
+  @each $key, $val in mg-variables.$rem-map {
+    @if $key != 0 {
+      .mg-inline-flex.mg-gap#{$key} > * + *,
+      .mg-inline-flex.mg-gap-#{$key} > * + *,
+      .mg-flex.mg-gap#{$key} > * + *,
+      .mg-flex.mg-gap-#{$key} > * + *,
+      .mg-row.mg-gap#{$key} > * + *,
+      .mg-row.mg-gap-#{$key} > * + * {
+        margin-left: #{$val};
+      }
+
+      .mg-col.mg-gap#{$key} > * + *,
+      .mg-col.mg-gap-#{$key} > * + * {
+        margin-top: #{$val};
+      }
+    }
+  }
+}

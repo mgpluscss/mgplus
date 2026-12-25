@@ -28,7 +28,12 @@
       "default": "./dist/mgplus-vanilla.umd.cjs"
     },
     "./css": "./dist/mgplus.css",
+    "./utilities.css": "./dist/utilities.css",
+    "./grid-12.css": "./dist/grid-12.css",
     "./tokens": "./tokens.json",
+    "./components.json": "./components.json",
+    "./llms.txt": "./llms.txt",
+    "./SKILL.md": "./SKILL.md",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
@@ -38,6 +43,9 @@
   "files": [
     "dist",
     "tokens.json",
+    "components.json",
+    "llms.txt",
+    "SKILL.md",
     "CHANGELOG.md",
     "readme.md",
     "LICENSE"

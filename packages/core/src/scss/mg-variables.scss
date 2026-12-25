@@ -1,65 +1,7 @@
+/* stylelint-disable */
 $package-version: '' !default;
 
 /*! mgplus.css #{$package-version} | MIT License | github.com/mgpluscss/mgplus */
-
-// exposed variables  
-/* stylelint-disable */
-:root {
-  color-scheme: light dark;
-  --mg-color-dark: #1d2229;
-  --mg-color-light: #f6f9fc;
-  --mg-color-primary: #2b62ef;
-  --mg-control-radius: 1rem;
-  --mg-control-border: 0.2rem solid var(--mg-color-primary);
-  --mg-control-bg: var(--mg-color-primary);
-  --mg-input-radius: 1rem;
-  --mg-input-border: 0.1rem solid var(--mg-color-quaternary);
-  --mg-input-bg: transparent;
-  --mg-color-red: #e62b34;
-  --mg-color-orange: #f07900;
-  --mg-color-blue: #0081f1;
-  --mg-color-green: #23a136;
-  --mg-control-shadow: 0 0 2px rgb(0 0 0 / 20%), 0 3px 4px rgb(0 0 0 / 15%);
-  --mg-control-active-shadow: inset 0 0 100px 100px rgb(0 0 0 / 10%);
-  --mg-base-font-size: 1.6rem;
-  --mg-icon-border-width: 0.2rem;
-
-  // default secondary colors (hex fallbacks for legacy browsers)
-  --mg-color-initial: var(--mg-color-light);
-  --mg-color-secondary: #12161d;
-  --mg-color-tertiary: #414853;
-  --mg-color-quaternary: #79818d;
-  --mg-color-quinary: #dadee5;
-
-  // dark-colors (legacy and explicit overrides)
-  --mg-dark-color-initial: var(--mg-color-dark);
-  --mg-dark-color-secondary: #e1e5eb;
-  --mg-dark-color-tertiary: #a8aeb8;
-  --mg-dark-color-quaternary: #6c727b;
-  --mg-dark-color-quinary: #333840;
-
-  // timeline
-  --mg-timeline-bullet-size: 2.5rem;
-
-  // z-index
-  --mg-zindex-0: 1;
-  --mg-zindex-1: 100;
-  --mg-zindex-2: 200;
-  --mg-zindex-3: 300;
-  --mg-zindex-4: 400;
-  --mg-zindex-5: 500;
-  --mg-zindex-max: 999;
-}
-
-@supports (color: light-dark(#000, #fff)) {
-  :root {
-    --mg-color-initial: light-dark(var(--mg-color-light), var(--mg-color-dark));
-    --mg-color-secondary: light-dark(#12161d, #e1e5eb);
-    --mg-color-tertiary: light-dark(#414853, #a8aeb8);
-    --mg-color-quaternary: light-dark(#79818d, #6c727b);
-    --mg-color-quinary: light-dark(#dadee5, #333840);
-  }
-}
 
 
 //

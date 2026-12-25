@@ -10,6 +10,8 @@
   <title>MgPlus | A micro CSS library based on milligram</title>
   <link rel="icon" href="demo/images/logo.svg" />
   <link rel="stylesheet" href="/packages/core/src/scss/main.scss" />
+  <link rel="stylesheet" href="/packages/core/src/scss/utilities.scss" />
+  <link rel="stylesheet" href="/packages/core/src/scss/grid-12.scss" />
   <link rel="stylesheet" href="/demo/index.css" />
   <link rel="stylesheet" href="/demo/icons.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic" />
@@ -23,10 +25,10 @@
       <div class="mg-container">
         <div class="mg-row mg-x--between mg-x--middle mg-flex-nowrap">
           <div id="demo-toolbar" class="mg-group">
-            <div class="mg-dropdown">
-              <button title="theme-switcher" class="mg-button--small mg-w5 mg-pad0">
+            <details class="mg-dropdown">
+              <summary title="theme-switcher" class="mg-button mg-button--small mg-w5 mg-pad0">
                 <i class="mg-icon svg-icon-darkmode"></i>
-              </button>
+              </summary>
               <div class="mg-dropdown--content mg-pad1">
                 <div class="demo-toolbar-title">Theme</div>
                 <ul class="mg-nav" role="menu">
@@ -39,11 +41,11 @@
                   </li>
                 </ul>
               </div>
-            </div>
-            <div class="mg-dropdown">
-              <button title="settings" class="mg-button--small mg-w5 mg-pad0">
+            </details>
+            <details class="mg-dropdown">
+              <summary title="settings" class="mg-button mg-button--small mg-w5 mg-pad0">
                 <i class="mg-icon svg-icon-gears"></i>
-              </button>
+              </summary>
               <div class="mg-dropdown--content mg-pad1">
                 <div class="demo-toolbar-title">Radius</div>
                 <div class="mg-col mg-x--start mg-pad-l1 mg-pad-r1">
@@ -57,12 +59,12 @@
                   <div id="picker"></div>
                 </div>
               </div>
-            </div>
+            </details>
 
-            <div class="mg-dropdown" id="demo-mode-dropdown">
-              <button id="demo-mode-current" title="Demo Runtime Mode" class="mg-button--small mg-w5 mg-pad0">
+            <details class="mg-dropdown" id="demo-mode-dropdown">
+              <summary id="demo-mode-current" title="Demo Runtime Mode" class="mg-button mg-button--small mg-w5 mg-pad0">
                 <i class="mg-icon mg-icon--l">✨</i>
-              </button>
+              </summary>
               <div class="mg-dropdown--content mg-pad1">
                 <div class="demo-toolbar-title">Runtime Mode</div>
                 <ul class="mg-nav" role="menu">
@@ -78,16 +80,16 @@
                 </ul>
                 <div id="compat-info" class="mg-border-t mg-none"></div>
               </div>
-            </div>
+            </details>
           </div>
-          <div id="demo-global-menu" class="mg-dropdown">
-            <button title="menu" class="mg-w7 mg-xl-display">
+          <details id="demo-global-menu" class="mg-dropdown">
+            <summary title="menu" class="mg-button mg-w7 mg-xl-display">
               <i class="mg-icon mg-icon--2xl icon-menu"></i>
-            </button>
+            </summary>
             <div class="mg-dropdown--content mg-right demo-global-nav">
               <ul data-toggle="navlinks" class="mg-nav mg-text-bold"></ul>
             </div>
-          </div>
+          </details>
         </div>
       </div>
     </nav>

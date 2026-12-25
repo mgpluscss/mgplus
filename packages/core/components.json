@@ -1,0 +1,148 @@
+{
+  "$schema": "https://mgpluscss.com/schemas/components.v2.json",
+  "version": "2.0.0",
+  "components": [
+    {
+      "name": "alert",
+      "tag": "div",
+      "selector": ".mg-alert",
+      "modifiers": [".mg-alert.success", ".mg-alert.warning", ".mg-alert.danger"],
+      "aria": { "role": "alert" },
+      "tokens": ["--mg-surface", "--mg-border-subtle", "--mg-accent", "--mg-success", "--mg-warning", "--mg-danger"]
+    },
+    {
+      "name": "badge",
+      "tag": "span",
+      "selector": ".mg-badge",
+      "modifiers": [".mg-badge.success", ".mg-badge.warning", ".mg-badge.danger"],
+      "tokens": ["--mg-accent", "--mg-success", "--mg-warning", "--mg-danger"]
+    },
+    {
+      "name": "button",
+      "tag": "button",
+      "selector": ".mg-button",
+      "modifiers": [".mg-button--outline", ".mg-button--clear", ".mg-button--small", ".mg-button--large", ".mg-button--transparent", ".mg-button--icon"],
+      "tokens": ["--mg-accent", "--mg-control-radius", "--mg-control-shadow"]
+    },
+    {
+      "name": "card",
+      "tag": "article",
+      "selector": ".mg-card",
+      "modifiers": [".mg-card--flat", ".mg-card--outlined", ".mg-card--compact", ".mg-card--interactive", ".mg-card--horizontal"],
+      "slots": [".mg-card--link"],
+      "tokens": ["--mg-surface", "--mg-border-subtle", "--mg-control-radius", "--mg-control-shadow"]
+    },
+    {
+      "name": "check",
+      "tag": "label",
+      "selector": ".mg-check",
+      "modifiers": [],
+      "tokens": ["--mg-accent", "--mg-border", "--mg-border-subtle"]
+    },
+    {
+      "name": "collapse",
+      "tag": "details",
+      "selector": ".mg-collapse",
+      "modifiers": [],
+      "slots": ["summary", ".mg-collapse--content"],
+      "tokens": ["--mg-border", "--mg-control-radius"]
+    },
+    {
+      "name": "dropdown",
+      "tag": "details",
+      "selector": ".mg-dropdown",
+      "modifiers": [],
+      "slots": ["summary", ".mg-dropdown--content"],
+      "tokens": ["--mg-surface", "--mg-border", "--mg-control-radius", "--mg-control-shadow", "--mg-zindex-max"]
+    },
+    {
+      "name": "group",
+      "tag": "div",
+      "selector": ".mg-group",
+      "modifiers": [".mg-group--outline"],
+      "tokens": ["--mg-control-shadow"]
+    },
+    {
+      "name": "icon",
+      "tag": "i",
+      "selector": ".mg-icon",
+      "modifiers": [".mg-icon--bold", ".mg-icon--s", ".mg-icon--m", ".mg-icon--l", ".mg-icon--xl", ".mg-icon--2xl"],
+      "tokens": ["--mg-icon-border-width"]
+    },
+    {
+      "name": "loader",
+      "tag": "span",
+      "selector": ".mg-loader",
+      "modifiers": [],
+      "aria": { "role": "status" },
+      "tokens": ["--mg-accent", "--mg-border-subtle"]
+    },
+    {
+      "name": "modal",
+      "tag": "dialog",
+      "selector": ".mg-modal",
+      "modifiers": [".mg-modal--left", ".mg-modal--right", ".mg-modal--top", ".mg-modal--bottom", ".mg-modal--fullscreen"],
+      "slots": [".mg-modal--header", ".mg-modal--body", ".mg-modal--footer"],
+      "aria": { "modal": true },
+      "tokens": ["--mg-surface", "--mg-border-subtle", "--mg-control-radius", "--mg-zindex-max"]
+    },
+    {
+      "name": "nav",
+      "tag": "ul",
+      "selector": ".mg-nav",
+      "modifiers": [],
+      "aria": { "role": "menu" },
+      "tokens": ["--mg-accent", "--mg-text", "--mg-border-subtle"]
+    },
+    {
+      "name": "popover",
+      "tag": "div",
+      "selector": ".mg-popover",
+      "modifiers": [],
+      "tokens": ["--mg-surface", "--mg-border", "--mg-control-radius", "--mg-control-shadow"]
+    },
+    {
+      "name": "progress",
+      "tag": "progress",
+      "selector": ".mg-progress",
+      "modifiers": [],
+      "tokens": ["--mg-accent", "--mg-border-subtle", "--mg-control-radius"]
+    },
+    {
+      "name": "radio",
+      "tag": "label",
+      "selector": ".mg-radio",
+      "modifiers": [],
+      "tokens": ["--mg-accent", "--mg-border", "--mg-border-subtle"]
+    },
+    {
+      "name": "table",
+      "tag": "table",
+      "selector": ".mg-table",
+      "modifiers": [".mg-table--responsive", ".mg-table--striped", ".mg-table--hover"],
+      "tokens": ["--mg-border-subtle", "--mg-surface"]
+    },
+    {
+      "name": "tabs",
+      "tag": "div",
+      "selector": ".mg-tabs",
+      "modifiers": [],
+      "slots": [".mg-tabs--item", ".mg-tabs--radio"],
+      "tokens": ["--mg-accent", "--mg-border-subtle"]
+    },
+    {
+      "name": "timeline",
+      "tag": "ul",
+      "selector": ".mg-timeline",
+      "modifiers": [".mg-timeline--small", ".mg-timeline--large"],
+      "tokens": ["--mg-accent", "--mg-border", "--mg-timeline-bullet-size"]
+    },
+    {
+      "name": "toggle",
+      "tag": "label",
+      "selector": ".mg-toggle",
+      "modifiers": [],
+      "tokens": ["--mg-accent", "--mg-border", "--mg-control-radius", "--mg-control-shadow"]
+    }
+  ]
+}

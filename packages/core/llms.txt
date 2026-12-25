@@ -1,0 +1,47 @@
+# MgPlus v2
+
+> Micro CSS library built on semantic HTML5 primitives, zero-JS interactive components, adaptive light/dark tokens, built-in print styles, and broad legacy browser compatibility (Firefox 50+, Chrome 66+, Safari 14+).
+
+## Packages
+
+- `@mgplus/core`: Core CSS (`mgplus.css`), opt-in `utilities.css` and `grid-12.css`, design tokens (`tokens.json`), legacy compat runtime (`mgCompat`), and agentic artifacts (`llms.txt`, `SKILL.md`, `components.json`).
+- `@mgplus/unocss`: Official UnoCSS preset wired to `@mgplus/core` CSS custom properties.
+- `@mgplus/ark`: CSS adapters for Ark UI / Zag.js headless components.
+- `mgplus`: Unscoped CDN & npm re-export of `@mgplus/core`.
+
+## Entrypoints
+
+- Core CSS (semantic HTML base, components, CSS icons, intrinsic layout, `@media print`): `@mgplus/core/css` (`dist/mgplus.css`)
+- Opt-in utilities (`[0-10]` spacing/sizing/colors/positioning/display/gap): `@mgplus/core/utilities.css` (`dist/utilities.css`)
+- Opt-in 12-column responsive grid (`.mg-x*`, `.mg-s*`, `.mg-m*`, `.mg-l*`, `.mg-xl*`): `@mgplus/core/grid-12.css` (`dist/grid-12.css`)
+- Design tokens (W3C JSON): `@mgplus/core/tokens` (`src/tokens.json`)
+- Component manifest (JSON): `@mgplus/core/components.json`
+- Optional legacy compatibility JS: `@mgplus/core` (`registerCompat()`, `applyTheme()`)
+
+## Semantic Design Tokens (v2)
+
+| Semantic Token | Legacy v1 Alias | Role |
+| --- | --- | --- |
+| `--mg-surface` | `--mg-color-initial` | Primary background surface |
+| `--mg-surface-subtle` | — | Subtle / elevated surface |
+| `--mg-text` | `--mg-color-secondary` | Primary text |
+| `--mg-text-muted` | `--mg-color-tertiary` | Secondary / muted text |
+| `--mg-border` | `--mg-color-quaternary` | Input / control borders |
+| `--mg-border-subtle` | `--mg-color-quinary` | Dividers / hover fills |
+| `--mg-accent` | `--mg-color-primary` | Brand accent color |
+| `--mg-danger` | `--mg-color-red` | Danger / error |
+| `--mg-warning` | `--mg-color-orange` | Warning |
+| `--mg-success` | `--mg-color-green` | Success |
+| `--mg-info` | `--mg-color-blue` | Info |
+
+## Canonical Zero-JS HTML5 Patterns
+
+- **Modal / Drawer:** `<dialog class="mg-modal" closedby="any">` (modifiers: `--left`, `--right`, `--top`, `--bottom`, `--fullscreen`)
+- **Dropdown:** `<details class="mg-dropdown"><summary class="mg-button">Menu</summary><div class="mg-dropdown--content">...</div></details>`
+- **Collapse / Accordion:** `<details class="mg-collapse" name="group"><summary>Title</summary><div class="mg-collapse--content">...</div></details>`
+- **Popover / Tooltip:** `<button popovertarget="tip">Info</button><div id="tip" popover class="mg-popover">...</div>`
+- **Tabs:** `<div class="mg-tabs">` with radio `<input type="radio" class="mg-tabs--radio">` + `<ul><li><label>` + `.mg-tabs--item` panels
+- **Card:** `<article class="mg-card">` (modifiers: `--flat`, `--outlined`, `--compact`, `--interactive`, `--horizontal`) or choice card `<label class="mg-card"><input type="radio|checkbox">...</label>`
+- **Form controls:** Direct `<select>`, `<label class="mg-check"><input type="checkbox">...</label>`, `<label class="mg-radio"><input type="radio">...</label>`, `<label class="mg-toggle"><input type="checkbox">...</label>` (no legacy `--icon` or `.mg-select` wrappers)
+- **Intrinsic Layout:** `.mg-container`, `.mg-grid`, `.mg-grid--auto`, `.mg-flex`, `.mg-row`, `.mg-col`
+- **Print Helpers:** `.mg-print-hidden`, `.mg-print-only`, `.mg-page-break-before`, `.mg-page-break-after`, `.mg-avoid-break`

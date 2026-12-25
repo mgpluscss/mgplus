@@ -332,6 +332,9 @@ demo_build/
 dist
 *.identifier
 packages/mgplus/tokens.json
+packages/mgplus/components.json
+packages/mgplus/llms.txt
+packages/mgplus/SKILL.md
 packages/mgplus/CHANGELOG.md
 packages/mgplus/readme.md
 packages/mgplus/LICENSE

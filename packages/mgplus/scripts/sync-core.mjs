@@ -24,6 +24,18 @@ fs.copyFileSync(
   path.join(pkgDir, 'tokens.json')
 );
 
+for (const coreArtifact of ['components.json', 'llms.txt', 'SKILL.md']) {
+  const srcPath = path.join(coreDir, coreArtifact);
+  if (fs.existsSync(srcPath)) {
+    fs.copyFileSync(srcPath, path.join(pkgDir, coreArtifact));
+  }
+}
+
+// Keep demo site public/llms.txt synced with @mgplus/core/llms.txt
+const publicDir = path.join(rootDir, 'public');
+fs.mkdirSync(publicDir, { recursive: true });
+fs.copyFileSync(path.join(coreDir, 'llms.txt'), path.join(publicDir, 'llms.txt'));
+
 for (const metaFile of ['CHANGELOG.md', 'readme.md', 'LICENSE']) {
   const srcPath = path.join(rootDir, metaFile);
   if (fs.existsSync(srcPath)) {
@@ -31,4 +43,4 @@ for (const metaFile of ['CHANGELOG.md', 'readme.md', 'LICENSE']) {
   }
 }
 
-console.log('Synced @mgplus/core artifacts into packages/mgplus/dist');
+console.log('Synced @mgplus/core artifacts into packages/mgplus/dist and public/llms.txt');

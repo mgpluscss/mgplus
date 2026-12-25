@@ -80,12 +80,6 @@
   }
 }
 
-.mg-check .mg-check--icon,
-.mg-radio .mg-radio--icon,
-.mg-toggle .mg-toggle--icon {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mg-check input[type="checkbox"],
   .mg-check input[type="checkbox"]::after,

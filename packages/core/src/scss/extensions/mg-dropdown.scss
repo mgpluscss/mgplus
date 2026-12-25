@@ -1,10 +1,26 @@
 @use "../mg-variables";
 
-/* The container must be positioned relative: */
+/* Native HTML5 <details class="mg-dropdown"> pure-CSS dropdown (Zero-JS) */
 .mg-dropdown {
   position: relative;
   margin-bottom: 1rem;
   display: inline-block;
+
+  & > summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid mg-variables.$color-primary;
+      outline-offset: 0.2rem;
+      border-radius: mg-variables.$control-radius;
+    }
+  }
 
   & > .mg-dropdown--content {
     -webkit-overflow-scrolling: touch;
@@ -48,39 +64,6 @@
     &::-webkit-scrollbar-thumb {
       background-color: mg-variables.$color-quaternary;
       border-radius: 999rem;
-    }
-  }
-}
-
-// Kept separate from :focus-within so pre-Firefox-52 / pre-Chrome-60 browsers don't drop .opened
-.opened + .mg-dropdown--content,
-.mg-dropdown > .mg-dropdown--content.opened {
-  display: block;
-  opacity: 1;
-  visibility: visible;
-}
-
-.mg-dropdown:not(details):focus-within > .mg-dropdown--content {
-  display: block;
-  opacity: 1;
-  visibility: visible;
-}
-
-// Native HTML5 <details> / <summary> Pure CSS Dropdown (Zero-JS)
-details.mg-dropdown {
-  & > summary {
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    &:focus-visible {
-      outline: 0.2rem solid mg-variables.$color-primary;
-      outline-offset: 0.2rem;
-      border-radius: mg-variables.$control-radius;
     }
   }
 

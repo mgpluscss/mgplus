@@ -230,27 +230,14 @@ function initThemeSwitcher() {
 }
 
 function initToolbarDropdowns() {
-    const toolbarDropdowns = qsa(
-        "header nav .mg-dropdown:not(#demo-mode-dropdown)"
-    );
+    const toolbarDropdowns = qsa<HTMLDetailsElement>("header nav details.mg-dropdown");
 
     toolbarDropdowns.forEach((dd) => {
-        const btn = dd.querySelector<HTMLElement>("button");
-        const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");
-        if (!btn || !content) return;
-
-        btn.addEventListener("click", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const isOpened = btn.classList.contains("opened");
-
-            // Close all other dropdowns
-            closeAllToolbarDropdowns();
-
-            if (!isOpened) {
-                btn.classList.add("opened");
-                btn.setAttribute("aria-expanded", "true");
-                content.classList.add("opened");
+        dd.addEventListener("toggle", () => {
+            if (dd.open) {
+                toolbarDropdowns.forEach((other) => {
+                    if (other !== dd) other.removeAttribute("open");
+                });
             }
         });
     });
@@ -259,17 +246,7 @@ function initToolbarDropdowns() {
         const target = e.target as Node;
         if (target instanceof Element && target.closest("#demo-global-menu a")) {
             closeAllToolbarDropdowns();
-            return;
         }
-        toolbarDropdowns.forEach((dd) => {
-            if (!dd.contains(target)) {
-                const btn = dd.querySelector<HTMLElement>("button");
-                const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");
-                btn?.classList.remove("opened");
-                btn?.setAttribute("aria-expanded", "false");
-                content?.classList.remove("opened");
-            }
-        });
     });
 
     document.addEventListener("keydown", (e) => {
@@ -280,16 +257,9 @@ function initToolbarDropdowns() {
 }
 
 function closeAllToolbarDropdowns() {
-    const dropdowns = qsa("header nav .mg-dropdown");
+    const dropdowns = qsa<HTMLDetailsElement>("header nav details.mg-dropdown");
     dropdowns.forEach((dd) => {
-        const btn = dd.querySelector<HTMLElement>("button");
-        const content = dd.querySelector<HTMLElement>(".mg-dropdown--content");
-        btn?.classList.remove("opened");
-        btn?.setAttribute("aria-expanded", "false");
-        content?.classList.remove("opened");
-        if (document.activeElement instanceof HTMLElement && dd.contains(document.activeElement)) {
-            document.activeElement.blur();
-        }
+        dd.removeAttribute("open");
     });
 }
 
@@ -300,30 +270,11 @@ function initDemoMode() {
 
     setDemoMode(savedMode === "pure-css" || savedMode === "compat" ? savedMode : "auto");
 
-    const modeDropdown = document.getElementById("demo-mode-dropdown");
-    const modeCurrentBtn = document.getElementById("demo-mode-current");
-    const modeDropdownContent = modeDropdown?.querySelector<HTMLElement>(".mg-dropdown--content");
+    const modeDropdown = document.getElementById("demo-mode-dropdown") as HTMLDetailsElement | null;
 
     function closeModeDropdown() {
-        modeCurrentBtn?.classList.remove("opened");
-        modeCurrentBtn?.setAttribute("aria-expanded", "false");
-        modeDropdownContent?.classList.remove("opened");
-        if (document.activeElement instanceof HTMLElement && modeDropdown?.contains(document.activeElement)) {
-            document.activeElement.blur();
-        }
+        modeDropdown?.removeAttribute("open");
     }
-
-    modeCurrentBtn?.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const isOpen = modeCurrentBtn.classList.contains("opened");
-        closeAllToolbarDropdowns();
-        if (!isOpen) {
-            modeCurrentBtn.classList.add("opened");
-            modeCurrentBtn.setAttribute("aria-expanded", "true");
-            modeDropdownContent?.classList.add("opened");
-        }
-    });
 
     document.addEventListener("click", (e) => {
         if (!modeDropdown?.contains(e.target as Node)) {

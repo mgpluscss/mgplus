@@ -1,0 +1,178 @@
+@use "mg-variables";
+@use "sass:list";
+
+/*! @mgplus/core grid-12.css | MIT License | github.com/mgpluscss/mgplus */
+
+@mixin responsive-grid($prefix) {
+  @for $i from 1 through 12 {
+    .#{$prefix}#{$i} {
+      --mg-span: #{$i};
+    }
+
+    .#{$prefix}--offset#{$i} {
+      --mg-offset: #{$i};
+    }
+
+    .#{$prefix}--order#{$i} {
+      order: $i;
+    }
+  }
+
+  .#{$prefix}--offset0 {
+    --mg-offset: 0;
+  }
+
+  .#{$prefix}--order0 {
+    order: 0;
+  }
+
+  .mg-row.#{$prefix}--start,
+  .mg-col.#{$prefix}--top { justify-content: flex-start; }
+
+  .mg-row.#{$prefix}--center,
+  .mg-col.#{$prefix}--middle { justify-content: center; }
+
+  .mg-row.#{$prefix}--end,
+  .mg-col.#{$prefix}--bottom { justify-content: flex-end; }
+
+  .mg-row.#{$prefix}--between,
+  .mg-col.#{$prefix}--between { justify-content: space-between; }
+
+  .mg-row.#{$prefix}--around,
+  .mg-col.#{$prefix}--around { justify-content: space-around; }
+
+  .mg-row.#{$prefix}--evenly,
+  .mg-col.#{$prefix}--evenly { justify-content: space-evenly; }
+
+  .mg-row.#{$prefix}--top,
+  .mg-col.#{$prefix}--start { align-items: flex-start; }
+
+  .mg-row.#{$prefix}--middle,
+  .mg-col.#{$prefix}--center { align-items: center; }
+
+  .mg-row.#{$prefix}--bottom,
+  .mg-col.#{$prefix}--end { align-items: flex-end; }
+
+  .mg-row.#{$prefix}--stretch,
+  .mg-col.#{$prefix}--stretch { align-items: stretch; }
+
+  .mg-row.#{$prefix}--baseline,
+  .mg-col.#{$prefix}--baseline { align-items: baseline; }
+
+  .mg-row.#{$prefix}--reverse { flex-direction: row-reverse; }
+  .mg-col.#{$prefix}--reverse { flex-direction: column-reverse; }
+
+  .#{$prefix}--grow {
+    flex: 1 1 auto;
+  }
+
+  .#{$prefix}--ungrow {
+    flex: 0 0 auto;
+  }
+}
+
+$grid-prefixes: (
+  mg-variables.$name-x,
+  mg-variables.$name-s,
+  mg-variables.$name-m,
+  mg-variables.$name-l,
+  mg-variables.$name-xl
+);
+$span-selectors: ();
+$mobile-base-selectors: ();
+$offset-selectors: (".mg-col--offset-0");
+
+@each $p in $grid-prefixes {
+  $offset-selectors: list.append($offset-selectors, ".#{$p}--offset0", comma);
+}
+
+@for $i from 1 through 12 {
+  $span-selectors: list.append($span-selectors, ".mg-col-#{$i}", comma);
+  $offset-selectors: list.append($offset-selectors, ".mg-col--offset-#{$i}", comma);
+
+  @each $p in $grid-prefixes {
+    $span-selectors: list.append($span-selectors, ".#{$p}#{$i}", comma);
+    $offset-selectors: list.append($offset-selectors, ".#{$p}--offset#{$i}", comma);
+
+    @if $p != mg-variables.$name-x {
+      $mobile-base-selectors: list.append($mobile-base-selectors, ".#{$p}#{$i}", comma);
+    }
+  }
+}
+
+#{$span-selectors} {
+  flex: 0 0 calc((100% * var(--mg-span, 12) / 12) - (var(--mg-gap, 0rem) * (12 - var(--mg-span, 12)) / 12));
+  max-width: calc(100% * var(--mg-span, 12) / 12);
+}
+
+#{$offset-selectors} {
+  margin-left: calc(100% * var(--mg-offset, 0) / 12);
+}
+
+#{$mobile-base-selectors} {
+  --mg-span: 12;
+}
+
+@for $i from 1 through 12 {
+  .mg-col-#{$i} {
+    --mg-span: #{$i};
+  }
+
+  .mg-col--offset-#{$i} {
+    --mg-offset: #{$i};
+  }
+}
+
+.mg-col--offset-0 {
+  --mg-offset: 0;
+}
+
+@include responsive-grid(mg-variables.$name-x);
+
+@media screen and (min-width: mg-variables.$screen-s) {
+  @include responsive-grid(mg-variables.$name-s);
+}
+
+@media screen and (min-width: mg-variables.$screen-m) {
+  @include responsive-grid(mg-variables.$name-m);
+}
+
+@media screen and (min-width: mg-variables.$screen-l) {
+  @include responsive-grid(mg-variables.$name-l);
+}
+
+@media screen and (min-width: mg-variables.$screen-xl) {
+  @include responsive-grid(mg-variables.$name-xl);
+}
+
+@media screen and (max-width: mg-variables.$break-s) {
+  .mg-s-hidden { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-m) {
+  .mg-m-hidden { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-l) {
+  .mg-l-hidden { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-xl) {
+  .mg-xl-hidden { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-s) {
+  .mg-s-display { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-m) {
+  .mg-m-display { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-l) {
+  .mg-l-display { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-xl) {
+  .mg-xl-display { display: none !important; }
+}

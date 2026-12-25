@@ -560,32 +560,28 @@ test.describe("Hybrid browser-version detection", () => {
     await page.goto("/#group", { waitUntil: "domcontentloaded" });
 
     // Both grouped dropdowns (#car-dropdown and #car-dropdown2) should open on click and dismiss on Escape / outside click
-    const firstBtn = page.locator("#car-dropdown > button");
-    const firstMenu = page.locator("#car-dropdown > .mg-dropdown--content");
-    const firstIcon = firstBtn.locator(".mg-icon");
+    const firstDetails = page.locator("#car-dropdown");
+    const firstSummary = firstDetails.locator("> summary");
+    const firstMenu = firstDetails.locator("> .mg-dropdown--content");
 
-    // Verify Firefox < 66 Bug 1089326 guard: icon inside button has pointer-events: none
-    expect(
-      await firstIcon.evaluate((el) => getComputedStyle(el).pointerEvents),
-    ).toBe("none");
-
-    await firstBtn.click();
+    await firstSummary.click();
+    await expect(firstDetails).toHaveAttribute("open", "");
     await expect(firstMenu).toBeVisible();
-    await expect(firstBtn).toHaveClass(/opened/);
 
-    // Outside click dismisses the first grouped dropdown
-    await page.locator("#group > h2").click();
-    await expect(firstBtn).not.toHaveClass(/opened/);
+    // Outside click dismisses the first grouped dropdown (via ::before backdrop or compat)
+    await page.locator("#group > h2").click({ force: true });
+    await expect(firstDetails).not.toHaveAttribute("open", "");
 
     // Second grouped dropdown opens on click and closes on Escape
-    const secondBtn = page.locator("#car-dropdown2 > button");
-    const secondMenu = page.locator("#car-dropdown2 > .mg-dropdown--content");
-    await secondBtn.click();
+    const secondDetails = page.locator("#car-dropdown2");
+    const secondSummary = secondDetails.locator("> summary");
+    const secondMenu = secondDetails.locator("> .mg-dropdown--content");
+    await secondSummary.click();
+    await expect(secondDetails).toHaveAttribute("open", "");
     await expect(secondMenu).toBeVisible();
-    await expect(secondBtn).toHaveClass(/opened/);
 
     await page.keyboard.press("Escape");
-    await expect(secondBtn).not.toHaveClass(/opened/);
+    await expect(secondDetails).not.toHaveAttribute("open", "");
 
     expect(pageErrors).toEqual([]);
     await context.close();

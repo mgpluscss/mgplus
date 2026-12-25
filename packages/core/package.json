@@ -23,16 +23,28 @@
       "default": "./dist/mgplus-vanilla.umd.cjs"
     },
     "./css": "./dist/mgplus.css",
+    "./utilities.css": "./dist/utilities.css",
+    "./grid-12.css": "./dist/grid-12.css",
     "./tokens": "./src/tokens.json",
+    "./components.json": "./components.json",
+    "./llms.txt": "./llms.txt",
+    "./SKILL.md": "./SKILL.md",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "vite build --config vite.config.ts",
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:optin": "sass src/scss/utilities.scss dist/utilities.css --style=compressed --no-source-map && sass src/scss/grid-12.scss dist/grid-12.css --style=compressed --no-source-map",
+    "check:size": "node scripts/check-size.mjs",
+    "check:manifest": "node scripts/validate-manifest.mjs",
+    "build": "npm run build:tokens && vite build --config vite.config.ts && npm run build:optin && npm run check:size && npm run check:manifest",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "files": [
     "dist",
-    "src/tokens.json"
+    "src/tokens.json",
+    "components.json",
+    "llms.txt",
+    "SKILL.md"
   ]
 }
