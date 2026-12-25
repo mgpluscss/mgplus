@@ -166,6 +166,11 @@ Output library will be copied in dist folder
 ```sh
 npm run build:lib
 ``` 
+
+### Publishing releases
+
+Configure an [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/) for `mgplus` with GitHub owner `mgpluscss`, repository `mgplus`, and workflow filename `npm-publish-v2.yml` (no environment). Version tags then publish through GitHub Actions using OIDC.
+
 ## License
 
 Licensed under the [MIT License](https://raw.githubusercontent.com/mgpluscss/mgplus/master/LICENSE).
