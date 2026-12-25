@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { test, expect } from "@playwright/test";
-import type { CompatResult } from "../src/plugins/mgCompat";
+import type { CompatResult } from "../packages/core/src/plugins/mgCompat";
 
 interface ChromeProfile {
   name: string;
@@ -216,7 +216,7 @@ for (const profile of CHROME_PROFILES) {
 
       // Run autoCompat / registerCompat directly against the emulated environment
       const result = await page.evaluate(async (): Promise<CompatResult> => {
-        const compatUrl = "/src/plugins/mgCompat.ts";
+        const compatUrl = "/packages/core/src/plugins/mgCompat.ts";
         const mod = (await import(compatUrl)) as { registerCompat: () => CompatResult };
         return mod.registerCompat();
       });
@@ -349,7 +349,7 @@ test.describe("Hybrid browser-version detection", () => {
     expect(badgeText).toContain("firefox 76");
 
     const result = await page.evaluate(async (): Promise<CompatResult> => {
-      const compatUrl = "/src/plugins/mgCompat.ts";
+      const compatUrl = "/packages/core/src/plugins/mgCompat.ts";
       const mod = (await import(compatUrl)) as {
         registerCompat: (opts?: { silent?: boolean }) => CompatResult;
       };
@@ -395,7 +395,7 @@ test.describe("Hybrid browser-version detection", () => {
 
     // Verify clean teardown via unregisterCompat()
     const teardownState = await page.evaluate(async () => {
-      const compatUrl = "/src/plugins/mgCompat.ts";
+      const compatUrl = "/packages/core/src/plugins/mgCompat.ts";
       const mod = (await import(compatUrl)) as {
         unregisterCompat: () => void;
         isCompatActive: () => boolean;
@@ -426,7 +426,7 @@ test.describe("Hybrid browser-version detection", () => {
 
     const { safariResult, iosBrowser, unknownBrowser } = await page.evaluate(
       async () => {
-        const compatUrl = "/src/plugins/mgCompat.ts";
+        const compatUrl = "/packages/core/src/plugins/mgCompat.ts";
         const mod = (await import(compatUrl)) as {
           detectBrowser: (ua?: string) => CompatResult["browser"];
           registerCompat: (opts?: { silent?: boolean }) => CompatResult;

@@ -1,41 +1,27 @@
 {
-  "name": "mgplus",
-  "private": false,
-  "version": "1.6.0",
-  "description": "mgplus a micro CSS library",
+  "name": "mgplus-monorepo",
+  "private": true,
+  "version": "2.0.0-alpha.0",
+  "description": "MgPlus v2 monorepo (@mgplus/core, @mgplus/unocss, @mgplus/ark, mgplus)",
   "homepage": "https://evodim.github.io/mgplus",
   "repository": "https://github.com/mgpluscss/mgplus",
   "license": "MIT",
   "author": "evodim",
   "type": "module",
-  "main": "dist/mgplus-vanilla.umd.cjs",
-  "module": "dist/mgplus-vanilla.js",
-  "types": "dist/types/mgplus.d.ts",
-  "style": "dist/mgplus.css",
-  "unpkg": "dist/mgplus-vanilla.umd.cjs",
-  "jsdelivr": "dist/mgplus-vanilla.umd.cjs",
-  "exports": {
-    ".": {
-      "types": "./dist/types/mgplus.d.ts",
-      "import": "./dist/mgplus-vanilla.js",
-      "require": "./dist/mgplus-vanilla.umd.cjs",
-      "default": "./dist/mgplus-vanilla.umd.cjs"
-    },
-    "./css": "./dist/mgplus.css",
-    "./tokens": "./src/tokens.json",
-    "./dist/*": "./dist/*",
-    "./package.json": "./package.json"
-  },
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "build:demo": "vite build --outDir demo_build",
-    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:core": "npm run build --workspace=@mgplus/core",
+    "build:lib": "npm run build --workspace=@mgplus/core && npm run build --workspace=@mgplus/unocss && npm run build --workspace=@mgplus/ark && npm run build --workspace=mgplus",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.lib.json && tsc --noEmit -p tsconfig.node.json",
-    "lint:css": "stylelint **/*.scss",
-    "lint:css:fix": "stylelint **/*.scss --fix",
-    "lint:js": "eslint src/ demo/ tests/",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && npm run typecheck --workspaces --if-present",
+    "lint:css": "stylelint \"packages/**/*.scss\"",
+    "lint:css:fix": "stylelint \"packages/**/*.scss\" --fix",
+    "lint:js": "eslint packages/ demo/ tests/",
     "lint": "npm run lint:css && npm run lint:js",
     "test": "npm run typecheck && npm run lint && npm run build:lib",
     "test:compat": "playwright test"
@@ -60,12 +46,5 @@
     "vite": "^5.4.2",
     "vite-plugin-dts": "^4.5.3",
     "vite-plugin-stylelint": "^6.0.0"
-  },
-  "files": [
-    "dist",
-    "src/tokens.json",
-    "CHANGELOG.md",
-    "readme.md",
-    "LICENSE"
-  ]
+  }
 }

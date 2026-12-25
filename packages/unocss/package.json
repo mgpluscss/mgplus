@@ -1,0 +1,32 @@
+{
+  "name": "@mgplus/unocss",
+  "version": "2.0.0-alpha.0",
+  "description": "Official UnoCSS preset wired to @mgplus/core semantic design tokens",
+  "homepage": "https://evodim.github.io/mgplus",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mgpluscss/mgplus.git",
+    "directory": "packages/unocss"
+  },
+  "license": "MIT",
+  "author": "evodim",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build --config vite.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "files": [
+    "dist"
+  ]
+}

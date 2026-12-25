@@ -1,4 +1,4 @@
-import { unregisterPlugins, registerCompat, applyTheme } from '../src/plugins/main.ts';
+import { unregisterPlugins, registerCompat, applyTheme } from '../packages/core/src/plugins/main.ts';
 import iro from '@jaames/iro';
 
 type DemoMode = "auto" | "pure-css" | "compat";
