@@ -31,31 +31,36 @@
     </ul>
 
     <div class="mg-container">
-        <h3>Library size comparison</h3>
-        <div class="mg-col">
+        <h3>Library size comparison (minified CSS)</h3>
+        <div class="mg-stack mg-stack--sm">
             <b>Milligram v1.4.1</b>
-            <div class="mg-cluster">
-                <progress max="256" value="8"></progress>
+            <div class="mg-cluster mg-cluster--nowrap">
+                <progress style="flex: 1; width: auto" max="256" value="8"></progress>
                 <span class="mg-badge mg-badge--sm">8 KB</span>
             </div>
-            <b>Mg+ v2 Core</b>
-            <div class="mg-cluster">
-                <progress max="256" value="50"></progress>
-                <span class="mg-badge mg-badge--success mg-badge--sm">~9.5 KB gzip</span>
+            <b>Mg+ v2 Core (@mgplus/core)</b>
+            <div class="mg-cluster mg-cluster--nowrap">
+                <progress class="mg-progress--success" style="flex: 1; width: auto" max="256" value="56"></progress>
+                <span class="mg-badge mg-badge--success mg-badge--sm">56 KB</span>
+            </div>
+            <b>Mg+ v2 Full (mgplus)</b>
+            <div class="mg-cluster mg-cluster--nowrap">
+                <progress class="mg-progress--info" style="flex: 1; width: auto" max="256" value="93"></progress>
+                <span class="mg-badge mg-badge--info mg-badge--sm">93 KB</span>
             </div>
             <b>Bootstrap v5.3.0</b>
-            <div class="mg-cluster">
-                <progress max="256" value="163"></progress>
-                <span class="mg-badge mg-badge--soft mg-badge--sm">163 KB</span>
+            <div class="mg-cluster mg-cluster--nowrap">
+                <progress style="flex: 1; width: auto" max="256" value="228"></progress>
+                <span class="mg-badge mg-badge--soft mg-badge--sm">228 KB</span>
             </div>
             <b>Bulma v0.9.4</b>
-            <div class="mg-cluster">
-                <progress max="256" value="206"></progress>
+            <div class="mg-cluster mg-cluster--nowrap">
+                <progress style="flex: 1; width: auto" max="256" value="206"></progress>
                 <span class="mg-badge mg-badge--soft mg-badge--sm">206 KB</span>
             </div>
             <b>UIkit v3.7.0</b>
-            <div class="mg-cluster">
-                <progress max="256" value="256"></progress>
+            <div class="mg-cluster mg-cluster--nowrap">
+                <progress style="flex: 1; width: auto" max="256" value="256"></progress>
                 <span class="mg-badge mg-badge--soft mg-badge--sm">256 KB</span>
             </div>
         </div>

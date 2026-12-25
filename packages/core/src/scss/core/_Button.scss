@@ -17,6 +17,7 @@ input[type="submit"] {
   border: mg-variables.$border-width solid var(--mg-btn-border, #{mg-variables.$accent});
   border-radius: mg-variables.$control-radius;
   box-shadow: mg-variables.$shadow-sm;
+  box-sizing: border-box;
   color: var(--mg-btn-color, #{mg-variables.$accent-contrast});
   cursor: pointer;
   display: inline-flex;

@@ -71,6 +71,11 @@ header nav .mg-dropdown > summary {
 }
 
 @media screen and (min-width: 1441px) {
+  #demo-global-menu > summary,
+  #demo-global-menu[open] > summary::before {
+    display: none;
+  }
+
   #demo-global-menu > .demo-global-nav {
     display: block;
     position: fixed;

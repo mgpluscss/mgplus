@@ -64,7 +64,7 @@
   Template: `<div class="mg-field"><label for="email">Email</label><input id="email" type="email" required /><small class="mg-field--hint">Work email</small><small class="mg-field--error">Enter a valid email</small></div>`
 - **grid** (`<div>` / `.mg-grid`): Intrinsic auto-fit CSS Grid controlled via --mg-col-min and --mg-gap | modifiers: `.mg-cols-1`, `.mg-cols-12`, `.mg-cols-2`, `.mg-cols-3`, `.mg-cols-4`, `.mg-cols-6`, `.mg-grid--auto` | slots: `.mg-col-span-full`, `.mg-col-span-2`, `.mg-col-span-3`, `.mg-col-span-4`, `.mg-col-span-6`
   Template: `<div class="mg-grid" style="--mg-col-min: 24rem">...</div>`
-- **group** (`<div>` / `.mg-group`): Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns | modifiers: `.mg-group--lg`, `.mg-group--outline`, `.mg-group--sm`
+- **group** (`<div>` / `.mg-group`): Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns via CSS custom properties | modifiers: `.mg-group--lg`, `.mg-group--outline`, `.mg-group--sm`
   Template: `<div class="mg-group"><input type="search" placeholder="Search..." /><button class="mg-button">Go</button></div>`
 - **icon** (`<i>` / `.mg-icon`): Pure-CSS, SVG, or emoji icon container with xs..5xl size modifiers and bold stroke option | modifiers: `.mg-icon--2xl`, `.mg-icon--3xl`, `.mg-icon--4xl`, `.mg-icon--5xl`, `.mg-icon--action`, `.mg-icon--bold`, `.mg-icon--lg`, `.mg-icon--md`, `.mg-icon--sm`, `.mg-icon--xl`, `.mg-icon--xs`
   Template: `<i class="mg-icon icon-search" aria-hidden="true"></i>`

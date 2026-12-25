@@ -690,5 +690,30 @@ test.describe("Hybrid browser-version detection", () => {
     await expect(fieldError).not.toBeVisible();
     await emailInput.evaluate((el) => el.setAttribute("aria-invalid", "true"));
     await expect(fieldError).toBeVisible();
+
+    // 5. .mg-group joins corners via CSS custom properties and keeps child heights aligned
+    const groupMetrics = await page.evaluate(() => {
+      const firstGroup = document.querySelector("#group .mg-group");
+      if (!firstGroup) return null;
+      const summary = firstGroup.querySelector("summary")!;
+      const input = firstGroup.querySelector("input")!;
+      const btn = firstGroup.querySelector("a.mg-button")!;
+      return {
+        summaryHeight: Math.round(summary.getBoundingClientRect().height),
+        inputHeight: Math.round(input.getBoundingClientRect().height),
+        btnHeight: Math.round(btn.getBoundingClientRect().height),
+        inputRadius: getComputedStyle(input).borderRadius,
+        summaryRightRadius: getComputedStyle(summary).borderTopRightRadius,
+        btnLeftRadius: getComputedStyle(btn).borderTopLeftRadius,
+      };
+    });
+    expect(groupMetrics).toEqual({
+      summaryHeight: groupMetrics?.inputHeight,
+      inputHeight: groupMetrics?.btnHeight,
+      btnHeight: groupMetrics?.summaryHeight,
+      inputRadius: "0px",
+      summaryRightRadius: "0px",
+      btnLeftRadius: "0px",
+    });
   });
 });

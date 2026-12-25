@@ -3,59 +3,74 @@
 // @component group
 // @tag div
 // @selector .mg-group
-// @description Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns
+// @description Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns via CSS custom properties
 // @template <div class="mg-group"><input type="search" placeholder="Search..." /><button class="mg-button">Go</button></div>
 
 /* stylelint-disable no-descending-specificity */
 .mg-group {
+  // Zero inner radii via inherited CSS custom properties so high-specificity input selectors never break joins
+  --mg-control-radius: 0;
+  --mg-input-radius: 0;
+
   display: inline-flex;
   align-items: stretch;
+  align-self: flex-start;
   flex-wrap: nowrap;
+  max-width: 100%;
 
   > * {
+    margin-top: 0;
     margin-bottom: 0;
   }
 
   > input,
-  > select,
   > textarea,
   > .mg-input {
     min-width: 0;
+    flex: 1 1 auto;
   }
 
-  > select {
+  > select,
+  > button,
+  > .mg-button {
     width: auto;
     flex-shrink: 0;
   }
 
   > .mg-dropdown {
-    margin-bottom: 0;
+    display: inline-flex;
+    align-items: stretch;
+    flex-shrink: 0;
 
     > summary {
-      height: 100%;
+      height: mg-variables.$control-height;
       margin-bottom: 0;
+    }
+
+    // Restore normal rounded corners on floating dropdown menus inside a group
+    > .mg-dropdown--content {
+      --mg-control-radius: var(--mg-radius);
     }
   }
 
-  // First item
-  > :first-child:not(.mg-dropdown),
-  > .mg-dropdown:first-child > summary {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+  // Restore outer edge radii via CSS custom properties
+  > :first-child {
+    --mg-control-radius: var(--mg-radius) 0 0 var(--mg-radius);
+    --mg-input-radius: var(--mg-radius) 0 0 var(--mg-radius);
   }
 
-  // Middle items
-  > :not(:first-child):not(:last-child):not(.mg-dropdown),
-  > .mg-dropdown:not(:first-child):not(:last-child) > summary {
-    border-radius: 0;
-    margin-left: calc(#{mg-variables.$border-width} * -1);
+  > :last-child {
+    --mg-control-radius: 0 var(--mg-radius) var(--mg-radius) 0;
+    --mg-input-radius: 0 var(--mg-radius) var(--mg-radius) 0;
   }
 
-  // Last item
-  > :last-child:not(:first-child):not(.mg-dropdown),
-  > .mg-dropdown:last-child:not(:first-child) > summary {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
+  > :only-child {
+    --mg-control-radius: var(--mg-radius);
+    --mg-input-radius: var(--mg-radius);
+  }
+
+  // Collapse adjacent 1px borders into a single crisp seam
+  > :not(:first-child) {
     margin-left: calc(#{mg-variables.$border-width} * -1);
   }
 
@@ -73,7 +88,7 @@
   }
 
   &.mg-group--outline {
-    border-radius: mg-variables.$control-radius;
+    border-radius: mg-variables.$radius;
     box-shadow: mg-variables.$shadow;
   }
 

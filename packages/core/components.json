@@ -335,6 +335,7 @@
         "--mg-border",
         "--mg-border-subtle",
         "--mg-border-width",
+        "--mg-control-height",
         "--mg-radius",
         "--mg-shadow-lg",
         "--mg-surface-elevated",
@@ -342,6 +343,7 @@
         "--mg-zindex-max"
       ],
       "localVars": [
+        "--mg-control-h",
         "--mg-control-radius"
       ],
       "template": "<details class=\"mg-dropdown\"><summary class=\"mg-button mg-icon-dropdown\">Actions</summary><div class=\"mg-dropdown--content\"><nav class=\"mg-nav\"><a href=\"#edit\">Edit</a></nav></div></details>"
@@ -402,7 +404,7 @@
       "name": "group",
       "tag": "div",
       "selector": ".mg-group",
-      "description": "Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns",
+      "description": "Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns via CSS custom properties",
       "modifiers": [
         ".mg-group--lg",
         ".mg-group--outline",
@@ -411,6 +413,7 @@
       "tokens": [
         "--mg-base-font-size",
         "--mg-border-width",
+        "--mg-control-height",
         "--mg-control-height-lg",
         "--mg-control-height-sm",
         "--mg-radius",
@@ -421,7 +424,8 @@
         "--mg-control-h",
         "--mg-control-px",
         "--mg-control-radius",
-        "--mg-control-shadow"
+        "--mg-control-shadow",
+        "--mg-input-radius"
       ],
       "template": "<div class=\"mg-group\"><input type=\"search\" placeholder=\"Search...\" /><button class=\"mg-button\">Go</button></div>"
     },
