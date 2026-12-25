@@ -1,0 +1,50 @@
+@use "../mg-variables";
+
+// @component alert
+// @tag div
+// @selector .mg-alert
+// @tones true
+// @aria role="alert"
+// @description Status notification banner with soft, outline, and solid surfaces
+// @template <div class="mg-alert mg-alert--info" role="alert">Informational message</div>
+
+.mg-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.6rem;
+  border: mg-variables.$border-width solid mg-variables.$border-subtle;
+  border-left: 0.35rem solid mg-variables.$accent;
+  border-radius: mg-variables.$control-radius;
+  background-color: mg-variables.$surface-subtle;
+  background-color: color-mix(in srgb, #{mg-variables.$accent} 9%, #{mg-variables.$surface-elevated});
+  color: mg-variables.$text;
+
+  > svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+    color: mg-variables.$accent;
+    margin-top: 0.15em;
+  }
+
+  > *:last-child {
+    margin-bottom: 0;
+  }
+
+  &.mg-alert--outline {
+    background-color: transparent;
+    border-color: mg-variables.$accent;
+  }
+
+  &.mg-alert--solid {
+    background-color: mg-variables.$accent;
+    border-color: mg-variables.$accent;
+    color: mg-variables.$accent-contrast;
+
+    > svg {
+      color: currentcolor;
+    }
+  }
+}

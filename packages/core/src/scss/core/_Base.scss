@@ -1,0 +1,97 @@
+@use "../mg-variables";
+
+// Base
+// ––––––––––––––––––––––––––––––––––––––––––––––––––
+
+*,
+*::after,
+*::before {
+  box-sizing: inherit;
+}
+
+// 62.5% makes 1rem = 10px (1.6rem = 16px) at default 16px browser root
+html {
+  box-sizing: border-box;
+  font-size: 62.5%;
+}
+
+body {
+  background-color: mg-variables.$surface;
+  color: mg-variables.$text;
+  font-family: mg-variables.$font-sans;
+  font-size: mg-variables.$base-font-size;
+  font-weight: 400;
+  line-height: mg-variables.$line-height;
+  margin: 0;
+  overflow-x: clip;
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: mg-variables.$font-mono;
+  font-size: mg-variables.$font-size-sm;
+}
+
+small {
+  font-size: mg-variables.$font-size-sm;
+}
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.4rem;
+}
+
+sup {
+  top: -0.8rem;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: 1.15;
+  margin: 0;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  appearance: button;
+}
+
+[type="number"]::-webkit-inner-spin-button,
+[type="number"]::-webkit-outer-spin-button {
+  height: auto;
+}
+
+[type="search"] {
+  appearance: textfield;
+  outline-offset: -0.2rem;
+}
+
+[type="search"]::-webkit-search-decoration {
+  appearance: none;
+}
+
+::-webkit-file-upload-button {
+  appearance: button;
+  font: inherit;
+}

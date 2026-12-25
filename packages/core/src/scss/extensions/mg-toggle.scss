@@ -1,0 +1,44 @@
+@use "../mg-variables";
+
+// @component toggle
+// @tag label
+// @selector .mg-toggle
+// @tones true
+// @description Native checkbox styled as an animated pill switch
+// @template <label class="mg-toggle"><input type="checkbox" checked /> Notifications</label>
+
+.mg-toggle input[type="checkbox"] {
+  position: relative;
+  width: 4.2rem;
+  height: 2.4rem;
+  border-radius: mg-variables.$radius-full;
+  border-color: transparent;
+  background-color: mg-variables.$border;
+  transition: background-color 0.22s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.2rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background-color: mg-variables.$accent-contrast;
+    box-shadow: mg-variables.$shadow-sm;
+    transform: translateY(-50%);
+    transition: transform 0.22s ease;
+  }
+
+  &:checked {
+    background-color: mg-variables.$accent;
+
+    &::after {
+      transform: translate(1.7rem, -50%);
+    }
+  }
+
+  &:checked:disabled {
+    background-color: mg-variables.$border;
+  }
+}

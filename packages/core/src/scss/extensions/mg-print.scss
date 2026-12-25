@@ -1,0 +1,84 @@
+/* Built-in Print Stylesheet */
+.mg-print-only {
+  display: none;
+}
+
+@media print {
+  /* stylelint-disable declaration-no-important */
+  :root,
+  .mg-theme-dark,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+
+    --mg-surface: #fff;
+    --mg-surface-subtle: #f7f7f7;
+    --mg-surface-elevated: #fff;
+    --mg-text: #000;
+    --mg-text-muted: #333;
+    --mg-border: #666;
+    --mg-border-subtle: #ccc;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .mg-print-hidden,
+  nav.mg-fixed-top,
+  nav.mg-fixed-bottom,
+  .mg-modal,
+  .mg-popover,
+  .mg-dropdown--content {
+    display: none !important;
+  }
+
+  .mg-print-only {
+    display: block !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  blockquote,
+  pre,
+  tr,
+  img,
+  figure,
+  .mg-card,
+  .mg-alert,
+  .mg-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  .mg-card,
+  .mg-alert {
+    box-shadow: none !important;
+  }
+
+  .mg-page-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .mg-page-break-after {
+    break-after: page;
+    page-break-after: always;
+  }
+  /* stylelint-enable declaration-no-important */
+}

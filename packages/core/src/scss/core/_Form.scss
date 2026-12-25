@@ -1,0 +1,268 @@
+@use "../mg-variables";
+
+// @component input
+// @tag div
+// @selector .mg-input
+// @description Text input control and inline icon/action input wrapper
+// @template <div class="mg-input"><i class="mg-icon icon-search"></i><input type="search" placeholder="Filter..." /></div>
+
+/* stylelint-disable no-descending-specificity */
+.mg-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+
+  > svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+    color: mg-variables.$text-muted;
+  }
+}
+
+textarea {
+  min-height: 8rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+$text-input: 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="image"]):not([type="hidden"])';
+
+.mg-input,
+#{$text-input},
+textarea,
+select {
+  /* stylelint-disable property-no-vendor-prefix */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  /* stylelint-enable property-no-vendor-prefix */
+  appearance: none;
+  background-color: mg-variables.$input-bg;
+  border: mg-variables.$border-width solid mg-variables.$border;
+  border-radius: mg-variables.$input-radius;
+  box-shadow: none;
+  box-sizing: inherit;
+  color: mg-variables.$text;
+  font-size: var(--mg-control-fs, #{mg-variables.$font-size-md});
+  height: mg-variables.$control-height;
+  padding: 0.6rem var(--mg-control-px, 1.1rem);
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: mg-variables.$text-muted;
+  opacity: 0.75;
+}
+
+.mg-input:focus,
+#{$text-input}:focus,
+textarea:focus,
+select:focus {
+  border-color: mg-variables.$accent;
+  outline: 0;
+}
+
+.mg-input:focus-visible,
+#{$text-input}:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 0.2rem solid transparent;
+  outline-offset: -0.2rem;
+  box-shadow: inset 0 0 0 0.1rem mg-variables.$accent;
+}
+
+.mg-input[aria-disabled="true"],
+#{$text-input}:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: mg-variables.$surface-subtle;
+  border-color: mg-variables.$border-subtle;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+textarea,
+select[multiple],
+select[size] {
+  height: auto;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+// Size modifiers (--sm / --lg, driven via --mg-control-* custom properties)
+.mg-input--sm {
+  --mg-control-h: #{mg-variables.$control-height-sm};
+  --mg-control-fs: #{mg-variables.$font-size-sm};
+  --mg-control-px: 0.9rem;
+}
+
+.mg-input--lg {
+  --mg-control-h: #{mg-variables.$control-height-lg};
+  --mg-control-fs: #{mg-variables.$font-size-lg};
+  --mg-control-px: 1.4rem;
+}
+
+select {
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
+
+  option,
+  optgroup {
+    background-color: mg-variables.$surface-elevated;
+    color: mg-variables.$text;
+  }
+}
+
+.mg-input > input {
+  appearance: none;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  flex: 1 1 auto;
+  font-family: inherit;
+  font-size: inherit;
+  height: 100%;
+  margin: 0;
+  min-width: 0;
+  outline: 0;
+  padding: 0;
+  width: 100%;
+
+  &:focus,
+  &:focus-visible {
+    border: 0;
+    box-shadow: none;
+    outline: 0;
+  }
+}
+
+// Autofill normalization
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: mg-variables.$text;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+// Hide number spinners
+input[type="number"] {
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  /* stylelint-disable property-no-vendor-prefix */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  /* stylelint-enable property-no-vendor-prefix */
+  appearance: none;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  display: inline;
+}
+
+.mg-input:focus-within {
+  border-color: mg-variables.$accent;
+  outline: 0;
+}
+
+.mg-input:has(:focus-visible) {
+  outline: 0.2rem solid transparent;
+  outline-offset: -0.2rem;
+  box-shadow: inset 0 0 0 0.1rem mg-variables.$accent;
+}
+
+// Validation states (explicit aria-invalid / data-invalid + native :user-invalid)
+[aria-invalid="true"],
+[data-invalid] {
+  border-color: mg-variables.$danger;
+}
+
+:is(
+  .mg-input,
+  textarea,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="reset"]):not([type="submit"]):not([type="range"])
+):user-invalid {
+  border-color: mg-variables.$danger;
+}
+
+.mg-input:has(:user-invalid),
+.mg-input:has([aria-invalid="true"]) {
+  border-color: mg-variables.$danger;
+}
+
+label,
+legend {
+  display: block;
+  font-size: mg-variables.$font-size-sm;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+// @component field
+// @tag div
+// @selector .mg-field
+// @slots label, .mg-field--hint, .mg-field--error
+// @description Form field stack with label, control, hint text, and automatic zero-JS error reveal on :user-invalid or aria-invalid
+// @template <div class="mg-field"><label for="email">Email</label><input id="email" type="email" required /><small class="mg-field--hint">Work email</small><small class="mg-field--error">Enter a valid email</small></div>
+.mg-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+
+  > label,
+  > input,
+  > select,
+  > textarea,
+  > .mg-input,
+  > .mg-group {
+    margin-bottom: 0;
+  }
+
+  &:has(input:focus, textarea:focus, select:focus) > label {
+    color: mg-variables.$accent;
+  }
+
+  &:has(:user-invalid) > label,
+  &:has([aria-invalid="true"]) > label,
+  &[data-invalid] > label {
+    color: mg-variables.$danger;
+  }
+
+  &:has(:user-invalid) > .mg-field--error,
+  &:has([aria-invalid="true"]) > .mg-field--error,
+  &[data-invalid] > .mg-field--error {
+    display: block;
+  }
+}
+
+.mg-field--hint {
+  color: mg-variables.$text-muted;
+  font-size: mg-variables.$font-size-xs;
+  margin: 0;
+}
+
+.mg-field--error {
+  display: none;
+  color: mg-variables.$danger;
+  font-size: mg-variables.$font-size-xs;
+  font-weight: 500;
+  margin: 0;
+}
+
+fieldset {
+  border-width: 0;
+  padding: 0;
+}
+/* stylelint-enable no-descending-specificity */

@@ -1,0 +1,222 @@
+@use "../mg-variables";
+
+// @component button
+// @tag button
+// @selector .mg-button
+// @tones true
+// @description Semantic button and action control supporting orthogonal tones, surfaces, sizes, icons, and aria-busy spinner
+// @template <button type="button" class="mg-button">Save</button>
+
+/* stylelint-disable no-descending-specificity */
+.mg-button,
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+  background-color: var(--mg-btn-bg, #{mg-variables.$accent});
+  border: mg-variables.$border-width solid var(--mg-btn-border, #{mg-variables.$accent});
+  border-radius: mg-variables.$control-radius;
+  box-shadow: mg-variables.$shadow-sm;
+  box-sizing: border-box;
+  color: var(--mg-btn-color, #{mg-variables.$accent-contrast});
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: var(--mg-control-fs, #{mg-variables.$font-size-sm});
+  font-weight: 600;
+  height: mg-variables.$control-height;
+  line-height: 1;
+  padding: 0 var(--mg-control-px, 1.6rem);
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+
+  > svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    box-shadow: inset 0 0 0 99rem rgb(0 0 0 / 9%), mg-variables.$shadow-sm;
+    text-decoration: none;
+    color: var(--mg-btn-color, #{mg-variables.$accent-contrast});
+  }
+
+  &:focus {
+    outline: 0;
+    text-decoration: none;
+    color: var(--mg-btn-color, #{mg-variables.$accent-contrast});
+  }
+
+  &:focus-visible {
+    outline: 0.2rem solid mg-variables.$accent;
+    outline-offset: 0.2rem;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  &::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+  }
+}
+
+// Firefox < 66 (Bug 1089326): ensure clicks on icons inside buttons dispatch click on button
+button > .mg-icon,
+button > svg,
+.mg-button > .mg-icon,
+.mg-button > svg {
+  pointer-events: none;
+}
+
+button[aria-busy="true"],
+.mg-button[aria-busy="true"] {
+  cursor: progress;
+  pointer-events: none;
+  opacity: 0.85;
+
+  &::before {
+    content: "";
+    width: 1em;
+    height: 1em;
+    border: 0.18rem solid currentcolor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: mg-rotate 0.75s linear infinite;
+  }
+}
+
+// Surface variants (driven via --mg-btn-* custom properties, so single-class specificity applies to all elements)
+.mg-button--outline {
+  --mg-btn-bg: transparent;
+  --mg-btn-border: #{mg-variables.$accent};
+  --mg-btn-color: #{mg-variables.$accent};
+
+  box-shadow: none;
+
+  &:hover,
+  &:focus {
+    box-shadow: none;
+    background-color: mg-variables.$surface-subtle;
+    background-color: color-mix(in srgb, #{mg-variables.$accent} 10%, transparent);
+  }
+}
+
+.mg-button--soft {
+  --mg-btn-bg: #{mg-variables.$surface-subtle};
+  --mg-btn-border: transparent;
+  --mg-btn-color: #{mg-variables.$accent};
+
+  background-color: mg-variables.$surface-subtle;
+  background-color: color-mix(in srgb, #{mg-variables.$accent} 14%, #{mg-variables.$surface});
+  box-shadow: none;
+
+  &:hover,
+  &:focus {
+    box-shadow: none;
+    background-color: color-mix(in srgb, #{mg-variables.$accent} 22%, #{mg-variables.$surface});
+  }
+}
+
+.mg-button--ghost {
+  --mg-btn-bg: transparent;
+  --mg-btn-border: transparent;
+  --mg-btn-color: #{mg-variables.$accent};
+
+  box-shadow: none;
+
+  &:hover,
+  &:focus {
+    box-shadow: none;
+    background-color: mg-variables.$surface-subtle;
+  }
+}
+
+// Shape & layout modifiers
+.mg-button--pill {
+  border-radius: mg-variables.$radius-full;
+}
+
+.mg-button--block {
+  display: flex;
+  width: 100%;
+}
+
+// Size modifiers (standardized --sm / --lg)
+.mg-button--sm {
+  --mg-control-h: #{mg-variables.$control-height-sm};
+  --mg-control-fs: #{mg-variables.$font-size-xs};
+  --mg-control-px: 1.1rem;
+}
+
+.mg-button--lg {
+  --mg-control-h: #{mg-variables.$control-height-lg};
+  --mg-control-fs: #{mg-variables.$font-size-lg};
+  --mg-control-px: 2.2rem;
+}
+
+// Icon-only button (composes with --sm, --lg, --outline, --soft, --solid)
+.mg-button--icon {
+  --mg-btn-bg: transparent;
+  --mg-btn-border: transparent;
+  --mg-btn-color: #{mg-variables.$text-muted};
+
+  width: mg-variables.$control-height;
+  height: mg-variables.$control-height;
+  padding: 0;
+  border-radius: mg-variables.$radius-full;
+  box-shadow: none;
+  flex-shrink: 0;
+
+  &:hover,
+  &:focus {
+    box-shadow: none;
+    background-color: mg-variables.$surface-subtle;
+    color: mg-variables.$text;
+  }
+
+  &:active {
+    transform: scale(0.93);
+  }
+
+  &.mg-button--outline {
+    --mg-btn-border: #{mg-variables.$border-subtle};
+    --mg-btn-color: #{mg-variables.$text};
+  }
+
+  &.mg-button--soft {
+    --mg-btn-bg: #{mg-variables.$surface-subtle};
+    --mg-btn-color: #{mg-variables.$accent};
+  }
+}
+/* stylelint-enable no-descending-specificity */
+
+@media (pointer: coarse) {
+  .mg-button--icon {
+    min-width: 4rem;
+    min-height: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-button,
+  button,
+  .mg-button--icon {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}

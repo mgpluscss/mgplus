@@ -14,7 +14,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
-
   },
-  "include": ["src", "demo"]
+  "include": ["packages/core/src", "demo"]
 }

@@ -1,0 +1,137 @@
+@use "../mg-variables";
+
+// @component nav
+// @tag nav
+// @selector .mg-nav
+// @tones true
+// @description Vertical, inline, or pill navigation bar supporting direct <a> children or <ul><li><a> lists
+// @template <nav class="mg-nav mg-nav--inline"><a href="#overview" aria-current="page">Overview</a><a href="#settings">Settings</a></nav>
+/* stylelint-disable no-descending-specificity */
+.mg-nav {
+  --mg-nav-active-color: #{mg-variables.$accent};
+  --mg-nav-active-bg: #{mg-variables.$surface-subtle};
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  overflow-y: auto;
+
+  > a,
+  > li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.6rem 1rem;
+    color: mg-variables.$text;
+    text-decoration: none;
+    list-style: none;
+    white-space: normal;
+    border-radius: mg-variables.$radius-sm;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  > li:has(> a) {
+    padding: 0;
+  }
+
+  > li > a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.6rem 1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+  }
+
+  > a:hover,
+  > li:hover {
+    background-color: mg-variables.$surface-subtle;
+    text-decoration: none;
+  }
+
+  // Kept separate from :has() so pre-:has() browsers never drop .active / [aria-current]
+  > a.active,
+  > a[aria-current="page"],
+  > li.active,
+  > li[aria-current="page"] {
+    font-weight: 600;
+    color: var(--mg-nav-active-color);
+    background-color: var(--mg-nav-active-bg);
+    border-left: 0.3rem solid mg-variables.$accent;
+  }
+
+  > li:has(> a[aria-current="page"], > a.active) {
+    font-weight: 600;
+    color: var(--mg-nav-active-color);
+    background-color: var(--mg-nav-active-bg);
+    border-left: 0.3rem solid mg-variables.$accent;
+  }
+}
+
+.mg-nav--inline {
+  --mg-nav-active-bg: transparent;
+
+  flex-direction: row;
+  align-items: center;
+  overflow-x: auto;
+
+  > a,
+  > li {
+    flex-shrink: 0;
+    border-radius: 0;
+    border-bottom: 0.25rem solid transparent;
+  }
+
+  > a.active,
+  > a[aria-current="page"],
+  > li.active,
+  > li[aria-current="page"] {
+    border-left: 0;
+    border-bottom-color: mg-variables.$accent;
+  }
+
+  > li:has(> a[aria-current="page"], > a.active) {
+    border-left: 0;
+    border-bottom-color: mg-variables.$accent;
+  }
+}
+
+.mg-nav--pills {
+  --mg-nav-active-color: #{mg-variables.$accent-contrast};
+  --mg-nav-active-bg: #{mg-variables.$accent};
+
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+
+  > a,
+  > li {
+    flex-shrink: 0;
+    border-radius: mg-variables.$control-radius;
+  }
+
+  > a.active,
+  > a[aria-current="page"],
+  > li.active,
+  > li[aria-current="page"] {
+    border-left: 0;
+  }
+
+  > li:has(> a[aria-current="page"], > a.active) {
+    border-left: 0;
+  }
+}
+/* stylelint-enable no-descending-specificity */

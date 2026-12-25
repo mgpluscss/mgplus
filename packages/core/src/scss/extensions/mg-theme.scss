@@ -1,0 +1,85 @@
+@use "../generated-tokens";
+
+/* stylelint-disable */
+@include generated-tokens.mg-root-tokens;
+
+.mg-theme-dark,
+:root[data-theme="dark"] {
+  @include generated-tokens.mg-dark-tokens;
+
+  .mg-hidden-dark {
+    display: none;
+  }
+}
+
+.mg-theme-light,
+:root[data-theme="light"] {
+  @include generated-tokens.mg-light-tokens;
+
+  .mg-hidden-light {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.mg-theme-light) {
+    @include generated-tokens.mg-dark-tokens;
+
+    .mg-hidden-dark {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not(.mg-theme-dark) {
+    .mg-hidden-light {
+      display: none;
+    }
+  }
+}
+
+// Universal composable semantic tone scopes (works on any component or container)
+[data-tone="primary"],
+[class*="--primary"] {
+  --mg-accent: var(--mg-primary);
+}
+
+[data-tone="success"],
+[class*="--success"] {
+  --mg-accent: var(--mg-success);
+}
+
+[data-tone="warning"],
+[class*="--warning"] {
+  --mg-accent: var(--mg-warning);
+}
+
+[data-tone="danger"],
+[class*="--danger"] {
+  --mg-accent: var(--mg-danger);
+}
+
+[data-tone="info"],
+[class*="--info"] {
+  --mg-accent: var(--mg-info);
+}
+
+[data-tone="neutral"],
+[class*="--neutral"] {
+  --mg-accent: var(--mg-text-muted);
+}
+
+// Universal composable control size scopes (cascades into nested buttons, inputs, selects, groups)
+[data-size="sm"] {
+  --mg-control-h: var(--mg-control-height-sm);
+  --mg-control-fs: calc(var(--mg-base-font-size) * 0.875);
+  --mg-control-px: 1.2rem;
+}
+
+[data-size="lg"] {
+  --mg-control-h: var(--mg-control-height-lg);
+  --mg-control-fs: calc(var(--mg-base-font-size) * 1.125);
+  --mg-control-px: 2rem;
+}
+/* stylelint-enable */

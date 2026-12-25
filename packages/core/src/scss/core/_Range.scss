@@ -1,0 +1,98 @@
+@use "../mg-variables";
+
+// @component range
+// @tag input
+// @selector input[type="range"]
+// @tones true
+// @description Native range slider styled across WebKit and Firefox
+// @template <input type="range" min="0" max="100" value="50" />
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: mg-variables.$radius-full;
+  cursor: pointer;
+  display: block;
+  height: 2.4rem;
+  margin: 0.4rem 0 1rem;
+  outline: none;
+  padding: 0;
+  width: 100%;
+
+  &::-webkit-slider-runnable-track {
+    background: mg-variables.$border-subtle;
+    border: none;
+    border-radius: mg-variables.$radius-full;
+    height: 0.6rem;
+    width: 100%;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    background: mg-variables.$accent;
+    border: none;
+    border-radius: 50%;
+    box-shadow: mg-variables.$shadow-sm;
+    cursor: pointer;
+    height: 1.8rem;
+    width: 1.8rem;
+    margin-top: -0.6rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      transform: scale(1.12);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  &::-moz-range-track {
+    background: mg-variables.$border-subtle;
+    border: none;
+    border-radius: mg-variables.$radius-full;
+    height: 0.6rem;
+    width: 100%;
+  }
+
+  &::-moz-range-thumb {
+    appearance: none;
+    background: mg-variables.$accent;
+    border: none;
+    border-radius: 50%;
+    box-shadow: mg-variables.$shadow-sm;
+    cursor: pointer;
+    height: 1.8rem;
+    width: 1.8rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      transform: scale(1.12);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      box-shadow: 0 0 0 0.3rem mg-variables.$border-subtle, mg-variables.$shadow-sm;
+    }
+
+    &::-moz-range-thumb {
+      box-shadow: 0 0 0 0.3rem mg-variables.$border-subtle, mg-variables.$shadow-sm;
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}

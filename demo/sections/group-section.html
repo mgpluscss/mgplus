@@ -1,78 +1,54 @@
 <section id="group">
   <h2>Group</h2>
   <p>
-    Place <code>mg-group</code> class to a div element to create a group of
-    buttons or inputs.
-  </p>
-  <p>
-    <code>mg-group</code> preserves the visual coherence of grouped elements whatever the size or rounding of the
-    elements.
+    Join inputs, selects, buttons, and dropdowns into a seamless control bar with <code>.mg-group</code>.
+    Size modifiers (<code>mg-group--sm</code>, <code>mg-group--lg</code>) cascade automatically to all grouped children.
   </p>
 
   <div data-toggle="htmlpreview">
-    <div class="mg-group">
-      <div class="mg-dropdown" data-value="bmw" id="car-dropdown">
-        <button title="dropdown" class="mg-icon-dropdown" data-toggle="dropdown">
-          <i class="mg-icon svg-icon-gears"></i>
-        </button>
-        <div class="mg-dropdown--content mg-left">
-          <ul class="mg-nav">
-            <li data-value="fr"><i class="mg-icon svg-icon-fr"></i>France</li>
-            <li data-value="es"><i class="mg-icon svg-icon-sp"></i>Spain</li>
-            <li data-value="de">
-              <i class="mg-icon svg-icon-de"></i>Deuthshland
-            </li>
-          </ul>
-        </div>
+    <div class="mg-stack">
+      <div class="mg-group">
+        <details class="mg-dropdown" data-value="bmw" id="car-dropdown">
+          <summary title="dropdown" class="mg-button mg-icon-dropdown">
+            <i class="mg-icon svg-icon-gears"></i>
+          </summary>
+          <div class="mg-dropdown--content">
+            <ul class="mg-nav">
+              <li data-value="fr"><i class="mg-icon svg-icon-fr"></i>France</li>
+              <li data-value="es"><i class="mg-icon svg-icon-sp"></i>Spain</li>
+              <li data-value="de"><i class="mg-icon svg-icon-de"></i>Germany</li>
+            </ul>
+          </div>
+        </details>
+        <input type="text" title="search" value="search" />
+        <a class="mg-button" href="#group" aria-label="Search"><i class="mg-icon svg-icon-search"></i></a>
       </div>
-      <input class="mg-x6" type="text" title="test" value="search" />
-      <a class="mg-button" href="#group"><i class="mg-icon svg-icon-search"></i></a>
-    </div>
-  </div>
 
-  <div data-toggle="htmlpreview">
-    <div class="mg-group">
-      <div class="mg-dropdown" data-value="bmw" id="car-dropdown2">
-        <button title="dropdown" class="mg-icon-dropdown mg-button--small" data-toggle="dropdown">
-          <i class="mg-icon svg-icon-gears"></i>
-        </button>
-        <div class="mg-dropdown--content mg-left">
-          <ul class="mg-nav">
-            <li data-value="fr">
-              <span class="mg-icon svg-icon-fr"></span>France
-            </li>
-            <li data-value="es">
-              <span class="mg-icon svg-icon-sp"></span>Spain
-            </li>
-            <li data-value="de">
-              <span class="mg-icon svg-icon-de"></span>Deuthshland
-            </li>
-          </ul>
-        </div>
+      <div class="mg-group mg-group--sm">
+        <details class="mg-dropdown" data-value="bmw" id="car-dropdown2">
+          <summary title="dropdown" class="mg-button mg-icon-dropdown">
+            <i class="mg-icon svg-icon-gears"></i>
+          </summary>
+          <div class="mg-dropdown--content">
+            <ul class="mg-nav">
+              <li data-value="fr"><span class="mg-icon svg-icon-fr"></span>France</li>
+              <li data-value="es"><span class="mg-icon svg-icon-sp"></span>Spain</li>
+              <li data-value="de"><span class="mg-icon svg-icon-de"></span>Germany</li>
+            </ul>
+          </div>
+        </details>
+        <a class="mg-button" href="#group" aria-label="Search"><span class="mg-icon svg-icon-search"></span></a>
       </div>
-      <a class="mg-button mg-button--small" href="#group"><span class="mg-icon svg-icon-search"></span></a>
-    </div>
-  </div>
 
-  <div data-toggle="htmlpreview">
-    <div class="mg-group">
-      <input class="mg-w6 mg-button--small" type="number" min="1" max="31" maxlength="2" title="day" value="01" />
-      <select aria-label="Month" title="Month" data-value="0">
-        <option value="0" disabled="">Month</option>
-        <option value="1">January</option>
-        <option value="2">February</option>
-        <option value="3">March</option>
-        <option value="4">April</option>
-        <option value="5">May</option>
-        <option value="6">June</option>
-        <option value="7">July</option>
-        <option value="8">August</option>
-        <option value="9">September</option>
-        <option value="10">October</option>
-        <option value="11">November</option>
-        <option value="12">December</option>
-      </select>
-      <input class="mg-w8 mg-button--small" type="number" min="1900" max="2025" maxlength="4" title="year" value="2025" />
+      <div class="mg-group mg-group--sm">
+        <input class="mg-w6" type="number" min="1" max="31" title="day" value="01" />
+        <select aria-label="Month" title="Month">
+          <option value="1">January</option>
+          <option value="2">February</option>
+          <option value="3">March</option>
+        </select>
+        <input class="mg-w9" type="number" min="1900" max="2030" title="year" value="2026" />
+      </div>
     </div>
   </div>
 </section>

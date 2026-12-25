@@ -1,0 +1,233 @@
+@use "../mg-variables";
+
+// @component container
+// @tag div
+// @selector .mg-container
+// @description Centered max-width responsive page wrapper
+// @template <main class="mg-container">...</main>
+.mg-container,
+.mg-container-fluid,
+.mg-container--fluid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.mg-container {
+  max-width: var(--mg-container-max, 112rem);
+}
+
+.mg-container--sm {
+  max-width: 68rem;
+}
+
+.mg-container--lg {
+  max-width: 136rem;
+}
+
+.mg-container--fluid,
+.mg-container-fluid {
+  max-width: none;
+}
+
+.mg-container-inline {
+  container-type: inline-size;
+}
+
+// @component stack
+// @tag div
+// @selector .mg-stack
+// @description Vertical flex layout primitive with configurable --mg-gap and zeroed direct child margins
+// @template <div class="mg-stack">...</div>
+.mg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mg-gap, 1.2rem);
+
+  > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+.mg-stack--sm {
+  --mg-gap: 0.6rem;
+}
+
+.mg-stack--lg {
+  --mg-gap: 2.4rem;
+}
+
+// @component cluster
+// @tag div
+// @selector .mg-cluster
+// @description Horizontal wrapping flex bar for toolbars, headers, badges, and button groups
+// @template <div class="mg-cluster mg-cluster--between"><h3>Heading</h3><button class="mg-button mg-button--sm">New</button></div>
+.mg-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mg-gap, 1rem);
+
+  > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+.mg-cluster--between {
+  justify-content: space-between;
+}
+
+.mg-cluster--center {
+  justify-content: center;
+}
+
+.mg-cluster--end {
+  justify-content: flex-end;
+}
+
+.mg-cluster--nowrap {
+  flex-wrap: nowrap;
+}
+
+// @component grid
+// @tag div
+// @selector .mg-grid
+// @extraModifiers .mg-cols-1, .mg-cols-2, .mg-cols-3, .mg-cols-4, .mg-cols-6, .mg-cols-12
+// @slots .mg-col-span-full, .mg-col-span-2, .mg-col-span-3, .mg-col-span-4, .mg-col-span-6
+// @description Intrinsic auto-fit CSS Grid controlled via --mg-col-min and --mg-gap
+// @template <div class="mg-grid" style="--mg-col-min: 24rem">...</div>
+.mg-grid,
+.mg-grid--auto {
+  display: grid;
+  gap: var(--mg-gap, 1.5rem);
+}
+
+.mg-grid {
+  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--mg-col-min, 24rem)), 1fr));
+}
+
+.mg-grid--auto {
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mg-col-min, 18rem)), 1fr));
+}
+
+.mg-cols-1 { grid-template-columns: repeat(1, 1fr); }
+.mg-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.mg-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.mg-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.mg-cols-6 { grid-template-columns: repeat(6, 1fr); }
+.mg-cols-12 { grid-template-columns: repeat(12, 1fr); }
+
+.mg-col-span-full { grid-column: 1 / -1; }
+.mg-col-span-2 { grid-column: span 2; }
+.mg-col-span-3 { grid-column: span 3; }
+.mg-col-span-4 { grid-column: span 4; }
+.mg-col-span-6 { grid-column: span 6; }
+
+// Fluid Flex Primitives
+.mg-flex {
+  display: flex;
+  gap: var(--mg-gap, 1.2rem);
+  flex-wrap: wrap;
+}
+
+.mg-flex-nowrap {
+  flex-wrap: nowrap;
+}
+
+// Flexbox Row & Column Primitives
+.mg-row {
+  display: flex;
+  flex-flow: row wrap;
+  margin-right: 0;
+  margin-left: 0;
+  width: 100%;
+}
+
+.mg-col {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mg-row--start,
+.mg-col--top { justify-content: flex-start; }
+
+.mg-row--center,
+.mg-col--middle { justify-content: center; }
+
+.mg-row--end,
+.mg-col--bottom { justify-content: flex-end; }
+
+.mg-row--between,
+.mg-col--between { justify-content: space-between; }
+
+.mg-row--around,
+.mg-col--around { justify-content: space-around; }
+
+.mg-row--evenly,
+.mg-col--evenly { justify-content: space-evenly; }
+
+.mg-row--top,
+.mg-col--start { align-items: flex-start; }
+
+.mg-row--middle,
+.mg-col--center { align-items: center; }
+
+.mg-row--bottom,
+.mg-col--end { align-items: flex-end; }
+
+.mg-row--stretch { align-items: stretch; }
+.mg-col--stretch { justify-content: stretch; }
+
+.mg-row--baseline { align-items: baseline; }
+.mg-col--baseline { justify-content: baseline; }
+
+.mg-row--reverse { flex-direction: row-reverse; }
+.mg-col--reverse { flex-direction: column-reverse; }
+
+.mg-col-auto {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+}
+
+.mg-col--grow {
+  flex: 1 1 auto;
+}
+
+.mg-col--ungrow {
+  flex: 0 0 auto;
+}
+
+// Accessible screen-reader-only helper
+.mg-sr-only {
+  position: absolute;
+  width: 0.1rem;
+  height: 0.1rem;
+  padding: 0;
+  margin: -0.1rem;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Fallback for flex containers in browsers without Flexbox gap (Firefox < 63, Chrome < 84, Safari < 14.1)
+@supports not (inset: 0) {
+  .mg-flex > * + *,
+  .mg-cluster > * + * {
+    margin-left: var(--mg-gap, 1rem);
+  }
+
+  .mg-stack > * + * {
+    margin-top: var(--mg-gap, 1.2rem);
+  }
+}

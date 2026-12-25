@@ -20,9 +20,9 @@
   },
   "include": [
     "vite.config.ts",
-    "vite.lib.config.ts",
     "vite-plugin-html-include.ts",
     "playwright.config.ts",
+    "packages/*/vite.config.ts",
     "tests/**/*.ts"
   ]
 }

@@ -1,0 +1,44 @@
+// List
+// ––––––––––––––––––––––––––––––––––––––––––––––––––
+
+ol {
+  list-style: decimal;
+  padding-left: 2.2rem;
+}
+
+ul {
+  list-style: disc;
+  padding-left: 2.2rem;
+}
+
+dl {
+  list-style: none;
+  padding-left: 0;
+}
+
+dl,
+ol,
+ul {
+  margin-top: 0;
+
+  dl,
+  ol,
+  ul {
+    margin: 0.6rem 0 0.6rem 2rem;
+  }
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin-left: 0;
+}
+
+nav ul,
+nav ol {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}

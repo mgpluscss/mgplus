@@ -1,128 +1,139 @@
 <section id="core-section">
-  <h2>Base elements</h2>
-  <p>These elements include
-    typography, colors, and other basic components that are used throughout the application.</p>
+  <h2>Base Elements</h2>
+  <p>Semantic HTML typography, buttons, lists, tables, and code blocks styled out of the box.</p>
+
   <div id="Typography">
     <h3>Typography</h3>
     <div data-toggle="htmlpreview">
-      <p>The base type is 1.6rem (16px) over 1.6 line height (24px)</p>
-      <a>Anchor</a>
-      <em>Emphasis</em>
-      <small>Small</small>
-      <strong>Strong</strong>
-      <u>Underline</u>
-      <h1>Heading <span class="mg-badge">h1</span></h1>
-      <h2>Heading <span class="mg-badge">h2</span></h2>
-      <h3>Heading <span class="mg-badge">h3</span></h3>
-      <h4>Heading <span class="mg-badge">h4</span></h4>
-      <h5>Heading <span class="mg-badge">h5</span></h5>
-      <h6>Heading <span class="mg-badge">h6</span></h6>
-      <span class="mg-text-s">Text</span>
-      <span class="mg-text-m">Text</span>
-      <span class="mg-text-l">Text</span>
-      <span class="mg-text-xl">Text</span>
-      <span class="mg-text-2xl">Text</span>
-      <span class="mg-text-3xl">Text</span>
-      <span class="mg-text-4xl">Text</span>
-      <span class="mg-text-5xl">Text</span>
+      <p>Base type is 1.6rem (16px) at 1.6 line-height using <code>--mg-font-sans</code>.</p>
+      <div class="mg-cluster">
+        <a href="#Typography">Anchor</a>
+        <em>Emphasis</em>
+        <small>Small</small>
+        <strong>Strong</strong>
+        <u>Underline</u>
+        <code>inline code</code>
+        <kbd>⌘K</kbd>
+      </div>
+      <h1>Heading 1 <span class="mg-badge mg-badge--soft">h1</span></h1>
+      <h2>Heading 2 <span class="mg-badge mg-badge--soft">h2</span></h2>
+      <h3>Heading 3 <span class="mg-badge mg-badge--soft">h3</span></h3>
+      <h4>Heading 4 <span class="mg-badge mg-badge--soft">h4</span></h4>
+      <h5>Heading 5 <span class="mg-badge mg-badge--soft">h5</span></h5>
+      <h6>Heading 6 <span class="mg-badge mg-badge--soft">h6</span></h6>
+      <div class="mg-cluster">
+        <span class="mg-text-xs">xs</span>
+        <span class="mg-text-sm">sm</span>
+        <span class="mg-text-md">md</span>
+        <span class="mg-text-lg">lg</span>
+        <span class="mg-text-xl">xl</span>
+        <span class="mg-text-2xl">2xl</span>
+        <span class="mg-text-3xl">3xl</span>
+      </div>
     </div>
   </div>
+
   <div id="blockquotes">
-    <h3>Blockquotes</h3>
+    <h3>Blockquote</h3>
     <div data-toggle="htmlpreview">
       <blockquote>
-        <p>
-          <em>Yeah!! Milligram is amazing.</em>
-        </p>
+        <p><em>Semantic HTML first, composable tokens everywhere.</em></p>
       </blockquote>
     </div>
   </div>
-  <div id="buttons">
-    <h3>Buttons</h3>
-    <div class="mg-col mg-l3" data-toggle="htmlpreview">
-      <a class="mg-button" href="#"> Default Button </a>
-      <button title="Outlined button" class="mg-button mg-button--outline">Outlined Button</button>
-      <input class="mg-button mg-button--clear" type="submit" value="Clear Button" />
-      <button title="Small Button" class="mg-button mg-button--small">Small Button</button>
-      <button title="Large Button" class="mg-button mg-button--large">Large Button</button>
-      <button title="Small button" class="mg-button mg-button--small mg-button--link">
-        small link Button
-      </button>
-    </div>
 
+  <div id="buttons">
+    <h3>Button</h3>
+    <p>
+      Orthogonal surfaces (solid, <code>--outline</code>, <code>--soft</code>, <code>--ghost</code>),
+      tones (<code>--success</code>, <code>--warning</code>, <code>--danger</code>, <code>--info</code>),
+      shapes (<code>--pill</code>, <code>--icon</code>), and sizes (<code>--sm</code>, <code>--lg</code>).
+    </p>
+    <div data-toggle="htmlpreview">
+      <div class="mg-stack">
+        <div class="mg-cluster">
+          <button class="mg-button">Solid</button>
+          <button class="mg-button mg-button--outline">Outline</button>
+          <button class="mg-button mg-button--soft">Soft</button>
+          <button class="mg-button mg-button--ghost">Ghost</button>
+          <button class="mg-button mg-button--pill">Pill</button>
+        </div>
+        <div class="mg-cluster">
+          <button class="mg-button mg-button--success">Success</button>
+          <button class="mg-button mg-button--soft mg-button--warning">Warning</button>
+          <button class="mg-button mg-button--outline mg-button--danger">Delete</button>
+          <button class="mg-button mg-button--sm">Small</button>
+          <button class="mg-button mg-button--lg">Large</button>
+        </div>
+      </div>
+    </div>
   </div>
+
   <div id="lists">
     <h3>Lists</h3>
     <div data-toggle="htmlpreview">
-      <ul>
-        <li>Unordered list item 1</li>
-        <li>Unordered list item 2</li>
-        <li>Unordered list item 3</li>
-        <li>Unordered list item 4</li>
-      </ul>
-      <ol>
-        <li>Ordered list item 1</li>
-        <li>Ordered list item 2</li>
-      </ol>
-      <dl>
-        <dt>Description list item 1</dt>
-        <dd>Description list item 1.1</dd>
-      </dl>
+      <div class="mg-grid">
+        <ul>
+          <li>Semantic HTML5 primitives</li>
+          <li>Adaptive light-dark() tokens</li>
+        </ul>
+        <ol>
+          <li>Install <code>mgplus</code></li>
+          <li>Compose clean markup</li>
+        </ol>
+        <dl>
+          <dt>Zero-JS</dt>
+          <dd>Interactive via native browser capabilities.</dd>
+        </dl>
+      </div>
     </div>
-
   </div>
+
   <div id="tables">
-    <h3>Tables</h3>
+    <h3>Table</h3>
     <p>
-      Native HTML <code>&lt;table&gt;</code> with optional modifiers:
-      <code>mg-table--responsive</code>, <code>mg-table--striped</code>, and <code>mg-table--hover</code>.
+      Native <code>&lt;table&gt;</code> with composable modifiers:
+      <code>mg-table--striped</code>, <code>mg-table--hover</code>, <code>mg-table--bordered</code>,
+      <code>mg-table--sm</code>, and <code>mg-table--responsive</code>.
     </p>
     <div data-toggle="htmlpreview">
-      <table class="mg-table mg-table--striped mg-table--hover">
+      <table class="mg-table--striped mg-table--hover">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Age</th>
-            <th>Height</th>
-            <th>Location</th>
+            <th>Package</th>
+            <th>Role</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Stephen Curry</td>
-            <td>27</td>
-            <td>1,91</td>
-            <td>Akron, OH</td>
+            <td><code>@mgplus/core</code></td>
+            <td>Semantic CSS &amp; tokens</td>
+            <td><span class="mg-badge mg-badge--soft mg-badge--success mg-badge--sm">Ready</span></td>
           </tr>
           <tr>
-            <td>Klay Thompson</td>
-            <td>25</td>
-            <td>2,01</td>
-            <td>Los Angeles, CA</td>
+            <td><code>@mgplus/unocss</code></td>
+            <td>Atomic utility preset</td>
+            <td><span class="mg-badge mg-badge--soft mg-badge--info mg-badge--sm">Preset</span></td>
           </tr>
           <tr>
-            <td>Draymond Green</td>
-            <td>26</td>
-            <td>1,98</td>
-            <td>Saginaw, MI</td>
+            <td><code>@mgplus/ark</code></td>
+            <td>Headless UI CSS adapters</td>
+            <td><span class="mg-badge mg-badge--soft mg-badge--sm">Adapter</span></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
+
   <div id="codes">
-    <h3>Codes</h3>
+    <h3>Code</h3>
     <div data-toggle="htmlpreview">
-      <pre>
-        <code>
-          {
-            "jsonSample": true,
-            "jsonObject": {
-              "jsonKey": "jsonValue"
-            },
-            "text": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam, voluptate.",
-          }</code>
-        </pre>
+      <pre><code>{
+  "library": "mgplus",
+  "version": "2.0.0",
+  "zeroJs": true
+}</code></pre>
     </div>
   </div>
 </section>

@@ -1,0 +1,55 @@
+@use "../mg-variables";
+@use "mg-mixins";
+
+.mg-block { display: block; }
+.mg-inline { display: inline; }
+.mg-inline-block { display: inline-block; }
+.mg-inline-table { display: inline-table; }
+.mg-inline-flex { display: inline-flex; }
+.mg-wrap { flex-wrap: wrap; }
+.mg-nowrap { flex-wrap: nowrap; }
+.mg-none { display: none; }
+
+.mg-show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mg-shadow-sm { box-shadow: mg-variables.$shadow-sm; }
+.mg-shadow { box-shadow: mg-variables.$shadow; }
+.mg-shadow-lg { box-shadow: mg-variables.$shadow-lg; }
+
+.mg-overflow-auto { overflow: auto; }
+.mg-overflow-hidden { overflow: hidden; }
+.mg-overflow-x-auto { overflow-x: auto; }
+.mg-overflow-y-auto { overflow-y: auto; }
+.mg-overflow-x-hidden { overflow-x: hidden; }
+.mg-overflow-y-hidden { overflow-y: hidden; }
+.mg-visible { visibility: visible; }
+.mg-hidden { visibility: hidden; }
+
+.mg-rounded {
+  border-radius: mg-variables.$control-radius;
+}
+
+.mg-rounded-pill {
+  border-radius: mg-variables.$radius-full;
+}
+
+@each $key, $value in mg-variables.$rem-map {
+  .mg-rounded#{$key} { border-radius: $value; }
+  .mg-rounded-tl#{$key} { border-top-left-radius: $value; }
+  .mg-rounded-tr#{$key} { border-top-right-radius: $value; }
+  .mg-rounded-br#{$key} { border-bottom-right-radius: $value; }
+  .mg-rounded-bl#{$key} { border-bottom-left-radius: $value; }
+}
+
+@include mg-mixins.build-none-half-full("mg-rounded", "border-radius");
+
+.mg-border { border: mg-variables.$border-width solid mg-variables.$border-subtle; }
+.mg-border-none { border: none; }
+.mg-border-t { border-top: mg-variables.$border-width solid mg-variables.$border-subtle; }
+.mg-border-r { border-right: mg-variables.$border-width solid mg-variables.$border-subtle; }
+.mg-border-b { border-bottom: mg-variables.$border-width solid mg-variables.$border-subtle; }
+.mg-border-l { border-left: mg-variables.$border-width solid mg-variables.$border-subtle; }
+.mg-pointer { cursor: pointer; }

@@ -1,0 +1,68 @@
+@use "../mg-variables";
+
+// @component popover
+// @tag div
+// @selector .mg-popover
+// @extraModifiers .mg-tooltip
+// @description Native HTML5 [popover] floating panel and compact .mg-tooltip
+// @template <button class="mg-button" popovertarget="pop-1">Details</button><div id="pop-1" popover class="mg-popover">Popover body</div>
+[popover].mg-popover,
+[popover].mg-dropdown--content {
+  border: mg-variables.$border-width solid mg-variables.$border-subtle;
+  border-radius: mg-variables.$control-radius;
+  background-color: mg-variables.$surface-elevated;
+  color: mg-variables.$text;
+  padding: 1rem 1.4rem;
+  box-shadow: mg-variables.$shadow-lg;
+  margin: auto;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-width: 90vw;
+  max-width: min(
+    90vw,
+    calc(100vw - env(safe-area-inset-left, 0rem) - env(safe-area-inset-right, 0rem) - 2rem)
+  );
+  max-height: 60vh;
+  max-height: min(
+    60dvh,
+    calc(100dvh - env(safe-area-inset-top, 0rem) - env(safe-area-inset-bottom, 0rem) - 2rem)
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+[popover].mg-tooltip {
+  font-size: mg-variables.$font-size-xs;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  background-color: mg-variables.$text;
+  color: mg-variables.$surface;
+  border: none;
+}
+
+// Fallback for browsers without native Popover API (Firefox < 125, Safari < 17, Chrome < 114)
+@supports not selector(:popover-open) {
+  [popover].mg-popover:not([data-open]),
+  [popover].mg-dropdown--content:not([data-open]) {
+    display: none;
+  }
+
+  [popover].mg-popover[data-open],
+  [popover].mg-dropdown--content[data-open] {
+    display: block;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    z-index: mg-variables.$zindex-max;
+  }
+}

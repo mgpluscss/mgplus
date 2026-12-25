@@ -1,0 +1,23 @@
+@use "../mg-variables";
+
+@mixin build-none-half-full($prefix, $style) {
+  .#{$prefix}-none {
+    #{$style}: 0%;
+  }
+
+  .#{$prefix}-half {
+    #{$style}: 50%;
+  }
+
+  .#{$prefix}-full {
+    #{$style}: 100%;
+  }
+}
+
+@mixin build-for-colors($prefix, $style) {
+  @each $key, $value in mg-variables.$color-map {
+    .#{$prefix}-#{"" + $key} {
+      #{$style}: $value;
+    }
+  }
+}

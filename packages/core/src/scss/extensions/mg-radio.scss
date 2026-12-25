@@ -1,0 +1,29 @@
+@use "../mg-variables";
+
+// @component radio
+// @tag label
+// @selector .mg-radio
+// @tones true
+// @description Direct native radio button label without extra icon wrappers
+// @template <label class="mg-radio"><input type="radio" name="plan" checked /> Pro</label>
+
+.mg-radio input[type="radio"] {
+  border-radius: 50%;
+  transition: background-color 0.18s ease, border-color 0.18s ease, border-width 0.18s ease;
+
+  &:checked {
+    background-color: mg-variables.$accent-contrast;
+    border: 0.6rem solid mg-variables.$accent;
+  }
+
+  &:checked:disabled {
+    background-color: mg-variables.$accent-contrast;
+    border-color: mg-variables.$border;
+  }
+}
+
+.mg-label--inline {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 400;
+}

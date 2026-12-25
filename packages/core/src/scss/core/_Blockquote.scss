@@ -1,0 +1,16 @@
+@use "../mg-variables";
+
+// Blockquote
+// ––––––––––––––––––––––––––––––––––––––––––––––––––
+
+blockquote {
+  border-left: 0.3rem solid mg-variables.$accent;
+  color: mg-variables.$text-muted;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0.8rem 1.5rem;
+
+  > *:last-child {
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,32 @@
+@use "../mg-variables";
+
+// Code & Kbd
+// ––––––––––––––––––––––––––––––––––––––––––––––––––
+
+code,
+kbd {
+  background: mg-variables.$surface-subtle;
+  border: 0.1rem solid mg-variables.$border-subtle;
+  border-radius: mg-variables.$radius-sm;
+  font-size: 0.875em;
+  padding: 0.15rem 0.5rem;
+  white-space: nowrap;
+}
+
+pre {
+  background: mg-variables.$surface-subtle;
+  border: 0.1rem solid mg-variables.$border-subtle;
+  border-left: 0.3rem solid mg-variables.$accent;
+  border-radius: mg-variables.$radius;
+  overflow-x: auto;
+
+  & > code {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    display: block;
+    margin: 0;
+    padding: 1.2rem 1.5rem;
+    white-space: pre;
+  }
+}

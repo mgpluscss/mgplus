@@ -1,0 +1,57 @@
+@use "../mg-variables";
+
+// @component badge
+// @tag span
+// @selector .mg-badge
+// @tones true
+// @description Inline status label with solid, soft, outline, pill, and size modifiers
+// @template <span class="mg-badge mg-badge--soft mg-badge--success">Active</span>
+
+.mg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.85rem;
+  border: mg-variables.$border-width solid transparent;
+  border-radius: mg-variables.$control-radius;
+  background-color: mg-variables.$accent;
+  color: mg-variables.$accent-contrast;
+  font-size: mg-variables.$font-size-xs;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  > svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+  }
+
+  &.mg-badge--soft {
+    background-color: mg-variables.$surface-subtle;
+    background-color: color-mix(in srgb, #{mg-variables.$accent} 14%, #{mg-variables.$surface});
+    color: mg-variables.$accent;
+  }
+
+  &.mg-badge--outline {
+    background-color: transparent;
+    border-color: mg-variables.$accent;
+    color: mg-variables.$accent;
+  }
+
+  &.mg-badge--pill {
+    border-radius: mg-variables.$radius-full;
+  }
+
+  &.mg-badge--sm {
+    font-size: 1.1rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  &.mg-badge--lg {
+    font-size: mg-variables.$font-size-sm;
+    padding: 0.45rem 1.1rem;
+  }
+}

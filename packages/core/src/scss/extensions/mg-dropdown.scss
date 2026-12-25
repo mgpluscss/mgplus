@@ -1,0 +1,82 @@
+@use "../mg-variables";
+
+// @component dropdown
+// @tag details
+// @selector .mg-dropdown
+// @slots summary, .mg-dropdown--content
+// @description Pure-CSS dropdown menu using native <details> with click-outside light-dismiss
+// @template <details class="mg-dropdown"><summary class="mg-button mg-icon-dropdown">Actions</summary><div class="mg-dropdown--content"><nav class="mg-nav"><a href="#edit">Edit</a></nav></div></details>
+.mg-dropdown {
+  position: relative;
+  display: inline-block;
+
+  > summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid mg-variables.$accent;
+      outline-offset: 0.2rem;
+      border-radius: mg-variables.$control-radius;
+    }
+  }
+
+  > .mg-dropdown--content {
+    -webkit-overflow-scrolling: touch;
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    z-index: mg-variables.$zindex-max;
+    display: none;
+    width: 100%;
+    /* stylelint-disable-next-line value-no-vendor-prefix */
+    min-width: -moz-max-content;
+    min-width: max-content;
+    max-width: 90vw;
+    max-height: 60vh;
+    padding: 0.4rem;
+    background-color: mg-variables.$surface-elevated;
+    border: mg-variables.$border-width solid mg-variables.$border-subtle;
+    border-radius: mg-variables.$control-radius;
+    box-shadow: mg-variables.$shadow-lg;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: mg-variables.$border transparent;
+  }
+
+  &.mg-dropdown--end > .mg-dropdown--content,
+  > .mg-dropdown--content.mg-dropdown--end {
+    left: auto;
+    right: 0;
+  }
+
+  &.mg-dropdown--up > .mg-dropdown--content {
+    top: auto;
+    bottom: calc(100% + 0.4rem);
+  }
+
+  &[open] > .mg-dropdown--content {
+    display: block;
+  }
+
+  // Pure CSS click-outside-to-close backdrop (light dismiss)
+  &[open] > summary::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: calc(#{mg-variables.$zindex-max} - 1);
+    background: transparent;
+    cursor: default;
+  }
+}

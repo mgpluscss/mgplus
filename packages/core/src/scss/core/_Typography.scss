@@ -1,0 +1,51 @@
+@use "../mg-variables";
+
+// Typography
+// ––––––––––––––––––––––––––––––––––––––––––––––––––
+
+b,
+strong {
+  font-weight: 600;
+}
+
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+}
+
+h1 {
+  font-size: mg-variables.$font-size-4xl;
+}
+
+h2 {
+  font-size: mg-variables.$font-size-3xl;
+}
+
+h3 {
+  font-size: mg-variables.$font-size-2xl;
+}
+
+h4 {
+  font-size: mg-variables.$font-size-xl;
+}
+
+h5 {
+  font-size: mg-variables.$font-size-lg;
+}
+
+h6 {
+  font-size: mg-variables.$font-size-md;
+  letter-spacing: 0;
+}

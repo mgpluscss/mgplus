@@ -1,0 +1,299 @@
+@use "../mg-variables";
+
+// @component modal
+// @tag dialog
+// @selector .mg-modal
+// @slots .mg-modal--header, .mg-modal--body, .mg-modal--footer
+// @description Top-layer native <dialog> modal, side drawer, bottom/top sheet, and fullscreen dialog
+// @template <dialog class="mg-modal" id="dlg" closedby="any"><div class="mg-modal--header"><h3>Title</h3><form method="dialog"><button class="mg-button--icon" aria-label="Close"><i class="mg-icon icon-close"></i></button></form></div><div class="mg-modal--body"><p>Content</p></div><div class="mg-modal--footer"><form method="dialog"><button class="mg-button">Done</button></form></div></dialog>
+
+// Modal & Drawer Keyframes (unified via --mg-drawer-x / --mg-drawer-y)
+@keyframes mg-modal-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mg-modal-fade-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes mg-backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mg-backdrop-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes mg-drawer-in {
+  from { transform: translate3d(var(--mg-drawer-x, 0), var(--mg-drawer-y, 0), 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes mg-drawer-out {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--mg-drawer-x, 0), var(--mg-drawer-y, 0), 0); }
+}
+
+/* stylelint-disable no-descending-specificity */
+dialog.mg-dialog,
+dialog.mg-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: min(92vw, var(--mg-modal-width, 56rem));
+  height: fit-content;
+  max-width: min(
+    92vw,
+    calc(100vw - env(safe-area-inset-left, 0rem) - env(safe-area-inset-right, 0rem) - 2rem),
+    var(--mg-modal-width, 56rem)
+  );
+  max-height: 85vh;
+  max-height: min(
+    85dvh,
+    calc(100dvh - env(safe-area-inset-top, 0rem) - env(safe-area-inset-bottom, 0rem) - 2rem)
+  );
+  padding: 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: mg-variables.$text;
+  background-color: mg-variables.$surface-elevated;
+  border: mg-variables.$border-width solid mg-variables.$border-subtle;
+  border-radius: mg-variables.$control-radius;
+  box-shadow: mg-variables.$shadow-lg;
+
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    display: block;
+    animation: mg-modal-fade-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    &::backdrop {
+      animation: mg-backdrop-fade-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  &.mg-modal--closing {
+    animation: mg-modal-fade-out 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    &::backdrop {
+      animation: mg-backdrop-fade-out 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(0 0 0 / 55%);
+    backdrop-filter: blur(0.3rem);
+  }
+}
+
+dialog.mg-modal {
+  &.mg-modal--sm {
+    --mg-modal-width: 40rem;
+  }
+
+  &.mg-modal--lg {
+    --mg-modal-width: 80rem;
+  }
+
+  // Side drawers (left & right)
+  &.mg-modal--left,
+  &.mg-modal--right {
+    top: 0;
+    bottom: 0;
+    width: min(85vw, var(--mg-modal-width, 40rem));
+    max-width: min(85vw, var(--mg-modal-width, 40rem));
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    padding-top: calc(2rem + env(safe-area-inset-top, 0rem));
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0rem));
+    border-radius: 0;
+
+    .mg-modal--body {
+      flex: 1;
+      max-height: none;
+    }
+
+    .mg-modal--footer {
+      margin-top: auto;
+    }
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+      animation: mg-drawer-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    &.mg-modal--closing {
+      animation: mg-drawer-out 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  &.mg-modal--left {
+    --mg-drawer-x: -100%;
+
+    right: auto;
+    left: 0;
+    padding-left: calc(1.8rem + env(safe-area-inset-left, 0rem));
+    border-top-right-radius: mg-variables.$control-radius;
+    border-bottom-right-radius: mg-variables.$control-radius;
+  }
+
+  &.mg-modal--right {
+    --mg-drawer-x: 100%;
+
+    right: 0;
+    left: auto;
+    padding-right: calc(1.8rem + env(safe-area-inset-right, 0rem));
+    border-top-left-radius: mg-variables.$control-radius;
+    border-bottom-left-radius: mg-variables.$control-radius;
+  }
+
+  // Top & bottom sheets
+  &.mg-modal--bottom,
+  &.mg-modal--top {
+    right: 0;
+    left: 0;
+    width: 100vw;
+    max-width: min(100vw, var(--mg-modal-width, 70rem));
+    max-height: 85vh;
+    margin: 0 auto;
+    padding-right: calc(1.8rem + env(safe-area-inset-right, 0rem));
+    padding-left: calc(1.8rem + env(safe-area-inset-left, 0rem));
+    border-radius: 0;
+
+    &[open] {
+      display: block;
+      animation: mg-drawer-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    &.mg-modal--closing {
+      animation: mg-drawer-out 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  &.mg-modal--bottom {
+    --mg-drawer-y: 100%;
+
+    top: auto;
+    bottom: 0;
+    max-height: calc(100dvh - env(safe-area-inset-top, 0rem) - 2rem);
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0rem));
+    border-top-left-radius: mg-variables.$control-radius;
+    border-top-right-radius: mg-variables.$control-radius;
+  }
+
+  &.mg-modal--top {
+    --mg-drawer-y: -100%;
+
+    top: 0;
+    bottom: auto;
+    max-height: calc(100dvh - env(safe-area-inset-bottom, 0rem) - 2rem);
+    padding-top: calc(2rem + env(safe-area-inset-top, 0rem));
+    border-bottom-right-radius: mg-variables.$control-radius;
+    border-bottom-left-radius: mg-variables.$control-radius;
+  }
+
+  &.mg-modal--fullscreen {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    width: 100dvw;
+    max-width: 100vw;
+    max-width: 100dvw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    padding:
+      calc(2rem + env(safe-area-inset-top, 0rem))
+      calc(1.8rem + env(safe-area-inset-right, 0rem))
+      calc(2rem + env(safe-area-inset-bottom, 0rem))
+      calc(1.8rem + env(safe-area-inset-left, 0rem));
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.mg-dialog,
+  dialog.mg-modal {
+    &,
+    &[open],
+    &.mg-modal--closing {
+      animation: none;
+
+      &::backdrop {
+        animation: none;
+      }
+    }
+  }
+}
+
+.mg-modal--header {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+
+  > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+.mg-modal--body {
+  max-height: 70vh;
+  overflow-y: auto;
+
+  &:has(.opened, [aria-expanded="true"], details.mg-dropdown[open]) {
+    overflow: visible;
+  }
+}
+
+.mg-modal--footer {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+
+  > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+/* stylelint-enable no-descending-specificity */

@@ -1,0 +1,99 @@
+// AUTO-GENERATED from packages/core/src/tokens.json — DO NOT EDIT DIRECTLY.
+// Run "npm run build:tokens --workspace=@mgplus/core" to regenerate.
+/* stylelint-disable */
+
+@mixin mg-light-tokens {
+  color-scheme: light;
+  --mg-surface: #f6f9fc;
+  --mg-surface-subtle: #edf1f6;
+  --mg-surface-elevated: #ffffff;
+  --mg-text: #12161d;
+  --mg-text-muted: #414853;
+  --mg-border: #79818d;
+  --mg-border-subtle: #dadee5;
+}
+
+@mixin mg-dark-tokens {
+  color-scheme: dark;
+  --mg-surface: #1d2229;
+  --mg-surface-subtle: #262c35;
+  --mg-surface-elevated: #242a33;
+  --mg-text: #e1e5eb;
+  --mg-text-muted: #a8aeb8;
+  --mg-border: #6c727b;
+  --mg-border-subtle: #333840;
+}
+
+@mixin mg-root-tokens {
+  :root {
+    color-scheme: light dark;
+
+    // Brand & semantic intent colors
+    --mg-primary: #2b62ef;
+    --mg-accent: var(--mg-primary);
+    --mg-accent-contrast: #ffffff;
+    --mg-success: #23a136;
+    --mg-warning: #f07900;
+    --mg-danger: #e62b34;
+    --mg-info: #0081f1;
+
+    // Adaptive surfaces, text & borders (light hex fallback for pre-light-dark() engines)
+    --mg-surface: #f6f9fc;
+    --mg-surface-subtle: #edf1f6;
+    --mg-surface-elevated: #ffffff;
+    --mg-text: #12161d;
+    --mg-text-muted: #414853;
+    --mg-border: #79818d;
+    --mg-border-subtle: #dadee5;
+
+    // Typography
+    --mg-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mg-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --mg-base-font-size: 1.6rem;
+    --mg-line-height: 1.6;
+
+    // Geometry, sizing & spacing
+    // Note: --mg-control-radius and --mg-input-radius are intentionally unset on :root
+    // so components fall back to var(--mg-radius) across any scope while still honoring explicit overrides.
+    --mg-radius: 0.8rem;
+    --mg-radius-sm: calc(var(--mg-radius) * 0.5);
+    --mg-radius-lg: calc(var(--mg-radius) * 1.5);
+    --mg-radius-full: 9999px;
+    --mg-border-width: 0.1rem;
+    --mg-control-height-sm: 3.2rem;
+    --mg-control-height: 4rem;
+    --mg-control-height-lg: 4.8rem;
+    --mg-input-bg: transparent;
+    --mg-gap: 1.2rem;
+    --mg-container-max: 112rem;
+    --mg-icon-border-width: 0.2rem;
+    --mg-timeline-bullet-size: 2.4rem;
+
+    // Elevation
+    --mg-shadow-sm: 0 1px 2px rgb(0 0 0 / 8%);
+    --mg-shadow: 0 1px 3px rgb(0 0 0 / 12%), 0 2px 6px rgb(0 0 0 / 8%);
+    --mg-shadow-lg: 0 8px 24px rgb(0 0 0 / 16%), 0 2px 6px rgb(0 0 0 / 10%);
+
+    // Z-index scale
+    --mg-zindex-0: 1;
+    --mg-zindex-1: 100;
+    --mg-zindex-2: 200;
+    --mg-zindex-3: 300;
+    --mg-zindex-4: 400;
+    --mg-zindex-5: 500;
+    --mg-zindex-max: 999;
+  }
+
+  @supports (color: light-dark(#000, #fff)) {
+    :root {
+      --mg-surface: light-dark(#f6f9fc, #1d2229);
+      --mg-surface-subtle: light-dark(#edf1f6, #262c35);
+      --mg-surface-elevated: light-dark(#ffffff, #242a33);
+      --mg-text: light-dark(#12161d, #e1e5eb);
+      --mg-text-muted: light-dark(#414853, #a8aeb8);
+      --mg-border: light-dark(#79818d, #6c727b);
+      --mg-border-subtle: light-dark(#dadee5, #333840);
+    }
+  }
+}
+/* stylelint-enable */

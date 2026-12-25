@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { test, expect } from "@playwright/test";
-import type { CompatResult } from "../src/plugins/mgCompat";
+import type { CompatResult } from "../packages/core/src/plugins/mgCompat";
 
 interface ChromeProfile {
   name: string;
@@ -216,7 +216,7 @@ for (const profile of CHROME_PROFILES) {
 
       // Run autoCompat / registerCompat directly against the emulated environment
       const result = await page.evaluate(async (): Promise<CompatResult> => {
-        const compatUrl = "/src/plugins/mgCompat.ts";
+        const compatUrl = "/packages/core/src/plugins/mgCompat.ts";
         const mod = (await import(compatUrl)) as { registerCompat: () => CompatResult };
         return mod.registerCompat();
       });
@@ -282,10 +282,10 @@ for (const profile of CHROME_PROFILES) {
 
       // 4. Tabs switching (native :has() or polyfillCssHas)
       const secondTabLabel = page
-        .locator("#tabs-section .mg-tabs--item label")
+        .locator("#tabs-section .mg-tabs--tab")
         .nth(1);
       const secondTabPanel = page
-        .locator("#tabs-section .mg-tabs--content")
+        .locator("#tabs-section .mg-tabs--panel")
         .nth(1);
       await secondTabLabel.scrollIntoViewIfNeeded();
       await secondTabLabel.click();
@@ -349,7 +349,7 @@ test.describe("Hybrid browser-version detection", () => {
     expect(badgeText).toContain("firefox 76");
 
     const result = await page.evaluate(async (): Promise<CompatResult> => {
-      const compatUrl = "/src/plugins/mgCompat.ts";
+      const compatUrl = "/packages/core/src/plugins/mgCompat.ts";
       const mod = (await import(compatUrl)) as {
         registerCompat: (opts?: { silent?: boolean }) => CompatResult;
       };
@@ -389,13 +389,13 @@ test.describe("Hybrid browser-version detection", () => {
     expect(await popoverEl.getAttribute("style")).toBeNull();
 
     const secondTabPanel = page
-      .locator("#tabs-section .mg-tabs--content")
+      .locator("#tabs-section .mg-tabs--panel")
       .nth(1);
     expect(await secondTabPanel.getAttribute("style")).toBeNull();
 
     // Verify clean teardown via unregisterCompat()
     const teardownState = await page.evaluate(async () => {
-      const compatUrl = "/src/plugins/mgCompat.ts";
+      const compatUrl = "/packages/core/src/plugins/mgCompat.ts";
       const mod = (await import(compatUrl)) as {
         unregisterCompat: () => void;
         isCompatActive: () => boolean;
@@ -426,7 +426,7 @@ test.describe("Hybrid browser-version detection", () => {
 
     const { safariResult, iosBrowser, unknownBrowser } = await page.evaluate(
       async () => {
-        const compatUrl = "/src/plugins/mgCompat.ts";
+        const compatUrl = "/packages/core/src/plugins/mgCompat.ts";
         const mod = (await import(compatUrl)) as {
           detectBrowser: (ua?: string) => CompatResult["browser"];
           registerCompat: (opts?: { silent?: boolean }) => CompatResult;
@@ -560,32 +560,28 @@ test.describe("Hybrid browser-version detection", () => {
     await page.goto("/#group", { waitUntil: "domcontentloaded" });
 
     // Both grouped dropdowns (#car-dropdown and #car-dropdown2) should open on click and dismiss on Escape / outside click
-    const firstBtn = page.locator("#car-dropdown > button");
-    const firstMenu = page.locator("#car-dropdown > .mg-dropdown--content");
-    const firstIcon = firstBtn.locator(".mg-icon");
+    const firstDetails = page.locator("#car-dropdown");
+    const firstSummary = firstDetails.locator("> summary");
+    const firstMenu = firstDetails.locator("> .mg-dropdown--content");
 
-    // Verify Firefox < 66 Bug 1089326 guard: icon inside button has pointer-events: none
-    expect(
-      await firstIcon.evaluate((el) => getComputedStyle(el).pointerEvents),
-    ).toBe("none");
-
-    await firstBtn.click();
+    await firstSummary.click();
+    await expect(firstDetails).toHaveAttribute("open", "");
     await expect(firstMenu).toBeVisible();
-    await expect(firstBtn).toHaveClass(/opened/);
 
-    // Outside click dismisses the first grouped dropdown
-    await page.locator("#group > h2").click();
-    await expect(firstBtn).not.toHaveClass(/opened/);
+    // Outside click dismisses the first grouped dropdown (via ::before backdrop or compat)
+    await page.locator("#group > h2").click({ force: true });
+    await expect(firstDetails).not.toHaveAttribute("open", "");
 
     // Second grouped dropdown opens on click and closes on Escape
-    const secondBtn = page.locator("#car-dropdown2 > button");
-    const secondMenu = page.locator("#car-dropdown2 > .mg-dropdown--content");
-    await secondBtn.click();
+    const secondDetails = page.locator("#car-dropdown2");
+    const secondSummary = secondDetails.locator("> summary");
+    const secondMenu = secondDetails.locator("> .mg-dropdown--content");
+    await secondSummary.click();
+    await expect(secondDetails).toHaveAttribute("open", "");
     await expect(secondMenu).toBeVisible();
-    await expect(secondBtn).toHaveClass(/opened/);
 
     await page.keyboard.press("Escape");
-    await expect(secondBtn).not.toHaveClass(/opened/);
+    await expect(secondDetails).not.toHaveAttribute("open", "");
 
     expect(pageErrors).toEqual([]);
     await context.close();
@@ -640,5 +636,84 @@ test.describe("Hybrid browser-version detection", () => {
     await expect(menu).not.toBeVisible();
 
     expect(pageErrors).toEqual([]);
+  });
+
+  test("v2 scoped tone, size, radius inheritance, aria-busy button, and mg-field validation work cleanly", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    // 1. Scoped [data-tone="success"] and [data-size="sm"] cascade into nested buttons and badges
+    const scopedBtn = page
+      .locator('#customization [data-tone="success"][data-size="sm"] .mg-button')
+      .first();
+    const defaultBtn = page.locator("#buttons .mg-button").first();
+
+    const [scopedStyles, defaultStyles] = await Promise.all([
+      scopedBtn.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { bg: cs.backgroundColor, height: parseFloat(cs.height) };
+      }),
+      defaultBtn.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { bg: cs.backgroundColor, height: parseFloat(cs.height) };
+      }),
+    ]);
+
+    expect(scopedStyles.bg).toBe("rgb(35, 161, 54)");
+    expect(scopedStyles.bg).not.toBe(defaultStyles.bg);
+    expect(scopedStyles.height).toBeLessThan(defaultStyles.height);
+
+    // 2. Scoped --mg-radius override on any container cascades to both controls and inputs
+    const radiusCascade = await page.evaluate(() => {
+      const host = document.createElement("div");
+      host.setAttribute("style", "--mg-radius: 0px");
+      host.innerHTML =
+        '<button class="mg-button">Btn</button><input type="text" />';
+      document.body.appendChild(host);
+      const btnRadius = getComputedStyle(host.querySelector("button")!).borderRadius;
+      const inputRadius = getComputedStyle(host.querySelector("input")!).borderRadius;
+      host.remove();
+      return { btnRadius, inputRadius };
+    });
+    expect(radiusCascade).toEqual({ btnRadius: "0px", inputRadius: "0px" });
+
+    // 3. Native [aria-busy="true"] button loading state
+    const loaderBtn = page.locator("#loader-button");
+    await loaderBtn.scrollIntoViewIfNeeded();
+    await loaderBtn.click();
+    await expect(loaderBtn).toHaveAttribute("aria-busy", "true");
+
+    // 4. Composable .mg-field reveals .mg-field--error when input has aria-invalid="true"
+    const emailInput = page.locator("#has-email-demo");
+    const fieldError = page.locator("#forms .mg-field--error");
+    await expect(fieldError).not.toBeVisible();
+    await emailInput.evaluate((el) => el.setAttribute("aria-invalid", "true"));
+    await expect(fieldError).toBeVisible();
+
+    // 5. .mg-group joins corners via CSS custom properties and keeps child heights aligned
+    const groupMetrics = await page.evaluate(() => {
+      const firstGroup = document.querySelector("#group .mg-group");
+      if (!firstGroup) return null;
+      const summary = firstGroup.querySelector("summary")!;
+      const input = firstGroup.querySelector("input")!;
+      const btn = firstGroup.querySelector("a.mg-button")!;
+      return {
+        summaryHeight: Math.round(summary.getBoundingClientRect().height),
+        inputHeight: Math.round(input.getBoundingClientRect().height),
+        btnHeight: Math.round(btn.getBoundingClientRect().height),
+        inputRadius: getComputedStyle(input).borderRadius,
+        summaryRightRadius: getComputedStyle(summary).borderTopRightRadius,
+        btnLeftRadius: getComputedStyle(btn).borderTopLeftRadius,
+      };
+    });
+    expect(groupMetrics).toEqual({
+      summaryHeight: groupMetrics?.inputHeight,
+      inputHeight: groupMetrics?.btnHeight,
+      btnHeight: groupMetrics?.summaryHeight,
+      inputRadius: "0px",
+      summaryRightRadius: "0px",
+      btnLeftRadius: "0px",
+    });
   });
 });
