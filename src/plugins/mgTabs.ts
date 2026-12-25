@@ -1,13 +1,20 @@
+import { createListenerGroup, queryAll, type ListenerGroup } from "./listenerGroup";
+
+let tabsListeners: ListenerGroup | null = null;
+
 export function registerTabs() {
   if (typeof document === "undefined") return;
 
-  document.querySelectorAll<HTMLElement>("[data-toggle~=tabs]").forEach(setupTabs);
+  unregisterTabs();
+  tabsListeners = createListenerGroup();
+
+  queryAll(document, "[data-toggle~=tabs]").forEach(setupTabs);
 
   function setupTabs(tabs: HTMLElement) {
     if (tabs.dataset.mgTabsInitialized === "true") return;
     tabs.dataset.mgTabsInitialized = "true";
 
-    const items = tabs.querySelectorAll<HTMLElement>(".mg-tabs--item");
+    const items = queryAll(tabs, ".mg-tabs--item");
 
     items.forEach((item) => {
       item.setAttribute("role", "tab");
@@ -44,9 +51,9 @@ export function registerTabs() {
       }
     });
 
-    tabs.addEventListener("click", (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
+    tabsListeners?.add(tabs, "click", (e: MouseEvent) => {
+      const target = e.target;
+      if (!(target instanceof Element) || typeof target.closest !== "function") return;
 
       const tabItem = target.closest<HTMLElement>(".mg-tabs--item");
       if (!tabItem || !tabs.contains(tabItem)) return;
@@ -84,6 +91,18 @@ export function registerTabs() {
           }
         }
       }
+    });
+  }
+}
+
+export function unregisterTabs() {
+  if (tabsListeners) {
+    tabsListeners.clear();
+    tabsListeners = null;
+  }
+  if (typeof document !== "undefined") {
+    queryAll(document, "[data-toggle~=tabs]").forEach((el) => {
+      delete el.dataset.mgTabsInitialized;
     });
   }
 }

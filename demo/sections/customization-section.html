@@ -7,64 +7,49 @@
   </p>
 
   <h3>Colors</h3>
+  <p>Mg+ uses hex base tokens with native <code>light-dark()</code> adaptive colors (and hex fallbacks for legacy browsers).</p>
   <div class="mg-col">
-    <span><code>--mg-color-dark</code>: <span>hsl(255deg 0% 5%)</span></span>
-    <span><code>--mg-color-light</code>: <span>hsl(255deg 0% 95%)</span></span>
-    <span><code>--mg-color-primary</code>: <span>#475dca</span></span>
-    <span><code>--mg-color-red</code>: <span>#dc3545</span></span>
-    <span><code>--mg-color-orange</code>: <span>#fd7e14</span></span>
-    <span><code>--mg-color-blue</code>: <span>#007bff</span></span>
-    <span><code>--mg-color-green</code>: <span>#28a745</span></span>
-    <span
-      ><code>--mg-color-initial</code>: <span>var(--mg-color-light)</span></span
-    >
-    <span
-      ><code>--mg-color-secondary</code>: <span>hsl(255deg 0% 20%)</span></span
-    >
-    <span
-      ><code>--mg-color-tertiary</code>: <span>hsl(255deg 0% 40%)</span></span
-    >
-    <span
-      ><code>--mg-color-quaternary</code>: <span>hsl(255deg 0% 60%)</span></span
-    >
-    <span
-      ><code>--mg-color-quinary</code>: <span>hsl(255deg 0% 90%)</span></span
-    >
+    <span><code>--mg-color-dark</code>: <span>#1d2229</span></span>
+    <span><code>--mg-color-light</code>: <span>#f6f9fc</span></span>
+    <span><code>--mg-color-primary</code>: <span>#2b62ef</span></span>
+    <span><code>--mg-color-red</code>: <span>#e62b34</span></span>
+    <span><code>--mg-color-orange</code>: <span>#f07900</span></span>
+    <span><code>--mg-color-blue</code>: <span>#0081f1</span></span>
+    <span><code>--mg-color-green</code>: <span>#23a136</span></span>
+    <span><code>--mg-color-initial</code>: <span>light-dark(var(--mg-color-light), var(--mg-color-dark))</span></span>
+    <span><code>--mg-color-secondary</code>: <span>light-dark(#12161d, #e1e5eb)</span></span>
+    <span><code>--mg-color-tertiary</code>: <span>light-dark(#414853, #a8aeb8)</span></span>
+    <span><code>--mg-color-quaternary</code>: <span>light-dark(#79818d, #6c727b)</span></span>
+    <span><code>--mg-color-quinary</code>: <span>light-dark(#dadee5, #333840)</span></span>
   </div>
 
-  <h3>Dark Mode Colors</h3>
+  <h3>Dark Mode Tokens</h3>
   <div class="mg-col">
-    <span
-      ><code>--mg-dark-color-initial</code>:
-      <span>var(--mg-color-dark)</span></span
-    >
-    <span
-      ><code>--mg-dark-color-secondary</code>:
-      <span>hsl(255deg 0% 80%)</span></span
-    >
-    <span
-      ><code>--mg-dark-color-tertiary</code>:
-      <span>hsl(255deg 0% 70%)</span></span
-    >
-    <span
-      ><code>--mg-dark-color-quaternary</code>:
-      <span>hsl(255deg 0% 50%)</span></span
-    >
-    <span
-      ><code>--mg-dark-color-quinary</code>:
-      <span>hsl(255deg 0% 25%)</span></span
-    >
+    <span><code>--mg-dark-color-initial</code>: <span>var(--mg-color-dark) (#1d2229)</span></span>
+    <span><code>--mg-dark-color-secondary</code>: <span>#e1e5eb</span></span>
+    <span><code>--mg-dark-color-tertiary</code>: <span>#a8aeb8</span></span>
+    <span><code>--mg-dark-color-quaternary</code>: <span>#6c727b</span></span>
+    <span><code>--mg-dark-color-quinary</code>: <span>#333840</span></span>
   </div>
+
+  <h3>Open Design Tokens</h3>
+  <p>Tokens are exported directly as W3C DTCG-compliant JSON format from <code>mgplus/tokens</code>:</p>
+  <pre><code>import tokens from 'mgplus/tokens';</code></pre>
 
   <h3>Typography</h3>
   <div class="mg-col">
     <span><code>--mg-base-font-size</code>: <span>1.6rem</span></span>
   </div>
 
-  <h3>Borders and Shadows</h3>
+  <h3>Controls, Inputs &amp; Borders</h3>
   <div class="mg-col">
     <span><code>--mg-control-radius</code>: <span>1rem</span></span>
+    <span><code>--mg-control-border</code>: <span>0.2rem solid var(--mg-color-primary)</span></span>
+    <span><code>--mg-control-bg</code>: <span>var(--mg-color-primary)</span></span>
     <span><code>--mg-input-radius</code>: <span>1rem</span></span>
+    <span><code>--mg-input-border</code>: <span>0.1rem solid var(--mg-color-quaternary)</span></span>
+    <span><code>--mg-input-bg</code>: <span>transparent</span></span>
+    <span><code>--mg-icon-border-width</code>: <span>0.2rem</span></span>
     <span
       ><code>--mg-control-shadow</code>:
       <span>0 0 2px rgb(0 0 0 / 20%), 0 3px 4px rgb(0 0 0 / 15%)</span></span
@@ -75,9 +60,10 @@
     >
   </div>
 
-  <h3>Grid</h3>
+  <h3>Grid &amp; Timeline</h3>
   <div class="mg-col">
-    <span><code>--mg-grid-gutter</code>: <span>0.5rem</span></span>
+    <span><code>--mg-gap</code>: <span>0.5rem</span></span>
+    <span><code>--mg-timeline-bullet-size</code>: <span>2.5rem</span></span>
   </div>
 
   <h3>Z-Index</h3>

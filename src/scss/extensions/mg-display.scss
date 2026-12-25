@@ -2,146 +2,130 @@
 @use "mg-common";
 
 .mg-block {
-    display: block;
+  display: block;
 }
 
 .mg-inline {
-    display: inline;
+  display: inline;
 }
 
 .mg-inline-block {
-    display: inline-block;
+  display: inline-block;
 }
 
 .mg-inline-table {
-    display: inline-table;
+  display: inline-table;
 }
 
 .mg-inline-flex {
-    display: inline-flex;
+  display: inline-flex;
 }
 
 .mg-wrap {
-    flex-wrap: wrap;
+  flex-wrap: wrap;
 }
 
 .mg-nowrap {
-    flex-wrap: nowrap;
+  flex-wrap: nowrap;
 }
 
 .mg-none {
-    display: none;
+  display: none;
 }
 
 .mg-show {
-    opacity: 1;
-    visibility: visible;
-}
-
-.mg-clearfix {
-    transform: scale(1);
-}
-
-.mg-clearfix::after,
-.mg-clearfix::before {
-    content: "";
-    display: table;
-}
-
-.mg-clearfix::after {
-    clear: both;
+  opacity: 1;
+  visibility: visible;
 }
 
 .mg-shadow {
-    box-shadow: mg-variables.$control-shadow;
+  box-shadow: mg-variables.$control-shadow;
 }
 
 .mg-overflow-auto {
-    overflow: auto;
+  overflow: auto;
 }
 
 .mg-overflow-hidden {
-    overflow: hidden;
+  overflow: hidden;
 }
 
 .mg-overflow-x-auto {
-    overflow-x: auto;
+  overflow-x: auto;
 }
 
 .mg-overflow-y-auto {
-    overflow-y: auto;
+  overflow-y: auto;
 }
 
 .mg-overflow-x-hidden {
-    overflow-x: hidden;
+  overflow-x: hidden;
 }
 
 .mg-overflow-y-hidden {
-    overflow-y: hidden;
+  overflow-y: hidden;
 }
 
 .mg-visible {
-    visibility: visible;
+  visibility: visible;
 }
 
 .mg-hidden {
-    visibility: hidden;
+  visibility: hidden;
 }
 
 .mg-rounded {
-    border-radius: mg-variables.$control-radius;
+  border-radius: mg-variables.$control-radius;
 }
 
 @each $key, $value in mg-variables.$rem-map {
+  .mg-rounded#{$key} {
+    border-radius: $value;
+  }
 
-    .mg-rounded#{$key} {
-        border-radius: $value;
-    }
+  .mg-rounded-tl#{$key} {
+    border-top-left-radius: $value;
+  }
 
-    .mg-rounded-tl#{$key} {
-        border-top-left-radius: $value;
-    }
+  .mg-rounded-tr#{$key} {
+    border-top-right-radius: $value;
+  }
 
-    .mg-rounded-tr#{$key} {
-        border-top-right-radius: $value;
-    }
+  .mg-rounded-br#{$key} {
+    border-bottom-right-radius: $value;
+  }
 
-    .mg-rounded-br#{$key} {
-        border-bottom-right-radius: $value;
-    }
-
-    .mg-rounded-bl#{$key} {
-        border-bottom-left-radius: $value;
-    }
+  .mg-rounded-bl#{$key} {
+    border-bottom-left-radius: $value;
+  }
 }
 
 @include mg-common.build-none-half-full('mg-rounded', 'border-radius');
 
 .mg-border {
-    border: 0.07rem solid mg-variables.$color-quaternary;
+  border: 0.07rem solid mg-variables.$color-quaternary;
 }
 
 .mg-border-none {
-    border: none;
+  border: none;
 }
 
 .mg-border-t {
-    border-top: 0.07rem solid mg-variables.$color-quaternary;
-
+  border-top: 0.07rem solid mg-variables.$color-quaternary;
 }
 
 .mg-border-r {
-    border-right: 0.07rem solid mg-variables.$color-quaternary;
+  border-right: 0.07rem solid mg-variables.$color-quaternary;
 }
 
 .mg-border-b {
-    border-bottom: 0.07rem solid mg-variables.$color-quaternary;
+  border-bottom: 0.07rem solid mg-variables.$color-quaternary;
 }
 
 .mg-border-l {
-    border-left: 0.07rem solid mg-variables.$color-quaternary;
+  border-left: 0.07rem solid mg-variables.$color-quaternary;
 }
 
 .mg-pointer {
-    cursor: pointer;
+  cursor: pointer;
 }

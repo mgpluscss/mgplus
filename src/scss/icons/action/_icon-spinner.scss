@@ -4,10 +4,9 @@
   border: mg-variables.$icon-border-width solid currentcolor;
   border-radius: 50%;
   border-top-color: transparent;
+  animation: mg-rotate 1s linear infinite;
 
   &::before {
     background: currentcolor;
   }
-
-  animation: mg-rotate 1s linear infinite;
 }

@@ -1,42 +1,55 @@
- @mixin dark-colors {
-   --mg-color-initial: var(--mg-dark-color-initial);
-   --mg-color-secondary: var(--mg-dark-color-secondary);
-   --mg-color-tertiary: var(--mg-dark-color-tertiary);
-   --mg-color-quaternary: var(--mg-dark-color-quaternary);
-   --mg-color-quinary: var(--mg-dark-color-quinary);
- }
+/* stylelint-disable */
+@mixin dark-colors {
+  color-scheme: dark;
+  --mg-color-initial: var(--mg-dark-color-initial);
+  --mg-color-secondary: var(--mg-dark-color-secondary);
+  --mg-color-tertiary: var(--mg-dark-color-tertiary);
+  --mg-color-quaternary: var(--mg-dark-color-quaternary);
+  --mg-color-quinary: var(--mg-dark-color-quinary);
+}
 
- @mixin light-colors {
-   --mg-color-initial: var(--mg-color-initial);
-   --mg-color-secondary: var(--mg-color-secondary);
-   --mg-color-tertiary: var(--mg-color-tertiary);
-   --mg-color-quaternary: var(--mg-color-quaternary);
-   --mg-color-quinary: var(--mg-color-quinary);
- }
+@mixin light-colors {
+  color-scheme: light;
+  --mg-color-initial: var(--mg-color-light);
+  --mg-color-secondary: #12161d;
+  --mg-color-tertiary: #414853;
+  --mg-color-quaternary: #79818d;
+  --mg-color-quinary: #dadee5;
+}
 
- /* stylelint-disable */
- :root {
-   color-scheme: light;
- }
+.mg-theme-dark,
+:root[data-theme='dark'] {
+  @include dark-colors;
 
- .mg-theme-dark,
- :root[data-theme='dark'] {
-   @include dark-colors;
+  .mg-hidden-dark {
+    display: none;
+  }
+}
 
-   color-scheme: dark;
+.mg-theme-light,
+:root[data-theme='light'] {
+  @include light-colors;
 
-   .mg-hidden-dark {
-     display: none;
-   }
- }
+  .mg-hidden-light {
+    display: none;
+  }
+}
 
- .mg-theme-light {
-   @include light-colors;
-   color-scheme: light;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-colors;
 
-   .mg-hidden-light {
-     display: none;
-   }
- }
+    .mg-hidden-dark {
+      display: none;
+    }
+  }
+}
 
- /* stylelint-enable */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    .mg-hidden-light {
+      display: none;
+    }
+  }
+}
+/* stylelint-enable */

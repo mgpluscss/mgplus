@@ -1,3 +1,5 @@
+import { queryAll } from "./listenerGroup";
+
 let isDarkModeInitialized = false;
 
 export function getPreferredTheme(): "dark" | "light" {
@@ -42,17 +44,21 @@ export function registerDarkMode() {
 
   if (!isDarkModeInitialized) {
     isDarkModeInitialized = true;
-    window
-      .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", () => {
-        const stored = typeof localStorage !== "undefined" ? localStorage.getItem("mg-theme") : null;
-        if (!stored) {
-          applyTheme("auto", false);
-        }
-      });
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const onSchemeChange = () => {
+      const stored = typeof localStorage !== "undefined" ? localStorage.getItem("mg-theme") : null;
+      if (!stored) {
+        applyTheme("auto", false);
+      }
+    };
+    if (typeof mql.addEventListener === "function") {
+      mql.addEventListener("change", onSchemeChange);
+    } else if (typeof mql.addListener === "function") {
+      mql.addListener(onSchemeChange);
+    }
   }
 
-  document.querySelectorAll<HTMLElement>("[data-toggle~=theme]").forEach((el) => {
+  queryAll(document, "[data-toggle~=theme]").forEach((el) => {
     if (el.dataset.mgThemeInitialized === "true") return;
     el.dataset.mgThemeInitialized = "true";
 

@@ -1,51 +1,50 @@
 <section id="tabs-section">
-  <h2>Tabs</h2>
+  <h2>Tab</h2>
   <p>
-    Tabs are used to display a list of options to the user. Below, you will find
-    examples of how to use the tabs system to create a variety of tab states.
+    Tabs are used to switch between different views within the same context. Mg+ provides modern <strong>Pure CSS
+      tabs</strong> using native CSS <code>:has()</code> and radio inputs (with CSS <code>:target</code> fallback for
+    anchor navigation).
   </p>
+
+  <h3>Native Pure CSS Tabs (CSS <code>:has()</code> + Radio Inputs)</h3>
   <p>
-    If you use <b>MgPlus JS plugins</b>, just add
-    <code>data-target="id_of_tab_content"</code> to tab list menu and
-    <code>data-toggle="tabs"</code> to the main container (mg-tabs). This will
-    allow you to toggle between different tab contents.
+    Create interactive tabs with <strong>zero JavaScript</strong> using hidden <code>.mg-tabs--radio</code> controls and
+    standard <code>&lt;label&gt;</code> elements. The active tab and content switch natively, with built-in arrow-key
+    keyboard navigation.
   </p>
-  <p>
-    Otherwise, you need to implement the tab switching functionality manually
-    using JavaScript by adding/removing the <code>active</code> class to
-    selected item of tab menu and item to the tab content as well.
-  </p>
-  <i>Tabs needs js to toggle class visibility</i>
-  <div id="tabs-example" data-toggle="htmlpreview">
-    <div class="mg-tabs" data-toggle="tabs">
+  <div data-toggle="htmlpreview">
+    <div class="mg-tabs">
       <ul>
-        <li class="mg-tabs--item active" data-target="tab1">
-          <a href="#">First tab</a>
+        <li class="mg-tabs--item">
+          <label>
+            <input type="radio" name="zero-tabs" class="mg-tabs--radio" checked />
+            First Tab
+          </label>
         </li>
-        <li class="mg-tabs--item" data-target="tab2">
-          <a href="#">Second tab</a>
+        <li class="mg-tabs--item">
+          <label>
+            <input type="radio" name="zero-tabs" class="mg-tabs--radio" />
+            Second Tab
+          </label>
         </li>
-        <li class="mg-tabs--item" data-target="tab3">
-          <a href="#">Third tab</a>
+        <li class="mg-tabs--item">
+          <label>
+            <input type="radio" name="zero-tabs" class="mg-tabs--radio" />
+            Third Tab
+          </label>
         </li>
       </ul>
-      <div class="mg-tabs--content" id="tab1">
-        1 Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magni iste,
-        placeat voluptates sapiente blanditiis fuga ullam. Iure dolorum libero
-        fugit quidem, voluptate veniam aut animi nihil voluptas mollitia,
-        aliquid inventore.
+
+      <div class="mg-tabs--content">
+        <p>1. This is tab content displayed purely with CSS <code>:has()</code> and HTML radio inputs. No JavaScript
+          loaded or executed.</p>
       </div>
-      <div class="mg-tabs--content" id="tab2">
-        2 Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magni iste,
-        placeat voluptates sapiente blanditiis fuga ullam. Iure dolorum libero
-        fugit quidem, voluptate veniam aut animi nihil voluptas mollitia,
-        aliquid inventore.
+      <div class="mg-tabs--content">
+        <p>2. Second panel content, activated automatically when the second radio button is selected.</p>
       </div>
-      <div class="mg-tabs--content" id="tab3">
-        3 Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magni iste,
-        placeat voluptates sapiente blanditiis fuga ullam. Iure dolorum libero
-        fugit quidem, voluptate veniam aut animi nihil voluptas mollitia,
-        aliquid inventore.
+      <div class="mg-tabs--content">
+        <p>3. Third panel content, with native accessibility and keyboard support (<kbd>←</kbd> / <kbd>→</kbd> arrow
+          keys).</p>
       </div>
     </div>
   </div>

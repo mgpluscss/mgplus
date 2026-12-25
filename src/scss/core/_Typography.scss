@@ -5,11 +5,11 @@
 
 b,
 strong {
-	font-weight: bold;
+  font-weight: bold;
 }
 
 p {
-	margin-top: 0;
+  margin-top: 0;
 }
 
 h1,
@@ -18,33 +18,34 @@ h3,
 h4,
 h5,
 h6 {
-	font-weight: 600;
-	letter-spacing: -.1rem;
+  font-weight: 600;
+  letter-spacing: -0.1rem;
+  line-height: inherit;
 }
 
 h1 {
-	font-size: mg-variables.$font-size-4xl;
+  font-size: mg-variables.$font-size-4xl;
 }
 
 h2 {
-	font-size: mg-variables.$font-size-3xl;
+  font-size: mg-variables.$font-size-3xl;
 }
 
 h3 {
-	font-size: mg-variables.$font-size-2xl;
+  font-size: mg-variables.$font-size-2xl;
 }
 
 h4 {
-	font-size: mg-variables.$font-size-xl;
-	letter-spacing: -.08rem;
+  font-size: mg-variables.$font-size-xl;
+  letter-spacing: -0.08rem;
 }
 
 h5 {
-	font-size: mg-variables.$font-size-l;
-	letter-spacing: -.05rem;
+  font-size: mg-variables.$font-size-l;
+  letter-spacing: -0.05rem;
 }
 
 h6 {
-	font-size: mg-variables.$font-size-m;
-	letter-spacing: 0;
+  font-size: mg-variables.$font-size-m;
+  letter-spacing: 0;
 }

@@ -11,105 +11,122 @@
 
 ![Latest release on NPM](https://img.shields.io/npm/v/mgplus)
 
-[CDN direct link](https://cdn.mgpluscss.com/v1.4.5/mgplus.css)
+[CDN direct link](https://cdn.mgpluscss.com/v1.6.0/mgplus.css)
 
 ## 🎯 Project Vision
 
-* **Ultra-lightweight**: Under 70 KB minified CSS, zero runtime JS framework dependencies.
-* **Works everywhere**: A single codebase powering static HTML, SSR, and reactive frontend frameworks.
-* **Plug & Play**: Minimalist vanilla JS plugins (`data-toggle`) without dependencies.
-* **Developer Friendly**: Seamless CDN standalone usage and modern package exports for bundlers (Vite, Webpack, Rollup).
-* **Standards-compliant**: Progressive enhancement and modern CSS architecture.
-
+* **Lightweight & Zero-JS by default**: Native HTML5 `<dialog>`, `<details>`, `[popover]`, and CSS `:has()` power interactive components with zero runtime JS framework dependencies.
+* **Modern CSS Foundation**: Uses CSS custom properties, native `light-dark()` dark mode (with hex fallbacks for legacy browsers), dynamic viewport (`dvh`) and mobile safe-area insets.
+* **Works everywhere**: A single codebase powering static HTML, SSR, and reactive frontend frameworks (React, Vue, Svelte, Angular, Solid, Astro).
+* **Optional Auto-Compat**: Drop-in vanilla JS compatibility script (`?autocompat`) for legacy browsers lacking native `<dialog>`, Popover API, `:has()`, or `light-dark()`.
+* **Developer Friendly**: Seamless CDN standalone usage and modern npm package exports (`mgplus/css`, `mgplus/tokens`).
 
 **Striking the perfect balance between features and simplicity**
 
-The project began in early 2021 with the goal of providing a more robust and feature-rich alternative while maintaining the minimalistic approach of Milligram
+The project began in early 2021 with the goal of providing a more robust and feature-rich alternative while maintaining the minimalistic approach of Milligram.
 
-MgPlus is specially designed to quickly create a website or a small page with minimal dependencies for better performance and higher productivity
-
-****Only one css file, around 70 KB minified****
+MgPlus is specially designed to quickly create a website or a small page with minimal dependencies for better performance and higher productivity.
 
 ### Why mgplus ?
 
-* Easy to use: components are just html markups, no css skills required
-* Easy to integrate: just add only one css file in your page
-* Easy to extend through css variables
-* Lightweight with only essentials features
-* Responsive and mobile first design
-* Pure css, js only required to handle user interactivity
+* Easy to use: components are semantic HTML markups, no CSS skills required
+* Easy to integrate: just add one CSS file to your page
+* Easy to extend through CSS custom properties
+* Lightweight with essential components and layout primitives
+* Responsive, mobile-first, and safe-area aware
+* Pure CSS first; optional JS only for legacy browser compatibility
 
 ### Features
 
-* Theming with css variables
-* Dark mode
-* Navs
-* Tabs
-* Pretty forms inputs
-* Badges
-* Modals
-* Responsive flex grid system
-* Responsive display helpers
-* Icon helper including embedded css icons
-* Styling helpers like tailwindcss for positioning and sizing
-* And more ...
+* Theming with CSS variables and native `light-dark()` dark mode (with legacy hex fallbacks)
+* Native `<dialog>` modals, drawers, and bottom/top sheets
+* Native `<details>` / `<summary>` accordions, collapses, and pure-CSS dropdowns
+* Native `[popover]` popovers & tooltips
+* Semantic `.mg-card` cards & zero-JS selectable choice cards
+* Zero-JS tabs & navigation via `:has()`
+* Form inputs, toggles, checkboxes, radios, ranges, and validation states
+* Badges, alerts, loaders, progress bars, and timelines
+* Modern CSS Grid (`.mg-grid`) and responsive flexbox grid (`.mg-row` / `.mg-col`)
+* Embedded pure-CSS icons
+* Layout, spacing, safe-area, and sizing helpers
 
 ## Getting started
 
-### Quick start
+### Quick start (CDN)
 
-1- Include the Mg+ CSS file in the section of your HTML file to apply the default styles:
-
-```html
- <link rel="stylesheet" href="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css">
-```
-
-2- (Optional) Include Mg+ plugins at the end of your page to allow dynamic ui interactions (dynamic class toggling)
+1. Include the Mg+ CSS file in the `<head>` of your HTML file:
 
 ```html
-<script type="module" src="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-vanilla.js?register=all"></script>
+<link rel="stylesheet" href="https://cdn.mgpluscss.com/v1.6.0/mgplus.css" />
 ```
 
-3-  Start using the predefined classes in your HTML elements. For example, to create a button, you can use:
+2. (Optional) Include the auto-compat script for older browsers without native `<dialog>`, Popover API, `:has()`, or `light-dark()`:
+
+```html
+<script type="module" src="https://cdn.mgpluscss.com/v1.6.0/mgplus-vanilla.js?autocompat"></script>
+```
+
+3. Start using semantic HTML and Mg+ classes:
 
 ```html
 <button class="mg-button">Click me</button>
 ```
 
+### Install via npm
+
+```sh
+npm install mgplus
+```
+
+```js
+import "mgplus/css";
+// Optional: design tokens or compat polyfill
+import tokens from "mgplus/tokens";
+import { autoCompat } from "mgplus";
+```
+
 ## Customize
 
-### Css variables
+### CSS variables
 
 ```css
 :root {
-  --mg-color-dark: hsl(255deg 0% 5%);
-  --mg-color-light: hsl(255deg 0% 95%);
-  --mg-color-primary: #475dca;
+  color-scheme: light dark;
+  --mg-color-dark: #1d2229;
+  --mg-color-light: #f6f9fc;
+  --mg-color-primary: #2b62ef;
   --mg-control-radius: 1rem;
+  --mg-control-border: 0.2rem solid var(--mg-color-primary);
+  --mg-control-bg: var(--mg-color-primary);
   --mg-input-radius: 1rem;
-  --mg-color-red: #dc3545;
-  --mg-color-orange: #fd7e14;
-  --mg-color-blue: #007bff;
-  --mg-color-green: #28a745;
+  --mg-input-border: 0.1rem solid var(--mg-color-quaternary);
+  --mg-input-bg: transparent;
+  --mg-color-red: #e62b34;
+  --mg-color-orange: #f07900;
+  --mg-color-blue: #0081f1;
+  --mg-color-green: #23a136;
   --mg-control-shadow: 0 0 2px rgb(0 0 0 / 20%), 0 3px 4px rgb(0 0 0 / 15%);
   --mg-control-active-shadow: inset 0 0 100px 100px rgb(0 0 0 / 10%);
   --mg-base-font-size: 1.6rem;
+  --mg-icon-border-width: 0.2rem;
 
-  //default secondary colors 
+  /* Default light colors (legacy fallbacks) */
   --mg-color-initial: var(--mg-color-light);
-  --mg-color-secondary: hsl(255deg 0% 20%);
-  --mg-color-tertiary: hsl(255deg 0% 40%);
-  --mg-color-quaternary: hsl(255deg 0% 60%);
-  --mg-color-quinary: hsl(255deg 0% 90%);
-
-  //dark-colors 
-  --mg-dark-color-initial: var(--mg-color-dark);
-  --mg-dark-color-secondary: hsl(255deg 0% 80%);
-  --mg-dark-color-tertiary: hsl(255deg 0% 70%);
-  --mg-dark-color-quaternary: hsl(255deg 0% 50%);
-  --mg-dark-color-quinary: hsl(255deg 0% 25%);
+  --mg-color-secondary: #12161d;
+  --mg-color-tertiary: #414853;
+  --mg-color-quaternary: #79818d;
+  --mg-color-quinary: #dadee5;
 }
 
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --mg-color-initial: light-dark(var(--mg-color-light), var(--mg-color-dark));
+    --mg-color-secondary: light-dark(#12161d, #e1e5eb);
+    --mg-color-tertiary: light-dark(#414853, #a8aeb8);
+    --mg-color-quaternary: light-dark(#79818d, #6c727b);
+    --mg-color-quinary: light-dark(#dadee5, #333840);
+  }
+}
 ```
 
 ## Developing
@@ -124,7 +141,7 @@ Clone the repository
 git clone https://github.com/mgpluscss/mgplus.git
 ```
 
-Install packages (with yarn, npm, on pnpm)
+Install packages (with yarn, npm, or pnpm)
 
 ```sh
 npm install

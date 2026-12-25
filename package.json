@@ -1,7 +1,7 @@
 {
   "name": "mgplus",
   "private": false,
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "mgplus a micro CSS library",
   "homepage": "https://evodim.github.io/mgplus",
   "repository": "https://github.com/mgpluscss/mgplus",
@@ -22,6 +22,7 @@
       "default": "./dist/mgplus-vanilla.umd.cjs"
     },
     "./css": "./dist/mgplus.css",
+    "./tokens": "./src/tokens.json",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
@@ -31,17 +32,20 @@
     "build:demo": "vite build --outDir demo_build",
     "build:lib": "vite build --config vite.lib.config.ts",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.lib.json && tsc --noEmit -p tsconfig.node.json",
     "lint:css": "stylelint **/*.scss",
     "lint:css:fix": "stylelint **/*.scss --fix",
-    "lint:js": "eslint src/",
+    "lint:js": "eslint src/ demo/ tests/",
     "lint": "npm run lint:css && npm run lint:js",
-    "test": "npm run typecheck && npm run lint && npm run build:lib"
+    "test": "npm run typecheck && npm run lint && npm run build:lib",
+    "test:compat": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@jaames/iro": "^5.5.2",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.13.9",
+    "@vitejs/plugin-legacy": "^5.4.3",
     "autoprefixer": "^10.4.20",
     "dotenv": "^16.4.7",
     "eslint": "^10.10.0",
@@ -50,6 +54,7 @@
     "sass": "^1.71.1",
     "stylelint": "^16.15.0",
     "stylelint-config-standard-scss": "^14.0.0",
+    "terser": "^5.51.4",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.69.0",
     "vite": "^5.4.2",
@@ -58,6 +63,8 @@
   },
   "files": [
     "dist",
+    "src/tokens.json",
+    "CHANGELOG.md",
     "readme.md",
     "LICENSE"
   ]

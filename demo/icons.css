@@ -120,3 +120,14 @@
   background-image: url("./images/popup-icon.svg");
   transform: rotate(90deg);
 }
+.icon-css {
+  background-image: url("./images/css.png");
+}
+
+.icon-js {
+  background-image: url("./images/js.png");
+}
+
+.icon-html {
+  background-image: url("./images/html.png");
+}

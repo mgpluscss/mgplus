@@ -11,4 +11,11 @@ a {
   &:hover {
     color: mg-variables.$color-secondary;
   }
+
+  &:focus-visible {
+    outline: 0.2rem solid mg-variables.$color-primary;
+    outline-offset: 0.2rem;
+    border-radius: 0.2rem;
+  }
 }
+

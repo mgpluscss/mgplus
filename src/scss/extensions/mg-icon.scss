@@ -1,8 +1,7 @@
 @mixin mg-inline-css-icon {
   vertical-align: middle;
   box-sizing: border-box;
-  border: 0.25rem solid transparent;
-  border-color: currentcolor;
+  border: 0.25rem solid currentcolor;
   right: 1rem;
   border-right: 0;
   border-top: 0;
@@ -33,9 +32,26 @@
     @include mg-toggle-effect;
   }
 
-  &.opened::after {
-    transform: rotate(-225deg);
+  &.opened::after,
+  &[aria-expanded="true"]::after,
+  details[open] > &::after,
+  details[open] > summary &::after {
     top: 45%;
+    transform: rotate(-225deg);
+  }
+
+  .mg-dropdown:not(details):focus-within > &::after {
+    top: 45%;
+    transform: rotate(-225deg);
+  }
+
+  &.mg-button--small {
+    padding-left: 1rem;
+  }
+
+  > .mg-icon:only-child {
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 
@@ -46,13 +62,15 @@
 
   &::after {
     @include mg-inline-css-icon;
-    @include mg-toggle-effect;
 
     transform: rotate(-135deg);
     top: 40%;
   }
 
-  &.opened::after {
+  &.opened::after,
+  &[aria-expanded="true"]::after,
+  details[open] > &::after,
+  details[open] > summary &::after {
     transform: rotate(-225deg);
     top: 45%;
   }

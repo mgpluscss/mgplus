@@ -1,25 +1,63 @@
-import { registerCollapses, registergCollapses } from "./mgCollapse";
-import { registerDropdowns } from "./mgDropdown";
-import { registerModals } from "./mgModal";
-import { registerNavs } from "./mgNav";
-import { registerTabs } from "./mgTabs";
+import { registerCollapses, unregisterCollapses } from "./mgCollapse";
+import { registerDropdowns, unregisterDropdowns } from "./mgDropdown";
+import { registerModals, unregisterModals, openModal, closeModal } from "./mgModal";
+import { registerNavs, unregisterNavs } from "./mgNav";
+import { registerTabs, unregisterTabs } from "./mgTabs";
 import { registerDarkMode, applyTheme, getCurrentTheme, getPreferredTheme } from "./mgDarkMode";
+import {
+  registerCompat,
+  unregisterCompat,
+  detectBrowser,
+  checkBrowserSupport,
+  getMissingFeatures,
+  loadRequiredPlugins,
+  autoCompat,
+  isCompatActive,
+  type BrowserEngine,
+  type BrowserInfo,
+  type BrowserSupport,
+  type CompatOptions,
+  type CompatResult,
+} from "./mgCompat";
 
 export {
   registerCollapses,
-  registergCollapses,
+  unregisterCollapses,
   registerDropdowns,
+  unregisterDropdowns,
   registerModals,
+  unregisterModals,
+  openModal,
+  closeModal,
   registerNavs,
+  unregisterNavs,
   registerTabs,
+  unregisterTabs,
   registerDarkMode,
   applyTheme,
   getCurrentTheme,
   getPreferredTheme,
+  registerCompat,
+  unregisterCompat,
+  detectBrowser,
+  checkBrowserSupport,
+  getMissingFeatures,
+  loadRequiredPlugins,
+  autoCompat,
+  isCompatActive,
+  type BrowserEngine,
+  type BrowserInfo,
+  type BrowserSupport,
+  type CompatOptions,
+  type CompatResult,
 };
 
 export function registerDarkModePlugin() {
   registerDarkMode();
+}
+
+export function registerCompatPlugin(options?: CompatOptions) {
+  return registerCompat(options);
 }
 
 export type PluginName =
@@ -35,7 +73,9 @@ export type PluginName =
   | "collapses"
   | "collapse"
   | "darkmode"
-  | "theme";
+  | "theme"
+  | "compat"
+  | "autocompat";
 
 export function registerPlugins(plugins?: string[] | string) {
   if (!plugins) return;
@@ -79,8 +119,60 @@ export function registerPlugins(plugins?: string[] | string) {
       case "theme":
         registerDarkMode();
         break;
+      case "compat":
+      case "autocompat":
+        registerCompat();
+        break;
       default:
         console.warn(`mgplus - unknown plugin: ${pluginName}`);
+        break;
+    }
+  }
+}
+
+export function unregisterPlugins(plugins?: string[] | string) {
+  if (!plugins) return;
+
+  const list = Array.isArray(plugins)
+    ? plugins
+    : plugins.split(",").map((p) => p.trim());
+
+  for (const pluginName of list) {
+    const normalized = pluginName.toLowerCase().trim();
+    switch (normalized) {
+      case "all":
+        unregisterCompat();
+        unregisterDropdowns();
+        unregisterModals();
+        unregisterNavs();
+        unregisterTabs();
+        unregisterCollapses();
+        return;
+      case "dropdowns":
+      case "dropdown":
+        unregisterDropdowns();
+        break;
+      case "modals":
+      case "modal":
+        unregisterModals();
+        break;
+      case "navs":
+      case "nav":
+        unregisterNavs();
+        break;
+      case "tabs":
+      case "tab":
+        unregisterTabs();
+        break;
+      case "collapses":
+      case "collapse":
+        unregisterCollapses();
+        break;
+      case "compat":
+      case "autocompat":
+        unregisterCompat();
+        break;
+      default:
         break;
     }
   }
@@ -113,7 +205,7 @@ function getQueryParam(name: string, url: string | null): string {
     const escaped = name.replace(/[[\]]/g, "\\[$&]");
     const regex = new RegExp("[?&]" + escaped + "=([^&#]*)");
     const results = regex.exec(url);
-    return results ? decodeURIComponent(results[1]) : "";
+    return results && results[1] ? decodeURIComponent(results[1]) : "";
   }
 }
 
@@ -121,7 +213,26 @@ export function autoRegister() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
 
   const run = () => {
+    const currentScript = document.currentScript as HTMLScriptElement | null;
+    const hasDataAutoCompat =
+      Boolean(currentScript?.hasAttribute("data-autocompat")) ||
+      document.querySelector("script[data-autocompat]") !== null;
+
     const scriptUrl = getScriptUrl();
+    const isCompatUrl = Boolean(
+      scriptUrl &&
+        (getQueryParam("autocompat", scriptUrl) === "true" ||
+          getQueryParam("compat", scriptUrl) === "true" ||
+          scriptUrl.includes("?autocompat") ||
+          scriptUrl.includes("&autocompat") ||
+          scriptUrl.includes("?compat") ||
+          scriptUrl.includes("&compat"))
+    );
+
+    if (hasDataAutoCompat || isCompatUrl) {
+      registerCompat();
+    }
+
     if (!scriptUrl) return;
 
     // Check both ?register= and ?plugins= parameters

@@ -1,103 +1,53 @@
 <section id="getting-started">
     <h2>Getting Started</h2>
-    <p>To get started with Mg+, include this CSS file from our CDN in your project and start using the predefined
-        classes to style
-        your elements. You can also customize the styles to fit your needs.</p>
+    <p>Mg+ is a lightweight, modern <strong>Pure CSS library</strong>. Include the CSS file in your project and start using semantic HTML5 and predefined utility classes with zero JavaScript required.</p>
 
-    <h3>Quick start (statics websites)</h3>
+    <h3>Quick start (Pure CSS)</h3>
     <p>To quickly get started with Mg+, follow these steps:</p>
     <div class="mg-timeline">
         <ol>
-            <li>Include the Mg+ CSS file in the <code><head></code> section of your HTML file to apply the default
-                styles:
-                <pre><link rel="stylesheet" href="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css" /></pre>
+            <li>Include the Mg+ CSS file in the <code>&lt;head&gt;</code> section of your HTML file:
+                <pre><code>&lt;link rel="stylesheet" href="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css" /&gt;</code></pre>
             </li>
-            <li>Include Mg+ plugins at the end of your page to allow user ui interactions
-                (optional)
-                styles:
-                <pre><script type="module" src="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-vanilla.js?register=all"></script></pre>
-            </li>
-            <li>Start using the predefined classes in your HTML elements. For example, to create a button, you can use:
-                <pre><button class="mg-button">Click me</button></pre>
+            <li>Start using the predefined classes with standard HTML5 elements:
+                <pre><code>&lt;button class="mg-button"&gt;Click me&lt;/button&gt;</code></pre>
             </li>
         </ol>
     </div>
 
-    <h3>Customizable css variables</h3>
-    <p>To customize Mg+ variables, just override the root variables. For example:
-    <pre>:root {
-    --mg-primary-color: #3498db;
-    --mg-secondary-color: #2ecc71;
+    <h3>Customizable CSS Variables</h3>
+    <p>To customize Mg+ variables, simply override the root variables in your CSS:</p>
+    <pre><code>:root {
+    --mg-color-primary: #3498db;
+    --mg-color-secondary: #2ecc71;
     --mg-control-radius: 1.5rem;
     --mg-input-radius: 1.5rem;
     --mg-control-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.2);
-}</pre>
-    </p>
-    <h3>JS Plugin configuration (optional)</h3>
-    <p>For interactive components like dropdowns, tabs, modals, etc. You can include the Mg+ JS file in your
-        project to
-        enable these features. The JS file is optional and can be included based on your requirements.</p>
+}</code></pre>
 
-    <i>This vanilla plugin could be replaced easily by another JS UI Framework like : Angular, React, Vue,
-        Svelte,
-        Solid, etc.</i>
-
-    <h4>Auto register all plugins</h4>
-    <p>Just add following script at the end of your page</p>
+    <h3>Pure CSS Browser Primitives (Zero-JS)</h3>
     <p>
-    <pre><script type="module" src="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-vanilla.js?register=all"></script></pre>
+        Mg+ leverages modern web platform standards out of the box with zero JavaScript:
     </p>
-    <h4>Register specific plugins</h4>
-    <p>Just add following script at the end of your page with required plugin names to register separated by
-        a comma</p>
-    </p>
-    <p>
-    <pre><script type="module" src="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-vanilla.js?register=dropdowns,tabs,modals,collapses"></script></pre>
-    </p>
-
-    <p>To allow plugin works for your mgplus css components
-        Add html attribute data-toggle=["plugin_name"] in your html components</p>
-
-    Example:
-
-    <pre>
-        <div class="mg-dropdown" role="menu">
-            <button title="choose a car" class="mg-icon-dropdown" data-toggle="dropdown">
-              Choose a car
-            </button>
-            <div class="mg-dropdown--content">
-              <ul class="mg-nav">
-                <li data-value="audi">Audi</li>
-                <li data-value="bmw">BMW</li>
-                <li data-value="citroen">Citroen</li>
-              </ul>
-            </div>
-          </div>
-        </pre>
-
-    <h4>List of available plugins</h4>
-    <p>
     <ul>
-        <li>navs<code>data-toggle="nav"</code></li>
-        <li>dropdowns <code>data-toggle="dropdown"</code></li>
-        <li>tabs <code>data-toggle="tabs"</code></li>
-        <li>modals <code>data-toggle="modal"</code></li>
-        <li>collapses <code>data-toggle="collapse"</code></li>
-        <li>darkmode (enabled globally in your page)</li>
+        <li><strong>Accordions &amp; Collapses:</strong> Native HTML5 <code>&lt;details class="mg-collapse"&gt;</code> and <code>&lt;details class="mg-accordion"&gt;</code></li>
+        <li><strong>Modals &amp; Drawers:</strong> Native HTML5 <code>&lt;dialog class="mg-modal"&gt;</code> with blurred <code>::backdrop</code> and <code>&lt;form method="dialog"&gt;</code></li>
+        <li><strong>Popovers &amp; Dropdowns:</strong> HTML5 Popover API <code>&lt;div popover class="mg-popover"&gt;</code> with <code>popovertarget</code>, plus pure-CSS <code>&lt;details class="mg-dropdown"&gt;</code></li>
+        <li><strong>Tabs:</strong> CSS <code>:has()</code>-driven tabs with hidden radio inputs</li>
+        <li><strong>Responsive Grids:</strong> Modern intrinsic CSS Grid (<code>.mg-grid</code>)</li>
+        <li><strong>Dark Mode:</strong> CSS <code>light-dark()</code> color functions matching system or <code>data-theme</code> attribute</li>
     </ul>
-    </ul>
-    </p>
-    <h4>Configure DarkMode</h4>
+
+    <h3>Auto-Compat for Older Browsers (Optional)</h3>
     <p>
-        In your main html document page, set data theme value among those
-        <code>data-theme=["dark"|"light"|"auto"]</code>
+        For legacy browsers that do not yet support modern standards (like native Popover API, <code>&lt;dialog&gt;</code>, CSS <code>:has()</code>, or <code>light-dark()</code>), include the optional auto-compat script at the end of your page. It performs feature detection and only activates polyfills when features are missing:
     </p>
+    <pre><code>&lt;script type="module" src="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-vanilla.js?autocompat"&gt;&lt;/script&gt;</code></pre>
 
-    <p>"auto" mode will use your system browser preference to choose dark or light mode</p>
-
-    <i>Js extensions are required only to handle interactions with dom events for navs, tabs, dropdowns,
-        modals, etc.
-        It could be replaced by creating a wrapped UI components with react, angular or other any UI
-        framework</i>
-
+    <h4>Configure Dark Mode</h4>
+    <p>
+        Set the theme preference on your root <code>&lt;html&gt;</code> element:
+        <code>data-theme="dark|light|auto"</code>.
+    </p>
+    <p>"auto" mode uses the user's system browser preference via <code>prefers-color-scheme</code>.</p>
 </section>

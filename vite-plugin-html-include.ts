@@ -10,9 +10,9 @@ export default function htmlIncludePlugin(): Plugin {
 
     // “transformIndexHtml” is part of Vite’s HTML transforms
     transformIndexHtml: {
-      enforce: "pre",
+      order: "pre",
 
-      transform(html, { filename }) {
+      handler(html, { filename }) {
         let result = html;
 
         // Look for tags of the form: <include src="partials/header.html" />
@@ -21,6 +21,7 @@ export default function htmlIncludePlugin(): Plugin {
         let match;
         while ((match = includePattern.exec(html)) !== null) {
           const srcPath = match[1];
+          if (!srcPath) continue;
           // Convert to an absolute path relative to the HTML file
           const filePath = path.resolve(path.dirname(filename), srcPath);
           // Read the external file

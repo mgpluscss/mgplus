@@ -1,31 +1,42 @@
 @use "../mg-variables";
 
-
 // Table (native)
 // ––––––––––––––––––––––––––––––––––––––––––––––––––
 
 table {
-	border-spacing: 0;
-	width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
 }
 
 td,
 th {
-	border-bottom: .1rem solid mg-variables.$color-quinary;
-	padding: 1.2rem 1.5rem;
-	text-align: left;
+  border-bottom: 0.1rem solid mg-variables.$color-quinary;
+  padding: 1.2rem 1.5rem;
+  text-align: left;
 
-	&:first-child {
-		padding-left: 0;
-	}
+  &:first-child {
+    padding-left: 0;
+  }
 
-	&:last-child {
-		padding-right: 0;
-	}
+  &:last-child {
+    padding-right: 0;
+  }
 }
- 
-	table.table--responsive {
-		display: inline-block;
-		overflow-x: auto;
-  } 
-   
+
+table.mg-table {
+  overflow-x: auto;
+}
+
+table.mg-table--responsive {
+  display: inline-block;
+}
+
+table.mg-table--striped tbody tr:nth-child(even) {
+  background-color: var(--mg-color-quinary);
+}
+
+table.mg-table--hover tbody tr:hover {
+  color: var(--mg-color-initial);
+  background-color: var(--mg-color-primary);
+}

@@ -1,0 +1,227 @@
+@use "../mg-variables";
+
+// Card
+// ––––––––––––––––––––––––––––––––––––––––––––––––––
+
+/* stylelint-disable no-descending-specificity */
+.mg-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: mg-variables.$color-initial;
+  color: mg-variables.$color-secondary;
+  border: 0.1rem solid mg-variables.$color-quinary;
+  border-radius: mg-variables.$control-radius;
+  box-shadow: mg-variables.$control-shadow;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+  // Semantic direct media child
+  > img,
+  > picture,
+  > video,
+  > .mg-card--media {
+    display: block;
+    width: calc(100% + 3rem);
+    max-width: none;
+    margin: -1.5rem -1.5rem 0.5rem;
+    object-fit: cover;
+  }
+
+  > picture > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Semantic header & headings
+  > h1,
+  > h2,
+  > h3,
+  > h4,
+  > h5,
+  > h6,
+  > hgroup,
+  > p {
+    margin: 0;
+  }
+
+  > header,
+  > .mg-card--header {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+
+    > h1,
+    > h2,
+    > h3,
+    > h4,
+    > h5,
+    > h6 {
+      margin: 0;
+    }
+  }
+
+  // Semantic footer
+  > footer,
+  > .mg-card--footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 0.1rem solid mg-variables.$color-quinary;
+  }
+
+  > .mg-radio,
+  > .mg-check {
+    margin: 0;
+  }
+
+  // Stretched primary link pattern
+  &:has(a.mg-card--link) {
+    position: relative;
+    cursor: pointer;
+  }
+
+  a.mg-card--link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  // Visual modifiers
+  &.mg-card--flat {
+    box-shadow: none;
+  }
+
+  &.mg-card--outlined {
+    background-color: transparent;
+    border-color: mg-variables.$color-quaternary;
+    box-shadow: none;
+  }
+
+  &.mg-card--compact {
+    gap: 0.6rem;
+    padding: 1rem;
+  }
+
+  &.mg-card--interactive {
+    cursor: pointer;
+  }
+}
+
+// Single-destination wrapped card
+a:has(> .mg-card) {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+// Choice cards (legacy compat .active class + native :has(:checked))
+.mg-card.active {
+  border-color: mg-variables.$color-primary;
+  box-shadow: 0 0 0 0.15rem mg-variables.$color-primary;
+}
+
+.mg-card:has(> :checked, > .mg-radio > :checked, > .mg-check > :checked) {
+  border-color: mg-variables.$color-primary;
+  box-shadow: 0 0 0 0.15rem mg-variables.$color-primary;
+}
+
+// Keep secondary controls clickable above stretched card link
+.mg-card:has(a.mg-card--link) :is(a:not(.mg-card--link), button, input, select, textarea) {
+  position: relative;
+  z-index: 1;
+}
+
+.mg-card.mg-card--interactive:hover,
+a:hover > .mg-card {
+  border-color: mg-variables.$color-primary;
+  transform: translateY(-0.2rem);
+}
+
+.mg-card:has(a.mg-card--link:hover) {
+  border-color: mg-variables.$color-primary;
+  transform: translateY(-0.2rem);
+}
+
+.mg-card:has(a.mg-card--link:focus-visible) {
+  outline: 0.2rem solid mg-variables.$color-primary;
+  outline-offset: 0.2rem;
+}
+
+// Compact media offset
+.mg-card--compact > img,
+.mg-card--compact > picture,
+.mg-card--compact > video,
+.mg-card--compact > .mg-card--media {
+  width: calc(100% + 2rem);
+  margin: -1rem -1rem 0.4rem;
+}
+
+// Choice cards (label wrapping radio/checkbox or mg-radio / mg-check)
+label.mg-card {
+  cursor: pointer;
+  font-weight: inherit;
+  margin-bottom: 0;
+}
+
+// Horizontal layout on wider viewports when card has media
+@media screen and (min-width: mg-variables.$screen-s) {
+  .mg-card--horizontal:has(> img, > picture, > video, > .mg-card--media) {
+    display: grid;
+    grid-template-columns: minmax(14rem, 40%) 1fr;
+    grid-auto-rows: min-content;
+    gap: 0.8rem 1.5rem;
+    align-items: start;
+  }
+
+  .mg-card--horizontal > img,
+  .mg-card--horizontal > picture,
+  .mg-card--horizontal > video,
+  .mg-card--horizontal > .mg-card--media {
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    width: calc(100% + 1.5rem);
+    height: calc(100% + 3rem);
+    margin: -1.5rem 0 -1.5rem -1.5rem;
+  }
+
+  .mg-card--horizontal > :not(img):not(picture):not(video):not(.mg-card--media) {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-card {
+    transition: none;
+  }
+
+  .mg-card--interactive:hover,
+  a:hover > .mg-card {
+    transform: none;
+  }
+
+  .mg-card:has(a.mg-card--link:hover) {
+    transform: none;
+  }
+}
+/* stylelint-enable no-descending-specificity */

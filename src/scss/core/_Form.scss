@@ -4,17 +4,14 @@
 // Form
 // ––––––––––––––––––––––––––––––––––––––––––––––––––
 
-
-// Mozilla
-input[type="number"] {
-  appearance: textfield;
-}
-
 .mg-input {
   display: inline-flex;
   align-items: center;
   margin-bottom: 1.5rem;
-  gap: 0.5rem;
+
+  > * + * {
+    margin-left: 0.5rem;
+  }
 }
 
 textarea {
@@ -22,24 +19,33 @@ textarea {
 }
 
 .mg-input,
-input[type="range"],
+input[type="color"],
+input[type="date"],
+input[type="datetime"],
+input[type="datetime-local"],
 input[type="email"],
+input[type="month"],
 input[type="number"],
 input[type="password"],
 input[type="search"],
 input[type="tel"],
 input[type="text"],
+input[type="time"],
 input[type="url"],
+input[type="week"],
+input:not([type]),
 textarea,
 select {
-  // Removes awkward default styles on some inputs for iOS
-  appearance: none;
+  /* stylelint-disable property-no-vendor-prefix */
   -webkit-appearance: none;
-  background-color: transparent;
-  border: 0.1rem solid mg-variables.$color-quaternary;
+  -moz-appearance: none;
+  /* stylelint-enable property-no-vendor-prefix */
+  appearance: none;
+  background-color: mg-variables.$input-bg;
+  border: mg-variables.$input-border;
   border-radius: mg-variables.$input-radius;
   box-shadow: none;
-  box-sizing: inherit; // Forced to replace inherit values of the normalize.css
+  box-sizing: inherit;
   height: mg-variables.$control-height;
   padding: 1rem;
   width: 100%;
@@ -50,35 +56,74 @@ select {
     outline: 0;
   }
 
-  &.mg-input--small {
-    font-size: mg-variables.$font-size-s;
-    height: mg-variables.$control-height-small;
-    padding: 0 1rem;
+  &:focus-visible {
+    outline: 0.2rem solid transparent;
+    outline-offset: -0.2rem;
+    box-shadow: inset 0 0 0 0.1rem mg-variables.$color-primary;
   }
-
-  &.mg-input--large {
-    font-size: mg-variables.$font-size-l;
-    height: mg-variables.$control-height-large;
-    padding: 0 1.2rem;
-  }
-
 }
+
+/* stylelint-disable no-descending-specificity */
+:is(
+  .mg-input,
+  textarea,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="reset"]):not([type="submit"]):not([type="range"])
+):user-invalid {
+  border-color: mg-variables.$color-danger;
+}
+
+.mg-input--small,
+input.mg-input--small {
+  font-size: mg-variables.$font-size-s;
+  height: mg-variables.$control-height-small;
+  padding: 0 1rem;
+}
+
+.mg-input--large,
+input.mg-input--large {
+  font-size: mg-variables.$font-size-l;
+  height: mg-variables.$control-height-large;
+  padding: 0 1.2rem;
+}
+/* stylelint-enable no-descending-specificity */
 
 /* stylelint-disable */
 select {
-  background-color: mg-variables.$color-initial;
-  /* fix  text inside select */
   padding-top: 0.1rem;
   padding-bottom: 0.1rem;
-}
 
+  option,
+  optgroup {
+    background-color: mg-variables.$color-initial;
+    color: mg-variables.$color-secondary;
+  }
+}
 /* stylelint-enable */
-.mg-input>input {
+
+/* stylelint-disable no-descending-specificity */
+.mg-input > input {
   appearance: none;
+  background-color: transparent;
   border: 0;
-  margin-top: 0;
-  margin-bottom: 0;
+  box-shadow: none;
+  color: inherit;
+  flex: 1 1 auto;
+  font-family: inherit;
+  font-size: inherit;
+  height: 100%;
+  margin: 0;
+  min-width: 0;
+  outline: 0;
   padding: 0;
+  width: 100%;
+
+  &:focus,
+  &:focus-visible {
+    border: 0;
+    box-shadow: none;
+    outline: 0;
+  }
 }
 
 /* Change Autocomplete styles in Chrome */
@@ -100,13 +145,23 @@ select:-webkit-autofill:focus {
   -webkit-box-shadow: none;
   transition: background-color 5000s ease-in-out 0s;
 }
+/* stylelint-enable no-descending-specificity */
 
-// Hide spin to input numbers
-// Chrome, Safari, Edge, Opera
+// Hide spin to input numbers (placed after base input appearance: none so textfield wins in Firefox)
+/* stylelint-disable-next-line no-descending-specificity */
+input[type="number"] {
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-  appearance: none;
+  /* stylelint-disable property-no-vendor-prefix */
   -webkit-appearance: none;
+  -moz-appearance: none;
+  /* stylelint-enable property-no-vendor-prefix */
+  appearance: none;
 }
 
 input[type="checkbox"],
@@ -114,9 +169,19 @@ input[type="radio"] {
   display: inline;
 }
 
-div.mg-input:focus-within {
+.mg-input:focus-within {
   border-color: mg-variables.$color-primary;
   outline: 0;
+}
+
+.mg-input:has(:focus-visible) {
+  outline: 0.2rem solid transparent;
+  outline-offset: -0.2rem;
+  box-shadow: inset 0 0 0 0.1rem mg-variables.$color-primary;
+}
+
+.mg-input:has(:user-invalid) {
+  border-color: mg-variables.$color-danger;
 }
 
 label,
@@ -125,6 +190,22 @@ legend {
   font-size: mg-variables.$font-size-m;
   font-weight: 700;
   margin-bottom: 0.5rem;
+}
+
+// Modern :has() field styling
+.mg-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+
+  &:has(:user-invalid) label {
+    color: mg-variables.$color-danger;
+  }
+
+  &:has(input:focus, textarea:focus, select:focus) label {
+    color: mg-variables.$color-primary;
+  }
 }
 
 fieldset {

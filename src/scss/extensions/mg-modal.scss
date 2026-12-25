@@ -1,89 +1,376 @@
 @use "../mg-variables";
 
-.mg-modal--content {
-  position: fixed;
-  margin-left: auto;
-  margin-right: auto;
-}
+// Animation Keyframes
+@keyframes mg-modal-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
 
-.mg-modal {
-  position: fixed;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  place-items: center center;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  visibility: hidden;
-  backface-visibility: hidden;
-  z-index: calc(mg-variables.$zindex-max + 1);
-  opacity: 0;
-  background: rgb(0 0 0 / 70%);
-  transition: opacity 0.3s;
-
-  &.opened {
+  to {
     opacity: 1;
-    visibility: visible;
-  }
-
-  &>.mg-modal--content {
-    background-color: mg-variables.$color-initial;
-    border-radius: mg-variables.$control-radius;
-    color: mg-variables.$color-secondary;
-    padding: 2rem 1.5rem;
-    margin-top: 0;
-    z-index: calc(mg-variables.$zindex-max + 2);
-    box-shadow: mg-variables.$control-shadow;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-
-  &>.mg-modal--content>.mg-modal--body {
-    max-height: 80vh;
-    overflow-y: auto;
-  }
-
-  &.mg-modal--bottom>.mg-modal--content {
-    bottom: -100vh;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-
-  &.mg-modal--top>.mg-modal--content {
-    top: -100vh;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
-
-  &.mg-modal--right>.mg-modal--content {
-    right: -100vw;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    margin-right: -1rem;
-  }
-
-  &.mg-modal--left>.mg-modal--content {
-    left: -100vw;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    margin-left: -1rem;
-  }
-
-  &.opened.mg-modal--right>.mg-modal--content {
-    transform: translateX(-100vw);
-  }
-
-  &.opened.mg-modal--left>.mg-modal--content {
-    transform: translateX(100vw);
-  }
-
-  &.opened.mg-modal--top>.mg-modal--content {
-    transform: translateY(100vh);
-  }
-
-  &.opened.mg-modal--bottom>.mg-modal--content {
-    transform: translateY(-100vh);
+    transform: scale(1);
   }
 }
+
+@keyframes mg-modal-fade-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes mg-backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mg-backdrop-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mg-drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mg-drawer-out-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes mg-drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mg-drawer-out-right {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes mg-drawer-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mg-drawer-out-bottom {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes mg-drawer-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mg-drawer-out-top {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* stylelint-disable no-descending-specificity */
+// Native HTML5 Dialog (Standard Modal Component)
+dialog.mg-dialog,
+dialog.mg-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  max-width: 90vw;
+  max-width: min(
+    90vw,
+    calc(100vw - env(safe-area-inset-left, 0rem) - env(safe-area-inset-right, 0rem) - 2rem),
+    60rem
+  );
+  max-height: 85vh;
+  max-height: min(
+    85dvh,
+    calc(100dvh - env(safe-area-inset-top, 0rem) - env(safe-area-inset-bottom, 0rem) - 2rem)
+  );
+  padding: 2rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: mg-variables.$color-secondary;
+  background-color: mg-variables.$color-initial;
+  border: none;
+  border-radius: mg-variables.$control-radius;
+  box-shadow: mg-variables.$control-shadow;
+
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    display: block;
+    animation: mg-modal-fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    &::backdrop {
+      animation: mg-backdrop-fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  &.mg-modal--closing {
+    animation: mg-modal-fade-out 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    &::backdrop {
+      animation: mg-backdrop-fade-out 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(0 0 0 / 60%);
+    backdrop-filter: blur(0.4rem);
+  }
+
+  // Shared side-drawer base (left & right)
+  &.mg-modal--left,
+  &.mg-modal--right {
+    top: 0;
+    bottom: 0;
+    max-width: 85vw;
+    max-width: min(85vw, 40rem);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    padding-top: calc(2rem + env(safe-area-inset-top, 0rem));
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0rem));
+    border-radius: 0;
+
+    .mg-modal--body {
+      flex: 1;
+      max-height: none;
+    }
+
+    .mg-modal--footer {
+      margin-top: auto;
+    }
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &.mg-modal--left {
+    right: auto;
+    left: 0;
+    padding-left: calc(1.5rem + env(safe-area-inset-left, 0rem));
+    border-top-right-radius: mg-variables.$control-radius;
+    border-bottom-right-radius: mg-variables.$control-radius;
+
+    &[open] {
+      animation: mg-drawer-in-left 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    &.mg-modal--closing {
+      animation: mg-drawer-out-left 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  &.mg-modal--right {
+    right: 0;
+    left: auto;
+    padding-right: calc(1.5rem + env(safe-area-inset-right, 0rem));
+    border-top-left-radius: mg-variables.$control-radius;
+    border-bottom-left-radius: mg-variables.$control-radius;
+
+    &[open] {
+      animation: mg-drawer-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    &.mg-modal--closing {
+      animation: mg-drawer-out-right 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  // Shared sheet-drawer base (top & bottom)
+  &.mg-modal--bottom,
+  &.mg-modal--top {
+    right: 0;
+    left: 0;
+    width: 100vw;
+    max-width: 70rem;
+    max-width: min(100vw, 70rem);
+    max-height: 85vh;
+    margin: 0 auto;
+    padding-right: calc(1.5rem + env(safe-area-inset-right, 0rem));
+    padding-left: calc(1.5rem + env(safe-area-inset-left, 0rem));
+    border-radius: 0;
+
+    &[open] {
+      display: block;
+    }
+  }
+
+  &.mg-modal--bottom {
+    top: auto;
+    bottom: 0;
+    max-height: calc(100dvh - env(safe-area-inset-top, 0rem) - 2rem);
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0rem));
+    border-top-left-radius: mg-variables.$control-radius;
+    border-top-right-radius: mg-variables.$control-radius;
+
+    &[open] {
+      animation: mg-drawer-in-bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    &.mg-modal--closing {
+      animation: mg-drawer-out-bottom 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  &.mg-modal--top {
+    top: 0;
+    bottom: auto;
+    max-height: calc(100dvh - env(safe-area-inset-bottom, 0rem) - 2rem);
+    padding-top: calc(2rem + env(safe-area-inset-top, 0rem));
+    border-bottom-right-radius: mg-variables.$control-radius;
+    border-bottom-left-radius: mg-variables.$control-radius;
+
+    &[open] {
+      animation: mg-drawer-in-top 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    &.mg-modal--closing {
+      animation: mg-drawer-out-top 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+
+  &.mg-modal--fullscreen {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    width: 100dvw;
+    max-width: 100vw;
+    max-width: 100dvw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    padding:
+      calc(2rem + env(safe-area-inset-top, 0rem))
+      calc(1.5rem + env(safe-area-inset-right, 0rem))
+      calc(2rem + env(safe-area-inset-bottom, 0rem))
+      calc(1.5rem + env(safe-area-inset-left, 0rem));
+    border-radius: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &[open],
+    &.mg-modal--closing {
+      animation: none;
+
+      &::backdrop {
+        animation: none;
+      }
+    }
+  }
+}
+
+// Modal sub-elements
+.mg-modal--header {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+
+  > h1,
+  > h2,
+  > h3,
+  > h4,
+  > h5,
+  > h6 {
+    margin: 0;
+  }
+}
+
+.mg-modal--body {
+  max-height: 70vh;
+  overflow-y: auto;
+
+  // Prevent clipping when a dropdown is open inside modal body
+  &:has(.opened, [aria-expanded="true"], .mg-dropdown:not(details):focus-within, details.mg-dropdown[open]) {
+    overflow: visible;
+  }
+}
+
+.mg-modal--footer {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+/* stylelint-enable no-descending-specificity */

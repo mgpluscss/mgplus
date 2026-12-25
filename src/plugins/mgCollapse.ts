@@ -1,5 +1,14 @@
+import { createListenerGroup, queryAll, type ListenerGroup } from "./listenerGroup";
+
+let collapsesListeners: ListenerGroup | null = null;
+
 export function registerCollapses() {
-  document.querySelectorAll<HTMLElement>("[data-toggle~=collapse]").forEach(setupCollapse);
+  if (typeof document === "undefined") return;
+
+  unregisterCollapses();
+  collapsesListeners = createListenerGroup();
+
+  queryAll(document, "[data-toggle~=collapse]").forEach(setupCollapse);
 
   function setupCollapse(collapseToggle: HTMLElement) {
     if (collapseToggle.dataset.mgCollapseInitialized === "true") {
@@ -21,7 +30,7 @@ export function registerCollapses() {
       collapseContent.setAttribute("aria-hidden", "true");
     }
 
-    collapseToggle.addEventListener("click", toggleCollapse);
+    collapsesListeners?.add(collapseToggle, "click", toggleCollapse);
 
     function toggleCollapse(e: Event) {
       e.preventDefault();
@@ -41,6 +50,15 @@ export function registerCollapses() {
   }
 }
 
-/** @deprecated Use registerCollapses instead */
-export const registergCollapses = registerCollapses;
+export function unregisterCollapses() {
+  if (collapsesListeners) {
+    collapsesListeners.clear();
+    collapsesListeners = null;
+  }
+  if (typeof document !== "undefined") {
+    queryAll(document, "[data-toggle~=collapse]").forEach((el) => {
+      delete el.dataset.mgCollapseInitialized;
+    });
+  }
+}
 

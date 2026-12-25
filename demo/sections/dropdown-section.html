@@ -1,23 +1,61 @@
 <section id="dropdown">
   <h2>Dropdown</h2>
-  <p>Place <code>mg-dropdown</code> as container class</p>
   <p>
-    Inside <code>mg-dropdown</code> place a button element with special icon
-    <code>mg-icon-dropdown</code>
-  </p>
-  <p>Place <code>mg-dropdown--content</code> after button element</p>
-  <p>
-    Usualy, place a <code>mg-nav</code> component inside
-    <code>mg-dropdown--content</code> to build a menu
+    Mg+ dropdowns support <strong>Pure CSS interactions</strong> using native HTML5
+    <code>&lt;details class="mg-dropdown"&gt;</code> and <code>&lt;summary&gt;</code> (with automatic
+    click-outside light dismiss and zero JavaScript required), as well as classic button/<code>:focus-within</code>
+    dropdowns.
   </p>
 
+  <h3>Native Pure CSS Dropdown (<code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code>)</h3>
+  <p>
+    Use <code>&lt;details class="mg-dropdown"&gt;</code> with a <code>&lt;summary&gt;</code> trigger and
+    <code>.mg-dropdown--content</code>. Works with zero JavaScript, supports keyboard toggle
+    (<kbd>Enter</kbd> / <kbd>Space</kbd>), rotates <code>.mg-icon-dropdown</code> automatically, and dismisses when
+    clicking outside.
+  </p>
+
+  <div data-toggle="htmlpreview">
+    <div class="mg-flex mg-gap2">
+    <details class="mg-dropdown" id="details-dropdown-cars">
+      <summary class="mg-button mg-icon-dropdown">Choose a car</summary>
+      <div class="mg-dropdown--content">
+        <ul class="mg-nav">
+          <li data-value="audi">Audi</li>
+          <li data-value="bmw">BMW</li>
+          <li data-value="citroen">Citroen</li>
+          <li data-value="ford">Ford</li>
+          <li data-value="honda">Honda</li>
+          <li data-value="jaguar">Jaguar</li>
+          <li data-value="land-rover">Land Rover</li>
+          <li data-value="mini">Mini</li>
+          <li data-value="nissan">Nissan</li>
+          <li data-value="toyota">Toyota</li>
+          <li data-value="volvo">Volvo</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="mg-dropdown" id="details-dropdown-outline">
+      <summary class="mg-button mg-button--outline mg-icon-dropdown">Actions</summary>
+      <div class="mg-dropdown--content">
+        <ul class="mg-nav">
+          <li>Edit</li>
+          <li>Duplicate</li>
+          <li>Archive</li>
+        </ul>
+      </div>
+    </details>
+    </div>
+  </div>
+
+  <h3>Classic Button Dropdown</h3>
+  <p>Place <code>mg-dropdown</code> as container class with a button trigger and <code>mg-dropdown--content</code>.</p>
+
   <div>
-    <div class="mg-dropdown" role="menu" data-toggle="htmlpreview">
-      <button
-        title="choose a car"
-        class="mg-icon-dropdown"
-        data-toggle="dropdown"
-      >
+    <div data-toggle="htmlpreview">
+      <div class="mg-dropdown">
+      <button title="choose a car" class="mg-icon-dropdown" data-toggle="dropdown">
         Choose a car
       </button>
       <div class="mg-dropdown--content">
@@ -35,6 +73,7 @@
           <li data-value="volvo">Volvo</li>
         </ul>
       </div>
+      </div>
     </div>
     <div>
       <h3>Positioning options</h3>
@@ -44,15 +83,10 @@
         <code>mg-right</code> to adjust left or right content according to the
         button position
       </p>
-      <div class="mg-row mg-x--between" data-toggle="htmlpreview">
-        <div class="mg-dropdown" role="menu" data-value="bmw">
-          <button
-            title="left side"
-            data-toggle="dropdown"
-            class="mg-icon-dropdown"
-          >
-            left side
-          </button>
+      <div data-toggle="htmlpreview">
+        <div class="mg-row mg-x--between">
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">left side</summary>
           <div class="mg-dropdown--content mg-left">
             <ul class="mg-nav">
               <li data-value="audi">Audi</li>
@@ -60,24 +94,20 @@
               <li data-value="mercedes">Mercedes long! very very long!</li>
             </ul>
           </div>
-        </div>
-        <div class="mg-dropdown" role="menu" data-value="bmw">
-          <button
-            title="right side"
-            data-toggle="dropdown"
-            class="mg-icon-dropdown"
-          >
-            right side
-          </button>
+        </details>
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">right side</summary>
           <div class="mg-dropdown--content mg-right">
             <ul class="mg-nav">
               <li data-value="audi">Audi</li>
               <li data-value="bmw">BMW</li>
-              <li data-value="mercedes">Mercedes long! very long!</li>
+              <li data-value="mercedes">Mercedes long! very very long!</li>
             </ul>
           </div>
+        </details>
         </div>
       </div>
     </div>
   </div>
+
 </section>

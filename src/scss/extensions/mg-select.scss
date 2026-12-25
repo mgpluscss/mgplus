@@ -1,6 +1,25 @@
-@use "mg-icon";
+$select-icon-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%2312161d' stroke-width='2.2' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+$select-icon-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23e1e5eb' stroke-width='2.2' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
 
-.mg-select {
+:root,
+.mg-theme-light,
+:root[data-theme="light"] {
+  --mg-select-icon: #{$select-icon-light};
+}
+
+.mg-theme-dark,
+:root[data-theme="dark"] {
+  --mg-select-icon: #{$select-icon-dark};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.mg-theme-light) {
+    --mg-select-icon: #{$select-icon-dark};
+  }
+}
+
+// Legacy <div class="mg-select"><select>...</select></div> wrapper compatibility
+.mg-select:not(select) {
   display: flex;
   align-items: center;
   width: 100%;
@@ -8,23 +27,34 @@
   vertical-align: top;
   margin-bottom: 1.5rem;
 
-
-  &>select {
-    appearance: none;
-    text-overflow: ellipsis;
+  > select {
+    margin-bottom: 0;
     width: 100%;
-    padding-right: 3rem;
-    cursor: pointer;
-  }
-
-  &::after {
-    @include mg-icon.mg-inline-css-icon;
-    @include mg-icon.mg-toggle-effect;
-
-    color: currentcolor;
-    top: calc(50% - 1.2rem);
-
-    /* fix arrow position in center by compensating default margin bottom for inputs */
-    margin-bottom: 1.5rem;
   }
 }
+
+// Direct <select> styling with SVG data URI chevron matching mg-dropdown / mg-collapse (no wrapper needed)
+select:not([multiple]):not([size]) {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: var(--mg-select-icon, #{$select-icon-light});
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1.2rem 1.2rem;
+  cursor: pointer;
+  padding-right: 3rem;
+  text-overflow: ellipsis;
+}
+
+@media (forced-colors: active) {
+  select:not([multiple]):not([size]) {
+    -webkit-appearance: auto;
+    -moz-appearance: auto;
+    appearance: auto;
+    background-image: none;
+    padding-right: 1rem;
+  }
+}
+
+

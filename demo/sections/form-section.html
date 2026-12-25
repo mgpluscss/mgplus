@@ -1,5 +1,5 @@
 <section id="forms">
-  <h2>Forms</h2>
+  <h2>Form</h2>
   <p>
     Below, you will find examples of form elements in their default state, as
     well as examples of how to trigger the form functionality.
@@ -18,7 +18,8 @@
     elements.
   </p>
 
-  <form id="forms-example" data-toggle="htmlpreview">
+  <div data-toggle="htmlpreview">
+    <form>
     <fieldset class="mg-col">
       <label>2 cols input</label>
       <div class="mg-inline-flex mg-gap1">
@@ -28,65 +29,48 @@
       <label>Toggle inline</label>
       <div class="mg-row">
         <label class="mg-toggle">
-          on
           <input type="checkbox" checked />
-          <span class="mg-toggle--icon"></span>
+          on
         </label>
         <label class="mg-toggle">
+          <input type="checkbox" />
           off
-          <input type="checkbox" checked />
-          <span class="mg-toggle--icon"></span>
         </label>
       </div>
       <label>Checkboxes</label>
       <div class="mg-row">
         <label class="mg-check">
-          on
           <input type="checkbox" checked />
-          <span class="mg-check--icon"></span>
+          on
         </label>
         <label class="mg-check">
-          off
           <input type="checkbox" />
-          <span class="mg-check--icon"></span>
+          off
         </label>
         <label class="mg-check">
-          disabled
           <input type="checkbox" checked disabled />
-          <span class="mg-check--icon"></span>
+          disabled
         </label>
       </div>
       <label>Radios</label>
       <div class="mg-row">
         <label class="mg-radio">
+          <input type="radio" name="radio-form" checked />
           on
-          <input type="radio" name="radio" checked />
-          <span class="mg-radio--icon"></span>
         </label>
         <label class="mg-radio">
+          <input type="radio" name="radio-form" />
           off
-          <input type="radio" name="radio" />
-          <span class="mg-radio--icon"></span>
         </label>
         <label class="mg-radio">
+          <input type="radio" name="radio-form" disabled />
           disabled
-          <input type="radio" name="radio" disabled />
-          <span class="mg-radio--icon"></span>
         </label>
       </div>
-      <label>Range</label>
+      <label for="myRange3">Range</label>
       <input type="range" min="1" max="100" value="50" id="myRange3" />
-      <label for="ageRangeField">Select (mg+)</label>
-      <div class="mg-select">
-        <select id="ageRangeField2" title="choose">
-          <option value="0-13">0-13</option>
-          <option value="14-17">14-17</option>
-          <option value="18-23">18-23</option>
-          <option value="24+">24+</option>
-        </select>
-      </div>
-      <label for="ageRangeField">Select (default)</label>
-      <select id="ageRangeField">
+      <label for="ageRangeField">Select</label>
+      <select id="ageRangeField" title="choose">
         <option value="0-13">0-13</option>
         <option value="14-17">14-17</option>
         <option value="18-23">18-23</option>
@@ -99,11 +83,22 @@
       <label> Choose Action </label>
       <div class="float-right">
         <label class="mg-check" for="confirmField">
-          floated right check
           <input type="checkbox" id="confirmField" />
-          <span class="mg-check--icon"></span>
+          floated right check
         </label>
       </div>
     </fieldset>
-  </form>
+    </form>
+  </div>
+
+  <h3>Modern Dynamic Fields with <code>:has()</code> & <code>:user-invalid</code></h3>
+  <p>
+    Wrap labels and inputs in <code>mg-field</code>. Using modern CSS <code>:has()</code>, the label automatically highlights when the field is focused, and adapts to danger color when input is <code>:user-invalid</code>.
+  </p>
+  <div class="mg-container" data-toggle="htmlpreview">
+    <div class="mg-field">
+      <label for="has-email-demo">Email Address (try typing an invalid email and unfocusing)</label>
+      <input type="email" id="has-email-demo" placeholder="name@example.com" required />
+    </div>
+  </div>
 </section>

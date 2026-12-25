@@ -6,10 +6,11 @@
   margin-bottom: 1rem;
   display: inline-block;
 
-
-  &>.mg-dropdown--content {
+  & > .mg-dropdown--content {
     -webkit-overflow-scrolling: touch;
     width: 100%;
+    /* stylelint-disable-next-line value-no-vendor-prefix */
+    min-width: -moz-max-content;
     min-width: max-content;
     box-shadow: mg-variables.$control-shadow;
     margin-left: auto;
@@ -27,15 +28,78 @@
     border-radius: mg-variables.$control-radius;
     max-width: 90vw;
     z-index: mg-variables.$zindex-max;
-    overflow: hidden auto;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     max-height: 60vh;
-  }
+    scrollbar-width: thin;
+    scrollbar-color: mg-variables.$color-quaternary transparent;
 
+    &::-webkit-scrollbar {
+      width: 0.6rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 0.6rem 0;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: mg-variables.$color-quaternary;
+      border-radius: 999rem;
+    }
+  }
 }
 
-.opened+.mg-dropdown--content {
+// Kept separate from :focus-within so pre-Firefox-52 / pre-Chrome-60 browsers don't drop .opened
+.opened + .mg-dropdown--content,
+.mg-dropdown > .mg-dropdown--content.opened {
   display: block;
   opacity: 1;
   visibility: visible;
+}
 
+.mg-dropdown:not(details):focus-within > .mg-dropdown--content {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
+
+// Native HTML5 <details> / <summary> Pure CSS Dropdown (Zero-JS)
+details.mg-dropdown {
+  & > summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid mg-variables.$color-primary;
+      outline-offset: 0.2rem;
+      border-radius: mg-variables.$control-radius;
+    }
+  }
+
+  &[open] > .mg-dropdown--content {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // Pure CSS click-outside-to-close backdrop (light dismiss)
+  &[open] > summary::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: calc(#{mg-variables.$zindex-max} - 1);
+    background: transparent;
+    cursor: default;
+  }
 }

@@ -1,13 +1,20 @@
+import { createListenerGroup, queryAll, type ListenerGroup } from "./listenerGroup";
+
+let navListeners: ListenerGroup | null = null;
+
 export function registerNavs() {
   if (typeof document === "undefined") return;
 
-  document.querySelectorAll<HTMLElement>("[data-toggle~=nav]").forEach(setupNav);
+  unregisterNavs();
+  navListeners = createListenerGroup();
+
+  queryAll(document, "[data-toggle~=nav]").forEach(setupNav);
 
   function setupNav(nav: HTMLElement) {
     if (nav.dataset.mgNavInitialized === "true") return;
     nav.dataset.mgNavInitialized = "true";
 
-    const items = nav.querySelectorAll<HTMLElement>("li");
+    const items = queryAll(nav, "li");
 
     items.forEach((item) => {
       if (item.classList.contains("active") || item.getAttribute("data-active") === "true") {
@@ -16,9 +23,9 @@ export function registerNavs() {
       }
     });
 
-    nav.addEventListener("click", (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
+    navListeners?.add(nav, "click", (e: MouseEvent) => {
+      const target = e.target;
+      if (!(target instanceof Element) || typeof target.closest !== "function") return;
 
       const listItem = target.closest("li");
       if (!listItem || !nav.contains(listItem)) return;
@@ -34,6 +41,18 @@ export function registerNavs() {
         listItem.classList.add("active");
         listItem.setAttribute("data-active", "true");
       }
+    });
+  }
+}
+
+export function unregisterNavs() {
+  if (navListeners) {
+    navListeners.clear();
+    navListeners = null;
+  }
+  if (typeof document !== "undefined") {
+    queryAll(document, "[data-toggle~=nav]").forEach((el) => {
+      delete el.dataset.mgNavInitialized;
     });
   }
 }

@@ -8,8 +8,8 @@ button,
 input[type="button"],
 input[type="reset"],
 input[type="submit"] {
-  background-color: mg-variables.$color-primary;
-  border: 0.2rem solid mg-variables.$color-primary;
+  background-color: mg-variables.$control-bg;
+  border: mg-variables.$control-border;
   border-radius: mg-variables.$control-radius;
   color: mg-variables.$color-light;
   cursor: pointer;
@@ -32,10 +32,15 @@ input[type="submit"] {
 
   &:focus,
   &:hover {
-    transition: all 0.5s ease;
+    transition: all 0.3s ease;
     box-shadow: mg-variables.$control-active-shadow;
     outline: 0;
     color: mg-variables.$color-light;
+  }
+
+  &:focus-visible {
+    outline: 0.2rem solid mg-variables.$color-primary;
+    outline-offset: 0.2rem;
   }
 
   &[disabled] {
@@ -49,79 +54,127 @@ input[type="submit"] {
     }
   }
 
-  &.mg-button--outline {
-    background-color: transparent;
-    color: mg-variables.$color-primary;
-
-    &:focus,
-    &:hover {
-      transition: all 0.5s ease;
-      box-shadow: mg-variables.$control-active-shadow;
-    }
-
-    &[disabled] {
-      &:focus,
-      &:hover {
-        border-color: inherit;
-      }
-    }
+  &::-moz-focus-inner {
+    border: 0;
+    padding: 0;
   }
+}
 
-  &.mg-button--link {
+/* stylelint-disable no-descending-specificity */
+// Firefox < 66 (Bug 1089326): ensure clicks on icons inside buttons always dispatch click on the button
+button > .mg-icon,
+.mg-button > .mg-icon {
+  pointer-events: none;
+}
+
+.mg-button--outline,
+input.mg-button--outline {
+  background-color: transparent;
+  color: mg-variables.$color-primary;
+
+  &:focus,
+  &:hover {
+    color: mg-variables.$color-primary;
+  }
+}
+
+.mg-button--link,
+input.mg-button--link,
+.mg-button--clear,
+input.mg-button--clear {
+  box-shadow: none;
+  background-color: transparent;
+  color: mg-variables.$color-primary;
+  border: none;
+}
+
+.mg-button--clear,
+input.mg-button--clear {
+  &:focus,
+  &:hover {
+    color: mg-variables.$color-primary;
+  }
+}
+
+.mg-button--link,
+input.mg-button--link {
+  &:focus,
+  &:hover {
+    color: mg-variables.$color-secondary;
+  }
+}
+
+.mg-button--outline[disabled],
+input.mg-button--outline[disabled],
+.mg-button--link[disabled],
+input.mg-button--link[disabled],
+.mg-button--clear[disabled],
+input.mg-button--clear[disabled] {
+  &:focus,
+  &:hover {
+    border-color: inherit;
+  }
+}
+
+.mg-button--small,
+input.mg-button--small {
+  font-size: mg-variables.$font-size-s;
+  height: mg-variables.$control-height-small;
+  padding: 0 1.5rem;
+}
+
+.mg-button--large,
+input.mg-button--large {
+  font-size: mg-variables.$font-size-l;
+  height: mg-variables.$control-height-large;
+  padding: 0 2rem;
+}
+
+.mg-button--transparent,
+input.mg-button--transparent {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.mg-button--icon,
+input.mg-button--icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: mg-variables.$color-tertiary;
+  box-shadow: none;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+  &:focus,
+  &:hover {
+    background-color: mg-variables.$color-quinary;
+    color: mg-variables.$color-secondary;
     box-shadow: none;
-    background-color: transparent;
-    color: mg-variables.$color-primary;
-    border: none;
-
-    &:focus,
-    &:hover {
-      transition: all 0.5s ease;
-      box-shadow: mg-variables.$control-active-shadow;
-      color: mg-variables.$color-secondary;
-    }
-
-    &[disabled] {
-      &:focus,
-      &:hover {
-        border-color: inherit;
-      }
-    }
   }
 
-  &.mg-button--clear {
-    background-color: transparent;
-    color: mg-variables.$color-primary;
-    border: none;
+  &:active {
+    transform: scale(0.92);
+  }
+}
+/* stylelint-enable no-descending-specificity */
 
-    &:focus,
-    &:hover {
-      transition: all 0.5s ease;
-      box-shadow: mg-variables.$control-active-shadow;
+@media (pointer: coarse) {
+  .mg-button--icon {
+    min-width: 4.4rem;
+    min-height: 4.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-button--icon {
+    transition: none;
+
+    &:active {
+      transform: none;
     }
-
-    &[disabled] {
-      &:focus,
-      &:hover {
-        border-color: inherit;
-      }
-    }
-  }
-
-  &.mg-button--small {
-    font-size: mg-variables.$font-size-s;
-    height: mg-variables.$control-height-small;
-    padding: 0 1.5rem;
-
-  }
-
-  &.mg-button--large {
-    font-size: mg-variables.$font-size-l;
-    height: mg-variables.$control-height-large;
-    padding: 0 2rem;
-  }
-
-  &.mg-button--transparent {
-    background-color: transparent;
-    border-color: transparent;
   }
 }

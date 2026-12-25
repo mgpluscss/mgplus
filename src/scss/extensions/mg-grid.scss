@@ -1,105 +1,363 @@
 @use "../mg-variables";
-@use "mg-grid-utilities";
+@use "sass:list";
 
-//  Make all grid columns
-//  ---------------------------------------------
+@mixin responsive-grid($prefix) {
+  @for $i from 1 through 12 {
+    .#{$prefix}#{$i} {
+      --mg-span: #{$i};
+    }
+
+    .#{$prefix}--offset#{$i} {
+      --mg-offset: #{$i};
+    }
+
+    .#{$prefix}--order#{$i} {
+      order: $i;
+    }
+  }
+
+  .#{$prefix}--offset0 {
+    --mg-offset: 0;
+  }
+
+  .#{$prefix}--order0 {
+    order: 0;
+  }
+
+  .mg-row.#{$prefix}--start,
+  .mg-col.#{$prefix}--top { justify-content: flex-start; }
+
+  .mg-row.#{$prefix}--center,
+  .mg-col.#{$prefix}--middle { justify-content: center; }
+
+  .mg-row.#{$prefix}--end,
+  .mg-col.#{$prefix}--bottom { justify-content: flex-end; }
+
+  .mg-row.#{$prefix}--between,
+  .mg-col.#{$prefix}--between { justify-content: space-between; }
+
+  .mg-row.#{$prefix}--around,
+  .mg-col.#{$prefix}--around { justify-content: space-around; }
+
+  .mg-row.#{$prefix}--evenly,
+  .mg-col.#{$prefix}--evenly { justify-content: space-evenly; }
+
+  .mg-row.#{$prefix}--top,
+  .mg-col.#{$prefix}--start { align-items: flex-start; }
+
+  .mg-row.#{$prefix}--middle,
+  .mg-col.#{$prefix}--center { align-items: center; }
+
+  .mg-row.#{$prefix}--bottom,
+  .mg-col.#{$prefix}--end { align-items: flex-end; }
+
+  .mg-row.#{$prefix}--stretch,
+  .mg-col.#{$prefix}--stretch { align-items: stretch; }
+
+  .mg-row.#{$prefix}--baseline,
+  .mg-col.#{$prefix}--baseline { align-items: baseline; }
+
+  .mg-row.#{$prefix}--reverse { flex-direction: row-reverse; }
+  .mg-col.#{$prefix}--reverse { flex-direction: column-reverse; }
+
+  .#{$prefix}--grow {
+    flex: 1 1 auto;
+  }
+
+  .#{$prefix}--ungrow {
+    flex: 0 0 auto;
+  }
+}
+
+// Modern Intrinsic Grid Primitives
+.mg-grid,
+.mg-grid--auto {
+  display: grid;
+  gap: var(--mg-gap, 1.5rem);
+}
+
+.mg-grid {
+  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--mg-col-min, 24rem)), 1fr));
+}
+
+.mg-grid--auto {
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mg-col-min, 18rem)), 1fr));
+}
+
+.mg-cols-1 { grid-template-columns: repeat(1, 1fr); }
+.mg-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.mg-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.mg-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.mg-cols-6 { grid-template-columns: repeat(6, 1fr); }
+.mg-cols-12 { grid-template-columns: repeat(12, 1fr); }
+
+.mg-col-span-full { grid-column: 1 / -1; }
+.mg-col-span-2 { grid-column: span 2; }
+.mg-col-span-3 { grid-column: span 3; }
+.mg-col-span-4 { grid-column: span 4; }
+.mg-col-span-6 { grid-column: span 6; }
+
+// Fluid Flex Primitives
+.mg-flex {
+  display: flex;
+  gap: var(--mg-gap, 1rem);
+  flex-wrap: wrap;
+}
+
+.mg-flex-nowrap {
+  flex-wrap: nowrap;
+}
+
+// Pure modern Flexbox Row & Column System
+// ---------------------------------------------
+
+.mg-row {
+  display: flex;
+  flex-flow: row wrap;
+  margin-right: 0;
+  margin-left: 0;
+  width: 100%;
+}
 
 .mg-col {
   display: flex;
   flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+// Row & Column alignment modifiers
+.mg-row.mg-row--start,
+.mg-col.mg-col--top { justify-content: flex-start; }
+
+.mg-row.mg-row--center,
+.mg-col.mg-col--middle { justify-content: center; }
+
+.mg-row.mg-row--end,
+.mg-col.mg-col--bottom { justify-content: flex-end; }
+
+.mg-row.mg-row--between,
+.mg-col.mg-col--between { justify-content: space-between; }
+
+.mg-row.mg-row--around,
+.mg-col.mg-col--around { justify-content: space-around; }
+
+.mg-row.mg-row--evenly,
+.mg-col.mg-col--evenly { justify-content: space-evenly; }
+
+.mg-row.mg-row--top,
+.mg-col.mg-col--start { align-items: flex-start; }
+
+.mg-row.mg-row--middle,
+.mg-col.mg-col--center { align-items: center; }
+
+.mg-row.mg-row--bottom,
+.mg-col.mg-col--end { align-items: flex-end; }
+
+.mg-row.mg-row--stretch { align-items: stretch; }
+.mg-col.mg-col--stretch { justify-content: stretch; }
+
+.mg-row.mg-row--baseline { align-items: baseline; }
+.mg-col.mg-col--baseline { justify-content: baseline; }
+
+.mg-row.mg-row--reverse { flex-direction: row-reverse; }
+.mg-col.mg-col--reverse { flex-direction: column-reverse; }
+
+.mg-col-auto {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+}
+
+.mg-col--grow {
+  flex: 1 1 auto;
+}
+
+.mg-col--ungrow {
+  flex: 0 0 auto;
+}
+
+// Shared CSS custom property sizing & offset engines
+$grid-prefixes: (
+  mg-variables.$name-x,
+  mg-variables.$name-s,
+  mg-variables.$name-m,
+  mg-variables.$name-l,
+  mg-variables.$name-xl
+);
+$span-selectors: ();
+$mobile-base-selectors: ();
+$offset-selectors: (".mg-col--offset-0");
+
+@each $p in $grid-prefixes {
+  $offset-selectors: list.append($offset-selectors, ".#{$p}--offset0", comma);
+}
+
+@for $i from 1 through 12 {
+  $span-selectors: list.append($span-selectors, ".mg-col-#{$i}", comma);
+  $offset-selectors: list.append($offset-selectors, ".mg-col--offset-#{$i}", comma);
+
+  @each $p in $grid-prefixes {
+    $span-selectors: list.append($span-selectors, ".#{$p}#{$i}", comma);
+    $offset-selectors: list.append($offset-selectors, ".#{$p}--offset#{$i}", comma);
+
+    @if $p != mg-variables.$name-x {
+      $mobile-base-selectors: list.append($mobile-base-selectors, ".#{$p}#{$i}", comma);
+    }
+  }
+}
+
+#{$span-selectors} {
+  flex: 0 0 calc((100% * var(--mg-span, 12) / 12) - (var(--mg-gap, 0rem) * (12 - var(--mg-span, 12)) / 12));
+  max-width: calc(100% * var(--mg-span, 12) / 12);
+}
+
+#{$offset-selectors} {
+  margin-left: calc(100% * var(--mg-offset, 0) / 12);
+}
+
+// Mobile-first base: responsive breakpoint columns default to full width below their breakpoint
+#{$mobile-base-selectors} {
+  --mg-span: 12;
+}
+
+// Base 12-Column Sizing (all viewports)
+@for $i from 1 through 12 {
+  .mg-col-#{$i} {
+    --mg-span: #{$i};
+  }
+
+  .mg-col--offset-#{$i} {
+    --mg-offset: #{$i};
+  }
+}
+
+.mg-col--offset-0 {
+  --mg-offset: 0;
+}
+
+// Columns X (all viewports)
+@include responsive-grid(mg-variables.$name-x);
+
+// Columns S (>= 481px)
+@media screen and (min-width: mg-variables.$screen-s) {
+  @include responsive-grid(mg-variables.$name-s);
+}
+
+// Columns M (>= 769px)
+@media screen and (min-width: mg-variables.$screen-m) {
+  @include responsive-grid(mg-variables.$name-m);
+}
+
+// Columns L (>= 1025px)
+@media screen and (min-width: mg-variables.$screen-l) {
+  @include responsive-grid(mg-variables.$name-l);
+}
+
+// Columns XL (>= 1441px)
+@media screen and (min-width: mg-variables.$screen-xl) {
+  @include responsive-grid(mg-variables.$name-xl);
+}
+
+// Adaptive visibility helpers
+@media screen and (max-width: mg-variables.$break-s) {
+  .mg-s-hidden { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-m) {
+  .mg-m-hidden { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-l) {
+  .mg-l-hidden { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-xl) {
+  .mg-xl-hidden { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-s) {
+  .mg-s-display { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-m) {
+  .mg-m-display { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-l) {
+  .mg-l-display { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-xl) {
+  .mg-xl-display { display: none !important; }
+}
+
+// Containers
+.mg-container,
+.mg-container-fluid {
   width: 100%;
-  height: 100%;
-}
-
-
-
-@include mg-grid-utilities.create-all-grid-columns;
-
-//  Columns X
-//  ---------------------------------------------
-
-@include mg-grid-utilities.create-grid-columns(mg-variables.$name-x);
-
-//  Columns S
-//  ---------------------------------------------
-
-@media screen and (min-width: mg-variables.$screen-s) {
-  @include mg-grid-utilities.create-grid-columns(mg-variables.$name-s);
-}
-
-//  Columns M
-//  ---------------------------------------------
-
-@media screen and (min-width: mg-variables.$screen-m) {
-  @include mg-grid-utilities.create-grid-columns(mg-variables.$name-m);
-}
-
-//  Columns L
-//  ---------------------------------------------
-
-@media screen and (min-width: mg-variables.$screen-l) {
-  @include mg-grid-utilities.create-grid-columns(mg-variables.$name-l);
-}
-
-//  Columns XL
-//  ---------------------------------------------
-
-@media screen and (min-width: mg-variables.$screen-xl) {
-  @include mg-grid-utilities.create-grid-columns(mg-variables.$name-xl);
-}
-
-//  Grid
-//  _____________________________________________
-
-
-// Adaptative hide
-@media screen and (max-width: mg-variables.$screen-s) {
-  @include mg-grid-utilities.create-conditional-hidden(mg-variables.$name-s);
-}
-
-@media screen and (max-width: mg-variables.$screen-m) {
-  @include mg-grid-utilities.create-conditional-hidden(mg-variables.$name-m);
-}
-
-@media screen and (max-width: mg-variables.$screen-l) {
-  @include mg-grid-utilities.create-conditional-hidden(mg-variables.$name-l);
-}
-
-@media screen and (max-width: mg-variables.$screen-xl) {
-  @include mg-grid-utilities.create-conditional-hidden(mg-variables.$name-xl);
-}
-
-// Adaptative display
-@media screen and (min-width: mg-variables.$screen-s) {
-  @include mg-grid-utilities.create-conditional-display(mg-variables.$name-s);
-}
-
-@media screen and (min-width: mg-variables.$screen-m) {
-  @include mg-grid-utilities.create-conditional-display(mg-variables.$name-m);
-}
-
-@media screen and (min-width: mg-variables.$screen-l) {
-  @include mg-grid-utilities.create-conditional-display(mg-variables.$name-l);
-}
-
-@media screen and (min-width: mg-variables.$screen-xl) {
-  @include mg-grid-utilities.create-conditional-display(mg-variables.$name-xl);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 .mg-container {
-  @include mg-grid-utilities.init-container;
-
   max-width: mg-variables.$screen-l;
 }
 
-.mg-container-fluid {
-  @include mg-grid-utilities.init-container;
-
-  max-width: width auto;
+// Modern Container Queries
+.mg-container-inline {
+  container-type: inline-size;
 }
 
-.mg-row {
-  @include mg-grid-utilities.init-row;
+// Gap utilities
+@each $key, $val in mg-variables.$rem-map {
+  .mg-gap#{$key},
+  .mg-gap-#{$key} {
+    gap: #{$val};
+  }
+
+  .mg-row.mg-gap#{$key},
+  .mg-row.mg-gap-#{$key} {
+    --mg-gap: #{$val};
+  }
+
+  .mg-row-gap#{$key},
+  .mg-row-gap-#{$key} {
+    row-gap: #{$val};
+  }
+
+  .mg-col-gap#{$key},
+  .mg-col-gap-#{$key} {
+    column-gap: #{$val};
+  }
 }
 
-@include mg-grid-utilities.create-gap-utilities(mg-variables.$rem-map);
+// Fallback for flex containers in browsers without Flexbox gap (Firefox < 63, Chrome < 84, Safari < 14.1)
+@supports not (inset: 0) {
+  .mg-flex > * + * {
+    margin-left: var(--mg-gap, 1rem);
+  }
+
+  @each $key, $val in mg-variables.$rem-map {
+    @if $key != 0 {
+      .mg-inline-flex.mg-gap#{$key} > * + *,
+      .mg-inline-flex.mg-gap-#{$key} > * + *,
+      .mg-flex.mg-gap#{$key} > * + *,
+      .mg-flex.mg-gap-#{$key} > * + *,
+      .mg-row.mg-gap#{$key} > * + *,
+      .mg-row.mg-gap-#{$key} > * + * {
+        margin-left: #{$val};
+      }
+
+      .mg-col.mg-gap#{$key} > * + *,
+      .mg-col.mg-gap-#{$key} > * + * {
+        margin-top: #{$val};
+      }
+    }
+  }
+}

@@ -1,10 +1,20 @@
 :root {
   --mg-color-primary: #475dca;
   --mg-color-secondary: #34237a;
-  --mg-dark-color-initial: #302f2f;
   --mg-control-radius: 1.5rem;
   --mg-input-radius: 1.5rem;
   --mg-control-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="dark"],
+.mg-theme-dark {
+  --mg-color-secondary: #e6e2f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --mg-color-secondary: #e6e2f5;
+  }
 }
 
 html {
@@ -16,11 +26,89 @@ section > h2 {
   border-bottom: var(--mg-color-primary) 3px solid;
 }
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 nav {
   transition: all 1s ease-in-out;
+}
+
+header nav {
+  pointer-events: none;
+}
+
+#demo-toolbar,
+#demo-global-menu {
+  pointer-events: auto;
+}
+
+header nav .mg-dropdown,
+header nav .mg-dropdown > button {
+  margin-bottom: 0;
+}
+
+#demo-toolbar > .mg-dropdown > button {
+  background-color: var(--mg-color-primary);
+  border-color: transparent;
+}
+
+#demo-toolbar .mg-dropdown--content {
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+#demo-toolbar .mg-dropdown--content .demo-toolbar-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+  color: var(--mg-color-tertiary);
+  padding: 0.2rem 0.6rem 0.5rem;
+}
+
+#demo-toolbar .mg-dropdown--content label {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+#demo-toolbar .mg-dropdown--content .mg-nav li {
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 0.45rem 0.8rem;
+}
+
+#demo-toolbar .mg-dropdown--content .mg-nav li.active {
+  font-weight: 700;
+}
+
+#demo-toolbar #compat-info {
+  font-size: 1.15rem;
+  padding: 0.6rem 0.6rem 0.2rem;
+}
+
+#demo-toolbar #compat-info > .mg-col {
+  gap: 0.25rem;
+}
+
+#demo-global-menu > button {
+  padding: 0;
+}
+
+@media screen and (min-width: 1441px) {
+  #demo-global-menu > .demo-global-nav {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    position: fixed;
+    top: 5rem;
+    right: 1rem;
+    width: auto;
+    max-height: 80vh;
+    padding: 1rem;
+    border: 0.07rem solid var(--mg-color-quaternary);
+    box-shadow: none;
+  }
 }
 
 header {
@@ -30,7 +118,7 @@ header {
   background: linear-gradient(360deg, transparent 1%, #34237a 0%, #0cd4ef 90%);
 }
 
-.grid-cel {
+.blue-cel {
   font-weight: bold;
   width: 100%;
   background-color: var(--mg-color-primary);
@@ -47,6 +135,40 @@ pre.prettyprint {
   font-size: smaller;
   background-color: #081e40 !important;
   border-radius: 0 !important;
+}
+
+pre.prettyprint > code {
+  padding: 0;
+  font-size: inherit;
+}
+
+.demo-code-preview {
+  position: relative;
+  width: 100%;
+}
+
+.demo-code-preview > pre.prettyprint {
+  width: 100% !important;
+  margin: 0;
+  padding-right: 4.5rem;
+}
+
+.demo-copy-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.demo-copy-btn:hover,
+.demo-copy-btn:focus-visible {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.demo-copy-btn.copied {
+  color: var(--mg-color-green);
 }
 
 .waves {
@@ -177,11 +299,8 @@ pre.prettyprint {
   position: fixed;
   left: 0;
   top: 30vh;
-  background: linear-gradient(
-        90deg,
-        var(--mg-color-quinary) 1px,
-        transparent 1px 10vmin
-      )
+  background:
+    linear-gradient(90deg, var(--mg-color-quinary) 1px, transparent 1px 10vmin)
       0 10vmin / 10vmin 10vmin,
     linear-gradient(var(--mg-color-quinary) 1px, transparent 1px 10vmin) 0
       10vmin / 10vmin 10vmin;
