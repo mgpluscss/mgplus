@@ -1,45 +1,62 @@
+import { createMgPlusRules, type MgPlusRule } from './rules';
+import { mgPlusTheme, type MgPlusUnoTheme } from './theme';
+
+export type { CSSObject, DynamicRule, MgPlusRule, StaticRule } from './rules';
+export { createMgPlusRules } from './rules';
+export {
+  mgPlusColors,
+  mgPlusFontSizes,
+  mgPlusTheme,
+  mgPlusZIndex,
+  type MgPlusUnoTheme,
+} from './theme';
+
 export interface PresetMgPlusOptions {
   /**
-   * Optional class prefix for MgPlus UnoCSS utilities.
+   * Prefix for MgPlus utility rules (defaults to `'mg-'`).
+   * Pass `''` to expose unprefixed rules.
    */
   prefix?: string;
+  /**
+   * Include MgPlus layout/accessibility shortcuts (`mg-stack`, `mg-cluster`,
+   * `mg-center`, `mg-sr-only`). Defaults to `true`.
+   */
+  shortcuts?: boolean;
 }
 
 export interface MgPlusUnoPreset {
   name: string;
-  theme: {
-    colors: Record<string, string>;
-    borderRadius: Record<string, string>;
-  };
+  theme: MgPlusUnoTheme;
+  rules: MgPlusRule[];
+  shortcuts?: Record<string, string>;
 }
 
 /**
- * UnoCSS preset wired to `@mgplus/core` CSS custom properties.
- * Full token & spacing rules will be expanded in Phase 3.
+ * Official UnoCSS preset wired to `@mgplus/core` CSS custom properties.
+ * Replaces static `utilities.css` with on-demand atomic utilities while
+ * keeping `@mgplus/core` semantic tokens as the single source of truth.
  */
-export function presetMgPlus(_options: PresetMgPlusOptions = {}): MgPlusUnoPreset {
-  void _options;
-  return {
+export function presetMgPlus(options: PresetMgPlusOptions = {}): MgPlusUnoPreset {
+  const prefix = options.prefix ?? 'mg-';
+  const includeShortcuts = options.shortcuts ?? true;
+
+  const preset: MgPlusUnoPreset = {
     name: '@mgplus/unocss',
-    theme: {
-      colors: {
-        primary: 'var(--mg-color-primary)',
-        initial: 'var(--mg-color-initial)',
-        secondary: 'var(--mg-color-secondary)',
-        tertiary: 'var(--mg-color-tertiary)',
-        quaternary: 'var(--mg-color-quaternary)',
-        quinary: 'var(--mg-color-quinary)',
-        danger: 'var(--mg-color-red)',
-        warning: 'var(--mg-color-orange)',
-        success: 'var(--mg-color-green)',
-        info: 'var(--mg-color-blue)',
-      },
-      borderRadius: {
-        control: 'var(--mg-control-radius)',
-        input: 'var(--mg-input-radius)',
-      },
-    },
+    theme: mgPlusTheme,
+    rules: createMgPlusRules(prefix),
   };
+
+  if (includeShortcuts) {
+    preset.shortcuts = {
+      [`${prefix}stack`]: 'flex flex-col',
+      [`${prefix}cluster`]: 'flex flex-wrap items-center',
+      [`${prefix}center`]: 'flex items-center justify-center',
+      [`${prefix}sr-only`]:
+        'absolute w-1px h-1px p-0 -m-1px overflow-hidden whitespace-nowrap border-0',
+    };
+  }
+
+  return preset;
 }
 
 export default presetMgPlus;

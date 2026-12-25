@@ -22,11 +22,21 @@
     },
     "./package.json": "./package.json"
   },
+  "peerDependencies": {
+    "unocss": ">=0.58.0"
+  },
+  "peerDependenciesMeta": {
+    "unocss": {
+      "optional": true
+    }
+  },
   "scripts": {
     "build": "vite build --config vite.config.ts",
+    "test": "node --test test/preset.test.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ]
 }

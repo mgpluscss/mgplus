@@ -23,7 +23,7 @@
     "lint:css:fix": "stylelint \"packages/**/*.scss\" --fix",
     "lint:js": "eslint packages/ demo/ tests/",
     "lint": "npm run lint:css && npm run lint:js",
-    "test": "npm run typecheck && npm run lint && npm run build:lib",
+    "test": "npm run typecheck && npm run lint && npm run build:lib && npm run test --workspaces --if-present",
     "test:compat": "playwright test"
   },
   "devDependencies": {
