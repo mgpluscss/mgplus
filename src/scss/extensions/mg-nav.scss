@@ -32,10 +32,16 @@
     background-color: mg-variables.$color-quinary;
   }
 
+  // Kept separate from :has() so browsers without :has() (e.g. Chrome < 105) don't drop .active / [aria-current]
   & li.active,
-  & li:has(> a[aria-current="page"]),
-  & li:has(> a.active),
   & li[aria-current="page"] {
+    font-weight: bold;
+    color: currentcolor;
+    border-left: 0.3rem solid mg-variables.$color-primary;
+  }
+
+  & li:has(> a[aria-current="page"]),
+  & li:has(> a.active) {
     font-weight: bold;
     color: currentcolor;
     border-left: 0.3rem solid mg-variables.$color-primary;
@@ -53,9 +59,13 @@
   /* stylelint-enable */
 
   & li.active,
-  & li:has(> a[aria-current="page"]),
-  & li:has(> a.active),
   & li[aria-current="page"] {
+    border: none;
+    border-bottom: 0.3rem solid mg-variables.$color-primary;
+  }
+
+  & li:has(> a[aria-current="page"]),
+  & li:has(> a.active) {
     border: none;
     border-bottom: 0.3rem solid mg-variables.$color-primary;
   }
@@ -90,11 +100,15 @@
 
   & li.active button,
   & li.active .mg-button,
-  & li:has(> [aria-current="page"]) button,
-  & li:has(> [aria-current="page"]) .mg-button,
   & li [aria-current="page"].mg-button,
   & li[aria-current="page"] button,
   & li[aria-current="page"] .mg-button {
+    color: mg-variables.$color-secondary;
+    border: 0.2rem solid mg-variables.$color-primary;
+  }
+
+  & li:has(> [aria-current="page"]) button,
+  & li:has(> [aria-current="page"]) .mg-button {
     color: mg-variables.$color-secondary;
     border: 0.2rem solid mg-variables.$color-primary;
   }
