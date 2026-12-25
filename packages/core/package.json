@@ -23,6 +23,8 @@
       "default": "./dist/mgplus-vanilla.umd.cjs"
     },
     "./css": "./dist/mgplus.css",
+    "./icons.css": "./dist/icons.css",
+    "./print.css": "./dist/print.css",
     "./utilities.css": "./dist/utilities.css",
     "./grid-12.css": "./dist/grid-12.css",
     "./tokens": "./src/tokens.json",
@@ -34,10 +36,11 @@
   },
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",
-    "build:optin": "sass src/scss/utilities.scss dist/utilities.css --style=compressed --no-source-map && sass src/scss/grid-12.scss dist/grid-12.css --style=compressed --no-source-map",
+    "build:optin": "sass src/scss/icons.scss dist/icons.css --style=compressed --no-source-map && sass src/scss/print.scss dist/print.css --style=compressed --no-source-map && sass src/scss/utilities.scss dist/utilities.css --style=compressed --no-source-map && sass src/scss/grid-12.scss dist/grid-12.css --style=compressed --no-source-map",
+    "build:manifest": "node scripts/build-manifest.mjs",
     "check:size": "node scripts/check-size.mjs",
     "check:manifest": "node scripts/validate-manifest.mjs",
-    "build": "npm run build:tokens && vite build --config vite.config.ts && npm run build:optin && npm run check:size && npm run check:manifest",
+    "build": "npm run build:tokens && vite build --config vite.config.ts && npm run build:optin && npm run build:manifest && npm run check:size && npm run check:manifest",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "files": [

@@ -282,10 +282,10 @@ for (const profile of CHROME_PROFILES) {
 
       // 4. Tabs switching (native :has() or polyfillCssHas)
       const secondTabLabel = page
-        .locator("#tabs-section .mg-tabs--item label")
+        .locator("#tabs-section .mg-tabs--tab")
         .nth(1);
       const secondTabPanel = page
-        .locator("#tabs-section .mg-tabs--content")
+        .locator("#tabs-section .mg-tabs--panel")
         .nth(1);
       await secondTabLabel.scrollIntoViewIfNeeded();
       await secondTabLabel.click();
@@ -389,7 +389,7 @@ test.describe("Hybrid browser-version detection", () => {
     expect(await popoverEl.getAttribute("style")).toBeNull();
 
     const secondTabPanel = page
-      .locator("#tabs-section .mg-tabs--content")
+      .locator("#tabs-section .mg-tabs--panel")
       .nth(1);
     expect(await secondTabPanel.getAttribute("style")).toBeNull();
 
@@ -636,5 +636,59 @@ test.describe("Hybrid browser-version detection", () => {
     await expect(menu).not.toBeVisible();
 
     expect(pageErrors).toEqual([]);
+  });
+
+  test("v2 scoped tone, size, radius inheritance, aria-busy button, and mg-field validation work cleanly", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    // 1. Scoped [data-tone="success"] and [data-size="sm"] cascade into nested buttons and badges
+    const scopedBtn = page
+      .locator('#customization [data-tone="success"][data-size="sm"] .mg-button')
+      .first();
+    const defaultBtn = page.locator("#buttons .mg-button").first();
+
+    const [scopedStyles, defaultStyles] = await Promise.all([
+      scopedBtn.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { bg: cs.backgroundColor, height: parseFloat(cs.height) };
+      }),
+      defaultBtn.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { bg: cs.backgroundColor, height: parseFloat(cs.height) };
+      }),
+    ]);
+
+    expect(scopedStyles.bg).toBe("rgb(35, 161, 54)");
+    expect(scopedStyles.bg).not.toBe(defaultStyles.bg);
+    expect(scopedStyles.height).toBeLessThan(defaultStyles.height);
+
+    // 2. Scoped --mg-radius override on any container cascades to both controls and inputs
+    const radiusCascade = await page.evaluate(() => {
+      const host = document.createElement("div");
+      host.setAttribute("style", "--mg-radius: 0px");
+      host.innerHTML =
+        '<button class="mg-button">Btn</button><input type="text" />';
+      document.body.appendChild(host);
+      const btnRadius = getComputedStyle(host.querySelector("button")!).borderRadius;
+      const inputRadius = getComputedStyle(host.querySelector("input")!).borderRadius;
+      host.remove();
+      return { btnRadius, inputRadius };
+    });
+    expect(radiusCascade).toEqual({ btnRadius: "0px", inputRadius: "0px" });
+
+    // 3. Native [aria-busy="true"] button loading state
+    const loaderBtn = page.locator("#loader-button");
+    await loaderBtn.scrollIntoViewIfNeeded();
+    await loaderBtn.click();
+    await expect(loaderBtn).toHaveAttribute("aria-busy", "true");
+
+    // 4. Composable .mg-field reveals .mg-field--error when input has aria-invalid="true"
+    const emailInput = page.locator("#has-email-demo");
+    const fieldError = page.locator("#forms .mg-field--error");
+    await expect(fieldError).not.toBeVisible();
+    await emailInput.evaluate((el) => el.setAttribute("aria-invalid", "true"));
+    await expect(fieldError).toBeVisible();
   });
 });

@@ -14,10 +14,15 @@ export function registerNavs() {
     if (nav.dataset.mgNavInitialized === "true") return;
     nav.dataset.mgNavInitialized = "true";
 
-    const items = queryAll(nav, "li");
+    const listItems = queryAll(nav, "li");
+    const items = listItems.length > 0 ? listItems : queryAll(nav, "a");
 
     items.forEach((item) => {
-      if (item.classList.contains("active") || item.getAttribute("data-active") === "true") {
+      if (
+        item.classList.contains("active") ||
+        item.getAttribute("data-active") === "true" ||
+        item.getAttribute("aria-current") === "page"
+      ) {
         item.setAttribute("data-active", "true");
         item.classList.add("active");
       }
@@ -27,19 +32,17 @@ export function registerNavs() {
       const target = e.target;
       if (!(target instanceof Element) || typeof target.closest !== "function") return;
 
-      const listItem = target.closest("li");
-      if (!listItem || !nav.contains(listItem)) return;
+      const matched = target.closest(listItems.length > 0 ? "li" : "a");
+      if (!matched || !nav.contains(matched)) return;
 
-      if (listItem.getAttribute("data-active") !== "true") {
-        // Deactivate all items in this nav
+      if (matched.getAttribute("data-active") !== "true") {
         items.forEach((item) => {
           item.classList.remove("active");
           item.setAttribute("data-active", "false");
         });
 
-        // Activate selected item
-        listItem.classList.add("active");
-        listItem.setAttribute("data-active", "true");
+        matched.classList.add("active");
+        matched.setAttribute("data-active", "true");
       }
     });
   }
@@ -56,4 +59,3 @@ export function unregisterNavs() {
     });
   }
 }
-

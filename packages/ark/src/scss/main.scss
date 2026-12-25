@@ -1,3 +1,259 @@
 /*! @mgplus/ark | MIT License | github.com/mgpluscss/mgplus */
 
-/* Ark UI / Zag.js CSS adapters will be added in Phase 4. */
+/* Drop-in Headless UI (Ark UI / Zag.js) CSS adapters wired to @mgplus/core semantic tokens */
+/* stylelint-disable no-descending-specificity */
+
+// Dialog / Modal
+[data-scope="dialog"][data-part="backdrop"] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(0.3rem);
+  z-index: calc(var(--mg-zindex-max) - 1);
+}
+
+[data-scope="dialog"][data-part="backdrop"][data-state="closed"],
+[data-scope="dialog"][data-part="content"][data-state="closed"] {
+  display: none;
+}
+
+[data-scope="dialog"][data-part="positioner"] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+  z-index: var(--mg-zindex-max);
+  pointer-events: none;
+}
+
+[data-scope="dialog"][data-part="content"] {
+  pointer-events: auto;
+  width: min(92vw, var(--mg-modal-width, 56rem));
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 2rem;
+  background-color: var(--mg-surface-elevated);
+  color: var(--mg-text);
+  border: var(--mg-border-width) solid var(--mg-border-subtle);
+  border-radius: var(--mg-control-radius, var(--mg-radius));
+  box-shadow: var(--mg-shadow-lg);
+}
+
+[data-scope="dialog"][data-part="title"] {
+  font-weight: 650;
+  margin: 0 0 0.6rem;
+}
+
+[data-scope="dialog"][data-part="description"] {
+  color: var(--mg-text-muted);
+  margin: 0 0 1.4rem;
+}
+
+// Popover, Menu & Select Dropdown Content
+[data-scope="popover"][data-part="content"],
+[data-scope="menu"][data-part="content"],
+[data-scope="select"][data-part="content"],
+[data-scope="combobox"][data-part="content"] {
+  padding: 0.5rem;
+  background-color: var(--mg-surface-elevated);
+  color: var(--mg-text);
+  border: var(--mg-border-width) solid var(--mg-border-subtle);
+  border-radius: var(--mg-control-radius, var(--mg-radius));
+  box-shadow: var(--mg-shadow-lg);
+  z-index: var(--mg-zindex-max);
+
+  &[data-state="closed"],
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-scope="menu"][data-part="item"],
+[data-scope="select"][data-part="item"],
+[data-scope="combobox"][data-part="item"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--mg-radius-sm);
+  cursor: pointer;
+  user-select: none;
+
+  &[data-highlighted] {
+    background-color: var(--mg-surface-subtle);
+  }
+
+  &[data-state="checked"] {
+    color: var(--mg-accent);
+    font-weight: 600;
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+// Tooltip
+[data-scope="tooltip"][data-part="content"] {
+  padding: 0.45rem 0.9rem;
+  font-size: calc(var(--mg-base-font-size) * 0.75);
+  font-weight: 500;
+  background-color: var(--mg-text);
+  color: var(--mg-surface);
+  border-radius: var(--mg-radius-sm);
+  box-shadow: var(--mg-shadow);
+  z-index: var(--mg-zindex-max);
+
+  &[data-state="closed"],
+  &[hidden] {
+    display: none;
+  }
+}
+
+// Tabs
+[data-scope="tabs"][data-part="list"] {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: var(--mg-border-width) solid var(--mg-border-subtle);
+  overflow-x: auto;
+}
+
+[data-scope="tabs"][data-part="trigger"] {
+  background: transparent;
+  border: 0;
+  border-bottom: 0.25rem solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--mg-text-muted);
+  font-weight: 600;
+  height: auto;
+  padding: 0.7rem 1.2rem;
+
+  &:hover {
+    color: var(--mg-text);
+    filter: none;
+  }
+
+  &[data-selected],
+  &[aria-selected="true"] {
+    color: var(--mg-accent);
+    border-bottom-color: var(--mg-accent);
+  }
+}
+
+[data-scope="tabs"][data-part="content"] {
+  padding: 1.4rem 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// Accordion
+[data-scope="accordion"][data-part="item"] {
+  margin-bottom: 0.8rem;
+  padding: 1.1rem 1.5rem;
+  background-color: var(--mg-surface-elevated);
+  border: var(--mg-border-width) solid var(--mg-border-subtle);
+  border-radius: var(--mg-control-radius, var(--mg-radius));
+
+  &[data-state="open"] {
+    border-color: var(--mg-border);
+  }
+}
+
+[data-scope="accordion"][data-part="item-trigger"] {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  height: auto;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--mg-text);
+  font-weight: 600;
+}
+
+[data-scope="accordion"][data-part="item-content"] {
+  padding-top: 0.8rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// Switch, Checkbox & Progress
+[data-scope="switch"][data-part="control"] {
+  display: inline-flex;
+  align-items: center;
+  width: 4.2rem;
+  height: 2.4rem;
+  padding: 0.2rem;
+  border-radius: var(--mg-radius-full);
+  background-color: var(--mg-border);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &[data-state="checked"] {
+    background-color: var(--mg-accent);
+  }
+}
+
+[data-scope="switch"][data-part="thumb"] {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background-color: var(--mg-accent-contrast);
+  box-shadow: var(--mg-shadow-sm);
+  transition: transform 0.2s ease;
+
+  &[data-state="checked"] {
+    transform: translateX(1.8rem);
+  }
+}
+
+[data-scope="checkbox"][data-part="control"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0.15rem solid var(--mg-border);
+  border-radius: 0.4rem;
+  background-color: var(--mg-input-bg);
+  cursor: pointer;
+
+  &[data-state="checked"] {
+    background-color: var(--mg-accent);
+    border-color: var(--mg-accent);
+    color: var(--mg-accent-contrast);
+  }
+}
+
+[data-scope="progress"][data-part="track"] {
+  width: 100%;
+  height: 1rem;
+  overflow: hidden;
+  border-radius: var(--mg-radius-full);
+  background-color: var(--mg-border-subtle);
+}
+
+[data-scope="progress"][data-part="range"] {
+  height: 100%;
+  border-radius: var(--mg-radius-full);
+  background-color: var(--mg-accent);
+  transition: width 0.25s ease;
+}
+/* stylelint-enable no-descending-specificity */

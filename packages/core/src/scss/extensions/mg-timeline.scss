@@ -1,187 +1,130 @@
 @use "../mg-variables";
 
-$bullet-size: var(--mg-timeline-bullet-size, 2rem) !default;
+// @component timeline
+// @tag ol
+// @selector .mg-timeline
+// @tones true
+// @description Single-element vertical or horizontal stepper timeline on <ol> or <ul>
+// @template <ol class="mg-timeline"><li data-state="done">Step 1</li><li aria-current="step">Step 2</li><li>Step 3</li></ol>
+$bullet-size: var(--mg-timeline-bullet-size, 2.4rem);
 
-@mixin bullet-sequence {
-  content: counter(list);
-  font-size: calc(#{$bullet-size} * 0.55);
-  font-weight: 600;
-  line-height: 1;
-}
-
+/* stylelint-disable no-descending-specificity */
 .mg-timeline {
-  line-height: normal;
-
-&.mg-timeline--small {
-  --mg-timeline-bullet-size: 2rem;
-}
-
-&.mg-timeline--large {
-  --mg-timeline-bullet-size: 3.5rem;
-}
-
-&>ul,
-&>ol {
   position: relative;
-  padding-left: calc(#{$bullet-size} + 1.2rem);
   list-style: none;
+  margin: 0 0 2rem;
+  padding-left: calc(#{$bullet-size} + 1.4rem);
+  line-height: 1.5;
+
+  &.mg-timeline--sm {
+    --mg-timeline-bullet-size: 1.8rem;
+  }
+
+  &.mg-timeline--lg {
+    --mg-timeline-bullet-size: 3.2rem;
+  }
+
+  > li {
+    counter-increment: mg-step;
+    position: relative;
+    margin-bottom: 0;
+    padding-bottom: 1.6rem;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    // Connector line
+    &::before {
+      content: "";
+      position: absolute;
+      top: #{$bullet-size};
+      bottom: 0;
+      left: calc((#{$bullet-size} * -0.5) - 1.5rem);
+      width: 0;
+      border-left: 0.25rem solid mg-variables.$border-subtle;
+    }
+
+    &:last-child::before {
+      display: none;
+    }
+
+    // Step bullet
+    &::after {
+      content: "";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: calc((#{$bullet-size} * -1) - 1.4rem);
+      width: #{$bullet-size};
+      height: #{$bullet-size};
+      border: 0.25rem solid mg-variables.$border;
+      border-radius: 50%;
+      background-color: mg-variables.$surface-elevated;
+      font-size: calc(#{$bullet-size} * 0.52);
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    &.active::before,
+    &[data-state="done"]::before {
+      border-left-color: mg-variables.$accent;
+    }
+
+    &.active::after,
+    &[data-state="done"]::after {
+      border-color: mg-variables.$accent;
+      background-color: mg-variables.$accent;
+      color: mg-variables.$accent-contrast;
+    }
+
+    &.current::after,
+    &[aria-current="step"]::after,
+    &[data-state="current"]::after {
+      border-color: mg-variables.$accent;
+      box-shadow: 0 0 0 0.3rem mg-variables.$surface-subtle;
+    }
+  }
 }
 
-&>ul::before,
-&>ol::before {
-  display: inline-block;
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
+ol.mg-timeline > li::after {
+  content: counter(mg-step);
 }
 
-&>ul li,
-&>ol li {
-  counter-increment: list;
-  position: relative;
-  margin-bottom: 0;
-}
-
-&>ul li:not(:last-child),
-&>ol li:not(:last-child) {
-  padding-bottom: 1.5rem;
-}
-
-&>ul li::before,
-&>ol li::before {
-  display: inline-block;
-  content: "";
-  position: absolute;
-  top: 0;
-  left: calc((#{$bullet-size} * -0.5) - 1.35rem);
-  height: 100%;
-  width: 0;
-  border-left: 0.3rem solid mg-variables.$color-quaternary;
-}
-
-&>ul li:last-child::before,
-&>ol li:last-child::before {
-  border-color: transparent;
-}
-
-&>ul li::after,
-&>ol li::after {
-  content: "";
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 0;
-  left: calc((#{$bullet-size} * -1) - 1.2rem);
-  width: #{$bullet-size};
-  height: #{$bullet-size};
-  border: 0.3rem solid mg-variables.$color-quaternary;
-  border-radius: 50%;
-  background-color: mg-variables.$color-initial;
-  text-align: center;
-}
-
-&>ol li::after {
-  @include bullet-sequence;
-}
-
-&>ul li.active::before,
-&>ol li.active::before {
-  border-left: 0.3rem solid mg-variables.$color-primary;
-}
-
-&>ul li.active::after,
-&>ol li.active::after {
-  border-color: mg-variables.$color-primary;
-  background-color: mg-variables.$color-primary;
-}
-
-&>ol li.active::after {
-  color: mg-variables.$color-light;
-}
-
-&>ul li.current::after,
-&>ol li.current::after {
-  border-color: mg-variables.$color-primary;
-}
-}
-
-.mg-timeline-inline {
-line-height: normal;
-
-&.mg-timeline--small {
-  --mg-timeline-bullet-size: 1.6rem;
-}
-
-&.mg-timeline--large {
-  --mg-timeline-bullet-size: 2.6rem;
-}
-
-&>ul,
-&>ol {
-  list-style: none;
+// Horizontal modifier (.mg-timeline--horizontal)
+.mg-timeline.mg-timeline--horizontal {
   display: flex;
   flex-flow: row nowrap;
-}
+  padding-left: 0;
+  padding-top: calc(#{$bullet-size} * 0.5);
 
-/* stylelint-disable */
-&>ul li,
-&>ol li {
-  counter-increment: list;
-  padding-right: 0.15rem;
-  border-top: 0.3rem solid mg-variables.$color-quaternary;
-  flex: 1 1 0;
-}
+  > li {
+    flex: 1 1 0;
+    padding-bottom: 0;
+    padding-top: calc((#{$bullet-size} * 0.5) + 0.8rem);
+    padding-right: 1rem;
 
-&>ul li::before,
-&>ol li::before {
-  content: "";
-  left: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  vertical-align: text-top;
-  bottom: calc((#{$bullet-size} / 2) + 0.15rem);
-  width: #{$bullet-size};
-  height: #{$bullet-size};
-  border: 0.3rem solid mg-variables.$color-quaternary;
-  border-radius: 50%;
-  background-color: mg-variables.$color-initial;
-  text-align: center;
-}
+    &::before {
+      top: 0;
+      bottom: auto;
+      left: #{$bullet-size};
+      right: 0;
+      width: auto;
+      border-left: 0;
+      border-top: 0.25rem solid mg-variables.$border-subtle;
+    }
 
-&>ol li::before {
-  @include bullet-sequence();
-}
+    &::after {
+      top: calc(#{$bullet-size} * -0.5);
+      left: 0;
+    }
 
-/* stylelint-enable */
-&>ul li.active,
-&>ol li.active {
-  border-color: mg-variables.$color-primary;
+    &.active::before,
+    &[data-state="done"]::before {
+      border-top-color: mg-variables.$accent;
+    }
+  }
 }
-
-&>ul li.active::before,
-&>ol li.active::before {
-  border-color: mg-variables.$color-primary;
-  background-color: mg-variables.$color-primary;
-}
-
-&>ol li.active::before {
-  color: mg-variables.$color-light;
-}
-
-&>ul li.current::before,
-&>ol li.current::before {
-  border-color: mg-variables.$color-primary;
-}
-
-&>ul li:last-of-type,
-&>ol li:last-of-type {
-  border-top: 0.3rem solid transparent;
-  flex: 0 1 auto;
-}
-}
+/* stylelint-enable no-descending-specificity */

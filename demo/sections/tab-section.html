@@ -1,50 +1,35 @@
 <section id="tabs-section">
   <h2>Tab</h2>
   <p>
-    Tabs are used to switch between different views within the same context. Mg+ provides modern <strong>Pure CSS
-      tabs</strong> using native CSS <code>:has()</code> and radio inputs (with CSS <code>:target</code> fallback for
-    anchor navigation).
+    Zero-JS tabs driven by native CSS <code>:has()</code> and radio inputs inside <code>.mg-tabs--list</code>.
+    Add <code>mg-tabs--pills</code> for segmented pill tabs.
   </p>
 
-  <h3>Native Pure CSS Tabs (CSS <code>:has()</code> + Radio Inputs)</h3>
-  <p>
-    Create interactive tabs with <strong>zero JavaScript</strong> using hidden <code>.mg-tabs--radio</code> controls and
-    standard <code>&lt;label&gt;</code> elements. The active tab and content switch natively, with built-in arrow-key
-    keyboard navigation.
-  </p>
   <div data-toggle="htmlpreview">
     <div class="mg-tabs">
-      <ul>
-        <li class="mg-tabs--item">
-          <label>
-            <input type="radio" name="zero-tabs" class="mg-tabs--radio" checked />
-            First Tab
-          </label>
-        </li>
-        <li class="mg-tabs--item">
-          <label>
-            <input type="radio" name="zero-tabs" class="mg-tabs--radio" />
-            Second Tab
-          </label>
-        </li>
-        <li class="mg-tabs--item">
-          <label>
-            <input type="radio" name="zero-tabs" class="mg-tabs--radio" />
-            Third Tab
-          </label>
-        </li>
-      </ul>
+      <div class="mg-tabs--list" role="tablist">
+        <label class="mg-tabs--tab">
+          <input type="radio" name="zero-tabs" checked />
+          First Tab
+        </label>
+        <label class="mg-tabs--tab">
+          <input type="radio" name="zero-tabs" />
+          Second Tab
+        </label>
+        <label class="mg-tabs--tab">
+          <input type="radio" name="zero-tabs" />
+          Third Tab
+        </label>
+      </div>
 
-      <div class="mg-tabs--content">
-        <p>1. This is tab content displayed purely with CSS <code>:has()</code> and HTML radio inputs. No JavaScript
-          loaded or executed.</p>
+      <div class="mg-tabs--panel">
+        <p>1. Flat semantic tab panel displayed purely with CSS <code>:has()</code> and native radio inputs.</p>
       </div>
-      <div class="mg-tabs--content">
-        <p>2. Second panel content, activated automatically when the second radio button is selected.</p>
+      <div class="mg-tabs--panel">
+        <p>2. Second panel content, activated automatically with built-in keyboard arrow navigation.</p>
       </div>
-      <div class="mg-tabs--content">
-        <p>3. Third panel content, with native accessibility and keyboard support (<kbd>←</kbd> / <kbd>→</kbd> arrow
-          keys).</p>
+      <div class="mg-tabs--panel">
+        <p>3. Third panel content — works in legacy browsers automatically via <code>registerCompat()</code>.</p>
       </div>
     </div>
   </div>

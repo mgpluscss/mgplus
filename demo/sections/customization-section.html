@@ -1,79 +1,51 @@
 <section id="customization">
-  <h2>Customization</h2>
+  <h2>Customization &amp; Semantic Tokens</h2>
   <p>
-    MgPlus provides a set of CSS variables that allow you to customize the look
-    and feel of your application. Below is a list of all available variables and
-    their default values.
+    MgPlus v2 uses a single source of truth (<code>mgplus/tokens</code>) generating adaptive CSS custom properties.
+    Override tokens globally on <code>:root</code> or scope <code>--mg-accent</code>, <code>data-tone</code>, and
+    <code>data-size</code> on any container or component.
   </p>
 
-  <h3>Colors</h3>
-  <p>Mg+ uses hex base tokens with native <code>light-dark()</code> adaptive colors (and hex fallbacks for legacy browsers).</p>
-  <div class="mg-col">
-    <span><code>--mg-color-dark</code>: <span>#1d2229</span></span>
-    <span><code>--mg-color-light</code>: <span>#f6f9fc</span></span>
-    <span><code>--mg-color-primary</code>: <span>#2b62ef</span></span>
-    <span><code>--mg-color-red</code>: <span>#e62b34</span></span>
-    <span><code>--mg-color-orange</code>: <span>#f07900</span></span>
-    <span><code>--mg-color-blue</code>: <span>#0081f1</span></span>
-    <span><code>--mg-color-green</code>: <span>#23a136</span></span>
-    <span><code>--mg-color-initial</code>: <span>light-dark(var(--mg-color-light), var(--mg-color-dark))</span></span>
-    <span><code>--mg-color-secondary</code>: <span>light-dark(#12161d, #e1e5eb)</span></span>
-    <span><code>--mg-color-tertiary</code>: <span>light-dark(#414853, #a8aeb8)</span></span>
-    <span><code>--mg-color-quaternary</code>: <span>light-dark(#79818d, #6c727b)</span></span>
-    <span><code>--mg-color-quinary</code>: <span>light-dark(#dadee5, #333840)</span></span>
+  <h3>Brand &amp; Semantic Tone Tokens</h3>
+  <div class="mg-stack mg-stack--sm">
+    <span><code>--mg-primary</code>: <span>#2b62ef</span></span>
+    <span><code>--mg-accent</code>: <span>var(--mg-primary) (active scoped accent consumed by all components)</span></span>
+    <span><code>--mg-accent-contrast</code>: <span>#ffffff</span></span>
+    <span><code>--mg-success</code>: <span>#23a136</span></span>
+    <span><code>--mg-warning</code>: <span>#f07900</span></span>
+    <span><code>--mg-danger</code>: <span>#e62b34</span></span>
+    <span><code>--mg-info</code>: <span>#0081f1</span></span>
   </div>
 
-  <h3>Dark Mode Tokens</h3>
-  <div class="mg-col">
-    <span><code>--mg-dark-color-initial</code>: <span>var(--mg-color-dark) (#1d2229)</span></span>
-    <span><code>--mg-dark-color-secondary</code>: <span>#e1e5eb</span></span>
-    <span><code>--mg-dark-color-tertiary</code>: <span>#a8aeb8</span></span>
-    <span><code>--mg-dark-color-quaternary</code>: <span>#6c727b</span></span>
-    <span><code>--mg-dark-color-quinary</code>: <span>#333840</span></span>
+  <h3>Adaptive Surfaces, Text &amp; Borders (<code>light-dark()</code> + Hex Fallbacks)</h3>
+  <div class="mg-stack mg-stack--sm">
+    <span><code>--mg-surface</code>: <span>light-dark(#f6f9fc, #1d2229)</span></span>
+    <span><code>--mg-surface-subtle</code>: <span>light-dark(#edf1f6, #262c35)</span></span>
+    <span><code>--mg-surface-elevated</code>: <span>light-dark(#ffffff, #242a33)</span></span>
+    <span><code>--mg-text</code>: <span>light-dark(#12161d, #e1e5eb)</span></span>
+    <span><code>--mg-text-muted</code>: <span>light-dark(#414853, #a8aeb8)</span></span>
+    <span><code>--mg-border</code>: <span>light-dark(#79818d, #6c727b)</span></span>
+    <span><code>--mg-border-subtle</code>: <span>light-dark(#dadee5, #333840)</span></span>
   </div>
 
-  <h3>Open Design Tokens</h3>
-  <p>Tokens are exported directly as W3C DTCG-compliant JSON format from <code>mgplus/tokens</code>:</p>
-  <pre><code>import tokens from 'mgplus/tokens';</code></pre>
-
-  <h3>Typography</h3>
-  <div class="mg-col">
-    <span><code>--mg-base-font-size</code>: <span>1.6rem</span></span>
-  </div>
-
-  <h3>Controls, Inputs &amp; Borders</h3>
-  <div class="mg-col">
-    <span><code>--mg-control-radius</code>: <span>1rem</span></span>
-    <span><code>--mg-control-border</code>: <span>0.2rem solid var(--mg-color-primary)</span></span>
-    <span><code>--mg-control-bg</code>: <span>var(--mg-color-primary)</span></span>
-    <span><code>--mg-input-radius</code>: <span>1rem</span></span>
-    <span><code>--mg-input-border</code>: <span>0.1rem solid var(--mg-color-quaternary)</span></span>
+  <h3>Geometry, Density, Typography &amp; Elevation</h3>
+  <div class="mg-stack mg-stack--sm">
+    <span><code>--mg-radius</code>: <span>0.8rem (<code>--mg-control-radius</code> &amp; <code>--mg-input-radius</code> override independently)</span></span>
+    <span><code>--mg-control-height-sm</code> / <code>--mg-control-height</code> / <code>--mg-control-height-lg</code>: <span>3.2rem / 4rem / 4.8rem</span></span>
+    <span><code>--mg-border-width</code>: <span>0.1rem</span></span>
     <span><code>--mg-input-bg</code>: <span>transparent</span></span>
-    <span><code>--mg-icon-border-width</code>: <span>0.2rem</span></span>
-    <span
-      ><code>--mg-control-shadow</code>:
-      <span>0 0 2px rgb(0 0 0 / 20%), 0 3px 4px rgb(0 0 0 / 15%)</span></span
-    >
-    <span
-      ><code>--mg-control-active-shadow</code>:
-      <span>inset 0 0 100px 100px rgb(0 0 0 / 10%)</span></span
-    >
+    <span><code>--mg-gap</code> / <code>--mg-container-max</code>: <span>1.2rem / 112rem</span></span>
+    <span><code>--mg-font-sans</code> / <code>--mg-font-mono</code> / <code>--mg-base-font-size</code>: <span>System sans / mono / 1.6rem</span></span>
+    <span><code>--mg-shadow-sm</code> / <code>--mg-shadow</code> / <code>--mg-shadow-lg</code>: <span>Control, card, and overlay shadows</span></span>
   </div>
 
-  <h3>Grid &amp; Timeline</h3>
-  <div class="mg-col">
-    <span><code>--mg-gap</code>: <span>0.5rem</span></span>
-    <span><code>--mg-timeline-bullet-size</code>: <span>2.5rem</span></span>
-  </div>
-
-  <h3>Z-Index</h3>
-  <div class="mg-col">
-    <span><code>--mg-zindex-0</code>: <span>1</span></span>
-    <span><code>--mg-zindex-1</code>: <span>100</span></span>
-    <span><code>--mg-zindex-2</code>: <span>200</span></span>
-    <span><code>--mg-zindex-3</code>: <span>300</span></span>
-    <span><code>--mg-zindex-4</code>: <span>400</span></span>
-    <span><code>--mg-zindex-5</code>: <span>500</span></span>
-    <span><code>--mg-zindex-max</code>: <span>999</span></span>
+  <h3>Scoped Tone &amp; Size Composition</h3>
+  <div data-toggle="htmlpreview">
+    <div class="mg-cluster" data-tone="success" data-size="sm">
+      <button class="mg-button">Scoped Success</button>
+      <button class="mg-button mg-button--outline">Outline</button>
+      <button class="mg-button mg-button--soft">Soft</button>
+      <span class="mg-badge mg-badge--pill">Live</span>
+    </div>
   </div>
 </section>

@@ -17,19 +17,22 @@ function matchRule(rules, className) {
   return undefined;
 }
 
-test('presetMgPlus exposes semantic v2 and legacy v1 theme tokens', () => {
+test('presetMgPlus exposes pure semantic v2 theme tokens', () => {
   const preset = presetMgPlus();
   assert.equal(preset.name, '@mgplus/unocss');
   assert.equal(preset.theme.colors.surface, 'var(--mg-surface)');
+  assert.equal(preset.theme.colors['surface-elevated'], 'var(--mg-surface-elevated)');
   assert.equal(preset.theme.colors['text-muted'], 'var(--mg-text-muted)');
   assert.equal(preset.theme.colors.accent, 'var(--mg-accent)');
-  assert.equal(preset.theme.colors.primary, 'var(--mg-color-primary)');
-  assert.equal(preset.theme.borderRadius.control, 'var(--mg-control-radius)');
+  assert.equal(preset.theme.colors.primary, 'var(--mg-primary)');
+  assert.equal(preset.theme.borderRadius.DEFAULT, 'var(--mg-radius)');
+  assert.equal(preset.theme.borderRadius.control, 'var(--mg-control-radius, var(--mg-radius))');
+  assert.equal(preset.theme.fontFamily.sans, 'var(--mg-font-sans)');
   assert.equal(preset.theme.breakpoints.m, '769px');
   assert.equal(preset.theme.zIndex.max, 'var(--mg-zindex-max)');
 });
 
-test('dynamic spacing, sizing, viewport, color, typography, and z-index rules resolve cleanly', () => {
+test('dynamic spacing, sizing, tone, color, typography, and z-index rules resolve cleanly', () => {
   const { rules } = presetMgPlus();
 
   assert.deepEqual(matchRule(rules, 'mg-pad2'), { padding: '2rem' });
@@ -53,8 +56,11 @@ test('dynamic spacing, sizing, viewport, color, typography, and z-index rules re
   assert.deepEqual(matchRule(rules, 'mg-w50p'), { width: '50%' });
   assert.deepEqual(matchRule(rules, 'mg-w-full'), { width: '100%' });
 
-  assert.deepEqual(matchRule(rules, 'mg-bg-surface'), {
-    'background-color': 'var(--mg-surface)',
+  assert.deepEqual(matchRule(rules, 'mg-tone-danger'), {
+    '--mg-accent': 'var(--mg-danger)',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-bg-surface-elevated'), {
+    'background-color': 'var(--mg-surface-elevated)',
   });
   assert.deepEqual(matchRule(rules, 'mg-color-accent'), {
     color: 'var(--mg-accent)',
@@ -62,11 +68,14 @@ test('dynamic spacing, sizing, viewport, color, typography, and z-index rules re
   assert.deepEqual(matchRule(rules, 'mg-border-border-subtle'), {
     'border-color': 'var(--mg-border-subtle)',
   });
+  assert.deepEqual(matchRule(rules, 'mg-text-sm'), {
+    'font-size': 'calc(var(--mg-base-font-size) * 0.875)',
+  });
   assert.deepEqual(matchRule(rules, 'mg-text-2xl'), {
-    'font-size': 'calc(var(--mg-base-font-size) * 1.5)',
+    'font-size': 'calc(var(--mg-base-font-size) * 1.6)',
   });
   assert.deepEqual(matchRule(rules, 'mg-radius-control'), {
-    'border-radius': 'var(--mg-control-radius)',
+    'border-radius': 'var(--mg-control-radius, var(--mg-radius))',
   });
   assert.deepEqual(matchRule(rules, 'mg-zmax'), {
     'z-index': 'var(--mg-zindex-max)',

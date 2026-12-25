@@ -1,88 +1,61 @@
 <section id="dropdown">
   <h2>Dropdown</h2>
   <p>
-    Mg+ dropdowns support <strong>Pure CSS interactions</strong> using native HTML5
-    <code>&lt;details class="mg-dropdown"&gt;</code> and <code>&lt;summary&gt;</code> (with automatic
-    click-outside light dismiss and zero JavaScript required), as well as classic button/<code>:focus-within</code>
-    dropdowns.
-  </p>
-
-  <h3>Native Pure CSS Dropdown (<code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code>)</h3>
-  <p>
-    Use <code>&lt;details class="mg-dropdown"&gt;</code> with a <code>&lt;summary&gt;</code> trigger and
-    <code>.mg-dropdown--content</code>. Works with zero JavaScript, supports keyboard toggle
-    (<kbd>Enter</kbd> / <kbd>Space</kbd>), rotates <code>.mg-icon-dropdown</code> automatically, and dismisses when
-    clicking outside.
+    Pure-CSS dropdowns built on native <code>&lt;details class="mg-dropdown"&gt;</code> and
+    <code>&lt;summary&gt;</code> with click-outside light-dismiss. Use <code>mg-dropdown--end</code> to right-align
+    and <code>mg-dropdown--up</code> to open upward.
   </p>
 
   <div data-toggle="htmlpreview">
-    <div class="mg-flex mg-gap2">
-    <details class="mg-dropdown" id="details-dropdown-cars">
-      <summary class="mg-button mg-icon-dropdown">Choose a car</summary>
-      <div class="mg-dropdown--content">
-        <ul class="mg-nav">
-          <li data-value="audi">Audi</li>
-          <li data-value="bmw">BMW</li>
-          <li data-value="citroen">Citroen</li>
-          <li data-value="ford">Ford</li>
-          <li data-value="honda">Honda</li>
-          <li data-value="jaguar">Jaguar</li>
-          <li data-value="land-rover">Land Rover</li>
-          <li data-value="mini">Mini</li>
-          <li data-value="nissan">Nissan</li>
-          <li data-value="toyota">Toyota</li>
-          <li data-value="volvo">Volvo</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="mg-dropdown" id="details-dropdown-outline">
-      <summary class="mg-button mg-button--outline mg-icon-dropdown">Actions</summary>
-      <div class="mg-dropdown--content">
-        <ul class="mg-nav">
-          <li>Edit</li>
-          <li>Duplicate</li>
-          <li>Archive</li>
-        </ul>
-      </div>
-    </details>
-    </div>
-  </div>
-
-  <div>
-    <div>
-      <h3>Positioning options</h3>
-      <code>mg-dropdown--content</code> + <code>[mg-left|mg-right]</code>
-      <p>
-        Add to <code>mg-dropdown--content</code> <code>mg-left</code> or
-        <code>mg-right</code> to adjust left or right content according to the
-        button position
-      </p>
-      <div data-toggle="htmlpreview">
-        <div class="mg-row mg-x--between">
-        <details class="mg-dropdown">
-          <summary class="mg-button mg-icon-dropdown">left side</summary>
-          <div class="mg-dropdown--content mg-left">
-            <ul class="mg-nav">
-              <li data-value="audi">Audi</li>
-              <li data-value="bmw">BMW</li>
-              <li data-value="mercedes">Mercedes long! very very long!</li>
-            </ul>
-          </div>
-        </details>
-        <details class="mg-dropdown">
-          <summary class="mg-button mg-icon-dropdown">right side</summary>
-          <div class="mg-dropdown--content mg-right">
-            <ul class="mg-nav">
-              <li data-value="audi">Audi</li>
-              <li data-value="bmw">BMW</li>
-              <li data-value="mercedes">Mercedes long! very very long!</li>
-            </ul>
-          </div>
-        </details>
+    <div class="mg-cluster">
+      <details class="mg-dropdown" id="details-dropdown-cars">
+        <summary class="mg-button mg-icon-dropdown">Choose a car</summary>
+        <div class="mg-dropdown--content">
+          <ul class="mg-nav">
+            <li data-value="audi">Audi</li>
+            <li data-value="bmw">BMW</li>
+            <li data-value="ford">Ford</li>
+            <li data-value="honda">Honda</li>
+            <li data-value="toyota">Toyota</li>
+            <li data-value="volvo">Volvo</li>
+          </ul>
         </div>
-      </div>
+      </details>
+
+      <details class="mg-dropdown" id="details-dropdown-outline">
+        <summary class="mg-button mg-button--outline mg-icon-dropdown">Actions</summary>
+        <div class="mg-dropdown--content">
+          <nav class="mg-nav">
+            <a href="#dropdown">Edit</a>
+            <a href="#dropdown">Duplicate</a>
+            <a href="#dropdown">Archive</a>
+          </nav>
+        </div>
+      </details>
     </div>
   </div>
 
+  <h3>Alignment (<code>mg-dropdown--end</code>)</h3>
+  <div data-toggle="htmlpreview">
+    <div class="mg-cluster mg-cluster--between">
+      <details class="mg-dropdown">
+        <summary class="mg-button mg-button--soft mg-icon-dropdown">Start aligned</summary>
+        <div class="mg-dropdown--content">
+          <nav class="mg-nav">
+            <a href="#dropdown">Profile</a>
+            <a href="#dropdown">Workspace Settings</a>
+          </nav>
+        </div>
+      </details>
+      <details class="mg-dropdown mg-dropdown--end">
+        <summary class="mg-button mg-button--soft mg-icon-dropdown">End aligned</summary>
+        <div class="mg-dropdown--content">
+          <nav class="mg-nav">
+            <a href="#dropdown">Account Preferences</a>
+            <a href="#dropdown">Sign Out</a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
 </section>

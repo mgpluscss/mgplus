@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import * as sass from 'sass';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgDir = path.resolve(__dirname, '..');
@@ -18,6 +20,24 @@ if (!fs.existsSync(coreDist)) {
 
 fs.rmSync(targetDist, { recursive: true, force: true });
 fs.cpSync(coreDist, targetDist, { recursive: true });
+
+// Preserve lean core stylesheet as mgplus-core.css
+fs.copyFileSync(
+  path.join(coreDist, 'mgplus.css'),
+  path.join(targetDist, 'mgplus-core.css')
+);
+
+// Build batteries-included single-file CDN bundle (core + icons + print + utilities + grid-12)
+const fullScssPath = path.join(coreDir, 'src/scss/full.scss');
+const compiledFull = sass.compile(fullScssPath, {
+  style: 'compressed',
+  sourceMap: false,
+});
+const fullCssPath = path.join(targetDist, 'mgplus.css');
+fs.writeFileSync(fullCssPath, compiledFull.css, 'utf-8');
+
+const rawKb = (Buffer.byteLength(compiledFull.css) / 1024).toFixed(2);
+const gzipKb = (zlib.gzipSync(Buffer.from(compiledFull.css), { level: 9 }).length / 1024).toFixed(2);
 
 fs.copyFileSync(
   path.join(coreDir, 'src/tokens.json'),
@@ -43,4 +63,6 @@ for (const metaFile of ['CHANGELOG.md', 'readme.md', 'LICENSE']) {
   }
 }
 
-console.log('Synced @mgplus/core artifacts into packages/mgplus/dist and public/llms.txt');
+console.log(
+  `Built mgplus all-in-one dist/mgplus.css (${rawKb} kB raw | ${gzipKb} kB gzip) + synced mgplus-core.css and artifacts`
+);

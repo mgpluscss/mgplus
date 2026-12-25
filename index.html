@@ -10,6 +10,8 @@
   <title>MgPlus | A micro CSS library based on milligram</title>
   <link rel="icon" href="demo/images/logo.svg" />
   <link rel="stylesheet" href="/packages/core/src/scss/main.scss" />
+  <link rel="stylesheet" href="/packages/core/src/scss/icons.scss" />
+  <link rel="stylesheet" href="/packages/core/src/scss/print.scss" />
   <link rel="stylesheet" href="/packages/core/src/scss/utilities.scss" />
   <link rel="stylesheet" href="/packages/core/src/scss/grid-12.scss" />
   <link rel="stylesheet" href="/demo/index.css" />
@@ -26,7 +28,7 @@
         <div class="mg-row mg-x--between mg-x--middle mg-flex-nowrap">
           <div id="demo-toolbar" class="mg-group">
             <details class="mg-dropdown">
-              <summary title="theme-switcher" class="mg-button mg-button--small mg-w5 mg-pad0">
+              <summary title="theme-switcher" class="mg-button mg-button--sm mg-w5 mg-pad0">
                 <i class="mg-icon svg-icon-darkmode"></i>
               </summary>
               <div class="mg-dropdown--content mg-pad1">
@@ -43,7 +45,7 @@
               </div>
             </details>
             <details class="mg-dropdown">
-              <summary title="settings" class="mg-button mg-button--small mg-w5 mg-pad0">
+              <summary title="settings" class="mg-button mg-button--sm mg-w5 mg-pad0">
                 <i class="mg-icon svg-icon-gears"></i>
               </summary>
               <div class="mg-dropdown--content mg-pad1">
@@ -62,20 +64,20 @@
             </details>
 
             <details class="mg-dropdown" id="demo-mode-dropdown">
-              <summary id="demo-mode-current" title="Demo Runtime Mode" class="mg-button mg-button--small mg-w5 mg-pad0">
-                <i class="mg-icon mg-icon--l">✨</i>
+              <summary id="demo-mode-current" title="Demo Runtime Mode" class="mg-button mg-button--sm mg-w5 mg-pad0">
+                <i class="mg-icon mg-icon--lg">✨</i>
               </summary>
               <div class="mg-dropdown--content mg-pad1">
                 <div class="demo-toolbar-title">Runtime Mode</div>
                 <ul class="mg-nav" role="menu">
                   <li id="mode-btn-auto" class="active" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <i class="mg-icon mg-icon--l">✨</i> Auto
+                    <i class="mg-icon mg-icon--lg">✨</i> Auto
                   </li>
                   <li id="mode-btn-pure" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <i class="mg-icon mg-icon--l icon-css"></i> Pure CSS
+                    <i class="mg-icon mg-icon--lg icon-css"></i> Pure CSS
                   </li>
                   <li id="mode-btn-compat" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <i class="mg-icon mg-icon--l icon-js"></i> Compat (Forced)
+                    <i class="mg-icon mg-icon--lg icon-js"></i> Compat (Forced)
                   </li>
                 </ul>
                 <div id="compat-info" class="mg-border-t mg-none"></div>
@@ -86,7 +88,7 @@
             <summary title="menu" class="mg-button mg-w7 mg-xl-display">
               <i class="mg-icon mg-icon--2xl icon-menu"></i>
             </summary>
-            <div class="mg-dropdown--content mg-right demo-global-nav">
+            <div class="mg-dropdown--content mg-dropdown--end demo-global-nav">
               <ul data-toggle="navlinks" class="mg-nav mg-text-bold"></ul>
             </div>
           </details>
@@ -94,33 +96,35 @@
       </div>
     </nav>
     <img alt="logo" class="logo-animation" src="./demo/images/logo.svg" height="120" />
-    <div class="mg-light">
+    <div class="mg-accent-contrast">
       <h1>Mg+</h1>
-      <span class="mg-text-s mg-badge">$PACKAGE_VERSION</span>
+      <span class="mg-badge mg-badge--sm">$PACKAGE_VERSION</span>
       <h2>A micro CSS library</h2>
-      <p class="mg-text-bold mg-text-l">
+      <p class="mg-text-bold mg-text-lg">
         Build pretty websites with just a few drops of CSS
       </p>
-      <a class="mg-button" href="#getting-started">Getting started</a>
-      <a id="download_button" data-last-cdn-uri="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css"
-        class="mg-button" download="cdn">Download</a>
-      <a class="mg-button" href="https://github.com/mgpluscss/mgplus">Github <i class="mg-icon svg-icon-github"></i></a>
-      <div class="mg-row mg-gap2 mg-x--center">
+      <div class="mg-cluster mg-cluster--center">
+        <a class="mg-button" href="#getting-started">Getting started</a>
+        <a id="download_button" data-last-cdn-uri="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css"
+          class="mg-button" download="cdn">Download</a>
+        <a class="mg-button" href="https://github.com/mgpluscss/mgplus">Github <i class="mg-icon svg-icon-github"></i></a>
+      </div>
+      <div class="mg-cluster mg-cluster--center mg-marg-t2" style="--mg-gap: 2rem">
         <div class="mg-bg-danger mg-text-center mg-pad1 mg-text-bold liquid">
-          CSS variables
+          Semantic Tokens
         </div>
         <div class="mg-bg-warning mg-text-center mg-pad1 mg-text-bold liquid">
           Dark mode
         </div>
         <div class="mg-bg-success mg-text-center mg-pad1 mg-text-bold liquid">
-          Fully responsive
+          Agent Ready
         </div>
         <div class="mg-bg-primary mg-text-center mg-pad1 mg-text-bold liquid">
-          Pure CSS
+          Zero-JS CSS
         </div>
       </div>
       <div class="mg-marg-t2">
-        <span id="active-mode-badge" class="mg-badge mg-bg-primary">⚡ Active Mode: Pure CSS (Zero-JS)</span>
+        <span id="active-mode-badge" class="mg-badge">⚡ Active Mode: Pure CSS (Zero-JS)</span>
       </div>
     </div>
     <!--Waves-->
@@ -178,7 +182,7 @@
     <include src="demo/sections/toggle-section.html"></include>
   </main>
   <footer class="mg-container mg-pad3">
-    <div class="mg-row mg-x--evenly mg-text-m">
+    <div class="mg-row mg-x--evenly mg-text-md">
       <span>Powered by Vite <span class="mg-icon svg-icon-vite"></span></span>
       <a href="https://github.com/mgpluscss/mgplus">Github <span class="mg-icon svg-icon-github mg-hidden-light"></span>
         <span class="mg-icon svg-icon-github-dark mg-hidden-dark"></span></a>

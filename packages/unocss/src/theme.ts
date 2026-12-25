@@ -9,44 +9,33 @@ export interface MgPlusUnoTheme {
 }
 
 export const mgPlusColors: Record<string, string> = {
-  // Semantic v2 tokens
   surface: 'var(--mg-surface)',
   'surface-subtle': 'var(--mg-surface-subtle)',
+  'surface-elevated': 'var(--mg-surface-elevated)',
   text: 'var(--mg-text)',
   'text-muted': 'var(--mg-text-muted)',
   border: 'var(--mg-border)',
   'border-subtle': 'var(--mg-border-subtle)',
+  primary: 'var(--mg-primary)',
   accent: 'var(--mg-accent)',
-  danger: 'var(--mg-danger)',
-  warning: 'var(--mg-warning)',
+  'accent-contrast': 'var(--mg-accent-contrast)',
   success: 'var(--mg-success)',
+  warning: 'var(--mg-warning)',
+  danger: 'var(--mg-danger)',
   info: 'var(--mg-info)',
-
-  // Legacy v1.x aliases & base palette
-  primary: 'var(--mg-color-primary)',
-  initial: 'var(--mg-color-initial)',
-  secondary: 'var(--mg-color-secondary)',
-  tertiary: 'var(--mg-color-tertiary)',
-  quaternary: 'var(--mg-color-quaternary)',
-  quinary: 'var(--mg-color-quinary)',
-  light: 'var(--mg-color-light)',
-  dark: 'var(--mg-color-dark)',
-  red: 'var(--mg-color-red)',
-  orange: 'var(--mg-color-orange)',
-  green: 'var(--mg-color-green)',
-  blue: 'var(--mg-color-blue)',
   transparent: 'transparent',
 };
 
 export const mgPlusFontSizes: Record<string, string> = {
-  s: 'calc(var(--mg-base-font-size) * 0.2 + 1rem)',
-  m: 'var(--mg-base-font-size)',
-  l: 'calc(var(--mg-base-font-size) * 1.1)',
+  xs: 'calc(var(--mg-base-font-size) * 0.75)',
+  sm: 'calc(var(--mg-base-font-size) * 0.875)',
+  md: 'var(--mg-base-font-size)',
+  lg: 'calc(var(--mg-base-font-size) * 1.125)',
   xl: 'calc(var(--mg-base-font-size) * 1.3)',
-  '2xl': 'calc(var(--mg-base-font-size) * 1.5)',
+  '2xl': 'calc(var(--mg-base-font-size) * 1.6)',
   '3xl': 'calc(var(--mg-base-font-size) * 2)',
-  '4xl': 'calc(var(--mg-base-font-size) * 2.4)',
-  '5xl': 'calc(var(--mg-base-font-size) * 3.5)',
+  '4xl': 'calc(var(--mg-base-font-size) * 2.5)',
+  '5xl': 'calc(var(--mg-base-font-size) * 3.25)',
 };
 
 export const mgPlusZIndex: Record<string, string> = {
@@ -62,18 +51,23 @@ export const mgPlusZIndex: Record<string, string> = {
 export const mgPlusTheme: MgPlusUnoTheme = {
   colors: mgPlusColors,
   borderRadius: {
-    control: 'var(--mg-control-radius)',
-    input: 'var(--mg-input-radius)',
-    full: '999rem',
+    DEFAULT: 'var(--mg-radius)',
+    sm: 'var(--mg-radius-sm)',
+    lg: 'var(--mg-radius-lg)',
+    control: 'var(--mg-control-radius, var(--mg-radius))',
+    input: 'var(--mg-input-radius, var(--mg-radius))',
+    full: 'var(--mg-radius-full)',
     '0': '0',
   },
   boxShadow: {
-    control: 'var(--mg-control-shadow)',
-    'control-active': 'var(--mg-control-active-shadow)',
+    DEFAULT: 'var(--mg-shadow)',
+    sm: 'var(--mg-shadow-sm)',
+    control: 'var(--mg-control-shadow, var(--mg-shadow))',
+    lg: 'var(--mg-shadow-lg)',
   },
   fontFamily: {
-    sans: "Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif",
-    mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+    sans: 'var(--mg-font-sans)',
+    mono: 'var(--mg-font-mono)',
   },
   fontSize: mgPlusFontSizes,
   breakpoints: {

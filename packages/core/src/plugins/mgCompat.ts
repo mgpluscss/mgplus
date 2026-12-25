@@ -541,14 +541,24 @@ function polyfillPopover(): void {
 function polyfillCssHas(): void {
   if (typeof document === "undefined") return;
 
-  // 1. Tabs fallback: sync radio checked states to direct tab items and content panels
+  // 1. Tabs fallback: sync radio checked states for both flat (.mg-tabs--tab + .mg-tabs--panel)
+  // and list-based (ul > li + .mg-tabs--content) markup
   const syncTabs = (container: HTMLElement) => {
     const belongsToContainer = (el: Element) => closestEl(el, ".mg-tabs") === container;
-    const radios = queryAll<HTMLInputElement>(container, ".mg-tabs--radio").filter(belongsToContainer);
+    const radios = queryAll<HTMLInputElement>(
+      container,
+      '.mg-tabs--radio, .mg-tabs--tab > input[type="radio"], ul > li label > input[type="radio"]'
+    ).filter(belongsToContainer);
     if (radios.length === 0) return;
 
-    const tabItems = queryAll(container, ".mg-tabs > ul > li").filter(belongsToContainer);
-    const tabContents = queryAll(container, ".mg-tabs--content").filter(belongsToContainer);
+    const tabItems = queryAll(
+      container,
+      ".mg-tabs--tab, .mg-tabs > ul > li"
+    ).filter(belongsToContainer);
+    const tabContents = queryAll(
+      container,
+      ".mg-tabs--panel, .mg-tabs--content"
+    ).filter(belongsToContainer);
 
     const activeIndex = radios.findIndex((r) => r.checked);
     if (activeIndex === -1) return;
@@ -579,12 +589,17 @@ function polyfillCssHas(): void {
     closestEl(input, ".mg-card")?.classList.add("active");
   });
 
-  // Single delegated change handler for both .mg-tabs--radio and .mg-card inputs
+  // Single delegated change handler for both .mg-tabs radio inputs and .mg-card inputs
   const onChange = (e: Event) => {
     const target = e.target;
     if (!(target instanceof Element)) return;
 
-    if (target.classList.contains("mg-tabs--radio")) {
+    if (
+      target.classList.contains("mg-tabs--radio") ||
+      (target instanceof HTMLInputElement &&
+        target.type === "radio" &&
+        Boolean(closestEl(target, ".mg-tabs--tab, .mg-tabs > ul > li")))
+    ) {
       const tabsContainer = closestEl(target, ".mg-tabs");
       if (tabsContainer) syncTabs(tabsContainer);
       return;

@@ -1,122 +1,55 @@
 <section id="icons">
-  <h2>Icons</h2>
-  <div class="mg-col">
-    <h3>Included icons (pure css)</h3>
-    <h4>Navigation</h4>
-    <p>
-      The icons are categorized into different groups based on their usage.
-      Below, you will find examples of navigation icons and action icons, all
-      implemented using pure CSS.
-    </p>
-    <div data-toggle="htmlpreview">
+  <h2>Icon</h2>
+  <p>
+    Built-in pure-CSS icons, inline <code>&lt;svg&gt;</code> icons (auto-sized inside controls), and emoji icons scaling
+    across <code>mg-icon--xs</code> through <code>mg-icon--5xl</code>.
+  </p>
+
+  <h4>Navigation &amp; Action CSS Icons</h4>
+  <div data-toggle="htmlpreview">
+    <div class="mg-cluster">
       <i class="mg-icon icon-arrow-down"></i>
       <i class="mg-icon icon-arrow-up"></i>
       <i class="mg-icon icon-arrow-left"></i>
       <i class="mg-icon icon-arrow-right"></i>
       <i class="mg-icon icon-back"></i>
       <i class="mg-icon icon-forward"></i>
-      <i class="mg-icon icon-upward"></i>
-      <i class="mg-icon icon-downward"></i>
       <i class="mg-icon icon-caret"></i>
       <i class="mg-icon icon-menu"></i>
       <i class="mg-icon icon-apps"></i>
       <i class="mg-icon icon-more"></i>
-      <i class="mg-icon icon-more-inline"></i>
-    </div>
-    <h4>Actions</h4>
-    <div data-toggle="htmlpreview">
       <i class="mg-icon icon-plus"></i>
       <i class="mg-icon icon-minus"></i>
       <i class="mg-icon icon-close mg-icon--action"></i>
       <i class="mg-icon icon-check"></i>
       <i class="mg-icon icon-search"></i>
-      <i class="mg-icon icon-rounded-check"></i>
-      <i class="mg-icon icon-stop"></i>
       <i class="mg-icon icon-spinner"></i>
     </div>
-    <h4>Bold icons (<code>mg-icon--bold</code>)</h4>
-    <p>
-      Add <code>mg-icon--bold</code> to increase the stroke thickness of pure CSS icons (or customize
-      <code>--mg-icon-border-width</code> globally).
-    </p>
-    <div data-toggle="htmlpreview">
-      <i class="mg-icon mg-icon--bold icon-arrow-right"></i>
-      <i class="mg-icon mg-icon--bold icon-menu"></i>
-      <i class="mg-icon mg-icon--bold icon-plus"></i>
-      <i class="mg-icon mg-icon--bold icon-minus"></i>
-      <i class="mg-icon mg-icon--bold icon-close"></i>
-      <i class="mg-icon mg-icon--bold icon-check"></i>
-      <i class="mg-icon mg-icon--bold icon-search"></i>
-      <i class="mg-icon mg-icon--bold icon-spinner"></i>
-    </div>
   </div>
-  <h3>Icon sizing (s to 5xl)</h3>
-  <p>
-    Additionally, we demonstrate the different sizes available for these icons,
-    ranging from small (s) to 5 extra-large (5xl). This ensures that the icons
-    can be used in a variety of contexts and maintain visual consistency across
-    the application.
-  </p>
+
+  <h4>Sizes (<code>xs</code> to <code>4xl</code>) &amp; Bold Stroke (<code>mg-icon--bold</code>)</h4>
   <div data-toggle="htmlpreview">
-    <div>
-      <i class="mg-icon mg-icon--s icon-search"></i>
-      <i class="mg-icon mg-icon--m icon-search"></i>
-      <i class="mg-icon mg-icon--l icon-search"></i>
+    <div class="mg-cluster">
+      <i class="mg-icon mg-icon--xs icon-search"></i>
+      <i class="mg-icon mg-icon--sm icon-search"></i>
+      <i class="mg-icon mg-icon--md icon-search"></i>
+      <i class="mg-icon mg-icon--lg icon-search"></i>
       <i class="mg-icon mg-icon--xl icon-search"></i>
-      <i class="mg-icon mg-icon--2xl icon-search"></i>
-      <i class="mg-icon mg-icon--3xl icon-search"></i>
-      <i class="mg-icon mg-icon--4xl icon-search"></i>
-      <i class="mg-icon mg-icon--5xl icon-search"></i>
-    </div>
-    <h4>Sizing with external icons (svg)</h4>
-    <div>
-      <i class="mg-icon mg-icon--s svg-icon-gears"></i>
-      <i class="mg-icon mg-icon--m svg-icon-gears"></i>
-      <i class="mg-icon mg-icon--l svg-icon-gears"></i>
-      <i class="mg-icon mg-icon--xl svg-icon-gears"></i>
-      <i class="mg-icon mg-icon--2xl svg-icon-gears"></i>
-      <i class="mg-icon mg-icon--3xl svg-icon-gears"></i>
-      <i class="mg-icon mg-icon--4xl svg-icon-gears"></i>
-      <i class="mg-icon mg-icon--5xl svg-icon-gears"></i>
+      <i class="mg-icon mg-icon--2xl mg-icon--bold icon-search"></i>
+      <i class="mg-icon mg-icon--3xl mg-icon--bold icon-check"></i>
     </div>
   </div>
+
+  <h4>Control Integration (CSS, Inline SVG &amp; Emoji)</h4>
   <div data-toggle="htmlpreview">
-    <h4>Sizing with HTML emoji icons</h4>
-    <p>
-      HTML emoji icons work natively within standard <code>mg-icon</code> elements.
-      They automatically scale with <code>mg-icon--s</code> through <code>mg-icon--5xl</code>, center vertically, and
-      align alongside typography with zero extra classes or JavaScript.
-    </p>
-    <div data-toggle="htmlpreview">
-      <i class="mg-icon mg-icon--s">🚀</i>
-      <i class="mg-icon mg-icon--m">🚀</i>
-      <i class="mg-icon mg-icon--l">🚀</i>
-      <i class="mg-icon mg-icon--xl">🚀</i>
-      <i class="mg-icon mg-icon--2xl">🚀</i>
-      <i class="mg-icon mg-icon--3xl">🚀</i>
-      <i class="mg-icon mg-icon--4xl">🚀</i>
-      <i class="mg-icon mg-icon--5xl">🚀</i>
+    <div class="mg-cluster">
+      <button class="mg-button"><i class="mg-icon icon-plus"></i> Create</button>
+      <button class="mg-button mg-button--outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Inline SVG
+      </button>
+      <span class="mg-badge mg-badge--soft mg-badge--warning"><i class="mg-icon icon-stop"></i> Paused</span>
+      <span class="mg-badge mg-badge--success">Live ⚡</span>
     </div>
-  </div>
-  <h3>Icon integration</h3>
-  <h4>Buttons</h4>
-  <p>
-    We provide examples of buttons with inline icons, SVG icons, and HTML emoji icons.
-    These examples demonstrate how icons can be seamlessly integrated into button elements.
-  </p>
-  <div data-toggle="htmlpreview">
-    <button class="mg-icon-collapse">Inline</button>
-    <button>CSS<i class="mg-icon icon-search"></i></button>
-    <button>SVG<i class="mg-icon svg-icon-gears"></i></button>
-    <button>Emoji<i class="mg-icon">⚡</i></button>
-  </div>
-  <h4>Badges</h4>
-  <p>
-    We provide examples of badges with inline icons, SVG icons, and HTML emoji icons.
-  </p>
-  <div data-toggle="htmlpreview">
-    <span class="mg-badge mg-text-s">filter <i class="mg-icon mg-icon--s icon-close mg-icon--action"></i></span>
-    <span class="mg-badge warning">warning <i class="mg-icon icon-stop"></i></span>
-    <span class="mg-badge success">active <i class="mg-icon mg-icon--s">⚡</i></span>
   </div>
 </section>

@@ -1,52 +1,49 @@
 @use "../mg-variables";
 
-// Range input (native)
-// ––––––––––––––––––––––––––––––––––––––––––––––––––
+// @component range
+// @tag input
+// @selector input[type="range"]
+// @tones true
+// @description Native range slider styled across WebKit and Firefox
+// @template <input type="range" min="0" max="100" value="50" />
 
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
   border: none;
-  border-radius: mg-variables.$input-radius;
+  border-radius: mg-variables.$radius-full;
   cursor: pointer;
   display: block;
   height: 2.4rem;
-  margin: 0.5rem 0 1rem;
+  margin: 0.4rem 0 1rem;
   outline: none;
   padding: 0;
   width: 100%;
 
-  &:hover {
-    opacity: 1;
-  }
-
-  // WebKit Track
   &::-webkit-slider-runnable-track {
-    background: mg-variables.$color-quaternary;
+    background: mg-variables.$border-subtle;
     border: none;
-    border-radius: mg-variables.$input-radius;
+    border-radius: mg-variables.$radius-full;
     height: 0.6rem;
     width: 100%;
-    transition: background 0.2s ease;
   }
 
-  // WebKit Thumb
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    background: mg-variables.$color-primary;
+    background: mg-variables.$accent;
     border: none;
     border-radius: 50%;
-    box-shadow: mg-variables.$control-shadow;
+    box-shadow: mg-variables.$shadow-sm;
     cursor: pointer;
-    height: 2rem;
-    width: 2rem;
-    margin-top: -0.7rem; // Center 2rem thumb on 0.6rem track: (0.6 - 2.0) / 2
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    height: 1.8rem;
+    width: 1.8rem;
+    margin-top: -0.6rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 
     &:hover {
-      transform: scale(1.15);
+      transform: scale(1.12);
     }
 
     &:active {
@@ -54,30 +51,27 @@ input[type="range"] {
     }
   }
 
-  // Firefox Track
   &::-moz-range-track {
-    background: mg-variables.$color-quaternary;
+    background: mg-variables.$border-subtle;
     border: none;
-    border-radius: mg-variables.$input-radius;
+    border-radius: mg-variables.$radius-full;
     height: 0.6rem;
     width: 100%;
-    transition: background 0.2s ease;
   }
 
-  // Firefox Thumb
   &::-moz-range-thumb {
     appearance: none;
-    background: mg-variables.$color-primary;
+    background: mg-variables.$accent;
     border: none;
     border-radius: 50%;
-    box-shadow: mg-variables.$control-shadow;
+    box-shadow: mg-variables.$shadow-sm;
     cursor: pointer;
-    height: 2rem;
-    width: 2rem;
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    height: 1.8rem;
+    width: 1.8rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 
     &:hover {
-      transform: scale(1.15);
+      transform: scale(1.12);
     }
 
     &:active {
@@ -89,37 +83,16 @@ input[type="range"] {
     outline: none;
 
     &::-webkit-slider-thumb {
-      box-shadow: 0 0 0 0.3rem var(--mg-color-quaternary), mg-variables.$control-shadow;
+      box-shadow: 0 0 0 0.3rem mg-variables.$border-subtle, mg-variables.$shadow-sm;
     }
 
     &::-moz-range-thumb {
-      box-shadow: 0 0 0 0.3rem var(--mg-color-quaternary), mg-variables.$control-shadow;
+      box-shadow: 0 0 0 0.3rem mg-variables.$border-subtle, mg-variables.$shadow-sm;
     }
   }
 
-  // Disabled state
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.4;
-
-    &::-webkit-slider-runnable-track {
-      background: mg-variables.$color-quaternary;
-    }
-
-    &::-webkit-slider-thumb {
-      background: mg-variables.$color-tertiary;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    &::-moz-range-track {
-      background: mg-variables.$color-quaternary;
-    }
-
-    &::-moz-range-thumb {
-      background: mg-variables.$color-tertiary;
-      cursor: not-allowed;
-      transform: none;
-    }
+    opacity: 0.45;
   }
 }

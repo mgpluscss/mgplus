@@ -1,12 +1,10 @@
 @use "../mg-variables";
 
-
 // Divider
 // ––––––––––––––––––––––––––––––––––––––––––––––––––
 
 hr {
   border: 0;
-  border-top: 0.1rem solid mg-variables.$color-tertiary;
-  margin: 3rem 0;
+  border-top: 0.1rem solid mg-variables.$border-subtle;
+  margin: 2.4rem 0;
 }
-

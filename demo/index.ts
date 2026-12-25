@@ -57,7 +57,7 @@ function registerDemoFeatures() {
             color: "#f00",
         });
         colorPicker.on("color:change", function (color: { hexString: string }) {
-            theme?.style.setProperty("--mg-color-primary", color.hexString);
+            theme?.style.setProperty("--mg-primary", color.hexString);
         });
     } catch {
         // Ignore color picker failures on legacy canvas/SVG engines
@@ -80,20 +80,20 @@ function registerDemoFeatures() {
             theme.style.setProperty("--mg-control-radius", `${val / 10}rem`);
         });
     });
-    //loader interaction
-    const loader = document.querySelector<HTMLElement>("#loader-button");
+    // Native [aria-busy="true"] button loading state demo
+    const loader = document.querySelector<HTMLButtonElement>("#loader-button");
 
     loader?.addEventListener(
         "click",
-        function (el: MouseEvent) {
-            const element = (el.target as HTMLElement | null)?.parentElement;
-            if (!element) return;
-            element.classList.add("mg-loader--loading");
-            element.classList.remove("mg-loader--loaded");
+        function () {
+            if (loader.getAttribute("aria-busy") === "true") return;
+            const originalText = loader.textContent || "Save Changes";
+            loader.setAttribute("aria-busy", "true");
+            loader.textContent = "Saving…";
             setTimeout(function () {
-                element.classList.remove("mg-loader--loading");
-                element.classList.add("mg-loader--loaded");
-            }, 2000);
+                loader.removeAttribute("aria-busy");
+                loader.textContent = originalText;
+            }, 1500);
         },
         false
     );
@@ -136,9 +136,8 @@ function registerDemoFeatures() {
             previewPan.classList.add("mg-collapse", "mg-pad-b3");
             buttonCollapse.classList.add(
                 "mg-button",
-                "mg-button--clear",
-                "mg-button--primary",
-                "mg-button--small",
+                "mg-button--ghost",
+                "mg-button--sm",
                 "mg-icon-dropdown"
             );
 
@@ -370,13 +369,13 @@ function setDemoMode(mode: DemoMode) {
         }
         if (modeBadge) {
             if (hasPolyfills) {
-                modeBadge.className = "mg-badge mg-bg-warning";
+                modeBadge.className = "mg-badge mg-badge--warning";
                 const detail = browserLabel
                     ? `${browserLabel} — ${result.missingFeatures.join(", ")}`
                     : result.missingFeatures.join(", ");
                 modeBadge.innerHTML = `🛡️ Auto-Compat (${detail})`;
             } else {
-                modeBadge.className = "mg-badge mg-bg-primary";
+                modeBadge.className = "mg-badge";
                 modeBadge.innerHTML = "⚡ Active Mode: Pure CSS (Auto)";
             }
         }
@@ -385,7 +384,7 @@ function setDemoMode(mode: DemoMode) {
         modeBtnPure?.classList.add("active");
         if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">⚡</i>`;
         if (modeBadge) {
-            modeBadge.className = "mg-badge mg-bg-primary";
+            modeBadge.className = "mg-badge";
             modeBadge.innerHTML = "⚡ Active Mode: Pure CSS (Zero-JS)";
         }
         if (compatInfo) {
@@ -396,7 +395,7 @@ function setDemoMode(mode: DemoMode) {
         modeBtnCompat?.classList.add("active");
         if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">🛡️</i>`;
         if (modeBadge) {
-            modeBadge.className = "mg-badge mg-bg-warning";
+            modeBadge.className = "mg-badge mg-badge--warning";
             modeBadge.innerHTML = "🛡️ Compatibility Mode (Forced)";
         }
 

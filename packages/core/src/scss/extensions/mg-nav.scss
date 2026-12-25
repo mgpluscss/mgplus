@@ -1,115 +1,137 @@
 @use "../mg-variables";
 
+// @component nav
+// @tag nav
+// @selector .mg-nav
+// @tones true
+// @description Vertical, inline, or pill navigation bar supporting direct <a> children or <ul><li><a> lists
+// @template <nav class="mg-nav mg-nav--inline"><a href="#overview" aria-current="page">Overview</a><a href="#settings">Settings</a></nav>
+/* stylelint-disable no-descending-specificity */
 .mg-nav {
+  --mg-nav-active-color: #{mg-variables.$accent};
+  --mg-nav-active-bg: #{mg-variables.$surface-subtle};
+
   display: flex;
   flex-direction: column;
-  padding: 0.5rem;
-  margin-top: 0;
-  margin-bottom: 0;
-  margin-left: 0;
+  gap: 0.2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
   overflow-y: auto;
 
-  & li {
+  > a,
+  > li {
     display: flex;
     align-items: center;
-    padding: 0.5rem;
+    gap: 0.6rem;
     margin: 0;
-    color: mg-variables.$color-secondary;
+    padding: 0.6rem 1rem;
+    color: mg-variables.$text;
     text-decoration: none;
-    list-style-type: none;
+    list-style: none;
     white-space: normal;
-    border-bottom: 0.125rem solid mg-variables.$color-quinary;
+    border-radius: mg-variables.$radius-sm;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  & li a {
+  > li:has(> a) {
+    padding: 0;
+  }
+
+  > li > a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     width: 100%;
-    color: mg-variables.$color-secondary;
+    padding: 0.6rem 1rem;
+    color: inherit;
     text-decoration: none;
-    cursor: pointer;
   }
 
-  & li:hover {
-    background-color: mg-variables.$color-quinary;
+  svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
   }
 
-  // Kept separate from :has() so browsers without :has() (e.g. Chrome < 105) don't drop .active / [aria-current]
-  & li.active,
-  & li[aria-current="page"] {
-    font-weight: bold;
-    color: currentcolor;
-    border-left: 0.3rem solid mg-variables.$color-primary;
+  > a:hover,
+  > li:hover {
+    background-color: mg-variables.$surface-subtle;
+    text-decoration: none;
   }
 
-  & li:has(> a[aria-current="page"]),
-  & li:has(> a.active) {
-    font-weight: bold;
-    color: currentcolor;
-    border-left: 0.3rem solid mg-variables.$color-primary;
+  // Kept separate from :has() so pre-:has() browsers never drop .active / [aria-current]
+  > a.active,
+  > a[aria-current="page"],
+  > li.active,
+  > li[aria-current="page"] {
+    font-weight: 600;
+    color: var(--mg-nav-active-color);
+    background-color: var(--mg-nav-active-bg);
+    border-left: 0.3rem solid mg-variables.$accent;
+  }
+
+  > li:has(> a[aria-current="page"], > a.active) {
+    font-weight: 600;
+    color: var(--mg-nav-active-color);
+    background-color: var(--mg-nav-active-bg);
+    border-left: 0.3rem solid mg-variables.$accent;
   }
 }
 
 .mg-nav--inline {
+  --mg-nav-active-bg: transparent;
+
   flex-direction: row;
+  align-items: center;
   overflow-x: auto;
 
-  /* stylelint-disable */
-  & li {
-    flex-wrap: nowrap;
-  }
-  /* stylelint-enable */
-
-  & li.active,
-  & li[aria-current="page"] {
-    border: none;
-    border-bottom: 0.3rem solid mg-variables.$color-primary;
+  > a,
+  > li {
+    flex-shrink: 0;
+    border-radius: 0;
+    border-bottom: 0.25rem solid transparent;
   }
 
-  & li:has(> a[aria-current="page"]),
-  & li:has(> a.active) {
-    border: none;
-    border-bottom: 0.3rem solid mg-variables.$color-primary;
+  > a.active,
+  > a[aria-current="page"],
+  > li.active,
+  > li[aria-current="page"] {
+    border-left: 0;
+    border-bottom-color: mg-variables.$accent;
+  }
+
+  > li:has(> a[aria-current="page"], > a.active) {
+    border-left: 0;
+    border-bottom-color: mg-variables.$accent;
   }
 }
 
-.mg-nav--buttons {
+.mg-nav--pills {
+  --mg-nav-active-color: #{mg-variables.$accent-contrast};
+  --mg-nav-active-bg: #{mg-variables.$accent};
+
   flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
   overflow-x: auto;
 
-  /* stylelint-disable */
-  & li,
-  & li.active {
-    border: none;
+  > a,
+  > li {
+    flex-shrink: 0;
+    border-radius: mg-variables.$control-radius;
   }
 
-  & li:hover {
-    background-color: transparent;
-  }
-  /* stylelint-enable */
-
-  & li button,
-  & li .mg-button {
-    margin-bottom: 0;
-    background-color: transparent;
-    border: 0.2rem solid transparent;
+  > a.active,
+  > a[aria-current="page"],
+  > li.active,
+  > li[aria-current="page"] {
+    border-left: 0;
   }
 
-  & li button:hover,
-  & li .mg-button:hover {
-    color: mg-variables.$color-secondary;
-  }
-
-  & li.active button,
-  & li.active .mg-button,
-  & li [aria-current="page"].mg-button,
-  & li[aria-current="page"] button,
-  & li[aria-current="page"] .mg-button {
-    color: mg-variables.$color-secondary;
-    border: 0.2rem solid mg-variables.$color-primary;
-  }
-
-  & li:has(> [aria-current="page"]) button,
-  & li:has(> [aria-current="page"]) .mg-button {
-    color: mg-variables.$color-secondary;
-    border: 0.2rem solid mg-variables.$color-primary;
+  > li:has(> a[aria-current="page"], > a.active) {
+    border-left: 0;
   }
 }
+/* stylelint-enable no-descending-specificity */

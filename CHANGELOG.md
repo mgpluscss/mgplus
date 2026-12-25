@@ -8,6 +8,30 @@ For earlier releases, see the [GitHub Releases](https://github.com/mgpluscss/mgp
 
 ---
 
+## [2.0.0] — Agentic & Composable Architecture
+
+### Breaking Changes
+
+- **Pure semantic v2 token system (legacy v1 ordinal tokens removed):** Removed `--mg-color-initial`, `--mg-color-primary`, `--mg-color-secondary`, `--mg-color-tertiary`, `--mg-color-quaternary`, `--mg-color-quinary`, `--mg-dark-color-*`, and `--mg-color-red/orange/green/blue`. All components now consume `--mg-primary`, `--mg-accent`, `--mg-accent-contrast`, `--mg-surface`, `--mg-surface-subtle`, `--mg-surface-elevated`, `--mg-text`, `--mg-text-muted`, `--mg-border`, `--mg-border-subtle`, `--mg-success`, `--mg-warning`, `--mg-warning`, `--mg-danger`, `--mg-info`, `--mg-radius`, `--mg-gap`, `--mg-font-sans`, `--mg-font-mono`, and `--mg-shadow*` directly so scoped overrides cascade into nested components.
+- **Unified orthogonal modifier grammar:**
+  - **Sizes standardized to `--sm` and `--lg`:** Replaced `--small` / `--large` / `--compact` / `--s` / `--m` / `--l` across buttons, inputs, groups, cards, timelines, icons, and text utilities (`xs`, `sm`, `md`, `lg`, `xl`, `2xl`..`5xl`), plus `[data-size="sm|lg"]` container inheritance.
+  - **Tones standardized to `[data-tone="<tone>"]` and `.mg-<component>--<tone>`:** Replaced unprefixed `.mg-alert.danger` / `.mg-badge.success` with composable BEM tone modifiers (`--primary`, `--success`, `--warning`, `--danger`, `--info`, `--neutral`) and `data-tone`.
+  - **Button & card surfaces streamlined:** Replaced `.mg-button--clear`, `.mg-button--link`, and `.mg-button--transparent` with `.mg-button--ghost` (alongside `--outline` and new `--soft`), and standardized `.mg-card--outlined` to `.mg-card--outline`.
+- **Streamlined component contracts:**
+  - **Dropdowns & collapses:** Pure `<details class="mg-dropdown">` (with `.mg-dropdown--end` / `.mg-dropdown--up`) and `<details class="mg-accordion">` / `<details class="mg-collapse">` (removed legacy v1 `div` dropdown/collapse selectors and `.mg-select` / `.mg-*--icon` wrappers).
+  - **Timelines:** Direct `<ol class="mg-timeline">` / `<ul class="mg-timeline">` with `.mg-timeline--horizontal` (replacing wrapped `<div class="mg-timeline-inline"><ul>`).
+  - **Spinners & loading:** Replaced multi-div `.mg-loader--loading/--loaded/--status/--result` choreography with single-element `.mg-spinner` and native `button[aria-busy="true"]`.
+  - **Opt-in static utilities & 12-column grid:** Moved `[0-10]` utilities and `.mg-x*`..`.mg-xl*` 12-column grid out of core `mgplus.css` into `@mgplus/core/utilities.css`, `@mgplus/core/grid-12.css`, and `@mgplus/unocss`.
+
+### Added
+
+- **Monorepo packages:** `@mgplus/core`, `@mgplus/unocss` (UnoCSS preset), `@mgplus/ark` (Ark UI / Zag.js headless CSS adapters), and `mgplus` umbrella package.
+- **Composable core layout primitives:** Added `.mg-stack` (`--sm`, `--lg`), `.mg-cluster` (`--between`, `--center`, `--end`, `--nowrap`), `.mg-container--sm` / `--lg` / `--fluid`, and `.mg-sr-only` directly in core `mgplus.css`.
+- **Enhanced form fields & controls:** `.mg-field` with `.mg-field--hint` and auto-revealed `.mg-field--error` on `:user-invalid` / `[aria-invalid="true"]`, inline `<svg>` auto-sizing across buttons/badges/inputs/alerts/navs, `[aria-busy="true"]` button spinners, `.mg-tabs--list` / `.mg-tabs--tab` / `.mg-tabs--panel` flat zero-JS tabs (plus `--pills`), dual `<nav class="mg-nav"><a>` and `<ul class="mg-nav"><li>` support (plus `--pills`), and `.mg-modal--sm` / `.mg-modal--lg`.
+- **Agentic artifacts & Print stylesheet:** Shipped `components.json` (validated against compiled CSS selectors and tokens), `SKILL.md`, `llms.txt`, and built-in `@media print` rules.
+
+---
+
 ## [1.6.0] — Modern CSS Foundation
 
 ### Now mgplus works in pure CSS, provided js pluging only required for legacy browsers compatibility with polyfills and no native support for some components

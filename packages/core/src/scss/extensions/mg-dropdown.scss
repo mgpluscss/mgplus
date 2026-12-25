@@ -1,12 +1,16 @@
 @use "../mg-variables";
 
-/* Native HTML5 <details class="mg-dropdown"> pure-CSS dropdown (Zero-JS) */
+// @component dropdown
+// @tag details
+// @selector .mg-dropdown
+// @slots summary, .mg-dropdown--content
+// @description Pure-CSS dropdown menu using native <details> with click-outside light-dismiss
+// @template <details class="mg-dropdown"><summary class="mg-button mg-icon-dropdown">Actions</summary><div class="mg-dropdown--content"><nav class="mg-nav"><a href="#edit">Edit</a></nav></div></details>
 .mg-dropdown {
   position: relative;
-  margin-bottom: 1rem;
   display: inline-block;
 
-  & > summary {
+  > summary {
     cursor: pointer;
     list-style: none;
     user-select: none;
@@ -16,61 +20,51 @@
     }
 
     &:focus-visible {
-      outline: 0.2rem solid mg-variables.$color-primary;
+      outline: 0.2rem solid mg-variables.$accent;
       outline-offset: 0.2rem;
       border-radius: mg-variables.$control-radius;
     }
   }
 
-  & > .mg-dropdown--content {
+  > .mg-dropdown--content {
     -webkit-overflow-scrolling: touch;
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    z-index: mg-variables.$zindex-max;
+    display: none;
     width: 100%;
     /* stylelint-disable-next-line value-no-vendor-prefix */
     min-width: -moz-max-content;
     min-width: max-content;
-    box-shadow: mg-variables.$control-shadow;
-    margin-left: auto;
-    margin-right: auto;
-    border: 0.15rem solid;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-    display: none;
-    opacity: 0;
-    visibility: hidden;
-    position: absolute;
-    background-color: mg-variables.$color-initial;
-    top: 100%;
-    border-color: mg-variables.$color-quaternary;
-    border-radius: mg-variables.$control-radius;
     max-width: 90vw;
-    z-index: mg-variables.$zindex-max;
+    max-height: 60vh;
+    padding: 0.4rem;
+    background-color: mg-variables.$surface-elevated;
+    border: mg-variables.$border-width solid mg-variables.$border-subtle;
+    border-radius: mg-variables.$control-radius;
+    box-shadow: mg-variables.$shadow-lg;
     /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    max-height: 60vh;
     scrollbar-width: thin;
-    scrollbar-color: mg-variables.$color-quaternary transparent;
+    scrollbar-color: mg-variables.$border transparent;
+  }
 
-    &::-webkit-scrollbar {
-      width: 0.6rem;
-    }
+  &.mg-dropdown--end > .mg-dropdown--content,
+  > .mg-dropdown--content.mg-dropdown--end {
+    left: auto;
+    right: 0;
+  }
 
-    &::-webkit-scrollbar-track {
-      background: transparent;
-      margin: 0.6rem 0;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background-color: mg-variables.$color-quaternary;
-      border-radius: 999rem;
-    }
+  &.mg-dropdown--up > .mg-dropdown--content {
+    top: auto;
+    bottom: calc(100% + 0.4rem);
   }
 
   &[open] > .mg-dropdown--content {
     display: block;
-    opacity: 1;
-    visibility: visible;
   }
 
   // Pure CSS click-outside-to-close backdrop (light dismiss)

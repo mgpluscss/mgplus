@@ -1,27 +1,35 @@
-.mg-loader--loading {
-  opacity: 0.7;
+@use "../mg-variables";
+
+// @component spinner
+// @tag span
+// @selector .mg-spinner
+// @tones true
+// @aria role="status"
+// @description Single-element pure-CSS loading spinner
+// @template <span class="mg-spinner" role="status" aria-label="Loading"></span>
+.mg-spinner,
+.mg-loader {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  border: 0.22rem solid mg-variables.$border-subtle;
+  border-top-color: mg-variables.$accent;
+  border-radius: 50%;
+  vertical-align: middle;
+  flex-shrink: 0;
+  animation: mg-rotate 0.75s linear infinite;
+
+  &.mg-spinner--sm,
+  &.mg-loader--sm {
+    width: 1.4rem;
+    height: 1.4rem;
+    border-width: 0.18rem;
+  }
+
+  &.mg-spinner--lg,
+  &.mg-loader--lg {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.3rem;
+  }
 }
-
-.mg-loader:not(.mg-loader--loaded) ~ .mg-loader--result,
-.mg-loader:not(.mg-loader--loading) ~ .mg-loader--status {
-  display: none !important;
-}
-
-.mg-loader:not(.mg-loader--loaded) .mg-loader--result,
-.mg-loader:not(.mg-loader--loading) .mg-loader--status {
-  display: none !important;
-}
-
-.mg-loader--loading .mg-loader--result .mg-loader--loaded .mg-loader--status {
-  display: none !important;
-}
-
-.mg-loader--loading
-  ~ .mg-loader--result
-  .mg-loader--loaded
-  ~ .mg-loader--status {
-  display: none !important;
-}
- 
-
-

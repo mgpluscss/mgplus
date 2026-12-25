@@ -1,13 +1,25 @@
 @use "../mg-variables";
 
+// @component group
+// @tag div
+// @selector .mg-group
+// @description Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns
+// @template <div class="mg-group"><input type="search" placeholder="Search..." /><button class="mg-button">Go</button></div>
+
+/* stylelint-disable no-descending-specificity */
 .mg-group {
   display: inline-flex;
   align-items: stretch;
   flex-wrap: nowrap;
-  height: auto;
+
+  > * {
+    margin-bottom: 0;
+  }
 
   > input,
-  > select {
+  > select,
+  > textarea,
+  > .mg-input {
     min-width: 0;
   }
 
@@ -16,59 +28,65 @@
     flex-shrink: 0;
   }
 
-  > .mg-dropdown > summary {
+  > .mg-dropdown {
     margin-bottom: 0;
+
+    > summary {
+      height: 100%;
+      margin-bottom: 0;
+    }
+  }
+
+  // First item
+  > :first-child:not(.mg-dropdown),
+  > .mg-dropdown:first-child > summary {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  // Middle items
+  > :not(:first-child):not(:last-child):not(.mg-dropdown),
+  > .mg-dropdown:not(:first-child):not(:last-child) > summary {
+    border-radius: 0;
+    margin-left: calc(#{mg-variables.$border-width} * -1);
+  }
+
+  // Last item
+  > :last-child:not(:first-child):not(.mg-dropdown),
+  > .mg-dropdown:last-child:not(:first-child) > summary {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    margin-left: calc(#{mg-variables.$border-width} * -1);
+  }
+
+  // Keep focused controls above adjacent shared borders
+  > :focus,
+  > :focus-within,
+  > .mg-dropdown > summary:focus {
+    position: relative;
+    z-index: 1;
+  }
+
+  > :focus-visible,
+  > .mg-dropdown > summary:focus-visible {
+    outline-offset: -0.2rem;
+  }
+
+  &.mg-group--outline {
+    border-radius: mg-variables.$control-radius;
+    box-shadow: mg-variables.$shadow;
+  }
+
+  &.mg-group--sm {
+    --mg-control-h: #{mg-variables.$control-height-sm};
+    --mg-control-fs: #{mg-variables.$font-size-xs};
+    --mg-control-px: 1rem;
+  }
+
+  &.mg-group--lg {
+    --mg-control-h: #{mg-variables.$control-height-lg};
+    --mg-control-fs: #{mg-variables.$font-size-lg};
+    --mg-control-px: 1.8rem;
   }
 }
-
-/* stylelint-disable */
-/*left group styling*/
-.mg-group>select:nth-child(1),
-.mg-group>input:nth-child(1),
-.mg-group>button:nth-child(1),
-.mg-group>textarea:nth-child(1),
-.mg-group>.mg-button:nth-child(1),
-.mg-group>.mg-dropdown:nth-child(1)>summary {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-  border-right: 0;
-}
-
-/*inner group styling*/
-.mg-group>select:not(:first-child):not(:last-child),
-.mg-group>input:not(:first-child):not(:last-child),
-.mg-group>button:not(:first-child):not(:last-child),
-.mg-group>textarea:not(:first-child):not(:last-child),
-.mg-group>.mg-button:not(:first-child):not(:last-child),
-.mg-group>.mg-dropdown:not(:first-child):not(:last-child)>summary {
-  border-radius: 0;
-}
-
-/*right group styling*/
-.mg-group>input:last-child,
-.mg-group>button:last-child,
-.mg-group>textarea:last-child,
-.mg-group>.mg-button:last-child,
-.mg-group>.mg-dropdown:last-child>summary,
-.mg-group>select:last-child {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-left: 0;
-}
-
-/* Keep focused controls cleanly inside the group bounds */
-.mg-group > :focus,
-.mg-group > .mg-dropdown > summary:focus {
-  position: relative;
-  z-index: 1;
-}
-
-.mg-group > :focus-visible,
-.mg-group > .mg-dropdown > summary:focus-visible {
-  outline-offset: -0.2rem;
-}
-
-/* stylelint-enable */
-.mg-group .mg-group--outline {
-  box-shadow: mg-variables.$control-shadow;
-}
+/* stylelint-enable no-descending-specificity */

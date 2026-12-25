@@ -1,43 +1,48 @@
 @use "../mg-variables";
 
-progress {
-  appearance: none;
+// @component progress
+// @tag progress
+// @selector .mg-progress
+// @tones true
+// @description Single-element native <progress> bar supporting semantic tones and sizes
+// @template <progress class="mg-progress mg-progress--success" value="75" max="100"></progress>
+
+progress,
+.mg-progress {
   -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 1rem;
+  margin-bottom: 1.2rem;
   border: none;
-  vertical-align: baseline;
+  border-radius: mg-variables.$radius-full;
+  background-color: mg-variables.$border-subtle;
+  color: mg-variables.$accent;
   overflow: hidden;
-  color: mg-variables.$color-primary;
-  background-color: mg-variables.$color-quinary;
-  border-radius: mg-variables.$control-radius;
-  height: mg-variables.$font-size-s;
+  vertical-align: middle;
+
+  &.mg-progress--sm {
+    height: 0.6rem;
+  }
+
+  &.mg-progress--lg {
+    height: 1.5rem;
+  }
 }
 
 progress::-webkit-progress-bar {
-  background-color: mg-variables.$color-quinary;
-  border-radius: mg-variables.$control-radius;
+  background-color: mg-variables.$border-subtle;
+  border-radius: mg-variables.$radius-full;
 }
 
 progress::-webkit-progress-value {
   background-color: currentcolor;
-  border-radius: mg-variables.$control-radius;
+  border-radius: mg-variables.$radius-full;
+  transition: width 0.25s ease;
 }
 
 progress::-moz-progress-bar {
   background-color: currentcolor;
-  border-radius: mg-variables.$control-radius;
-}
-
-.mg-progress {
-  display: inline-block;
-  background-color: mg-variables.$color-quinary;
-  border-radius: mg-variables.$control-radius;
-  width: 100%;
-  height: mg-variables.$font-size-s;
-  margin-bottom: 1.2rem;
-
-  & > .mg-progress--bar {
-    border-radius: mg-variables.$control-radius;
-    background-color: mg-variables.$color-primary;
-    height: 100%;
-  }
+  border-radius: mg-variables.$radius-full;
 }

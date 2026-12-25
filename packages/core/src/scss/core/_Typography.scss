@@ -5,7 +5,7 @@
 
 b,
 strong {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 p {
@@ -18,9 +18,11 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 600;
-  letter-spacing: -0.1rem;
-  line-height: inherit;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 1.2rem;
 }
 
 h1 {
@@ -37,15 +39,13 @@ h3 {
 
 h4 {
   font-size: mg-variables.$font-size-xl;
-  letter-spacing: -0.08rem;
 }
 
 h5 {
-  font-size: mg-variables.$font-size-l;
-  letter-spacing: -0.05rem;
+  font-size: mg-variables.$font-size-lg;
 }
 
 h6 {
-  font-size: mg-variables.$font-size-m;
+  font-size: mg-variables.$font-size-md;
   letter-spacing: 0;
 }

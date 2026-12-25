@@ -14,6 +14,15 @@ const DIR_MAP: Record<string, string[]> = {
   y: ['top', 'bottom'],
 };
 
+const TONE_MAP: Record<string, string> = {
+  primary: 'var(--mg-primary)',
+  success: 'var(--mg-success)',
+  warning: 'var(--mg-warning)',
+  danger: 'var(--mg-danger)',
+  info: 'var(--mg-info)',
+  neutral: 'var(--mg-text-muted)',
+};
+
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -32,6 +41,7 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
   const p = escapeRegExp(prefix);
   const colorKeys = Object.keys(mgPlusColors).map(escapeRegExp).join('|');
   const sizeKeys = Object.keys(mgPlusFontSizes).map(escapeRegExp).join('|');
+  const toneKeys = Object.keys(TONE_MAP).join('|');
 
   const rules: MgPlusRule[] = [
     // Spacing: padding & margin (mg-pad2, mg-pad-t1.5, mg-marg-xauto, etc.)
@@ -72,7 +82,16 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
       },
     ],
 
-    // Colors, backgrounds, and borders wired to @mgplus/core CSS custom properties
+    // Semantic tone scoping (sets --mg-accent for nested components)
+    [
+      new RegExp(`^${p}tone-(${toneKeys})$`),
+      ([, tone]): CSSObject | undefined => {
+        const cssVal = TONE_MAP[tone];
+        return cssVal ? { '--mg-accent': cssVal } : undefined;
+      },
+    ],
+
+    // Colors, backgrounds, and borders wired to @mgplus/core semantic custom properties
     [
       new RegExp(`^${p}(color|bg|border)-(${colorKeys})$`),
       ([, kind, token]): CSSObject | undefined => {
@@ -95,11 +114,14 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
 
     // Border radius
     [
-      new RegExp(`^${p}radius-(control|input|full|0)$`),
+      new RegExp(`^${p}radius-(base|sm|lg|control|input|full|0)$`),
       ([, key]) => {
-        if (key === 'control') return { 'border-radius': 'var(--mg-control-radius)' };
-        if (key === 'input') return { 'border-radius': 'var(--mg-input-radius)' };
-        if (key === 'full') return { 'border-radius': '999rem' };
+        if (key === 'base') return { 'border-radius': 'var(--mg-radius)' };
+        if (key === 'sm') return { 'border-radius': 'var(--mg-radius-sm)' };
+        if (key === 'lg') return { 'border-radius': 'var(--mg-radius-lg)' };
+        if (key === 'control') return { 'border-radius': 'var(--mg-control-radius, var(--mg-radius))' };
+        if (key === 'input') return { 'border-radius': 'var(--mg-input-radius, var(--mg-radius))' };
+        if (key === 'full') return { 'border-radius': 'var(--mg-radius-full)' };
         return { 'border-radius': '0' };
       },
     ],
@@ -114,7 +136,7 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
     ],
 
     // Static typography, display, positioning, and mobile safe-area helpers
-    [`${prefix}text-bold`, { 'font-weight': '700' }],
+    [`${prefix}text-bold`, { 'font-weight': '600' }],
     [`${prefix}text-center`, { 'text-align': 'center' }],
     [`${prefix}text-left`, { 'text-align': 'left' }],
     [`${prefix}text-right`, { 'text-align': 'right' }],

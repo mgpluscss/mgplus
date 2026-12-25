@@ -1,7 +1,11 @@
 @use "../mg-variables";
 
-// Table (native)
-// ––––––––––––––––––––––––––––––––––––––––––––––––––
+// @component table
+// @tag table
+// @selector table
+// @matchPrefix .mg-table
+// @description Semantic data table with striped, hover, bordered, size, and responsive scroll modifiers
+// @template <table class="mg-table--striped mg-table--hover"><thead><tr><th>Name</th></tr></thead><tbody><tr><td>Ada</td></tr></tbody></table>
 
 table {
   border-collapse: collapse;
@@ -9,34 +13,55 @@ table {
   width: 100%;
 }
 
-td,
-th {
-  border-bottom: 0.1rem solid mg-variables.$color-quinary;
-  padding: 1.2rem 1.5rem;
+th,
+td {
+  border-bottom: 0.1rem solid mg-variables.$border-subtle;
+  padding: 1rem 1.2rem;
   text-align: left;
+  vertical-align: middle;
+}
 
-  &:first-child {
-    padding-left: 0;
-  }
+th {
+  color: mg-variables.$text-muted;
+  font-size: mg-variables.$font-size-sm;
+  font-weight: 600;
+}
 
-  &:last-child {
-    padding-right: 0;
+.mg-table--sm {
+  th,
+  td {
+    padding: 0.6rem 0.8rem;
+    font-size: mg-variables.$font-size-sm;
   }
 }
 
-table.mg-table {
+.mg-table--lg {
+  th,
+  td {
+    padding: 1.4rem 1.6rem;
+  }
+}
+
+.mg-table--bordered {
+  border: 0.1rem solid mg-variables.$border-subtle;
+
+  th,
+  td {
+    border: 0.1rem solid mg-variables.$border-subtle;
+  }
+}
+
+.mg-table--responsive {
+  display: block;
+  width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
-table.mg-table--responsive {
-  display: inline-block;
+.mg-table--striped tbody tr:nth-child(even) {
+  background-color: mg-variables.$surface-subtle;
 }
 
-table.mg-table--striped tbody tr:nth-child(even) {
-  background-color: var(--mg-color-quinary);
-}
-
-table.mg-table--hover tbody tr:hover {
-  color: var(--mg-color-initial);
-  background-color: var(--mg-color-primary);
+.mg-table--hover tbody tr:hover {
+  background-color: mg-variables.$surface-subtle;
 }

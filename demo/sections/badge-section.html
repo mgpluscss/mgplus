@@ -1,27 +1,29 @@
 <section id="badges">
   <h2>Badge</h2>
   <p>
-    Combine the <code>mg-badge</code> class with other classes to create
-    different types of badges. You can use the <code>mg-badge</code> class to
-    create a basic badge, and then add additional classes to change its
-    appearance. The following classes are available:
-    <code>mg-badge danger</code>, <code>mg-badge success</code>,
-    <code>mg-badge warning</code>. You can also use the <code>mg-text-s</code>,
-    <code>mg-text-m</code>, <code>mg-text-l</code>, and
-    <code>mg-text-xl</code> classes to change the text size.
+    Inline status pills and tags with composable tones (<code>--primary</code>, <code>--success</code>,
+    <code>--warning</code>, <code>--danger</code>, <code>--info</code>, <code>--neutral</code>), surfaces
+    (default solid, <code>--soft</code>, <code>--outline</code>), <code>--pill</code>, and sizes
+    (<code>--sm</code>, <code>--lg</code>).
   </p>
-  <h3>Default appearance</h3>
+  <h3>Tones &amp; Surfaces</h3>
   <div data-toggle="htmlpreview">
-    <span class="mg-badge">default</span>
-    <span class="mg-badge success">danger</span>
-    <span class="mg-badge warning">success</span>
-    <span class="mg-badge danger">warning</span>
+    <div class="mg-cluster">
+      <span class="mg-badge">Primary</span>
+      <span class="mg-badge mg-badge--success">Success</span>
+      <span class="mg-badge mg-badge--warning">Warning</span>
+      <span class="mg-badge mg-badge--danger">Danger</span>
+      <span class="mg-badge mg-badge--info">Info</span>
+      <span class="mg-badge mg-badge--soft mg-badge--success mg-badge--pill">Soft Pill</span>
+      <span class="mg-badge mg-badge--outline mg-badge--neutral">Outline</span>
+    </div>
   </div>
-  <h3>With custom text sizing</h3>
+  <h3>Sizes</h3>
   <div data-toggle="htmlpreview">
-    <span class="mg-badge mg-text-s">default</span>
-    <span class="mg-badge mg-text-m success">danger</span>
-    <span class="mg-badge mg-text-l warning">success</span>
-    <span class="mg-badge mg-text-xl danger">warning</span>
+    <div class="mg-cluster">
+      <span class="mg-badge mg-badge--sm">Small</span>
+      <span class="mg-badge">Default</span>
+      <span class="mg-badge mg-badge--lg">Large</span>
+    </div>
   </div>
 </section>

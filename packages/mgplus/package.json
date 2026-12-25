@@ -28,6 +28,9 @@
       "default": "./dist/mgplus-vanilla.umd.cjs"
     },
     "./css": "./dist/mgplus.css",
+    "./core.css": "./dist/mgplus-core.css",
+    "./icons.css": "./dist/icons.css",
+    "./print.css": "./dist/print.css",
     "./utilities.css": "./dist/utilities.css",
     "./grid-12.css": "./dist/grid-12.css",
     "./tokens": "./tokens.json",

@@ -13,7 +13,8 @@
 
   <h3>Default Modal (Centered Dialog)</h3>
   <p>
-    Open via the native DOM API <code>dialog.showModal()</code>.
+    Open via the native DOM API <code>dialog.showModal()</code>. Add <code>mg-modal--sm</code> or
+    <code>mg-modal--lg</code> (or set <code>--mg-modal-width</code>) to customize width.
   </p>
   <div class="mg-container" data-toggle="htmlpreview">
     <button class="mg-button mg-button--primary" onclick="document.getElementById('dialog-default').showModal()">
@@ -23,7 +24,7 @@
     <dialog class="mg-modal" id="dialog-default" closedby="any">
       <div class="mg-modal--header">
         <h3>Modal Title</h3>
-        <form method="dialog" class="mg-marg0">
+        <form method="dialog">
           <button type="submit" class="mg-button--icon" data-action="close"
             aria-label="Close dialog">
             <i class="mg-icon icon-close"></i>
@@ -69,7 +70,7 @@
     <dialog class="mg-modal mg-modal--right" id="dialog-right" closedby="any">
       <div class="mg-modal--header">
         <h3>Right Drawer</h3>
-        <form method="dialog" class="mg-marg0">
+        <form method="dialog">
           <button type="submit" class="mg-button--icon" data-action="close"
             aria-label="Close dialog">
             <i class="mg-icon icon-close"></i>
@@ -102,7 +103,7 @@
     <dialog class="mg-modal mg-modal--left" id="dialog-left" closedby="any">
       <div class="mg-modal--header">
         <h3>Left Drawer</h3>
-        <form method="dialog" class="mg-marg0">
+        <form method="dialog">
           <button type="submit" class="mg-button--icon" data-action="close"
             aria-label="Close dialog">
             <i class="mg-icon icon-close"></i>
@@ -128,7 +129,7 @@
     <dialog class="mg-modal mg-modal--bottom" id="dialog-bottom" closedby="any">
       <div class="mg-modal--header">
         <h3>Bottom Sheet</h3>
-        <form method="dialog" class="mg-marg0">
+        <form method="dialog">
           <button type="submit" class="mg-button--icon" data-action="close"
             aria-label="Close dialog">
             <i class="mg-icon icon-close"></i>
@@ -158,7 +159,7 @@
     <dialog class="mg-modal mg-modal--fullscreen" id="dialog-fullscreen" closedby="any">
       <div class="mg-modal--header">
         <h3>Fullscreen View</h3>
-        <form method="dialog" class="mg-marg0">
+        <form method="dialog">
           <button type="submit" class="mg-button--icon" data-action="close"
             aria-label="Close dialog">
             <i class="mg-icon icon-close"></i>

@@ -1,5 +1,11 @@
 @use "../mg-variables";
 
+// @component icon
+// @tag i
+// @selector .mg-icon
+// @description Pure-CSS, SVG, or emoji icon container with xs..5xl size modifiers and bold stroke option
+// @template <i class="mg-icon icon-search" aria-hidden="true"></i>
+
 $icon-prefix: "mg-icon";
 
 .#{$icon-prefix} {
@@ -9,19 +15,23 @@ $icon-prefix: "mg-icon";
   background-size: contain;
   box-sizing: content-box;
   display: inline-flex;
+  flex-shrink: 0;
   font-size: medium;
   font-style: normal;
   font-weight: 400;
   justify-content: center;
   line-height: 1;
-  margin-left: 0.4rem;
-  margin-right: 0.4rem;
-  min-height: 2rem;
-  min-width: 2rem;
+  min-height: 1.8rem;
+  min-width: 1.8rem;
   position: relative;
   text-align: center;
   user-select: none;
   vertical-align: middle;
+
+  > svg {
+    width: 1em;
+    height: 1em;
+  }
 
   &::before,
   &::after {
@@ -33,7 +43,7 @@ $icon-prefix: "mg-icon";
     transform: translate(-50%, -50%);
   }
 
-  // When used with inner text or emojis (without pseudo-icon classes), disable empty pseudo-elements
+  // Disable empty pseudo-elements when wrapping inner text, SVGs, or emojis
   &:not([class*="icon-"]):not([class*="svg-icon-"]) {
     &::before,
     &::after {

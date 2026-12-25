@@ -1,40 +1,39 @@
 <section id="card">
   <h2>Card</h2>
-  <code>mg-card</code>
   <p>
-    Semantic, container-aware card component built on <code>&lt;article class="mg-card"&gt;</code>.
-    Direct children such as media (<code>&lt;img&gt;</code>), headings, content, and <code>&lt;footer&gt;</code>
-    are styled automatically without mandatory wrapper divs.
-    Modifiers: <code>mg-card--flat</code>, <code>mg-card--outlined</code>, <code>mg-card--compact</code>,
-    <code>mg-card--interactive</code>, <code>mg-card--horizontal</code>, and <code>mg-card--link</code>.
+    Semantic, container-aware <code>&lt;article class="mg-card"&gt;</code> styling direct media,
+    <code>&lt;header&gt;</code>, content, and <code>&lt;footer&gt;</code> children without wrapper boilerplate.
+    Modifiers: <code>mg-card--flat</code>, <code>mg-card--outline</code>, <code>mg-card--sm</code>,
+    <code>mg-card--lg</code>, <code>mg-card--interactive</code>, <code>mg-card--horizontal</code>, and
+    <code>mg-card--link</code>.
   </p>
 
   <h3>Basic &amp; Variants</h3>
   <div data-toggle="htmlpreview">
     <div class="mg-grid">
       <article class="mg-card">
-        <header class="mg-rounded1 mg-container mg-initial">
-          <h4>Default Card</h4>
-          <span class="mg-badge success">New</span>
+        <header>
+          <h4>Elevated Card</h4>
+          <span class="mg-badge mg-badge--soft mg-badge--success">New</span>
         </header>
-        <p>Elevated surface using Mg+ radius, shadow, and adaptive light/dark colors.</p>
+        <p>Elevated surface using Mg+ radius, shadow, and adaptive light/dark tokens.</p>
         <footer>
-          <button class="mg-button mg-button--small">Action</button>
-          <button class="mg-button mg-button--clear mg-button--small">Cancel</button>
+          <button class="mg-button mg-button--sm">Deploy</button>
+          <button class="mg-button mg-button--ghost mg-button--sm">Cancel</button>
         </footer>
       </article>
 
       <article class="mg-card mg-card--flat">
         <h4>Flat Card</h4>
-        <p>No box-shadow, subtle border. Ideal for dashboards and dense lists.</p>
+        <p>Subtle secondary surface without shadow for dense dashboards.</p>
         <footer>
           <a href="#card">Learn more</a>
         </footer>
       </article>
 
-      <article class="mg-card mg-card--outlined mg-card--compact">
-        <h4>Outlined Compact</h4>
-        <p>Transparent background with tighter padding and spacing.</p>
+      <article class="mg-card mg-card--outline mg-card--sm">
+        <h4>Outline Compact</h4>
+        <p>Transparent surface with crisp border and compact padding.</p>
       </article>
     </div>
   </div>
@@ -44,16 +43,15 @@
     <div class="mg-grid">
       <article class="mg-card">
         <h4><a href="#card" class="mg-card--link">Primary Card Destination</a></h4>
-        <p>The entire card is clickable via <code>.mg-card--link</code>, while footer buttons stay independently
-          interactive.</p>
+        <p>The entire card is clickable via <code>.mg-card--link</code>, while footer buttons stay independently interactive.</p>
         <footer>
-          <button type="button" class="mg-button mg-button--outline mg-button--small">Save</button>
+          <button type="button" class="mg-button mg-button--outline mg-button--sm">Bookmark</button>
         </footer>
       </article>
     </div>
   </div>
 
-  <h3>Choice Cards (Native CSS with <code>:has(:checked)</code>)</h3>
+  <h3>Choice Cards (Zero-JS <code>:has(:checked)</code>)</h3>
   <div data-toggle="htmlpreview">
     <div class="mg-grid">
       <label class="mg-card mg-card--flat">
@@ -61,7 +59,7 @@
           <input type="radio" name="mg-card-plan" checked />
           <strong>Starter</strong>
         </span>
-        <p>Pure CSS library via CDN or npm.</p>
+        <p>Zero-build semantic CSS library via CDN or npm.</p>
       </label>
 
       <label class="mg-card mg-card--flat">
@@ -69,7 +67,7 @@
           <input type="radio" name="mg-card-plan" />
           <strong>Pro</strong>
         </span>
-        <p>Includes design tokens and custom theming.</p>
+        <p>Semantic tokens, UnoCSS preset, and headless UI adapters.</p>
       </label>
     </div>
   </div>

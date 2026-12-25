@@ -1,53 +1,40 @@
 <section id="getting-started">
-    <h2>Getting Started</h2>
-    <p>Mg+ is a lightweight, modern <strong>Pure CSS library</strong>. Include the CSS file in your project and start using semantic HTML5 and predefined utility classes with zero JavaScript required.</p>
+  <h2>Getting Started</h2>
+  <p>
+    MgPlus v2 is an agentic-first, zero-JS semantic CSS library. Load one stylesheet for base typography, composable
+    layouts, and native HTML5 components — and optionally pair with <code>@mgplus/unocss</code> or
+    <code>@mgplus/ark</code>.
+  </p>
 
-    <h3>Quick start (Pure CSS)</h3>
-    <p>To quickly get started with Mg+, follow these steps:</p>
-    <div class="mg-timeline">
-        <ol>
-            <li>Include the Mg+ CSS file in the <code>&lt;head&gt;</code> section of your HTML file:
-                <pre><code>&lt;link rel="stylesheet" href="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css" /&gt;</code></pre>
-            </li>
-            <li>Start using the predefined classes with standard HTML5 elements:
-                <pre><code>&lt;button class="mg-button"&gt;Click me&lt;/button&gt;</code></pre>
-            </li>
-        </ol>
-    </div>
+  <h3>Quick Start (CDN or npm)</h3>
+  <ol class="mg-timeline">
+    <li data-state="done">
+      <strong>Include Core CSS</strong>
+      <pre><code>&lt;link rel="stylesheet" href="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css" /&gt;</code></pre>
+    </li>
+    <li data-state="done">
+      <strong>Compose Semantic HTML5</strong>
+      <pre><code>&lt;div class="mg-cluster"&gt;
+  &lt;button class="mg-button"&gt;Deploy&lt;/button&gt;
+  &lt;button class="mg-button mg-button--soft mg-button--success"&gt;Preview&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    </li>
+    <li aria-current="step">
+      <strong>(Optional) Legacy Browser Auto-Compat</strong>
+      <pre><code>&lt;script type="module" src="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-vanilla.js?autocompat"&gt;&lt;/script&gt;</code></pre>
+    </li>
+  </ol>
 
-    <h3>Customizable CSS Variables</h3>
-    <p>To customize Mg+ variables, simply override the root variables in your CSS:</p>
-    <pre><code>:root {
-    --mg-color-primary: #3498db;
-    --mg-color-secondary: #2ecc71;
-    --mg-control-radius: 1.5rem;
-    --mg-input-radius: 1.5rem;
-    --mg-control-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.2);
+  <h3>Customize via Semantic CSS Variables</h3>
+  <pre><code>:root {
+  --mg-primary: #4f46e5;
+  --mg-radius: 0.8rem;
+  --mg-gap: 1.2rem;
 }</code></pre>
 
-    <h3>Pure CSS Browser Primitives (Zero-JS)</h3>
-    <p>
-        Mg+ leverages modern web platform standards out of the box with zero JavaScript:
-    </p>
-    <ul>
-        <li><strong>Accordions &amp; Collapses:</strong> Native HTML5 <code>&lt;details class="mg-collapse"&gt;</code> and <code>&lt;details class="mg-accordion"&gt;</code></li>
-        <li><strong>Modals &amp; Drawers:</strong> Native HTML5 <code>&lt;dialog class="mg-modal"&gt;</code> with blurred <code>::backdrop</code> and <code>&lt;form method="dialog"&gt;</code></li>
-        <li><strong>Popovers &amp; Dropdowns:</strong> HTML5 Popover API <code>&lt;div popover class="mg-popover"&gt;</code> with <code>popovertarget</code>, plus pure-CSS <code>&lt;details class="mg-dropdown"&gt;</code></li>
-        <li><strong>Tabs:</strong> CSS <code>:has()</code>-driven tabs with hidden radio inputs</li>
-        <li><strong>Responsive Grids:</strong> Modern intrinsic CSS Grid (<code>.mg-grid</code>)</li>
-        <li><strong>Dark Mode:</strong> CSS <code>light-dark()</code> color functions matching system or <code>data-theme</code> attribute</li>
-    </ul>
-
-    <h3>Auto-Compat for Older Browsers (Optional)</h3>
-    <p>
-        For legacy browsers that do not yet support modern standards (like native Popover API, <code>&lt;dialog&gt;</code>, CSS <code>:has()</code>, or <code>light-dark()</code>), include the optional auto-compat script at the end of your page. It performs feature detection and only activates polyfills when features are missing:
-    </p>
-    <pre><code>&lt;script type="module" src="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-vanilla.js?autocompat"&gt;&lt;/script&gt;</code></pre>
-
-    <h4>Configure Dark Mode</h4>
-    <p>
-        Set the theme preference on your root <code>&lt;html&gt;</code> element:
-        <code>data-theme="dark|light|auto"</code>.
-    </p>
-    <p>"auto" mode uses the user's system browser preference via <code>prefers-color-scheme</code>.</p>
+  <h3>Theme Mode</h3>
+  <p>
+    Set <code>&lt;html data-theme="auto | light | dark"&gt;</code>. Adaptive tokens automatically switch via CSS
+    <code>light-dark()</code> with built-in hex fallbacks for older engines.
+  </p>
 </section>

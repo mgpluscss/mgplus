@@ -1,148 +1,869 @@
 {
   "$schema": "https://mgpluscss.com/schemas/components.v2.json",
-  "version": "2.0.0",
+  "version": "2.0.0-alpha.0",
+  "generatedFrom": "@mgplus/core PostCSS AST + SCSS @component metadata",
+  "globals": {
+    "tones": [
+      "primary",
+      "success",
+      "warning",
+      "danger",
+      "info",
+      "neutral"
+    ],
+    "toneGrammar": "Apply [data-tone='<tone>'] on any element/container or .mg-<component>--<tone> on any component to scope --mg-accent.",
+    "sizes": [
+      "sm",
+      "lg"
+    ],
+    "sizeGrammar": "Apply [data-size='sm|lg'] on any container to cascade control sizing, or .mg-<component>--sm / .mg-<component>--lg directly."
+  },
   "components": [
+    {
+      "name": "accordion",
+      "tag": "details",
+      "selector": ".mg-accordion",
+      "description": "Boxed disclosure card built on native <details>; group with name=\"...\" for mutually exclusive accordions",
+      "modifiers": [],
+      "slots": [
+        "summary"
+      ],
+      "states": [
+        "[open]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-radius",
+        "--mg-radius-sm",
+        "--mg-surface-elevated",
+        "--mg-text"
+      ],
+      "localVars": [
+        "--mg-control-radius"
+      ],
+      "template": "<details class=\"mg-accordion\" name=\"faq\"><summary>Question</summary><p>Answer</p></details>"
+    },
     {
       "name": "alert",
       "tag": "div",
       "selector": ".mg-alert",
-      "modifiers": [".mg-alert.success", ".mg-alert.warning", ".mg-alert.danger"],
-      "aria": { "role": "alert" },
-      "tokens": ["--mg-surface", "--mg-border-subtle", "--mg-accent", "--mg-success", "--mg-warning", "--mg-danger"]
+      "description": "Status notification banner with soft, outline, and solid surfaces",
+      "modifiers": [
+        ".mg-alert--outline",
+        ".mg-alert--solid"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "aria": {
+        "role": "alert"
+      },
+      "tokens": [
+        "--mg-accent",
+        "--mg-accent-contrast",
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-radius",
+        "--mg-surface-elevated",
+        "--mg-surface-subtle",
+        "--mg-text"
+      ],
+      "localVars": [
+        "--mg-control-radius"
+      ],
+      "template": "<div class=\"mg-alert mg-alert--info\" role=\"alert\">Informational message</div>"
     },
     {
       "name": "badge",
       "tag": "span",
       "selector": ".mg-badge",
-      "modifiers": [".mg-badge.success", ".mg-badge.warning", ".mg-badge.danger"],
-      "tokens": ["--mg-accent", "--mg-success", "--mg-warning", "--mg-danger"]
+      "description": "Inline status label with solid, soft, outline, pill, and size modifiers",
+      "modifiers": [
+        ".mg-badge--lg",
+        ".mg-badge--outline",
+        ".mg-badge--pill",
+        ".mg-badge--sm",
+        ".mg-badge--soft"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-accent-contrast",
+        "--mg-base-font-size",
+        "--mg-border-width",
+        "--mg-radius",
+        "--mg-radius-full",
+        "--mg-surface",
+        "--mg-surface-subtle"
+      ],
+      "localVars": [
+        "--mg-control-radius"
+      ],
+      "template": "<span class=\"mg-badge mg-badge--soft mg-badge--success\">Active</span>"
     },
     {
       "name": "button",
       "tag": "button",
       "selector": ".mg-button",
-      "modifiers": [".mg-button--outline", ".mg-button--clear", ".mg-button--small", ".mg-button--large", ".mg-button--transparent", ".mg-button--icon"],
-      "tokens": ["--mg-accent", "--mg-control-radius", "--mg-control-shadow"]
+      "description": "Semantic button and action control supporting orthogonal tones, surfaces, sizes, icons, and aria-busy spinner",
+      "modifiers": [
+        ".mg-button--block",
+        ".mg-button--ghost",
+        ".mg-button--icon",
+        ".mg-button--lg",
+        ".mg-button--outline",
+        ".mg-button--pill",
+        ".mg-button--sm",
+        ".mg-button--soft"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        ":disabled",
+        "[aria-busy=\"true\"]",
+        "[open]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-accent-contrast",
+        "--mg-base-font-size",
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-control-height",
+        "--mg-control-height-lg",
+        "--mg-control-height-sm",
+        "--mg-radius",
+        "--mg-radius-full",
+        "--mg-shadow-sm",
+        "--mg-surface",
+        "--mg-surface-subtle",
+        "--mg-text",
+        "--mg-text-muted"
+      ],
+      "localVars": [
+        "--mg-btn-bg",
+        "--mg-btn-border",
+        "--mg-btn-color",
+        "--mg-control-fs",
+        "--mg-control-h",
+        "--mg-control-px",
+        "--mg-control-radius"
+      ],
+      "template": "<button type=\"button\" class=\"mg-button\">Save</button>"
     },
     {
       "name": "card",
       "tag": "article",
       "selector": ".mg-card",
-      "modifiers": [".mg-card--flat", ".mg-card--outlined", ".mg-card--compact", ".mg-card--interactive", ".mg-card--horizontal"],
-      "slots": [".mg-card--link"],
-      "tokens": ["--mg-surface", "--mg-border-subtle", "--mg-control-radius", "--mg-control-shadow"]
+      "description": "Container-aware surface card supporting direct media/header/footer children, stretched links, and zero-JS choice cards",
+      "modifiers": [
+        ".mg-card--flat",
+        ".mg-card--horizontal",
+        ".mg-card--interactive",
+        ".mg-card--lg",
+        ".mg-card--outline",
+        ".mg-card--sm"
+      ],
+      "slots": [
+        "header",
+        "footer",
+        ".mg-card--header",
+        ".mg-card--footer",
+        ".mg-card--media",
+        ".mg-card--link"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        ":checked"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-radius",
+        "--mg-shadow",
+        "--mg-surface-elevated",
+        "--mg-surface-subtle",
+        "--mg-text"
+      ],
+      "localVars": [
+        "--mg-card-gap",
+        "--mg-card-pad",
+        "--mg-control-radius",
+        "--mg-control-shadow"
+      ],
+      "template": "<article class=\"mg-card\"><header><h4>Title</h4></header><p>Body</p><footer><button class=\"mg-button mg-button--sm\">Action</button></footer></article>"
     },
     {
       "name": "check",
       "tag": "label",
       "selector": ".mg-check",
+      "description": "Direct native checkbox label without extra icon wrappers",
       "modifiers": [],
-      "tokens": ["--mg-accent", "--mg-border", "--mg-border-subtle"]
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        ":checked",
+        ":disabled"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-accent-contrast",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-input-bg",
+        "--mg-surface-subtle",
+        "--mg-text"
+      ],
+      "template": "<label class=\"mg-check\"><input type=\"checkbox\" /> Accept terms</label>"
+    },
+    {
+      "name": "cluster",
+      "tag": "div",
+      "selector": ".mg-cluster",
+      "description": "Horizontal wrapping flex bar for toolbars, headers, badges, and button groups",
+      "modifiers": [
+        ".mg-cluster--between",
+        ".mg-cluster--center",
+        ".mg-cluster--end",
+        ".mg-cluster--nowrap"
+      ],
+      "tokens": [
+        "--mg-gap"
+      ],
+      "template": "<div class=\"mg-cluster mg-cluster--between\"><h3>Heading</h3><button class=\"mg-button mg-button--sm\">New</button></div>"
     },
     {
       "name": "collapse",
       "tag": "details",
       "selector": ".mg-collapse",
-      "modifiers": [],
-      "slots": ["summary", ".mg-collapse--content"],
-      "tokens": ["--mg-border", "--mg-control-radius"]
+      "description": "Minimal disclosure panel built on native <details> and <summary>",
+      "modifiers": [
+        ".mg-collapse--card"
+      ],
+      "slots": [
+        "summary",
+        ".mg-collapse--content"
+      ],
+      "states": [
+        "[open]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-radius",
+        "--mg-radius-sm",
+        "--mg-surface-elevated",
+        "--mg-text"
+      ],
+      "localVars": [
+        "--mg-control-radius"
+      ],
+      "template": "<details class=\"mg-collapse\"><summary>More details</summary><div class=\"mg-collapse--content\">Hidden content</div></details>"
+    },
+    {
+      "name": "container",
+      "tag": "div",
+      "selector": ".mg-container",
+      "description": "Centered max-width responsive page wrapper",
+      "modifiers": [
+        ".mg-container--fluid",
+        ".mg-container--lg",
+        ".mg-container--sm"
+      ],
+      "tokens": [
+        "--mg-container-max"
+      ],
+      "template": "<main class=\"mg-container\">...</main>"
     },
     {
       "name": "dropdown",
       "tag": "details",
       "selector": ".mg-dropdown",
+      "description": "Pure-CSS dropdown menu using native <details> with click-outside light-dismiss",
+      "modifiers": [
+        ".mg-dropdown--end",
+        ".mg-dropdown--up"
+      ],
+      "slots": [
+        "summary",
+        ".mg-dropdown--content"
+      ],
+      "states": [
+        "[open]",
+        "[popover]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-radius",
+        "--mg-shadow-lg",
+        "--mg-surface-elevated",
+        "--mg-text",
+        "--mg-zindex-max"
+      ],
+      "localVars": [
+        "--mg-control-radius"
+      ],
+      "template": "<details class=\"mg-dropdown\"><summary class=\"mg-button mg-icon-dropdown\">Actions</summary><div class=\"mg-dropdown--content\"><nav class=\"mg-nav\"><a href=\"#edit\">Edit</a></nav></div></details>"
+    },
+    {
+      "name": "field",
+      "tag": "div",
+      "selector": ".mg-field",
+      "description": "Form field stack with label, control, hint text, and automatic zero-JS error reveal on :user-invalid or aria-invalid",
       "modifiers": [],
-      "slots": ["summary", ".mg-dropdown--content"],
-      "tokens": ["--mg-surface", "--mg-border", "--mg-control-radius", "--mg-control-shadow", "--mg-zindex-max"]
+      "slots": [
+        "label",
+        ".mg-field--hint",
+        ".mg-field--error"
+      ],
+      "states": [
+        ":user-invalid",
+        "[aria-invalid=\"true\"]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-base-font-size",
+        "--mg-danger",
+        "--mg-text-muted"
+      ],
+      "template": "<div class=\"mg-field\"><label for=\"email\">Email</label><input id=\"email\" type=\"email\" required /><small class=\"mg-field--hint\">Work email</small><small class=\"mg-field--error\">Enter a valid email</small></div>"
+    },
+    {
+      "name": "grid",
+      "tag": "div",
+      "selector": ".mg-grid",
+      "description": "Intrinsic auto-fit CSS Grid controlled via --mg-col-min and --mg-gap",
+      "modifiers": [
+        ".mg-cols-1",
+        ".mg-cols-12",
+        ".mg-cols-2",
+        ".mg-cols-3",
+        ".mg-cols-4",
+        ".mg-cols-6",
+        ".mg-grid--auto"
+      ],
+      "slots": [
+        ".mg-col-span-full",
+        ".mg-col-span-2",
+        ".mg-col-span-3",
+        ".mg-col-span-4",
+        ".mg-col-span-6"
+      ],
+      "tokens": [
+        "--mg-gap"
+      ],
+      "localVars": [
+        "--mg-col-min"
+      ],
+      "template": "<div class=\"mg-grid\" style=\"--mg-col-min: 24rem\">...</div>"
     },
     {
       "name": "group",
       "tag": "div",
       "selector": ".mg-group",
-      "modifiers": [".mg-group--outline"],
-      "tokens": ["--mg-control-shadow"]
+      "description": "Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns",
+      "modifiers": [
+        ".mg-group--lg",
+        ".mg-group--outline",
+        ".mg-group--sm"
+      ],
+      "tokens": [
+        "--mg-base-font-size",
+        "--mg-border-width",
+        "--mg-control-height-lg",
+        "--mg-control-height-sm",
+        "--mg-radius",
+        "--mg-shadow"
+      ],
+      "localVars": [
+        "--mg-control-fs",
+        "--mg-control-h",
+        "--mg-control-px",
+        "--mg-control-radius",
+        "--mg-control-shadow"
+      ],
+      "template": "<div class=\"mg-group\"><input type=\"search\" placeholder=\"Search...\" /><button class=\"mg-button\">Go</button></div>"
     },
     {
       "name": "icon",
       "tag": "i",
       "selector": ".mg-icon",
-      "modifiers": [".mg-icon--bold", ".mg-icon--s", ".mg-icon--m", ".mg-icon--l", ".mg-icon--xl", ".mg-icon--2xl"],
-      "tokens": ["--mg-icon-border-width"]
+      "description": "Pure-CSS, SVG, or emoji icon container with xs..5xl size modifiers and bold stroke option",
+      "modifiers": [
+        ".mg-icon--2xl",
+        ".mg-icon--3xl",
+        ".mg-icon--4xl",
+        ".mg-icon--5xl",
+        ".mg-icon--action",
+        ".mg-icon--bold",
+        ".mg-icon--lg",
+        ".mg-icon--md",
+        ".mg-icon--sm",
+        ".mg-icon--xl",
+        ".mg-icon--xs"
+      ],
+      "states": [
+        "[open]"
+      ],
+      "tokens": [
+        "--mg-base-font-size",
+        "--mg-icon-border-width",
+        "--mg-text"
+      ],
+      "template": "<i class=\"mg-icon icon-search\" aria-hidden=\"true\"></i>"
     },
     {
-      "name": "loader",
-      "tag": "span",
-      "selector": ".mg-loader",
-      "modifiers": [],
-      "aria": { "role": "status" },
-      "tokens": ["--mg-accent", "--mg-border-subtle"]
+      "name": "input",
+      "tag": "div",
+      "selector": ".mg-input",
+      "description": "Text input control and inline icon/action input wrapper",
+      "modifiers": [
+        ".mg-input--lg",
+        ".mg-input--sm"
+      ],
+      "states": [
+        ":disabled",
+        ":user-invalid",
+        "[aria-invalid=\"true\"]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-base-font-size",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-control-height",
+        "--mg-control-height-lg",
+        "--mg-control-height-sm",
+        "--mg-danger",
+        "--mg-input-bg",
+        "--mg-radius",
+        "--mg-surface-subtle",
+        "--mg-text",
+        "--mg-text-muted"
+      ],
+      "localVars": [
+        "--mg-control-fs",
+        "--mg-control-h",
+        "--mg-control-px",
+        "--mg-input-radius"
+      ],
+      "template": "<div class=\"mg-input\"><i class=\"mg-icon icon-search\"></i><input type=\"search\" placeholder=\"Filter...\" /></div>"
     },
     {
       "name": "modal",
       "tag": "dialog",
       "selector": ".mg-modal",
-      "modifiers": [".mg-modal--left", ".mg-modal--right", ".mg-modal--top", ".mg-modal--bottom", ".mg-modal--fullscreen"],
-      "slots": [".mg-modal--header", ".mg-modal--body", ".mg-modal--footer"],
-      "aria": { "modal": true },
-      "tokens": ["--mg-surface", "--mg-border-subtle", "--mg-control-radius", "--mg-zindex-max"]
+      "description": "Top-layer native <dialog> modal, side drawer, bottom/top sheet, and fullscreen dialog",
+      "modifiers": [
+        ".mg-modal--bottom",
+        ".mg-modal--fullscreen",
+        ".mg-modal--left",
+        ".mg-modal--lg",
+        ".mg-modal--right",
+        ".mg-modal--sm",
+        ".mg-modal--top"
+      ],
+      "slots": [
+        ".mg-modal--header",
+        ".mg-modal--body",
+        ".mg-modal--footer"
+      ],
+      "states": [
+        "[open]"
+      ],
+      "tokens": [
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-radius",
+        "--mg-shadow-lg",
+        "--mg-surface-elevated",
+        "--mg-text"
+      ],
+      "localVars": [
+        "--mg-control-radius",
+        "--mg-drawer-x",
+        "--mg-drawer-y",
+        "--mg-modal-width"
+      ],
+      "template": "<dialog class=\"mg-modal\" id=\"dlg\" closedby=\"any\"><div class=\"mg-modal--header\"><h3>Title</h3><form method=\"dialog\"><button class=\"mg-button--icon\" aria-label=\"Close\"><i class=\"mg-icon icon-close\"></i></button></form></div><div class=\"mg-modal--body\"><p>Content</p></div><div class=\"mg-modal--footer\"><form method=\"dialog\"><button class=\"mg-button\">Done</button></form></div></dialog>"
     },
     {
       "name": "nav",
-      "tag": "ul",
+      "tag": "nav",
       "selector": ".mg-nav",
-      "modifiers": [],
-      "aria": { "role": "menu" },
-      "tokens": ["--mg-accent", "--mg-text", "--mg-border-subtle"]
+      "description": "Vertical, inline, or pill navigation bar supporting direct <a> children or <ul><li><a> lists",
+      "modifiers": [
+        ".mg-nav--inline",
+        ".mg-nav--pills"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        "[aria-current=\"page\"]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-accent-contrast",
+        "--mg-radius",
+        "--mg-radius-sm",
+        "--mg-surface-subtle",
+        "--mg-text"
+      ],
+      "localVars": [
+        "--mg-control-radius",
+        "--mg-nav-active-bg",
+        "--mg-nav-active-color"
+      ],
+      "template": "<nav class=\"mg-nav mg-nav--inline\"><a href=\"#overview\" aria-current=\"page\">Overview</a><a href=\"#settings\">Settings</a></nav>"
     },
     {
       "name": "popover",
       "tag": "div",
       "selector": ".mg-popover",
-      "modifiers": [],
-      "tokens": ["--mg-surface", "--mg-border", "--mg-control-radius", "--mg-control-shadow"]
+      "description": "Native HTML5 [popover] floating panel and compact .mg-tooltip",
+      "modifiers": [
+        ".mg-tooltip"
+      ],
+      "states": [
+        "[popover]"
+      ],
+      "tokens": [
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-radius",
+        "--mg-shadow-lg",
+        "--mg-surface-elevated",
+        "--mg-text",
+        "--mg-zindex-max"
+      ],
+      "localVars": [
+        "--mg-control-radius"
+      ],
+      "template": "<button class=\"mg-button\" popovertarget=\"pop-1\">Details</button><div id=\"pop-1\" popover class=\"mg-popover\">Popover body</div>"
     },
     {
       "name": "progress",
       "tag": "progress",
       "selector": ".mg-progress",
-      "modifiers": [],
-      "tokens": ["--mg-accent", "--mg-border-subtle", "--mg-control-radius"]
+      "description": "Single-element native <progress> bar supporting semantic tones and sizes",
+      "modifiers": [
+        ".mg-progress--lg",
+        ".mg-progress--sm"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-border-subtle",
+        "--mg-radius-full"
+      ],
+      "template": "<progress class=\"mg-progress mg-progress--success\" value=\"75\" max=\"100\"></progress>"
     },
     {
       "name": "radio",
       "tag": "label",
       "selector": ".mg-radio",
+      "description": "Direct native radio button label without extra icon wrappers",
       "modifiers": [],
-      "tokens": ["--mg-accent", "--mg-border", "--mg-border-subtle"]
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        ":checked",
+        ":disabled"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-accent-contrast",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-input-bg",
+        "--mg-surface-subtle",
+        "--mg-text"
+      ],
+      "template": "<label class=\"mg-radio\"><input type=\"radio\" name=\"plan\" checked /> Pro</label>"
+    },
+    {
+      "name": "range",
+      "tag": "input",
+      "selector": "input[type=\"range\"]",
+      "description": "Native range slider styled across WebKit and Firefox",
+      "modifiers": [],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        ":disabled"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-border-subtle",
+        "--mg-radius-full",
+        "--mg-shadow-sm"
+      ],
+      "template": "<input type=\"range\" min=\"0\" max=\"100\" value=\"50\" />"
+    },
+    {
+      "name": "select",
+      "tag": "select",
+      "selector": "select",
+      "description": "Direct native <select> control with adaptive light/dark SVG chevron and forced-colors fallback",
+      "modifiers": [],
+      "states": [
+        ":disabled"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-base-font-size",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-control-height",
+        "--mg-input-bg",
+        "--mg-radius",
+        "--mg-surface-elevated",
+        "--mg-surface-subtle",
+        "--mg-text"
+      ],
+      "localVars": [
+        "--mg-control-fs",
+        "--mg-control-h",
+        "--mg-control-px",
+        "--mg-input-radius",
+        "--mg-select-icon"
+      ],
+      "template": "<select aria-label=\"Plan\"><option value=\"pro\">Pro</option></select>"
+    },
+    {
+      "name": "spinner",
+      "tag": "span",
+      "selector": ".mg-spinner",
+      "description": "Single-element pure-CSS loading spinner",
+      "modifiers": [
+        ".mg-spinner--lg",
+        ".mg-spinner--sm"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "aria": {
+        "role": "status"
+      },
+      "tokens": [
+        "--mg-accent",
+        "--mg-border-subtle"
+      ],
+      "template": "<span class=\"mg-spinner\" role=\"status\" aria-label=\"Loading\"></span>"
+    },
+    {
+      "name": "stack",
+      "tag": "div",
+      "selector": ".mg-stack",
+      "description": "Vertical flex layout primitive with configurable --mg-gap and zeroed direct child margins",
+      "modifiers": [
+        ".mg-stack--lg",
+        ".mg-stack--sm"
+      ],
+      "tokens": [
+        "--mg-gap"
+      ],
+      "template": "<div class=\"mg-stack\">...</div>"
     },
     {
       "name": "table",
       "tag": "table",
-      "selector": ".mg-table",
-      "modifiers": [".mg-table--responsive", ".mg-table--striped", ".mg-table--hover"],
-      "tokens": ["--mg-border-subtle", "--mg-surface"]
+      "selector": "table",
+      "description": "Semantic data table with striped, hover, bordered, size, and responsive scroll modifiers",
+      "modifiers": [
+        ".mg-table--bordered",
+        ".mg-table--hover",
+        ".mg-table--lg",
+        ".mg-table--responsive",
+        ".mg-table--sm",
+        ".mg-table--striped"
+      ],
+      "tokens": [
+        "--mg-base-font-size",
+        "--mg-border-subtle",
+        "--mg-surface-subtle"
+      ],
+      "template": "<table class=\"mg-table--striped mg-table--hover\"><thead><tr><th>Name</th></tr></thead><tbody><tr><td>Ada</td></tr></tbody></table>"
     },
     {
       "name": "tabs",
       "tag": "div",
       "selector": ".mg-tabs",
-      "modifiers": [],
-      "slots": [".mg-tabs--item", ".mg-tabs--radio"],
-      "tokens": ["--mg-accent", "--mg-border-subtle"]
+      "description": "Zero-JS CSS :has() radio tabs supporting flat or list markup and segmented pills",
+      "modifiers": [
+        ".mg-tabs--pills"
+      ],
+      "slots": [
+        ".mg-tabs--list",
+        ".mg-tabs--tab",
+        ".mg-tabs--panel"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        ":checked",
+        "[aria-selected=\"true\"]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-base-font-size",
+        "--mg-border-subtle",
+        "--mg-border-width",
+        "--mg-radius",
+        "--mg-shadow-sm",
+        "--mg-surface-elevated",
+        "--mg-surface-subtle",
+        "--mg-text",
+        "--mg-text-muted"
+      ],
+      "localVars": [
+        "--mg-control-radius"
+      ],
+      "template": "<div class=\"mg-tabs\"><div class=\"mg-tabs--list\" role=\"tablist\"><label class=\"mg-tabs--tab\"><input type=\"radio\" name=\"tabs\" checked />Tab 1</label><label class=\"mg-tabs--tab\"><input type=\"radio\" name=\"tabs\" />Tab 2</label></div><div class=\"mg-tabs--panel\">Panel 1</div><div class=\"mg-tabs--panel\">Panel 2</div></div>"
     },
     {
       "name": "timeline",
-      "tag": "ul",
+      "tag": "ol",
       "selector": ".mg-timeline",
-      "modifiers": [".mg-timeline--small", ".mg-timeline--large"],
-      "tokens": ["--mg-accent", "--mg-border", "--mg-timeline-bullet-size"]
+      "description": "Single-element vertical or horizontal stepper timeline on <ol> or <ul>",
+      "modifiers": [
+        ".mg-timeline--horizontal",
+        ".mg-timeline--lg",
+        ".mg-timeline--sm"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        "[aria-current=\"step\"]",
+        "[data-state=\"current\"]",
+        "[data-state=\"done\"]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-accent-contrast",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-surface-elevated",
+        "--mg-surface-subtle",
+        "--mg-timeline-bullet-size"
+      ],
+      "template": "<ol class=\"mg-timeline\"><li data-state=\"done\">Step 1</li><li aria-current=\"step\">Step 2</li><li>Step 3</li></ol>"
     },
     {
       "name": "toggle",
       "tag": "label",
       "selector": ".mg-toggle",
+      "description": "Native checkbox styled as an animated pill switch",
       "modifiers": [],
-      "tokens": ["--mg-accent", "--mg-border", "--mg-control-radius", "--mg-control-shadow"]
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        ":checked",
+        ":disabled"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-accent-contrast",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-input-bg",
+        "--mg-radius-full",
+        "--mg-shadow-sm",
+        "--mg-surface-subtle",
+        "--mg-text"
+      ],
+      "template": "<label class=\"mg-toggle\"><input type=\"checkbox\" checked /> Notifications</label>"
     }
   ]
 }

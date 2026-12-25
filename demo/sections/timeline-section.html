@@ -1,210 +1,51 @@
 <section id="timeline-section" class="section">
   <h2>Timeline</h2>
-  <p>Timelines are used to display a
-    list of events in chronological order. Below, you will find examples of how to use the timeline system to create a
-    variety of timeline states.</p>
-  <p> <code>mg-timeline</code> with <code>ul</code> or <code>ol</code> lists</p>
-  <p> <code>mg-timeline-inline</code> with <code>ul</code> or <code>ol</code> lists</p>
-  <p> Size modifiers: <code>mg-timeline--small</code> and <code>mg-timeline--large</code></p>
+  <p>
+    Single-element semantic <code>&lt;ol class="mg-timeline"&gt;</code> or <code>&lt;ul class="mg-timeline"&gt;</code>
+    with <code>data-state="done"</code>, <code>aria-current="step"</code>, <code>mg-timeline--horizontal</code>,
+    <code>mg-timeline--sm</code>, and <code>mg-timeline--lg</code>.
+  </p>
 
-  <div class="mg-row">
-    <div class="mg-m6">
-      <h3>Vertical (default)</h3>
+  <div class="mg-grid">
+    <div>
+      <h3>Vertical Ordered</h3>
       <div data-toggle="htmlpreview">
-        <div class="mg-timeline">
-        <ul>
-          <li class="active">
-            <div>2021</div>
-            <div>Project inception and initial development phase.</div>
+        <ol class="mg-timeline">
+          <li data-state="done">
+            <strong>v1.0 — Milligram Roots</strong>
+            <div>Minimalist CSS foundation.</div>
           </li>
-          <li class="active">
-            <div>2022</div>
-            <div>First release</div>
+          <li data-state="done">
+            <strong>v1.6 — Zero-JS Primitives</strong>
+            <div>Native dialog, details, popover, and light-dark().</div>
           </li>
-          <li class="current">
-            <div>2023</div>
-            <div>Enhancement</div>
+          <li aria-current="step">
+            <strong>v2.0 — Agentic &amp; Composable</strong>
+            <div>Pure semantic tokens, UnoCSS preset, and Ark adapters.</div>
           </li>
-          <li>
-            <div>2024</div>
-            <div>Stable release</div>
-          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div>
+      <h3>Compact Unordered (<code>mg-timeline--sm</code>)</h3>
+      <div data-toggle="htmlpreview">
+        <ul class="mg-timeline mg-timeline--sm">
+          <li data-state="done">Tokens generated</li>
+          <li data-state="done">Manifest validated</li>
+          <li aria-current="step">Ready for deployment</li>
         </ul>
-        </div>
-      </div>
-    </div>
-    <div class="mg-m6">
-      <h3>Vertical ordered</h3>
-      <div data-toggle="htmlpreview">
-        <div class="mg-timeline">
-        <ol>
-          <li class="active">
-            <div>2021</div>
-            <div>Project inception and initial development phase.</div>
-          </li>
-          <li class="active">
-            <div>2022</div>
-            <div>First release</div>
-          </li>
-          <li class="current">
-            <div>2023</div>
-            <div>Enhancement</div>
-          </li>
-          <li>
-            <div>2024</div>
-            <div>Stable release</div>
-          </li>
-        </ol>
-        </div>
       </div>
     </div>
   </div>
 
-  <div class="mg-row">
-    <div class="mg-m6">
-      <h3>Vertical small</h3>
-      <div data-toggle="htmlpreview">
-        <div class="mg-timeline mg-timeline--small">
-        <ol>
-          <li class="active">
-            <div>2021</div>
-            <div>Project inception and initial development phase.</div>
-          </li>
-          <li class="active">
-            <div>2022</div>
-            <div>First release</div>
-          </li>
-          <li class="current">
-            <div>2023</div>
-            <div>Enhancement</div>
-          </li>
-          <li>
-            <div>2024</div>
-            <div>Stable release</div>
-          </li>
-        </ol>
-        </div>
-      </div>
-    </div>
-    <div class="mg-m6">
-      <h3>Vertical large</h3>
-      <div data-toggle="htmlpreview">
-        <div class="mg-timeline mg-timeline--large">
-        <ol>
-          <li class="active">
-            <div>2021</div>
-            <div>Project inception and initial development phase.</div>
-          </li>
-          <li class="active">
-            <div>2022</div>
-            <div>First release</div>
-          </li>
-          <li class="current">
-            <div>2023</div>
-            <div>Enhancement</div>
-          </li>
-          <li>
-            <div>2024</div>
-            <div>Stable release</div>
-          </li>
-        </ol>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="mg-col">
-    <h3>Inline</h3>
-    <div data-toggle="htmlpreview">
-      <div class="mg-timeline-inline mg-m6">
-      <ul>
-        <li class="active">
-          <div>2021</div>
-          <div>Project inception and initial development phase.</div>
-        </li>
-        <li class="active">
-          <div>2022</div>
-          <div>First release</div>
-        </li>
-        <li class="current">
-          <div>2023</div>
-          <div>Enhancement</div>
-        </li>
-        <li>
-          <div>2024</div>
-          <div>Stable release</div>
-        </li>
-      </ul>
-      </div>
-    </div>
-    <h3>Inline ordered</h3>
-    <div data-toggle="htmlpreview">
-      <div class="mg-timeline-inline mg-m6">
-      <ol>
-        <li class="active">
-          <div>2021</div>
-          <div>Project inception and initial development phase.</div>
-        </li>
-        <li class="active">
-          <div>2022</div>
-          <div>First release</div>
-        </li>
-        <li class="current">
-          <div>2023</div>
-          <div>Enhancement</div>
-        </li>
-        <li>
-          <div>2024</div>
-          <div>Stable release</div>
-        </li>
-      </ol>
-      </div>
-    </div>
-    <h3>Inline small</h3>
-    <div data-toggle="htmlpreview">
-      <div class="mg-timeline-inline mg-timeline--small mg-m6">
-      <ol>
-        <li class="active">
-          <div>2021</div>
-          <div>Project inception and initial development phase.</div>
-        </li>
-        <li class="active">
-          <div>2022</div>
-          <div>First release</div>
-        </li>
-        <li class="current">
-          <div>2023</div>
-          <div>Enhancement</div>
-        </li>
-        <li>
-          <div>2024</div>
-          <div>Stable release</div>
-        </li>
-      </ol>
-      </div>
-    </div>
-    <h3>Inline large</h3>
-    <div data-toggle="htmlpreview">
-      <div class="mg-timeline-inline mg-timeline--large mg-m6">
-      <ol>
-        <li class="active">
-          <div>2021</div>
-          <div>Project inception and initial development phase.</div>
-        </li>
-        <li class="active">
-          <div>2022</div>
-          <div>First release</div>
-        </li>
-        <li class="current">
-          <div>2023</div>
-          <div>Enhancement</div>
-        </li>
-        <li>
-          <div>2024</div>
-          <div>Stable release</div>
-        </li>
-      </ol>
-      </div>
-    </div>
+  <h3>Horizontal Stepper (<code>mg-timeline--horizontal</code>)</h3>
+  <div data-toggle="htmlpreview">
+    <ol class="mg-timeline mg-timeline--horizontal">
+      <li data-state="done">Cart</li>
+      <li data-state="done">Billing</li>
+      <li aria-current="step">Review</li>
+      <li>Complete</li>
+    </ol>
   </div>
 </section>

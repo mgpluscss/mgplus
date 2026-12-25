@@ -1,47 +1,98 @@
-# MgPlus v2
+# MgPlus v2.0.0-alpha.0
 
-> Micro CSS library built on semantic HTML5 primitives, zero-JS interactive components, adaptive light/dark tokens, built-in print styles, and broad legacy browser compatibility (Firefox 50+, Chrome 66+, Safari 14+).
+> Agentic-first micro CSS library built on zero-JS native HTML5 primitives, orthogonal tone/surface/size modifiers, composable layout primitives, and adaptive `light-dark()` semantic tokens.
+> Auto-generated on build from `tokens.json`, SCSS `@component` metadata, and compiled `dist/mgplus.css`.
 
-## Packages
+## Packages & Entrypoints
 
-- `@mgplus/core`: Core CSS (`mgplus.css`), opt-in `utilities.css` and `grid-12.css`, design tokens (`tokens.json`), legacy compat runtime (`mgCompat`), and agentic artifacts (`llms.txt`, `SKILL.md`, `components.json`).
-- `@mgplus/unocss`: Official UnoCSS preset wired to `@mgplus/core` CSS custom properties.
-- `@mgplus/ark`: CSS adapters for Ark UI / Zag.js headless components.
-- `mgplus`: Unscoped CDN & npm re-export of `@mgplus/core`.
+- `@mgplus/core/css`: Lean semantic core (< 10.5 kB gzip) — tokens, base, 28 components, composable layout (`.mg-container`, `.mg-stack`, `.mg-cluster`, `.mg-grid`), and `.mg-icon` wrapper.
+- `@mgplus/core/icons.css`, `@mgplus/core/print.css`, `@mgplus/core/utilities.css`, `@mgplus/core/grid-12.css`: Modular opt-in stylesheets.
+- `mgplus/css` (`dist/mgplus.css`): Batteries-included single-file CDN bundle (core + icons + print + utilities + 12-column grid); `mgplus/core.css` exposes the lean core.
+- `@mgplus/unocss`: Official UnoCSS preset wired to `@mgplus/core` semantic CSS custom properties.
+- `@mgplus/ark/css`: Drop-in CSS attribute adapters (`[data-scope][data-part]`) for Ark UI / Zag.js headless primitives.
+- `@mgplus/core/tokens` & `@mgplus/core/components.json`: W3C DTCG design tokens and auto-generated machine-readable component manifest.
+- `@mgplus/core` (`registerCompat()`, `applyTheme()`): Optional legacy browser runtime (Firefox 50+, Chrome 66+, Safari 14+).
 
-## Entrypoints
+## Semantic Design Tokens
 
-- Core CSS (semantic HTML base, components, CSS icons, intrinsic layout, `@media print`): `@mgplus/core/css` (`dist/mgplus.css`)
-- Opt-in utilities (`[0-10]` spacing/sizing/colors/positioning/display/gap): `@mgplus/core/utilities.css` (`dist/utilities.css`)
-- Opt-in 12-column responsive grid (`.mg-x*`, `.mg-s*`, `.mg-m*`, `.mg-l*`, `.mg-xl*`): `@mgplus/core/grid-12.css` (`dist/grid-12.css`)
-- Design tokens (W3C JSON): `@mgplus/core/tokens` (`src/tokens.json`)
-- Component manifest (JSON): `@mgplus/core/components.json`
-- Optional legacy compatibility JS: `@mgplus/core` (`registerCompat()`, `applyTheme()`)
-
-## Semantic Design Tokens (v2)
-
-| Semantic Token | Legacy v1 Alias | Role |
+| Token | Default (Light / Dark) | Purpose |
 | --- | --- | --- |
-| `--mg-surface` | `--mg-color-initial` | Primary background surface |
-| `--mg-surface-subtle` | — | Subtle / elevated surface |
-| `--mg-text` | `--mg-color-secondary` | Primary text |
-| `--mg-text-muted` | `--mg-color-tertiary` | Secondary / muted text |
-| `--mg-border` | `--mg-color-quaternary` | Input / control borders |
-| `--mg-border-subtle` | `--mg-color-quinary` | Dividers / hover fills |
-| `--mg-accent` | `--mg-color-primary` | Brand accent color |
-| `--mg-danger` | `--mg-color-red` | Danger / error |
-| `--mg-warning` | `--mg-color-orange` | Warning |
-| `--mg-success` | `--mg-color-green` | Success |
-| `--mg-info` | `--mg-color-blue` | Info |
+| `--mg-primary` | `#2b62ef` | Brand primary color |
+| `--mg-accent` | `var(--mg-primary)` | Active scoped accent consumed by all components |
+| `--mg-accent-contrast` | `#ffffff` | Foreground text on solid `--mg-accent` fills |
+| `--mg-success` / `--mg-warning` / `--mg-danger` / `--mg-info` | `#23a136` / `#f07900` / `#e62b34` / `#0081f1` | Status intent colors |
+| `--mg-surface` | `#f6f9fc` / `#1d2229` | Page background surface |
+| `--mg-surface-subtle` | `#edf1f6` / `#262c35` | Subtle secondary / hover / striped surface |
+| `--mg-surface-elevated` | `#ffffff` / `#242a33` | Elevated card, modal, dropdown, popover surface |
+| `--mg-text` / `--mg-text-muted` | `#12161d`..`#e1e5eb` / `#414853`..`#a8aeb8` | Primary and secondary text |
+| `--mg-border` / `--mg-border-subtle` | `#79818d`..`#6c727b` / `#dadee5`..`#333840` | Interactive control border and subtle divider |
+| `--mg-radius` | `0.8rem` | Master radius (`--mg-control-radius` & `--mg-input-radius` override independently) |
+| `--mg-control-height` (`-sm` / `-lg`) | `4rem` (`3.2rem` / `4.8rem`) | Control height scale |
+| `--mg-gap` / `--mg-container-max` | `1.2rem` / `112rem` | Layout gap and container max-width |
+| `--mg-font-sans` / `--mg-font-mono` | System UI sans / mono | Font stacks |
+| `--mg-shadow-sm` / `--mg-shadow` / `--mg-shadow-lg` | Elevation shadows | Control, card, and overlay elevation |
 
-## Canonical Zero-JS HTML5 Patterns
+## Orthogonal Modifier Grammar
 
-- **Modal / Drawer:** `<dialog class="mg-modal" closedby="any">` (modifiers: `--left`, `--right`, `--top`, `--bottom`, `--fullscreen`)
-- **Dropdown:** `<details class="mg-dropdown"><summary class="mg-button">Menu</summary><div class="mg-dropdown--content">...</div></details>`
-- **Collapse / Accordion:** `<details class="mg-collapse" name="group"><summary>Title</summary><div class="mg-collapse--content">...</div></details>`
-- **Popover / Tooltip:** `<button popovertarget="tip">Info</button><div id="tip" popover class="mg-popover">...</div>`
-- **Tabs:** `<div class="mg-tabs">` with radio `<input type="radio" class="mg-tabs--radio">` + `<ul><li><label>` + `.mg-tabs--item` panels
-- **Card:** `<article class="mg-card">` (modifiers: `--flat`, `--outlined`, `--compact`, `--interactive`, `--horizontal`) or choice card `<label class="mg-card"><input type="radio|checkbox">...</label>`
-- **Form controls:** Direct `<select>`, `<label class="mg-check"><input type="checkbox">...</label>`, `<label class="mg-radio"><input type="radio">...</label>`, `<label class="mg-toggle"><input type="checkbox">...</label>` (no legacy `--icon` or `.mg-select` wrappers)
-- **Intrinsic Layout:** `.mg-container`, `.mg-grid`, `.mg-grid--auto`, `.mg-flex`, `.mg-row`, `.mg-col`
-- **Print Helpers:** `.mg-print-hidden`, `.mg-print-only`, `.mg-page-break-before`, `.mg-page-break-after`, `.mg-avoid-break`
+1. **Tone:** `data-tone="primary|success|warning|danger|info|neutral"` on any element/container OR `.mg-<component>--<tone>` scopes `--mg-accent`.
+2. **Surface:** `--outline`, `--soft`, `--ghost`, `--flat` (per component contract below).
+3. **Size:** `data-size="sm|lg"` on any container OR `.mg-<component>--sm` / `.mg-<component>--lg`.
+
+## Component Contracts (28 Auto-Extracted Components)
+
+- **accordion** (`<details>` / `.mg-accordion`): Boxed disclosure card built on native <details>; group with name="..." for mutually exclusive accordions | slots: `summary`
+  Template: `<details class="mg-accordion" name="faq"><summary>Question</summary><p>Answer</p></details>`
+- **alert** (`<div>` / `.mg-alert`): Status notification banner with soft, outline, and solid surfaces | modifiers: `.mg-alert--outline`, `.mg-alert--solid` | tones: `primary..neutral`
+  Template: `<div class="mg-alert mg-alert--info" role="alert">Informational message</div>`
+- **badge** (`<span>` / `.mg-badge`): Inline status label with solid, soft, outline, pill, and size modifiers | modifiers: `.mg-badge--lg`, `.mg-badge--outline`, `.mg-badge--pill`, `.mg-badge--sm`, `.mg-badge--soft` | tones: `primary..neutral`
+  Template: `<span class="mg-badge mg-badge--soft mg-badge--success">Active</span>`
+- **button** (`<button>` / `.mg-button`): Semantic button and action control supporting orthogonal tones, surfaces, sizes, icons, and aria-busy spinner | modifiers: `.mg-button--block`, `.mg-button--ghost`, `.mg-button--icon`, `.mg-button--lg`, `.mg-button--outline`, `.mg-button--pill`, `.mg-button--sm`, `.mg-button--soft` | tones: `primary..neutral`
+  Template: `<button type="button" class="mg-button">Save</button>`
+- **card** (`<article>` / `.mg-card`): Container-aware surface card supporting direct media/header/footer children, stretched links, and zero-JS choice cards | modifiers: `.mg-card--flat`, `.mg-card--horizontal`, `.mg-card--interactive`, `.mg-card--lg`, `.mg-card--outline`, `.mg-card--sm` | slots: `header`, `footer`, `.mg-card--header`, `.mg-card--footer`, `.mg-card--media`, `.mg-card--link` | tones: `primary..neutral`
+  Template: `<article class="mg-card"><header><h4>Title</h4></header><p>Body</p><footer><button class="mg-button mg-button--sm">Action</button></footer></article>`
+- **check** (`<label>` / `.mg-check`): Direct native checkbox label without extra icon wrappers | tones: `primary..neutral`
+  Template: `<label class="mg-check"><input type="checkbox" /> Accept terms</label>`
+- **cluster** (`<div>` / `.mg-cluster`): Horizontal wrapping flex bar for toolbars, headers, badges, and button groups | modifiers: `.mg-cluster--between`, `.mg-cluster--center`, `.mg-cluster--end`, `.mg-cluster--nowrap`
+  Template: `<div class="mg-cluster mg-cluster--between"><h3>Heading</h3><button class="mg-button mg-button--sm">New</button></div>`
+- **collapse** (`<details>` / `.mg-collapse`): Minimal disclosure panel built on native <details> and <summary> | modifiers: `.mg-collapse--card` | slots: `summary`, `.mg-collapse--content`
+  Template: `<details class="mg-collapse"><summary>More details</summary><div class="mg-collapse--content">Hidden content</div></details>`
+- **container** (`<div>` / `.mg-container`): Centered max-width responsive page wrapper | modifiers: `.mg-container--fluid`, `.mg-container--lg`, `.mg-container--sm`
+  Template: `<main class="mg-container">...</main>`
+- **dropdown** (`<details>` / `.mg-dropdown`): Pure-CSS dropdown menu using native <details> with click-outside light-dismiss | modifiers: `.mg-dropdown--end`, `.mg-dropdown--up` | slots: `summary`, `.mg-dropdown--content`
+  Template: `<details class="mg-dropdown"><summary class="mg-button mg-icon-dropdown">Actions</summary><div class="mg-dropdown--content"><nav class="mg-nav"><a href="#edit">Edit</a></nav></div></details>`
+- **field** (`<div>` / `.mg-field`): Form field stack with label, control, hint text, and automatic zero-JS error reveal on :user-invalid or aria-invalid | slots: `label`, `.mg-field--hint`, `.mg-field--error`
+  Template: `<div class="mg-field"><label for="email">Email</label><input id="email" type="email" required /><small class="mg-field--hint">Work email</small><small class="mg-field--error">Enter a valid email</small></div>`
+- **grid** (`<div>` / `.mg-grid`): Intrinsic auto-fit CSS Grid controlled via --mg-col-min and --mg-gap | modifiers: `.mg-cols-1`, `.mg-cols-12`, `.mg-cols-2`, `.mg-cols-3`, `.mg-cols-4`, `.mg-cols-6`, `.mg-grid--auto` | slots: `.mg-col-span-full`, `.mg-col-span-2`, `.mg-col-span-3`, `.mg-col-span-4`, `.mg-col-span-6`
+  Template: `<div class="mg-grid" style="--mg-col-min: 24rem">...</div>`
+- **group** (`<div>` / `.mg-group`): Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns | modifiers: `.mg-group--lg`, `.mg-group--outline`, `.mg-group--sm`
+  Template: `<div class="mg-group"><input type="search" placeholder="Search..." /><button class="mg-button">Go</button></div>`
+- **icon** (`<i>` / `.mg-icon`): Pure-CSS, SVG, or emoji icon container with xs..5xl size modifiers and bold stroke option | modifiers: `.mg-icon--2xl`, `.mg-icon--3xl`, `.mg-icon--4xl`, `.mg-icon--5xl`, `.mg-icon--action`, `.mg-icon--bold`, `.mg-icon--lg`, `.mg-icon--md`, `.mg-icon--sm`, `.mg-icon--xl`, `.mg-icon--xs`
+  Template: `<i class="mg-icon icon-search" aria-hidden="true"></i>`
+- **input** (`<div>` / `.mg-input`): Text input control and inline icon/action input wrapper | modifiers: `.mg-input--lg`, `.mg-input--sm`
+  Template: `<div class="mg-input"><i class="mg-icon icon-search"></i><input type="search" placeholder="Filter..." /></div>`
+- **modal** (`<dialog>` / `.mg-modal`): Top-layer native <dialog> modal, side drawer, bottom/top sheet, and fullscreen dialog | modifiers: `.mg-modal--bottom`, `.mg-modal--fullscreen`, `.mg-modal--left`, `.mg-modal--lg`, `.mg-modal--right`, `.mg-modal--sm`, `.mg-modal--top` | slots: `.mg-modal--header`, `.mg-modal--body`, `.mg-modal--footer`
+  Template: `<dialog class="mg-modal" id="dlg" closedby="any"><div class="mg-modal--header"><h3>Title</h3><form method="dialog"><button class="mg-button--icon" aria-label="Close"><i class="mg-icon icon-close"></i></button></form></div><div class="mg-modal--body"><p>Content</p></div><div class="mg-modal--footer"><form method="dialog"><button class="mg-button">Done</button></form></div></dialog>`
+- **nav** (`<nav>` / `.mg-nav`): Vertical, inline, or pill navigation bar supporting direct <a> children or <ul><li><a> lists | modifiers: `.mg-nav--inline`, `.mg-nav--pills` | tones: `primary..neutral`
+  Template: `<nav class="mg-nav mg-nav--inline"><a href="#overview" aria-current="page">Overview</a><a href="#settings">Settings</a></nav>`
+- **popover** (`<div>` / `.mg-popover`): Native HTML5 [popover] floating panel and compact .mg-tooltip | modifiers: `.mg-tooltip`
+  Template: `<button class="mg-button" popovertarget="pop-1">Details</button><div id="pop-1" popover class="mg-popover">Popover body</div>`
+- **progress** (`<progress>` / `.mg-progress`): Single-element native <progress> bar supporting semantic tones and sizes | modifiers: `.mg-progress--lg`, `.mg-progress--sm` | tones: `primary..neutral`
+  Template: `<progress class="mg-progress mg-progress--success" value="75" max="100"></progress>`
+- **radio** (`<label>` / `.mg-radio`): Direct native radio button label without extra icon wrappers | tones: `primary..neutral`
+  Template: `<label class="mg-radio"><input type="radio" name="plan" checked /> Pro</label>`
+- **range** (`<input>` / `input[type="range"]`): Native range slider styled across WebKit and Firefox | tones: `primary..neutral`
+  Template: `<input type="range" min="0" max="100" value="50" />`
+- **select** (`<select>` / `select`): Direct native <select> control with adaptive light/dark SVG chevron and forced-colors fallback
+  Template: `<select aria-label="Plan"><option value="pro">Pro</option></select>`
+- **spinner** (`<span>` / `.mg-spinner`): Single-element pure-CSS loading spinner | modifiers: `.mg-spinner--lg`, `.mg-spinner--sm` | tones: `primary..neutral`
+  Template: `<span class="mg-spinner" role="status" aria-label="Loading"></span>`
+- **stack** (`<div>` / `.mg-stack`): Vertical flex layout primitive with configurable --mg-gap and zeroed direct child margins | modifiers: `.mg-stack--lg`, `.mg-stack--sm`
+  Template: `<div class="mg-stack">...</div>`
+- **table** (`<table>` / `table`): Semantic data table with striped, hover, bordered, size, and responsive scroll modifiers | modifiers: `.mg-table--bordered`, `.mg-table--hover`, `.mg-table--lg`, `.mg-table--responsive`, `.mg-table--sm`, `.mg-table--striped`
+  Template: `<table class="mg-table--striped mg-table--hover"><thead><tr><th>Name</th></tr></thead><tbody><tr><td>Ada</td></tr></tbody></table>`
+- **tabs** (`<div>` / `.mg-tabs`): Zero-JS CSS :has() radio tabs supporting flat or list markup and segmented pills | modifiers: `.mg-tabs--pills` | slots: `.mg-tabs--list`, `.mg-tabs--tab`, `.mg-tabs--panel` | tones: `primary..neutral`
+  Template: `<div class="mg-tabs"><div class="mg-tabs--list" role="tablist"><label class="mg-tabs--tab"><input type="radio" name="tabs" checked />Tab 1</label><label class="mg-tabs--tab"><input type="radio" name="tabs" />Tab 2</label></div><div class="mg-tabs--panel">Panel 1</div><div class="mg-tabs--panel">Panel 2</div></div>`
+- **timeline** (`<ol>` / `.mg-timeline`): Single-element vertical or horizontal stepper timeline on <ol> or <ul> | modifiers: `.mg-timeline--horizontal`, `.mg-timeline--lg`, `.mg-timeline--sm` | tones: `primary..neutral`
+  Template: `<ol class="mg-timeline"><li data-state="done">Step 1</li><li aria-current="step">Step 2</li><li>Step 3</li></ol>`
+- **toggle** (`<label>` / `.mg-toggle`): Native checkbox styled as an animated pill switch | tones: `primary..neutral`
+  Template: `<label class="mg-toggle"><input type="checkbox" checked /> Notifications</label>`

@@ -1,32 +1,36 @@
 @use "../mg-variables";
 
-// Card
-// ––––––––––––––––––––––––––––––––––––––––––––––––––
+// @component card
+// @tag article
+// @selector .mg-card
+// @tones true
+// @slots header, footer, .mg-card--header, .mg-card--footer, .mg-card--media, .mg-card--link
+// @description Container-aware surface card supporting direct media/header/footer children, stretched links, and zero-JS choice cards
+// @template <article class="mg-card"><header><h4>Title</h4></header><p>Body</p><footer><button class="mg-button mg-button--sm">Action</button></footer></article>
 
 /* stylelint-disable no-descending-specificity */
 .mg-card {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem;
-  background-color: mg-variables.$color-initial;
-  color: mg-variables.$color-secondary;
-  border: 0.1rem solid mg-variables.$color-quinary;
+  gap: var(--mg-card-gap, 1rem);
+  padding: var(--mg-card-pad, 1.6rem);
+  background-color: mg-variables.$surface-elevated;
+  color: mg-variables.$text;
+  border: mg-variables.$border-width solid mg-variables.$border-subtle;
   border-radius: mg-variables.$control-radius;
-  box-shadow: mg-variables.$control-shadow;
+  box-shadow: mg-variables.$shadow;
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 
-  // Semantic direct media child
   > img,
   > picture,
   > video,
   > .mg-card--media {
     display: block;
-    width: calc(100% + 3rem);
+    width: calc(100% + (var(--mg-card-pad, 1.6rem) * 2));
     max-width: none;
-    margin: -1.5rem -1.5rem 0.5rem;
+    margin: calc(var(--mg-card-pad, 1.6rem) * -1) calc(var(--mg-card-pad, 1.6rem) * -1) 0.4rem;
     object-fit: cover;
   }
 
@@ -37,7 +41,6 @@
     object-fit: cover;
   }
 
-  // Semantic header & headings
   > h1,
   > h2,
   > h3,
@@ -56,17 +59,12 @@
     align-items: center;
     justify-content: space-between;
 
-    > h1,
-    > h2,
-    > h3,
-    > h4,
-    > h5,
-    > h6 {
-      margin: 0;
+    > * {
+      margin-top: 0;
+      margin-bottom: 0;
     }
   }
 
-  // Semantic footer
   > footer,
   > .mg-card--footer {
     display: flex;
@@ -75,15 +73,20 @@
     align-items: center;
     margin-top: auto;
     padding-top: 1rem;
-    border-top: 0.1rem solid mg-variables.$color-quinary;
+    border-top: mg-variables.$border-width solid mg-variables.$border-subtle;
+
+    > * {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
   }
 
   > .mg-radio,
-  > .mg-check {
+  > .mg-check,
+  > .mg-toggle {
     margin: 0;
   }
 
-  // Stretched primary link pattern
   &:has(a.mg-card--link) {
     position: relative;
     cursor: pointer;
@@ -107,20 +110,26 @@
     }
   }
 
-  // Visual modifiers
+  // Surface & size modifiers
   &.mg-card--flat {
+    background-color: mg-variables.$surface-subtle;
     box-shadow: none;
   }
 
-  &.mg-card--outlined {
+  &.mg-card--outline {
     background-color: transparent;
-    border-color: mg-variables.$color-quaternary;
+    border-color: mg-variables.$border;
     box-shadow: none;
   }
 
-  &.mg-card--compact {
-    gap: 0.6rem;
-    padding: 1rem;
+  &.mg-card--sm {
+    --mg-card-pad: 1.1rem;
+    --mg-card-gap: 0.6rem;
+  }
+
+  &.mg-card--lg {
+    --mg-card-pad: 2.2rem;
+    --mg-card-gap: 1.4rem;
   }
 
   &.mg-card--interactive {
@@ -128,25 +137,23 @@
   }
 }
 
-// Single-destination wrapped card
 a:has(> .mg-card) {
   display: block;
   color: inherit;
   text-decoration: none;
 }
 
-// Choice cards (legacy compat .active class + native :has(:checked))
+// Choice cards (.active compat fallback + zero-JS :has(:checked))
 .mg-card.active {
-  border-color: mg-variables.$color-primary;
-  box-shadow: 0 0 0 0.15rem mg-variables.$color-primary;
+  border-color: mg-variables.$accent;
+  box-shadow: 0 0 0 0.15rem mg-variables.$accent;
 }
 
-.mg-card:has(> :checked, > .mg-radio > :checked, > .mg-check > :checked) {
-  border-color: mg-variables.$color-primary;
-  box-shadow: 0 0 0 0.15rem mg-variables.$color-primary;
+.mg-card:has(> :checked, > .mg-radio > :checked, > .mg-check > :checked, > .mg-toggle > :checked) {
+  border-color: mg-variables.$accent;
+  box-shadow: 0 0 0 0.15rem mg-variables.$accent;
 }
 
-// Keep secondary controls clickable above stretched card link
 .mg-card:has(a.mg-card--link) :is(a:not(.mg-card--link), button, input, select, textarea) {
   position: relative;
   z-index: 1;
@@ -154,43 +161,32 @@ a:has(> .mg-card) {
 
 .mg-card.mg-card--interactive:hover,
 a:hover > .mg-card {
-  border-color: mg-variables.$color-primary;
+  border-color: mg-variables.$accent;
   transform: translateY(-0.2rem);
 }
 
 .mg-card:has(a.mg-card--link:hover) {
-  border-color: mg-variables.$color-primary;
+  border-color: mg-variables.$accent;
   transform: translateY(-0.2rem);
 }
 
 .mg-card:has(a.mg-card--link:focus-visible) {
-  outline: 0.2rem solid mg-variables.$color-primary;
+  outline: 0.2rem solid mg-variables.$accent;
   outline-offset: 0.2rem;
 }
 
-// Compact media offset
-.mg-card--compact > img,
-.mg-card--compact > picture,
-.mg-card--compact > video,
-.mg-card--compact > .mg-card--media {
-  width: calc(100% + 2rem);
-  margin: -1rem -1rem 0.4rem;
-}
-
-// Choice cards (label wrapping radio/checkbox or mg-radio / mg-check)
 label.mg-card {
   cursor: pointer;
   font-weight: inherit;
   margin-bottom: 0;
 }
 
-// Horizontal layout on wider viewports when card has media
 @media screen and (min-width: mg-variables.$screen-s) {
   .mg-card--horizontal:has(> img, > picture, > video, > .mg-card--media) {
     display: grid;
-    grid-template-columns: minmax(14rem, 40%) 1fr;
+    grid-template-columns: minmax(14rem, 38%) 1fr;
     grid-auto-rows: min-content;
-    gap: 0.8rem 1.5rem;
+    gap: 0.8rem 1.6rem;
     align-items: start;
   }
 
@@ -200,9 +196,9 @@ label.mg-card {
   .mg-card--horizontal > .mg-card--media {
     grid-column: 1;
     grid-row: 1 / span 10;
-    width: calc(100% + 1.5rem);
-    height: calc(100% + 3rem);
-    margin: -1.5rem 0 -1.5rem -1.5rem;
+    width: calc(100% + var(--mg-card-pad, 1.6rem));
+    height: calc(100% + (var(--mg-card-pad, 1.6rem) * 2));
+    margin: calc(var(--mg-card-pad, 1.6rem) * -1) 0 calc(var(--mg-card-pad, 1.6rem) * -1) calc(var(--mg-card-pad, 1.6rem) * -1);
   }
 
   .mg-card--horizontal > :not(img):not(picture):not(video):not(.mg-card--media) {

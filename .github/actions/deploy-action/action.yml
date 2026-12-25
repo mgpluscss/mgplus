@@ -21,7 +21,7 @@ runs:
         DEMO_ROOT_DIR: "$web"
         DEMO_SOURCE_DIR: demo_build
         DEMO_DEST_DIR: "$web/mgplus/demo/${{ inputs.package_version }}"
-        DIST_SOURCE_DIR: dist
+        DIST_SOURCE_DIR: packages/mgplus/dist
         DIST_DEST_DIR: "mgpluscdn/${{ inputs.package_version }}"
       with:
         azcliversion: 2.30.0
