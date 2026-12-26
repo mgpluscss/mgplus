@@ -93,6 +93,14 @@
   flex-wrap: nowrap;
 }
 
+.mg-cluster--sm {
+  --mg-gap: 0.6rem;
+}
+
+.mg-cluster--lg {
+  --mg-gap: 2.4rem;
+}
+
 // @component grid
 // @tag div
 // @selector .mg-grid

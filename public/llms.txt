@@ -38,7 +38,7 @@
 2. **Surface:** `--outline`, `--soft`, `--ghost`, `--flat` (per component contract below).
 3. **Size:** `data-size="sm|lg"` on any container OR `.mg-<component>--sm` / `.mg-<component>--lg`.
 
-## Component Contracts (28 Auto-Extracted Components)
+## Component Contracts (27 Auto-Extracted Components)
 
 - **accordion** (`<details>` / `.mg-accordion`): Boxed disclosure card built on native <details>; group with name="..." for mutually exclusive accordions | slots: `summary`
   Template: `<details class="mg-accordion" name="faq"><summary>Question</summary><p>Answer</p></details>`
@@ -52,7 +52,7 @@
   Template: `<article class="mg-card"><header><h4>Title</h4></header><p>Body</p><footer><button class="mg-button mg-button--sm">Action</button></footer></article>`
 - **check** (`<label>` / `.mg-check`): Direct native checkbox label without extra icon wrappers | tones: `primary..neutral`
   Template: `<label class="mg-check"><input type="checkbox" /> Accept terms</label>`
-- **cluster** (`<div>` / `.mg-cluster`): Horizontal wrapping flex bar for toolbars, headers, badges, and button groups | modifiers: `.mg-cluster--between`, `.mg-cluster--center`, `.mg-cluster--end`, `.mg-cluster--nowrap`
+- **cluster** (`<div>` / `.mg-cluster`): Horizontal wrapping flex bar for toolbars, headers, badges, and button groups | modifiers: `.mg-cluster--between`, `.mg-cluster--center`, `.mg-cluster--end`, `.mg-cluster--lg`, `.mg-cluster--nowrap`, `.mg-cluster--sm`
   Template: `<div class="mg-cluster mg-cluster--between"><h3>Heading</h3><button class="mg-button mg-button--sm">New</button></div>`
 - **collapse** (`<details>` / `.mg-collapse`): Minimal disclosure panel built on native <details> and <summary> | modifiers: `.mg-collapse--card` | slots: `summary`, `.mg-collapse--content`
   Template: `<details class="mg-collapse"><summary>More details</summary><div class="mg-collapse--content">Hidden content</div></details>`
@@ -64,8 +64,6 @@
   Template: `<div class="mg-field"><label for="email">Email</label><input id="email" type="email" required /><small class="mg-field--hint">Work email</small><small class="mg-field--error">Enter a valid email</small></div>`
 - **grid** (`<div>` / `.mg-grid`): Intrinsic auto-fit CSS Grid controlled via --mg-col-min and --mg-gap | modifiers: `.mg-cols-1`, `.mg-cols-12`, `.mg-cols-2`, `.mg-cols-3`, `.mg-cols-4`, `.mg-cols-6`, `.mg-grid--auto` | slots: `.mg-col-span-full`, `.mg-col-span-2`, `.mg-col-span-3`, `.mg-col-span-4`, `.mg-col-span-6`
   Template: `<div class="mg-grid" style="--mg-col-min: 24rem">...</div>`
-- **group** (`<div>` / `.mg-group`): Joined horizontal control bar merging borders and radii of adjacent inputs, selects, buttons, and dropdowns via CSS custom properties | modifiers: `.mg-group--lg`, `.mg-group--outline`, `.mg-group--sm`
-  Template: `<div class="mg-group"><input type="search" placeholder="Search..." /><button class="mg-button">Go</button></div>`
 - **icon** (`<i>` / `.mg-icon`): Pure-CSS, SVG, or emoji icon container with xs..5xl size modifiers and bold stroke option | modifiers: `.mg-icon--2xl`, `.mg-icon--3xl`, `.mg-icon--4xl`, `.mg-icon--5xl`, `.mg-icon--action`, `.mg-icon--bold`, `.mg-icon--lg`, `.mg-icon--md`, `.mg-icon--sm`, `.mg-icon--xl`, `.mg-icon--xs`
   Template: `<i class="mg-icon icon-search" aria-hidden="true"></i>`
 - **input** (`<div>` / `.mg-input`): Text input control and inline icon/action input wrapper | modifiers: `.mg-input--lg`, `.mg-input--sm`

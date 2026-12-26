@@ -168,5 +168,26 @@
       <div class="blue-cel">1 Column</div>
       <div class="blue-cel mg-col-span-2">Span 2 Columns</div>
     </div>
-  </div>  
+  </div>
+
+  <h3>Stack &amp; Cluster Toolbars</h3>
+  <p>
+    Compose horizontal and vertical toolbars cleanly with <code>.mg-cluster</code> (<code>--sm</code>, <code>--lg</code>,
+    <code>--between</code>, <code>--nowrap</code>), <code>.mg-stack</code> (<code>--sm</code>, <code>--lg</code>), and
+    <code>data-size</code> without coupled border rules.
+  </p>
+  <div class="mg-container" data-toggle="htmlpreview">
+    <div class="mg-stack">
+      <div class="mg-cluster mg-cluster--sm" role="toolbar" aria-label="Horizontal toolbar" data-size="sm">
+        <button type="button" class="mg-button">New</button>
+        <button type="button" class="mg-button mg-button--outline">Export</button>
+        <button type="button" class="mg-button mg-button--ghost">Settings</button>
+      </div>
+      <div class="mg-stack mg-stack--sm" role="toolbar" aria-label="Vertical toolbar" data-size="sm" style="max-width: 16rem">
+        <button type="button" class="mg-button mg-button--outline">Overview</button>
+        <button type="button" class="mg-button mg-button--outline">Deployments</button>
+        <button type="button" class="mg-button mg-button--outline">Logs</button>
+      </div>
+    </div>
+  </div>
 </section>

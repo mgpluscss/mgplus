@@ -18,7 +18,7 @@ Every MgPlus v2 component shares the same three composable modifier axes:
   - Alerts: default (soft + accent bar), `.mg-alert--outline`, `.mg-alert--solid`.
   - Cards: default (elevated), `.mg-card--flat`, `.mg-card--outline`.
 - **Size (`sm | lg`):**
-  - Apply `data-size="sm"` or `data-size="lg"` on a toolbar, form, group, or table to cascade control sizing, OR `.mg-<component>--sm` / `.mg-<component>--lg` directly (`button`, `input`, `group`, `badge`, `card`, `modal`, `table`, `timeline`, `progress`, `spinner`, `icon`).
+  - Apply `data-size="sm"` or `data-size="lg"` on a toolbar, form, cluster, or table to cascade control sizing, OR `.mg-<component>--sm` / `.mg-<component>--lg` directly (`button`, `input`, `badge`, `card`, `modal`, `table`, `timeline`, `progress`, `spinner`, `icon`).
 
 ## 2. Layout Composition (No Utility Classes Needed)
 
@@ -26,7 +26,7 @@ Compose pages and components cleanly using core layout primitives included in `@
 
 - `.mg-container` (`--sm`, `--lg`, `--fluid`) — centered page wrapper (`--mg-container-max`).
 - `.mg-stack` (`--sm`, `--lg`) — vertical flex stack (`--mg-gap`) that zeroes direct child margins.
-- `.mg-cluster` (`--between`, `--center`, `--end`, `--nowrap`) — horizontal wrapping bar for toolbars, headers, badges, and actions (`--mg-gap`).
+- `.mg-cluster` (`--sm`, `--lg`, `--between`, `--center`, `--end`, `--nowrap`) — horizontal wrapping bar for toolbars, headers, badges, and actions (`--mg-gap`).
 - `.mg-grid` / `.mg-grid--auto` — intrinsic responsive CSS Grid (`style="--mg-col-min: 22rem; --mg-gap: 1.6rem"`), plus `.mg-cols-1..4|6|12` and `.mg-col-span-2..6|full`.
 
 ## 3. Canonical Zero-JS HTML5 Component Markup
@@ -42,7 +42,7 @@ Compose pages and components cleanly using core layout primitives included in `@
   </div>
   ```
 - **Check / Radio / Toggle / Select:** Direct inputs — `<select>`, `<label class="mg-check"><input type="checkbox" /> Label</label>`, `<label class="mg-radio"><input type="radio" name="r" /> Label</label>`, `<label class="mg-toggle"><input type="checkbox" /> Label</label>`.
-- **Control Group:** `<div class="mg-group"><input type="search" /><button class="mg-button">Search</button></div>`
+- **Toolbar / Control Bar:** `<div class="mg-cluster mg-cluster--sm mg-cluster--nowrap" data-size="sm"><input type="search" placeholder="Search..." /><button class="mg-button">Search</button></div>`
 - **Card & Choice Card:** `<article class="mg-card"><header><h4>Title</h4><span class="mg-badge mg-badge--soft">Pro</span></header><p>Copy</p><footer><button class="mg-button mg-button--sm">Select</button></footer></article>` or `<label class="mg-card mg-card--flat"><span class="mg-radio"><input type="radio" name="plan" /><strong>Starter</strong></span></label>`
 - **Modal & Drawer:** `<dialog class="mg-modal" id="dlg" closedby="any">` (`--sm`, `--lg`, `--left`, `--right`, `--top`, `--bottom`, `--fullscreen`) with `.mg-modal--header`, `.mg-modal--body`, `.mg-modal--footer`, and `<form method="dialog">` close actions.
 - **Dropdown:** `<details class="mg-dropdown"><summary class="mg-button mg-icon-dropdown">Menu</summary><div class="mg-dropdown--content"><nav class="mg-nav"><a href="#a">Item</a></nav></div></details>` (`.mg-dropdown--end` for right-aligned, `.mg-dropdown--up` for drop-up).

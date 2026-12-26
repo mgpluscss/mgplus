@@ -70,7 +70,7 @@
   --mg-accent: var(--mg-text-muted);
 }
 
-// Universal composable control size scopes (cascades into nested buttons, inputs, selects, groups)
+// Universal composable control size scopes (cascades into nested buttons, inputs, selects, toolbars)
 [data-size="sm"] {
   --mg-control-h: var(--mg-control-height-sm);
   --mg-control-fs: calc(var(--mg-base-font-size) * 0.875);
