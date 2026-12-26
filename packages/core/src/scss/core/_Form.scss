@@ -11,7 +11,6 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 1.5rem;
 
   > svg {
     width: 1.15em;
@@ -116,10 +115,12 @@ select {
   }
 }
 
-.mg-input > input {
+.mg-input > input,
+.mg-input > #{$text-input} {
   appearance: none;
   background-color: transparent;
   border: 0;
+  border-radius: 0;
   box-shadow: none;
   color: inherit;
   flex: 1 1 auto;
@@ -137,6 +138,11 @@ select {
     border: 0;
     box-shadow: none;
     outline: 0;
+  }
+
+  &:disabled {
+    background-color: transparent;
+    border: 0;
   }
 }
 
@@ -221,11 +227,7 @@ legend {
   gap: 0.4rem;
   margin-bottom: 1.5rem;
 
-  > label,
-  > input,
-  > select,
-  > textarea,
-  > .mg-input {
+  > label {
     margin-bottom: 0;
   }
 

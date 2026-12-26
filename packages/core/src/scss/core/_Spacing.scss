@@ -1,7 +1,8 @@
 // Spacing (Prose & Standalone Flow)
 // ––––––––––––––––––––––––––––––––––––––––––––––––––
-// Inline controls (button, .mg-button, .mg-badge, .mg-icon) intentionally carry
-// zero bottom margin so flex/grid/cluster compositions align effortlessly.
+// Interactive controls (button, .mg-button, input, select, textarea, .mg-input,
+// .mg-badge, .mg-icon) intentionally carry zero bottom margin so flex/grid/cluster/field
+// compositions align effortlessly.
 
 dd,
 li {
@@ -12,10 +13,7 @@ nav li {
   margin-bottom: 0;
 }
 
-fieldset,
-select,
-textarea,
-input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]) {
+fieldset {
   margin-bottom: 1.5rem;
 }
 
