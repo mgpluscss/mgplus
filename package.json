@@ -24,7 +24,9 @@
     "lint:js": "eslint packages/ demo/ tests/",
     "lint": "npm run lint:css && npm run lint:js",
     "test": "npm run typecheck && npm run lint && npm run build:lib && npm run test --workspaces --if-present",
-    "test:compat": "playwright test"
+    "test:compat": "playwright test tests/compat.spec.ts",
+    "test:ui": "playwright test tests/customization.spec.ts tests/composition.spec.ts",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

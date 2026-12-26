@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MgPlus — Composition Test Matrix</title>
+  <link rel="stylesheet" href="/packages/core/src/scss/main.scss" />
+  <link rel="stylesheet" href="/packages/core/src/scss/icons.scss" />
+</head>
+<body>
+  <main class="mg-container mg-stack" style="padding-block: 2rem;">
+    <header class="mg-cluster mg-cluster--between">
+      <h1>Composition Matrix</h1>
+      <div class="mg-cluster mg-cluster--sm" data-size="sm">
+        <button type="button" class="mg-button mg-button--outline" onclick="document.documentElement.dataset.theme='light'">Light</button>
+        <button type="button" class="mg-button mg-button--outline" onclick="document.documentElement.dataset.theme='dark'">Dark</button>
+      </div>
+    </header>
+
+    <section id="stack-controls" class="mg-stack" data-testid="stack-controls">
+      <h2>Stack × Form Controls</h2>
+      <input class="mg-input--sm" type="text" placeholder="Small input" aria-label="Small input" />
+      <input type="text" placeholder="Default input" aria-label="Default input" />
+      <input class="mg-input--lg" type="text" placeholder="Large input" aria-label="Large input" />
+
+      <div class="mg-input mg-input--sm" data-testid="composed-sm">
+        <i class="mg-icon icon-search"></i>
+        <input type="text" placeholder="Filter items…" aria-label="Filter items" />
+      </div>
+      <div class="mg-input" data-testid="composed-md">
+        <input type="text" placeholder="Clearable input" aria-label="Clearable input" />
+        <i class="mg-icon icon-close mg-icon--action"></i>
+      </div>
+      <div class="mg-input mg-input--lg" data-testid="composed-lg">
+        <input type="text" placeholder="Verified input" aria-label="Verified input" />
+        <span class="mg-icon icon-check mg-success"></span>
+      </div>
+
+      <select aria-label="Plan">
+        <option>Starter</option>
+        <option>Pro</option>
+      </select>
+      <textarea placeholder="Notes…" aria-label="Notes"></textarea>
+    </section>
+
+    <section id="cluster-toolbars" class="mg-stack">
+      <h2>Cluster &amp; Stack Toolbars</h2>
+      <div class="mg-cluster mg-cluster--sm mg-cluster--nowrap" role="toolbar" aria-label="Search bar" data-testid="toolbar-search" data-size="sm">
+        <input type="search" placeholder="Search…" aria-label="Search" />
+        <button type="button" class="mg-button">Go</button>
+      </div>
+
+      <div class="mg-cluster mg-cluster--between" role="toolbar" aria-label="Actions bar" data-testid="toolbar-actions" data-size="sm">
+        <div class="mg-cluster mg-cluster--sm">
+          <details class="mg-dropdown">
+            <summary class="mg-button mg-icon-dropdown">Actions</summary>
+            <div class="mg-dropdown--content">
+              <nav class="mg-nav"><a href="#edit">Edit</a><a href="#delete">Delete</a></nav>
+            </div>
+          </details>
+          <button type="button" class="mg-button mg-button--outline">Export</button>
+        </div>
+        <div class="mg-cluster mg-cluster--sm">
+          <label class="mg-check"><input type="checkbox" checked /> Active</label>
+          <label class="mg-toggle"><input type="checkbox" checked /> Live</label>
+        </div>
+      </div>
+    </section>
+
+    <section id="field-composition" class="mg-stack">
+      <h2>Field × Controls</h2>
+      <div class="mg-field" data-testid="field-valid">
+        <label for="f-search">Search query</label>
+        <div class="mg-input">
+          <i class="mg-icon icon-search"></i>
+          <input id="f-search" type="search" placeholder="Query…" />
+        </div>
+        <small class="mg-field--hint">Press Enter to filter.</small>
+        <small class="mg-field--error">Query is invalid.</small>
+      </div>
+
+      <div class="mg-field" data-testid="field-invalid">
+        <label for="f-email">Work email</label>
+        <input id="f-email" type="email" aria-invalid="true" value="bad-email" />
+        <small class="mg-field--error">Enter a valid email address.</small>
+      </div>
+    </section>
+
+    <section id="card-grid" class="mg-stack">
+      <h2>Grid × Card × Form</h2>
+      <div class="mg-grid" data-testid="grid-cards">
+        <article class="mg-card" data-testid="card-form">
+          <header>
+            <h4>Workspace</h4>
+            <span class="mg-badge mg-badge--soft">Pro</span>
+          </header>
+          <div class="mg-stack">
+            <div class="mg-field">
+              <label for="c-name">Name</label>
+              <div class="mg-input">
+                <i class="mg-icon icon-search"></i>
+                <input id="c-name" type="text" value="Acme" />
+              </div>
+            </div>
+          </div>
+          <footer>
+            <div class="mg-cluster mg-cluster--sm mg-cluster--end" data-size="sm">
+              <button type="button" class="mg-button mg-button--ghost">Cancel</button>
+              <button type="button" class="mg-button">Save</button>
+            </div>
+          </footer>
+        </article>
+
+        <article class="mg-card">
+          <header>
+            <h4>Notifications</h4>
+            <span class="mg-badge mg-badge--success">On</span>
+          </header>
+          <div class="mg-stack mg-stack--sm">
+            <label class="mg-toggle"><input type="checkbox" checked /> Email alerts</label>
+            <label class="mg-radio"><input type="radio" name="freq" checked /> Instant</label>
+            <label class="mg-radio"><input type="radio" name="freq" /> Daily</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="interactive-containers" class="mg-stack">
+      <h2>Tabs, Accordion &amp; Modal × Controls</h2>
+
+      <div class="mg-tabs" data-testid="tabs-controls">
+        <div class="mg-tabs--list" role="tablist">
+          <label class="mg-tabs--tab"><input type="radio" name="comp-tabs" checked />General</label>
+          <label class="mg-tabs--tab"><input type="radio" name="comp-tabs" />Security</label>
+        </div>
+        <div class="mg-tabs--panel">
+          <div class="mg-stack mg-stack--sm">
+            <div class="mg-input">
+              <i class="mg-icon icon-search"></i>
+              <input type="text" placeholder="General setting" aria-label="General setting" />
+            </div>
+          </div>
+        </div>
+        <div class="mg-tabs--panel">
+          <div class="mg-stack mg-stack--sm">
+            <label class="mg-toggle"><input type="checkbox" checked /> Require 2FA</label>
+          </div>
+        </div>
+      </div>
+
+      <details class="mg-accordion" open data-testid="accordion-controls">
+        <summary>Advanced Options</summary>
+        <div class="mg-stack mg-stack--sm" style="padding-top: 0.8rem;">
+          <div class="mg-input">
+            <input type="text" placeholder="Webhook URL" aria-label="Webhook URL" />
+            <span class="mg-icon icon-check mg-success"></span>
+          </div>
+        </div>
+      </details>
+
+      <div class="mg-cluster">
+        <button type="button" class="mg-button" data-testid="open-modal-btn" onclick="document.getElementById('comp-modal').showModal()">Open Modal</button>
+      </div>
+
+      <dialog id="comp-modal" class="mg-modal" data-testid="modal-controls" closedby="any">
+        <div class="mg-modal--header">
+          <h4>Create Item</h4>
+          <form method="dialog"><button class="mg-button mg-button--ghost mg-button--sm" aria-label="Close">✕</button></form>
+        </div>
+        <div class="mg-modal--body">
+          <div class="mg-stack">
+            <div class="mg-field">
+              <label for="m-title">Title</label>
+              <div class="mg-input">
+                <i class="mg-icon icon-search"></i>
+                <input id="m-title" type="text" placeholder="Item title" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mg-modal--footer">
+          <form method="dialog" class="mg-cluster mg-cluster--sm mg-cluster--end" data-size="sm">
+            <button class="mg-button mg-button--ghost">Cancel</button>
+            <button class="mg-button">Create</button>
+          </form>
+        </div>
+      </dialog>
+    </section>
+  </main>
+</body>
+</html>

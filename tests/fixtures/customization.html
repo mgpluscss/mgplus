@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MgPlus — Customization Test Matrix</title>
+  <link rel="stylesheet" href="/packages/core/src/scss/main.scss" />
+  <link rel="stylesheet" href="/packages/core/src/scss/icons.scss" />
+</head>
+<body>
+  <main class="mg-container mg-stack" style="padding-block: 2rem;">
+    <header class="mg-cluster mg-cluster--between">
+      <h1>Customization Matrix</h1>
+      <div class="mg-cluster mg-cluster--sm" data-size="sm">
+        <button type="button" class="mg-button mg-button--outline" onclick="document.documentElement.dataset.theme='light'">Light</button>
+        <button type="button" class="mg-button mg-button--outline" onclick="document.documentElement.dataset.theme='dark'">Dark</button>
+      </div>
+    </header>
+
+    <section id="tone-matrix" class="mg-stack">
+      <h2>Tone Cascading (<code>data-tone</code>)</h2>
+
+      <div class="mg-cluster" data-testid="tone-primary" data-tone="primary">
+        <button type="button" class="mg-button">Primary</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-success" data-tone="success">
+        <button type="button" class="mg-button">Success</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-warning" data-tone="warning">
+        <button type="button" class="mg-button">Warning</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-danger" data-tone="danger">
+        <button type="button" class="mg-button">Danger</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-info" data-tone="info">
+        <button type="button" class="mg-button">Info</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-neutral" data-tone="neutral">
+        <button type="button" class="mg-button">Neutral</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+    </section>
+
+    <section id="size-matrix" class="mg-stack">
+      <h2>Size Cascading (<code>data-size</code>)</h2>
+
+      <div class="mg-cluster mg-cluster--sm" data-testid="size-sm" data-size="sm">
+        <button type="button" class="mg-button">Small Btn</button>
+        <input type="text" placeholder="Small input" aria-label="Small input" style="width: 16rem;" />
+        <select aria-label="Small select" style="width: 14rem;">
+          <option>Option A</option>
+        </select>
+        <div class="mg-input" style="width: 16rem;">
+          <i class="mg-icon icon-search"></i>
+          <input type="text" placeholder="Composed sm" aria-label="Composed sm" />
+        </div>
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">Menu</summary>
+          <div class="mg-dropdown--content">
+            <nav class="mg-nav"><a href="#a">Item A</a></nav>
+          </div>
+        </details>
+      </div>
+
+      <div class="mg-cluster mg-cluster--sm" data-testid="size-md">
+        <button type="button" class="mg-button">Default Btn</button>
+        <input type="text" placeholder="Default input" aria-label="Default input" style="width: 16rem;" />
+        <select aria-label="Default select" style="width: 14rem;">
+          <option>Option A</option>
+        </select>
+        <div class="mg-input" style="width: 16rem;">
+          <i class="mg-icon icon-search"></i>
+          <input type="text" placeholder="Composed md" aria-label="Composed md" />
+        </div>
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">Menu</summary>
+          <div class="mg-dropdown--content">
+            <nav class="mg-nav"><a href="#a">Item A</a></nav>
+          </div>
+        </details>
+      </div>
+
+      <div class="mg-cluster mg-cluster--sm" data-testid="size-lg" data-size="lg">
+        <button type="button" class="mg-button">Large Btn</button>
+        <input type="text" placeholder="Large input" aria-label="Large input" style="width: 16rem;" />
+        <select aria-label="Large select" style="width: 14rem;">
+          <option>Option A</option>
+        </select>
+        <div class="mg-input" style="width: 16rem;">
+          <i class="mg-icon icon-search"></i>
+          <input type="text" placeholder="Composed lg" aria-label="Composed lg" />
+        </div>
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">Menu</summary>
+          <div class="mg-dropdown--content">
+            <nav class="mg-nav"><a href="#a">Item A</a></nav>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section
+      id="token-override"
+      data-testid="token-override"
+      class="mg-stack"
+      style="--mg-accent: #d946ef; --mg-radius: 0px; --mg-control-radius: 0px; --mg-input-radius: 0px; --mg-control-h: 48px; --mg-gap: 24px;"
+    >
+      <h2>Custom Token Overrides</h2>
+      <div class="mg-cluster" data-testid="token-cluster">
+        <button type="button" class="mg-button">Custom Token Button</button>
+        <input type="text" placeholder="Custom token input" aria-label="Custom token input" style="width: 18rem;" />
+        <div class="mg-input" style="width: 18rem;">
+          <i class="mg-icon icon-search"></i>
+          <input type="text" placeholder="Custom composed" aria-label="Custom composed" />
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

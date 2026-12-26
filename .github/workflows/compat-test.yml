@@ -23,12 +23,14 @@ jobs:
         run: npm test
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-      - name: Run compatibility tests
-        run: npm run test:compat
-      - name: Upload compat screenshots
+      - name: Run Playwright browser & UI matrix tests
+        run: npm run test:e2e
+      - name: Upload test screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: compat-screenshots
-          path: test-results/compat/
+          name: playwright-screenshots
+          path: |
+            test-results/compat/
+            test-results/ui/
           retention-days: 14
