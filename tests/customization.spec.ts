@@ -163,6 +163,7 @@ for (const vp of VIEWPORTS) {
             headingFont: getComputedStyle(heading).fontFamily,
             headingWeight: getComputedStyle(heading).fontWeight,
             btnBg: getComputedStyle(btn).backgroundColor,
+            btnBackdrop: getComputedStyle(btn).backdropFilter,
             btnBorderColor: getComputedStyle(btn).borderTopColor,
             btnRadius: getComputedStyle(btn).borderTopLeftRadius,
             markBg: getComputedStyle(mark).backgroundColor,
@@ -199,8 +200,9 @@ for (const vp of VIEWPORTS) {
       expect(skins.terminal.cardRadius).toBe("0px");
       expect(skins.terminal.headingFont.toLowerCase()).toContain("mono");
 
-      // Glass × Tokyo Night: backdrop-filter blur active
+      // Glass × Tokyo Night: backdrop-filter blur active on card and button
       expect(skins.glass.cardBackdrop).toContain("blur");
+      expect(skins.glass.btnBackdrop).toContain("blur");
 
       // Bento × Catppuccin Mocha: dense grid + row-span-2 + rounded flat card
       expect(skins.bentoAutoFlow).toContain("dense");
