@@ -41,6 +41,7 @@
     max-height: 60vh;
     padding: 0.4rem;
     background-color: mg-variables.$surface-elevated;
+    backdrop-filter: var(--mg-backdrop-filter, none);
     border: mg-variables.$border-width solid mg-variables.$border-subtle;
     border-radius: mg-variables.$control-radius;
     box-shadow: mg-variables.$shadow-lg;

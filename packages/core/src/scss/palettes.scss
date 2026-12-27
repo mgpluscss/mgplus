@@ -1,0 +1,639 @@
+/*! @mgplus/core palettes.css | MIT License | github.com/mgpluscss/mgplus */
+
+/* stylelint-disable */
+
+// ============================================================================
+// Named Color Palettes (100% orthogonal to data-skin; dual-mode palettes adapt to data-theme)
+//
+// Dual-mode palettes (adapt to data-theme="light | dark | auto"):
+//   catppuccin (Latte / Mocha), github, rose-pine (Dawn / Main), solarized,
+//   tokyo-night (Day / Night), nord (Snow Storm / Polar Night), night-owl (Light / Night),
+//   pop, paper, phosphor
+//
+// Explicit flavor pins (fixed scheme):
+//   catppuccin-latte, catppuccin-frappe, catppuccin-macchiato, catppuccin-mocha, rose-pine-moon
+//
+// Dark-native palettes (fixed dark scheme):
+//   dracula, one-dark, oled
+// ============================================================================
+
+@mixin palette-light($name) {
+  [data-palette="#{$name}"],
+  :root[data-palette="#{$name}"],
+  :root[data-palette="#{$name}"][data-theme="light"],
+  :root[data-palette="#{$name}"][data-theme="auto"],
+  [data-palette="#{$name}"][data-theme="light"] {
+    color-scheme: light;
+    @content;
+  }
+}
+
+@mixin palette-dark($name) {
+  :root[data-palette="#{$name}"][data-theme="dark"],
+  [data-palette="#{$name}"][data-theme="dark"],
+  [data-theme="dark"] [data-palette="#{$name}"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    @content;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not(.mg-theme-light)[data-palette="#{$name}"],
+    :root:not([data-theme="light"]):not(.mg-theme-light) [data-palette="#{$name}"]:not([data-theme="light"]) {
+      color-scheme: dark;
+      @content;
+    }
+  }
+}
+
+@mixin palette-fixed($name, $scheme) {
+  [data-palette="#{$name}"],
+  :root[data-palette="#{$name}"],
+  :root[data-palette="#{$name}"][data-theme="light"],
+  :root[data-palette="#{$name}"][data-theme="dark"],
+  :root[data-palette="#{$name}"][data-theme="auto"],
+  [data-theme="dark"] [data-palette="#{$name}"],
+  [data-theme="light"] [data-palette="#{$name}"] {
+    color-scheme: #{$scheme};
+    @content;
+  }
+}
+
+// Shared Catppuccin flavor token blocks (reused for adaptive catppuccin + explicit flavor pins)
+@mixin catppuccin-latte-tokens {
+  --mg-primary: #8839ef;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #ffffff;
+  --mg-success: #40a02b;
+  --mg-warning: #df8e1d;
+  --mg-danger: #d20f39;
+  --mg-info: #1e66f5;
+  --mg-surface: #eff1f5;
+  --mg-surface-subtle: #e6e9ef;
+  --mg-surface-elevated: #ffffff;
+  --mg-text: #4c4f69;
+  --mg-text-muted: #6c6f85;
+  --mg-border: #9ca0b0;
+  --mg-border-subtle: #ccd0da;
+  --mg-input-bg: #ffffff;
+  --mg-mark-bg: #f9e2af;
+  --mg-mark-color: #4c4f69;
+}
+
+@mixin catppuccin-frappe-tokens {
+  --mg-primary: #ca9ee6;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #232634;
+  --mg-success: #a6d189;
+  --mg-warning: #e5c890;
+  --mg-danger: #e78284;
+  --mg-info: #8caaee;
+  --mg-surface: #303446;
+  --mg-surface-subtle: #292c3c;
+  --mg-surface-elevated: #414559;
+  --mg-text: #c6d0f5;
+  --mg-text-muted: #a5adce;
+  --mg-border: #737994;
+  --mg-border-subtle: #51576d;
+  --mg-input-bg: #292c3c;
+  --mg-mark-bg: #e5c890;
+  --mg-mark-color: #232634;
+}
+
+@mixin catppuccin-macchiato-tokens {
+  --mg-primary: #c6a0f6;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #181926;
+  --mg-success: #a6da95;
+  --mg-warning: #eed49f;
+  --mg-danger: #ed8796;
+  --mg-info: #8aadf4;
+  --mg-surface: #24273a;
+  --mg-surface-subtle: #1e2030;
+  --mg-surface-elevated: #363a4f;
+  --mg-text: #cad3f5;
+  --mg-text-muted: #a5adcb;
+  --mg-border: #6e738d;
+  --mg-border-subtle: #494d64;
+  --mg-input-bg: #1e2030;
+  --mg-mark-bg: #eed49f;
+  --mg-mark-color: #181926;
+}
+
+@mixin catppuccin-mocha-tokens {
+  --mg-primary: #cba6f7;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #11111b;
+  --mg-success: #a6e3a1;
+  --mg-warning: #f9e2af;
+  --mg-danger: #f38ba8;
+  --mg-info: #89b4fa;
+  --mg-surface: #1e1e2e;
+  --mg-surface-subtle: #181825;
+  --mg-surface-elevated: #313244;
+  --mg-text: #cdd6f4;
+  --mg-text-muted: #a6adc8;
+  --mg-border: #6c7086;
+  --mg-border-subtle: #45475a;
+  --mg-input-bg: #181825;
+  --mg-mark-bg: #f9e2af;
+  --mg-mark-color: #11111b;
+}
+
+// ============================================================================
+// 1. Catppuccin (Adaptive Latte/Mocha + 4 explicit flavor pins)
+// ============================================================================
+@include palette-light("catppuccin") {
+  @include catppuccin-latte-tokens;
+}
+
+@include palette-dark("catppuccin") {
+  @include catppuccin-mocha-tokens;
+}
+
+@include palette-fixed("catppuccin-latte", light) {
+  @include catppuccin-latte-tokens;
+}
+
+@include palette-fixed("catppuccin-frappe", dark) {
+  @include catppuccin-frappe-tokens;
+}
+
+@include palette-fixed("catppuccin-macchiato", dark) {
+  @include catppuccin-macchiato-tokens;
+}
+
+@include palette-fixed("catppuccin-mocha", dark) {
+  @include catppuccin-mocha-tokens;
+}
+
+// ============================================================================
+// 2. Dracula (Dark-native)
+// ============================================================================
+@include palette-fixed("dracula", dark) {
+  --mg-primary: #bd93f9;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #1e1f29;
+  --mg-success: #50fa7b;
+  --mg-warning: #ffb86c;
+  --mg-danger: #ff5555;
+  --mg-info: #8be9fd;
+  --mg-surface: #282a36;
+  --mg-surface-subtle: #21222c;
+  --mg-surface-elevated: #343746;
+  --mg-text: #f8f8f2;
+  --mg-text-muted: #bfc7e5;
+  --mg-border: #6272a4;
+  --mg-border-subtle: #44475a;
+  --mg-input-bg: #21222c;
+  --mg-mark-bg: #ff79c6;
+  --mg-mark-color: #1e1f29;
+}
+
+// ============================================================================
+// 3. Tokyo Night (Adaptive Day / Night)
+// ============================================================================
+@include palette-light("tokyo-night") {
+  --mg-primary: #2e7de9;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #ffffff;
+  --mg-success: #587539;
+  --mg-warning: #8c6c3e;
+  --mg-danger: #f52a65;
+  --mg-info: #007197;
+  --mg-surface: #e1e2e7;
+  --mg-surface-subtle: #d5d6db;
+  --mg-surface-elevated: #f5f6fa;
+  --mg-text: #3760bf;
+  --mg-text-muted: #6172b0;
+  --mg-border: #848cb5;
+  --mg-border-subtle: #c4c8da;
+  --mg-input-bg: #f5f6fa;
+  --mg-mark-bg: #d0d5e3;
+  --mg-mark-color: #3760bf;
+}
+
+@include palette-dark("tokyo-night") {
+  --mg-primary: #7aa2f7;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #15161e;
+  --mg-success: #9ece6a;
+  --mg-warning: #e0af68;
+  --mg-danger: #f7768e;
+  --mg-info: #7dcfff;
+  --mg-surface: #1a1b26;
+  --mg-surface-subtle: #16161e;
+  --mg-surface-elevated: #24283b;
+  --mg-text: #c0caf5;
+  --mg-text-muted: #9aa5ce;
+  --mg-border: #565f89;
+  --mg-border-subtle: #3b4261;
+  --mg-input-bg: #16161e;
+  --mg-mark-bg: #bb9af7;
+  --mg-mark-color: #15161e;
+}
+
+// ============================================================================
+// 4. Nord (Adaptive Snow Storm / Polar Night)
+// ============================================================================
+@include palette-light("nord") {
+  --mg-primary: #5e81ac;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #eceff4;
+  --mg-success: #6b8e57;
+  --mg-warning: #c08a3e;
+  --mg-danger: #bf616a;
+  --mg-info: #4c7c9b;
+  --mg-surface: #eceff4;
+  --mg-surface-subtle: #e5e9f0;
+  --mg-surface-elevated: #f8fafc;
+  --mg-text: #2e3440;
+  --mg-text-muted: #4c566a;
+  --mg-border: #9aa5b8;
+  --mg-border-subtle: #d8dee9;
+  --mg-input-bg: #f8fafc;
+  --mg-mark-bg: #ebcb8b;
+  --mg-mark-color: #2e3440;
+}
+
+@include palette-dark("nord") {
+  --mg-primary: #88c0d0;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #2e3440;
+  --mg-success: #a3be8c;
+  --mg-warning: #ebcb8b;
+  --mg-danger: #bf616a;
+  --mg-info: #81a1c1;
+  --mg-surface: #2e3440;
+  --mg-surface-subtle: #272c36;
+  --mg-surface-elevated: #3b4252;
+  --mg-text: #eceff4;
+  --mg-text-muted: #d8dee9;
+  --mg-border: #616e88;
+  --mg-border-subtle: #434c5e;
+  --mg-input-bg: #272c36;
+  --mg-mark-bg: #ebcb8b;
+  --mg-mark-color: #2e3440;
+}
+
+// ============================================================================
+// 5. One Dark Pro (Dark-native)
+// ============================================================================
+@include palette-fixed("one-dark", dark) {
+  --mg-primary: #61afef;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #1e222a;
+  --mg-success: #98c379;
+  --mg-warning: #e5c07b;
+  --mg-danger: #e06c75;
+  --mg-info: #56b6c2;
+  --mg-surface: #282c34;
+  --mg-surface-subtle: #21252b;
+  --mg-surface-elevated: #2f343f;
+  --mg-text: #dce0e8;
+  --mg-text-muted: #9da5b4;
+  --mg-border: #5c6370;
+  --mg-border-subtle: #3e4451;
+  --mg-input-bg: #21252b;
+  --mg-mark-bg: #e5c07b;
+  --mg-mark-color: #1e222a;
+}
+
+// ============================================================================
+// 6. GitHub (Adaptive Light / Dark)
+// ============================================================================
+@include palette-light("github") {
+  --mg-primary: #0969da;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #ffffff;
+  --mg-success: #1a7f37;
+  --mg-warning: #9a6700;
+  --mg-danger: #cf222e;
+  --mg-info: #0969da;
+  --mg-surface: #f6f8fa;
+  --mg-surface-subtle: #eaeef2;
+  --mg-surface-elevated: #ffffff;
+  --mg-text: #1f2328;
+  --mg-text-muted: #59636e;
+  --mg-border: #818b98;
+  --mg-border-subtle: #d1d9e0;
+  --mg-input-bg: #ffffff;
+  --mg-mark-bg: #fff8c5;
+  --mg-mark-color: #1f2328;
+}
+
+@include palette-dark("github") {
+  --mg-primary: #4493f8;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #0d1117;
+  --mg-success: #3fb950;
+  --mg-warning: #d29922;
+  --mg-danger: #f85149;
+  --mg-info: #58a6ff;
+  --mg-surface: #0d1117;
+  --mg-surface-subtle: #151b23;
+  --mg-surface-elevated: #161b22;
+  --mg-text: #f0f6fc;
+  --mg-text-muted: #9198a1;
+  --mg-border: #656c76;
+  --mg-border-subtle: #30363d;
+  --mg-input-bg: #0d1117;
+  --mg-mark-bg: #bb8009;
+  --mg-mark-color: #0d1117;
+}
+
+// ============================================================================
+// 7. Rosé Pine (Adaptive Dawn / Main + explicit Moon pin)
+// ============================================================================
+@include palette-light("rose-pine") {
+  --mg-primary: #b4637a;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #faf4ed;
+  --mg-success: #286983;
+  --mg-warning: #ea9d34;
+  --mg-danger: #b4637a;
+  --mg-info: #56949f;
+  --mg-surface: #faf4ed;
+  --mg-surface-subtle: #f2e9e1;
+  --mg-surface-elevated: #fffaf3;
+  --mg-text: #575279;
+  --mg-text-muted: #797593;
+  --mg-border: #9893a5;
+  --mg-border-subtle: #dfdad9;
+  --mg-input-bg: #fffaf3;
+  --mg-mark-bg: #f6e3c5;
+  --mg-mark-color: #575279;
+}
+
+@include palette-dark("rose-pine") {
+  --mg-primary: #ebbcba;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #191724;
+  --mg-success: #9ccfd8;
+  --mg-warning: #f6c177;
+  --mg-danger: #eb6f92;
+  --mg-info: #c4a7e7;
+  --mg-surface: #191724;
+  --mg-surface-subtle: #1f1d2e;
+  --mg-surface-elevated: #26233a;
+  --mg-text: #e0def4;
+  --mg-text-muted: #908caa;
+  --mg-border: #6e6a86;
+  --mg-border-subtle: #403d52;
+  --mg-input-bg: #1f1d2e;
+  --mg-mark-bg: #f6c177;
+  --mg-mark-color: #191724;
+}
+
+@include palette-fixed("rose-pine-moon", dark) {
+  --mg-primary: #ea9a97;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #232136;
+  --mg-success: #9ccfd8;
+  --mg-warning: #f6c177;
+  --mg-danger: #eb6f92;
+  --mg-info: #c4a7e7;
+  --mg-surface: #232136;
+  --mg-surface-subtle: #2a273f;
+  --mg-surface-elevated: #393552;
+  --mg-text: #e0def4;
+  --mg-text-muted: #908caa;
+  --mg-border: #6e6a86;
+  --mg-border-subtle: #44415a;
+  --mg-input-bg: #2a273f;
+  --mg-mark-bg: #f6c177;
+  --mg-mark-color: #232136;
+}
+
+// ============================================================================
+// 8. Solarized (Adaptive Light / Dark)
+// ============================================================================
+@include palette-light("solarized") {
+  --mg-primary: #268bd2;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #fdf6e3;
+  --mg-success: #859900;
+  --mg-warning: #b58900;
+  --mg-danger: #dc322f;
+  --mg-info: #2aa198;
+  --mg-surface: #fdf6e3;
+  --mg-surface-subtle: #eee8d5;
+  --mg-surface-elevated: #fffdf5;
+  --mg-text: #586e75;
+  --mg-text-muted: #657b83;
+  --mg-border: #93a1a1;
+  --mg-border-subtle: #dfd8c4;
+  --mg-input-bg: #fffdf5;
+  --mg-mark-bg: #eee8d5;
+  --mg-mark-color: #b58900;
+}
+
+@include palette-dark("solarized") {
+  --mg-primary: #268bd2;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #002b36;
+  --mg-success: #859900;
+  --mg-warning: #b58900;
+  --mg-danger: #dc322f;
+  --mg-info: #2aa198;
+  --mg-surface: #002b36;
+  --mg-surface-subtle: #04323e;
+  --mg-surface-elevated: #073642;
+  --mg-text: #93a1a1;
+  --mg-text-muted: #839496;
+  --mg-border: #586e75;
+  --mg-border-subtle: #0f4452;
+  --mg-input-bg: #04323e;
+  --mg-mark-bg: #b58900;
+  --mg-mark-color: #002b36;
+}
+
+// ============================================================================
+// 9. Night Owl (Adaptive Light Owl / Night Owl)
+// ============================================================================
+@include palette-light("night-owl") {
+  --mg-primary: #4876d6;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #ffffff;
+  --mg-success: #08916a;
+  --mg-warning: #c96765;
+  --mg-danger: #de3d3b;
+  --mg-info: #0c969b;
+  --mg-surface: #fbfbfb;
+  --mg-surface-subtle: #f0f0f0;
+  --mg-surface-elevated: #ffffff;
+  --mg-text: #403f53;
+  --mg-text-muted: #7a8181;
+  --mg-border: #90a7b2;
+  --mg-border-subtle: #d9d9d9;
+  --mg-input-bg: #ffffff;
+  --mg-mark-bg: #e0f2fe;
+  --mg-mark-color: #403f53;
+}
+
+@include palette-dark("night-owl") {
+  --mg-primary: #82aaff;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #011627;
+  --mg-success: #22da6e;
+  --mg-warning: #ecc48d;
+  --mg-danger: #ef5350;
+  --mg-info: #7fdbca;
+  --mg-surface: #011627;
+  --mg-surface-subtle: #051e34;
+  --mg-surface-elevated: #0b2942;
+  --mg-text: #d6deeb;
+  --mg-text-muted: #8b9eb7;
+  --mg-border: #5f7e97;
+  --mg-border-subtle: #1d3b53;
+  --mg-input-bg: #051e34;
+  --mg-mark-bg: #c792ea;
+  --mg-mark-color: #011627;
+}
+
+// ============================================================================
+// 10. OLED (True Black Dark-native)
+// ============================================================================
+@include palette-fixed("oled", dark) {
+  --mg-primary: #3b82f6;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #ffffff;
+  --mg-success: #22c55e;
+  --mg-warning: #f59e0b;
+  --mg-danger: #ef4444;
+  --mg-info: #38bdf8;
+  --mg-surface: #000000;
+  --mg-surface-subtle: #0c0c0e;
+  --mg-surface-elevated: #121215;
+  --mg-text: #f4f4f5;
+  --mg-text-muted: #a1a1aa;
+  --mg-border: #3f3f46;
+  --mg-border-subtle: #222226;
+  --mg-input-bg: #09090b;
+  --mg-mark-bg: #2563eb;
+  --mg-mark-color: #ffffff;
+}
+
+// ============================================================================
+// 11. Signature Palettes (Pop, Paper, Phosphor — extracted from classic MgPlus skins)
+// ============================================================================
+@include palette-light("pop") {
+  --mg-primary: #ffe033;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #1a1625;
+  --mg-success: #16a34a;
+  --mg-warning: #ea580c;
+  --mg-danger: #dc2626;
+  --mg-info: #2563eb;
+  --mg-surface: #b49be8;
+  --mg-surface-subtle: #a488df;
+  --mg-surface-elevated: #fff6db;
+  --mg-text: #1a1625;
+  --mg-text-muted: #382f4d;
+  --mg-border: #1a1625;
+  --mg-border-subtle: #1a1625;
+  --mg-input-bg: #ffffff;
+  --mg-mark-bg: #ffe033;
+  --mg-mark-color: #1a1625;
+}
+
+@include palette-dark("pop") {
+  --mg-primary: #ffe033;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #1a1625;
+  --mg-success: #4ade80;
+  --mg-warning: #fb923c;
+  --mg-danger: #f87171;
+  --mg-info: #60a5fa;
+  --mg-surface: #1e162e;
+  --mg-surface-subtle: #2b2042;
+  --mg-surface-elevated: #2a203d;
+  --mg-text: #fff6db;
+  --mg-text-muted: #d2c6eb;
+  --mg-border: #ffe033;
+  --mg-border-subtle: #ffe033;
+  --mg-input-bg: #161022;
+  --mg-mark-bg: #ffe033;
+  --mg-mark-color: #1a1625;
+}
+
+@include palette-light("paper") {
+  --mg-primary: #b45309;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #ffffff;
+  --mg-success: #15803d;
+  --mg-warning: #b45309;
+  --mg-danger: #b91c1c;
+  --mg-info: #1d4ed8;
+  --mg-surface: #faf7f2;
+  --mg-surface-subtle: #f0ebe1;
+  --mg-surface-elevated: #ffffff;
+  --mg-text: #1c1917;
+  --mg-text-muted: #57534e;
+  --mg-border: #a8a29e;
+  --mg-border-subtle: #e7e2d8;
+  --mg-input-bg: #ffffff;
+  --mg-mark-bg: #fef3c7;
+  --mg-mark-color: #1c1917;
+}
+
+@include palette-dark("paper") {
+  --mg-primary: #f59e0b;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #181614;
+  --mg-success: #4ade80;
+  --mg-warning: #fbbf24;
+  --mg-danger: #f87171;
+  --mg-info: #60a5fa;
+  --mg-surface: #181614;
+  --mg-surface-subtle: #24201c;
+  --mg-surface-elevated: #211e1a;
+  --mg-text: #f5f0e6;
+  --mg-text-muted: #a8a29e;
+  --mg-border: #57534e;
+  --mg-border-subtle: #332e29;
+  --mg-input-bg: #1c1916;
+  --mg-mark-bg: #78350f;
+  --mg-mark-color: #fef3c7;
+}
+
+@include palette-light("phosphor") {
+  --mg-primary: #15803d;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #ffffff;
+  --mg-success: #15803d;
+  --mg-warning: #ca8a04;
+  --mg-danger: #dc2626;
+  --mg-info: #0284c7;
+  --mg-surface: #f2f5f3;
+  --mg-surface-subtle: #e4ebe6;
+  --mg-surface-elevated: #ffffff;
+  --mg-text: #0f1f14;
+  --mg-text-muted: #3b5243;
+  --mg-border: #1f3d2b;
+  --mg-border-subtle: #b6c9bc;
+  --mg-input-bg: #ffffff;
+  --mg-mark-bg: #bbf7d0;
+  --mg-mark-color: #0f1f14;
+}
+
+@include palette-dark("phosphor") {
+  --mg-primary: #22c55e;
+  --mg-accent: var(--mg-primary);
+  --mg-accent-contrast: #052e16;
+  --mg-success: #22c55e;
+  --mg-warning: #facc15;
+  --mg-danger: #f87171;
+  --mg-info: #38bdf8;
+  --mg-surface: #0b0f0c;
+  --mg-surface-subtle: #131c15;
+  --mg-surface-elevated: #101712;
+  --mg-text: #dcfce7;
+  --mg-text-muted: #86efac;
+  --mg-border: #22c55e;
+  --mg-border-subtle: #1e3a28;
+  --mg-input-bg: #090d0a;
+  --mg-mark-bg: #14532d;
+  --mg-mark-color: #dcfce7;
+}
+
+/* stylelint-enable */

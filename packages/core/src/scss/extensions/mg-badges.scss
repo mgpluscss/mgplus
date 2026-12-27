@@ -13,7 +13,7 @@
   justify-content: center;
   gap: 0.35rem;
   padding: 0.3rem 0.85rem;
-  border: mg-variables.$border-width solid transparent;
+  border: mg-variables.$border-width solid var(--mg-control-border, transparent);
   border-radius: mg-variables.$control-radius;
   background-color: mg-variables.$accent;
   color: mg-variables.$accent-contrast;

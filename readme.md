@@ -61,6 +61,25 @@ Scope tones or sizes anywhere in the DOM without extra CSS:
 </div>
 ```
 
+### Opt-in UI Skins & Named Color Palettes
+
+UI design styles (`data-skin`) and named color palettes (`data-palette`) are separate, orthogonal axes that compose cleanly with `data-theme="light | dark | auto"`:
+
+```ts
+import "mgplus/css";
+import "mgplus/themes.css"; // Or load "mgplus/skins.css" and "mgplus/palettes.css" separately
+```
+
+```html
+<!-- Mix any UI skin with any color palette on <html> or any section -->
+<html data-theme="dark" data-skin="glass" data-palette="tokyo-night">
+<section data-skin="bento" data-palette="catppuccin-mocha">...</section>
+<section data-skin="brutal" data-palette="pop">...</section>
+```
+
+- **UI Skins (`data-skin`):** `minimal`, `glass`, `bento`, `brutal`, `material`, `editorial`, `terminal`
+- **Color Palettes (`data-palette`):** `catppuccin` (`-latte`, `-frappe`, `-macchiato`, `-mocha`), `dracula`, `tokyo-night`, `nord`, `one-dark`, `github`, `rose-pine` (`-moon`), `solarized`, `night-owl`, `oled`, `pop`, `paper`, `phosphor`
+
 ## Development
 
 ```sh

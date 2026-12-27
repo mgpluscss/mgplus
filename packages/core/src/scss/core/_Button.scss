@@ -14,7 +14,7 @@ input[type="button"],
 input[type="reset"],
 input[type="submit"] {
   background-color: var(--mg-btn-bg, #{mg-variables.$accent});
-  border: mg-variables.$border-width solid var(--mg-btn-border, #{mg-variables.$accent});
+  border: mg-variables.$border-width solid var(--mg-btn-border, #{mg-variables.$control-border});
   border-radius: mg-variables.$control-radius;
   box-shadow: mg-variables.$shadow-sm;
   box-sizing: border-box;
@@ -25,7 +25,7 @@ input[type="submit"] {
   justify-content: center;
   gap: 0.6rem;
   font-size: var(--mg-control-fs, #{mg-variables.$font-size-sm});
-  font-weight: 600;
+  font-weight: mg-variables.$control-font-weight;
   height: mg-variables.$control-height;
   line-height: 1;
   padding: 0 var(--mg-control-px, 1.6rem);
@@ -33,7 +33,7 @@ input[type="submit"] {
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
 
   > svg {
     width: 1.15em;
@@ -42,9 +42,15 @@ input[type="submit"] {
   }
 
   &:hover {
-    box-shadow: inset 0 0 0 99rem rgb(0 0 0 / 9%), mg-variables.$shadow-sm;
+    box-shadow: inset 0 0 0 99rem rgb(0 0 0 / 9%), var(--mg-btn-hover-shadow, #{mg-variables.$shadow-sm});
+    transform: var(--mg-btn-hover-transform, none);
     text-decoration: none;
     color: var(--mg-btn-color, #{mg-variables.$accent-contrast});
+  }
+
+  &:active {
+    box-shadow: var(--mg-btn-active-shadow, #{mg-variables.$shadow-sm});
+    transform: var(--mg-btn-active-transform, none);
   }
 
   &:focus {
@@ -100,7 +106,7 @@ button[aria-busy="true"],
 // Surface variants (driven via --mg-btn-* custom properties, so single-class specificity applies to all elements)
 .mg-button--outline {
   --mg-btn-bg: transparent;
-  --mg-btn-border: #{mg-variables.$accent};
+  --mg-btn-border: #{mg-variables.$control-border};
   --mg-btn-color: #{mg-variables.$accent};
 
   box-shadow: none;

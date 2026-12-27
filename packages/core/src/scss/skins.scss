@@ -1,0 +1,152 @@
+/*! @mgplus/core skins.css | MIT License | github.com/mgpluscss/mgplus */
+
+/* stylelint-disable */
+
+// ============================================================================
+// Pure UI Design Styles (100% color-agnostic — compose with any data-palette & data-theme)
+// Available skins: minimal | glass | bento | brutal | material | editorial | terminal
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Skin: minimal (Clean Utility — crisp hairline borders, generous whitespace, zero card shadow)
+// ----------------------------------------------------------------------------
+[data-skin="minimal"] {
+  --mg-radius: 0.6rem;
+  --mg-border-width: 0.1rem;
+  --mg-card-border: var(--mg-border-subtle);
+  --mg-card-pad: 2rem;
+  --mg-card-gap: 1.2rem;
+  --mg-gap: 1.4rem;
+  --mg-heading-weight: 600;
+  --mg-control-font-weight: 500;
+  --mg-line-height: 1.65;
+  --mg-backdrop-filter: none;
+  --mg-shadow-sm: none;
+  --mg-shadow: none;
+  --mg-shadow-lg: 0 8px 24px rgb(0 0 0 / 10%);
+}
+
+// ----------------------------------------------------------------------------
+// Skin: glass (Liquid Glass / Glassmorphism — frosted translucent surfaces & soft specular borders)
+// ----------------------------------------------------------------------------
+[data-skin="glass"] {
+  --mg-radius: 1.4rem;
+  --mg-border-width: 0.1rem;
+  --mg-heading-weight: 650;
+  --mg-control-font-weight: 600;
+  --mg-backdrop-filter: blur(14px) saturate(160%);
+  --mg-shadow-sm: 0 2px 8px rgb(0 0 0 / 6%);
+  --mg-shadow:
+    0 8px 28px rgb(0 0 0 / 10%),
+    inset 0 1px 0 color-mix(in srgb, var(--mg-text) 14%, transparent);
+  --mg-shadow-lg:
+    0 16px 40px rgb(0 0 0 / 18%),
+    inset 0 1px 0 color-mix(in srgb, var(--mg-text) 18%, transparent);
+}
+
+[data-skin="glass"] :is(.mg-card, dialog.mg-modal, dialog.mg-dialog, [popover].mg-popover, .mg-dropdown--content),
+[data-skin="glass"].mg-card,
+[data-skin="glass"].mg-modal,
+[data-skin="glass"].mg-popover {
+  background-color: color-mix(in srgb, var(--mg-surface-elevated) 64%, transparent);
+  border-color: color-mix(in srgb, var(--mg-border) 38%, transparent);
+}
+
+[data-skin="glass"] .mg-card.mg-card--flat,
+[data-skin="glass"].mg-card.mg-card--flat {
+  background-color: color-mix(in srgb, var(--mg-surface-subtle) 56%, transparent);
+}
+
+// ----------------------------------------------------------------------------
+// Skin: bento (Bento Grid — modular large-radius cards, tight grid gap, flat surface hierarchy)
+// ----------------------------------------------------------------------------
+[data-skin="bento"] {
+  --mg-radius: 1.8rem;
+  --mg-control-radius: 1.2rem;
+  --mg-input-radius: 1rem;
+  --mg-border-width: 0.1rem;
+  --mg-card-border: var(--mg-border-subtle);
+  --mg-card-pad: 2rem;
+  --mg-card-gap: 1rem;
+  --mg-gap: 1rem;
+  --mg-heading-weight: 700;
+  --mg-control-font-weight: 600;
+  --mg-backdrop-filter: none;
+  --mg-shadow-sm: none;
+  --mg-shadow: none;
+  --mg-shadow-lg: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+// ----------------------------------------------------------------------------
+// Skin: brutal (Neobrutalism 2.0 — thick ink borders, hard offset shadows, tactile press)
+// ----------------------------------------------------------------------------
+[data-skin="brutal"] {
+  --mg-radius: 0.8rem;
+  --mg-border-width: 0.2rem;
+  --mg-control-border: var(--mg-text);
+  --mg-card-border: var(--mg-text);
+  --mg-heading-weight: 850;
+  --mg-control-font-weight: 700;
+  --mg-backdrop-filter: none;
+  --mg-shadow-sm: 3px 3px 0 var(--mg-text);
+  --mg-shadow: 4px 4px 0 var(--mg-text);
+  --mg-shadow-lg: 6px 6px 0 var(--mg-text);
+  --mg-btn-hover-shadow: 4px 4px 0 var(--mg-text);
+  --mg-btn-hover-transform: translate(-1px, -1px);
+  --mg-btn-active-shadow: 0 0 0 var(--mg-text);
+  --mg-btn-active-transform: translate(2px, 2px);
+}
+
+// ----------------------------------------------------------------------------
+// Skin: material (Material Design — pill controls, rounded cards, soft layered elevation)
+// ----------------------------------------------------------------------------
+[data-skin="material"] {
+  --mg-radius: 1.2rem;
+  --mg-input-radius: 0.6rem;
+  --mg-border-width: 0.1rem;
+  --mg-card-border: transparent;
+  --mg-heading-weight: 600;
+  --mg-control-font-weight: 500;
+  --mg-backdrop-filter: none;
+  --mg-shadow-sm: 0 1px 2px rgb(0 0 0 / 14%), 0 1px 3px 1px rgb(0 0 0 / 8%);
+  --mg-shadow: 0 2px 6px 2px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 14%);
+  --mg-shadow-lg: 0 8px 24px 4px rgb(0 0 0 / 14%), 0 3px 8px rgb(0 0 0 / 12%);
+}
+
+[data-skin="material"] :is(.mg-button, button, input[type="button"], input[type="reset"], input[type="submit"]) {
+  border-radius: var(--mg-radius-full);
+}
+
+// ----------------------------------------------------------------------------
+// Skin: editorial (Magazine / Print — serif display headings, subtle radius, hairline borders, zero shadow)
+// ----------------------------------------------------------------------------
+[data-skin="editorial"] {
+  --mg-font-display: Georgia, "Times New Roman", serif;
+  --mg-heading-weight: 700;
+  --mg-radius: 0.25rem;
+  --mg-border-width: 0.1rem;
+  --mg-card-border: var(--mg-border-subtle);
+  --mg-backdrop-filter: none;
+  --mg-shadow-sm: none;
+  --mg-shadow: none;
+  --mg-shadow-lg: 0 6px 18px rgb(0 0 0 / 10%);
+}
+
+// ----------------------------------------------------------------------------
+// Skin: terminal (CLI / Retro — monospace typography, sharp 0px corners, crisp borders)
+// ----------------------------------------------------------------------------
+[data-skin="terminal"] {
+  --mg-font-sans: var(--mg-font-mono);
+  --mg-font-display: var(--mg-font-mono);
+  --mg-heading-weight: 700;
+  --mg-radius: 0px;
+  --mg-border-width: 0.1rem;
+  --mg-control-border: var(--mg-border);
+  --mg-card-border: var(--mg-border);
+  --mg-backdrop-filter: none;
+  --mg-shadow-sm: 2px 2px 0 var(--mg-border-subtle);
+  --mg-shadow: 3px 3px 0 var(--mg-border-subtle);
+  --mg-shadow-lg: 4px 4px 0 var(--mg-border-subtle);
+}
+
+/* stylelint-enable */

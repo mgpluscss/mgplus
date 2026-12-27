@@ -71,6 +71,8 @@ const scss = `// AUTO-GENERATED from packages/core/src/tokens.json — DO NOT ED
     --mg-font-mono: ${t.fontFamily.mono.$value};
     --mg-base-font-size: ${t.base.$value};
     --mg-line-height: ${t.lineHeight.$value};
+    --mg-heading-weight: ${t.headingWeight.$value};
+    --mg-control-font-weight: ${t.controlWeight.$value};
 
     // Geometry, sizing & spacing
     // Note: --mg-control-radius and --mg-input-radius are intentionally unset on :root
@@ -188,9 +190,19 @@ export const MG_TOKENS = {
     border: '--mg-border',
     borderSubtle: '--mg-border-subtle',
     fontSans: '--mg-font-sans',
+    fontDisplay: '--mg-font-display',
     fontMono: '--mg-font-mono',
     baseFontSize: '--mg-base-font-size',
     lineHeight: '--mg-line-height',
+    headingWeight: '--mg-heading-weight',
+    controlFontWeight: '--mg-control-font-weight',
+    controlBorder: '--mg-control-border',
+    cardBorder: '--mg-card-border',
+    btnHoverTransform: '--mg-btn-hover-transform',
+    btnActiveTransform: '--mg-btn-active-transform',
+    btnActiveShadow: '--mg-btn-active-shadow',
+    markBg: '--mg-mark-bg',
+    markColor: '--mg-mark-color',
     radius: '--mg-radius',
     radiusSm: '--mg-radius-sm',
     radiusLg: '--mg-radius-lg',

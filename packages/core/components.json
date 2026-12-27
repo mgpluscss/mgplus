@@ -112,6 +112,7 @@
         "--mg-surface-subtle"
       ],
       "localVars": [
+        "--mg-control-border",
         "--mg-control-radius"
       ],
       "template": "<span class=\"mg-badge mg-badge--soft mg-badge--success\">Active</span>"
@@ -150,6 +151,7 @@
         "--mg-base-font-size",
         "--mg-border-subtle",
         "--mg-border-width",
+        "--mg-control-font-weight",
         "--mg-control-height",
         "--mg-control-height-lg",
         "--mg-control-height-sm",
@@ -162,9 +164,14 @@
         "--mg-text-muted"
       ],
       "localVars": [
+        "--mg-btn-active-shadow",
+        "--mg-btn-active-transform",
         "--mg-btn-bg",
         "--mg-btn-border",
         "--mg-btn-color",
+        "--mg-btn-hover-shadow",
+        "--mg-btn-hover-transform",
+        "--mg-control-border",
         "--mg-control-fs",
         "--mg-control-h",
         "--mg-control-px",
@@ -216,6 +223,8 @@
         "--mg-text"
       ],
       "localVars": [
+        "--mg-backdrop-filter",
+        "--mg-card-border",
         "--mg-card-gap",
         "--mg-card-pad",
         "--mg-control-radius",
@@ -344,6 +353,7 @@
         "--mg-zindex-max"
       ],
       "localVars": [
+        "--mg-backdrop-filter",
         "--mg-control-radius"
       ],
       "template": "<details class=\"mg-dropdown\"><summary class=\"mg-button mg-icon-dropdown\">Actions</summary><div class=\"mg-dropdown--content\"><nav class=\"mg-nav\"><a href=\"#edit\">Edit</a></nav></div></details>"
@@ -383,14 +393,17 @@
         ".mg-cols-3",
         ".mg-cols-4",
         ".mg-cols-6",
-        ".mg-grid--auto"
+        ".mg-grid--auto",
+        ".mg-grid--dense"
       ],
       "slots": [
         ".mg-col-span-full",
         ".mg-col-span-2",
         ".mg-col-span-3",
         ".mg-col-span-4",
-        ".mg-col-span-6"
+        ".mg-col-span-6",
+        ".mg-row-span-2",
+        ".mg-row-span-3"
       ],
       "tokens": [
         "--mg-gap"
@@ -497,6 +510,7 @@
         "--mg-text"
       ],
       "localVars": [
+        "--mg-backdrop-filter",
         "--mg-control-radius",
         "--mg-drawer-x",
         "--mg-drawer-y",
@@ -560,6 +574,7 @@
         "--mg-zindex-max"
       ],
       "localVars": [
+        "--mg-backdrop-filter",
         "--mg-control-radius"
       ],
       "template": "<button class=\"mg-button\" popovertarget=\"pop-1\">Details</button><div id=\"pop-1\" popover class=\"mg-popover\">Popover body</div>"

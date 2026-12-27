@@ -11,6 +11,7 @@
   border: mg-variables.$border-width solid mg-variables.$border-subtle;
   border-radius: mg-variables.$control-radius;
   background-color: mg-variables.$surface-elevated;
+  backdrop-filter: var(--mg-backdrop-filter, none);
   color: mg-variables.$text;
   padding: 1rem 1.4rem;
   box-shadow: mg-variables.$shadow-lg;

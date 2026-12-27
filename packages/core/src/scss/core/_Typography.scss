@@ -18,11 +18,20 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 650;
+  font-family: mg-variables.$font-display;
+  font-weight: mg-variables.$heading-weight;
   letter-spacing: -0.04em;
   line-height: 1.25;
   margin-top: 0;
   margin-bottom: 1.2rem;
+}
+
+mark {
+  background-color: var(--mg-mark-bg, #{mg-variables.$surface-subtle});
+  background-color: var(--mg-mark-bg, color-mix(in srgb, #{mg-variables.$accent} 24%, transparent));
+  color: var(--mg-mark-color, inherit);
+  padding: 0.05em 0.3em;
+  border-radius: calc(var(--mg-radius) * 0.25);
 }
 
 h1 {

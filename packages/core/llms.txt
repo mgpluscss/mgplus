@@ -7,6 +7,7 @@
 
 - `@mgplus/core/css`: Lean semantic core (< 10.5 kB gzip) — tokens, base, 28 components, composable layout (`.mg-container`, `.mg-stack`, `.mg-cluster`, `.mg-grid`), and `.mg-icon` wrapper.
 - `@mgplus/core/icons.css`, `@mgplus/core/print.css`, `@mgplus/core/utilities.css`, `@mgplus/core/grid-12.css`: Modular opt-in stylesheets.
+- `@mgplus/core/skins.css`, `@mgplus/core/palettes.css`, `@mgplus/core/themes.css`: Opt-in color-agnostic UI skins (`data-skin="minimal|glass|bento|brutal|material|editorial|terminal"`) and named color palettes (`data-palette="catppuccin|dracula|tokyo-night|nord|one-dark|github|rose-pine|solarized|night-owl|oled|pop|paper|phosphor"` + Catppuccin/Rosé Pine flavor pins), orthogonal to `data-theme="light|dark|auto"`.
 - `mgplus/css` (`dist/mgplus.css`): Batteries-included single-file CDN bundle (core + icons + print + utilities + 12-column grid); `mgplus/core.css` exposes the lean core.
 - `@mgplus/unocss`: Official UnoCSS preset wired to `@mgplus/core` semantic CSS custom properties.
 - `@mgplus/ark/css`: Drop-in CSS attribute adapters (`[data-scope][data-part]`) for Ark UI / Zag.js headless primitives.
@@ -62,7 +63,7 @@
   Template: `<details class="mg-dropdown"><summary class="mg-button mg-icon-dropdown">Actions</summary><div class="mg-dropdown--content"><nav class="mg-nav"><a href="#edit">Edit</a></nav></div></details>`
 - **field** (`<div>` / `.mg-field`): Form field stack with label, control, hint text, and automatic zero-JS error reveal on :user-invalid or aria-invalid | slots: `label`, `.mg-field--hint`, `.mg-field--error`
   Template: `<div class="mg-field"><label for="email">Email</label><input id="email" type="email" required /><small class="mg-field--hint">Work email</small><small class="mg-field--error">Enter a valid email</small></div>`
-- **grid** (`<div>` / `.mg-grid`): Intrinsic auto-fit CSS Grid controlled via --mg-col-min and --mg-gap | modifiers: `.mg-cols-1`, `.mg-cols-12`, `.mg-cols-2`, `.mg-cols-3`, `.mg-cols-4`, `.mg-cols-6`, `.mg-grid--auto` | slots: `.mg-col-span-full`, `.mg-col-span-2`, `.mg-col-span-3`, `.mg-col-span-4`, `.mg-col-span-6`
+- **grid** (`<div>` / `.mg-grid`): Intrinsic auto-fit CSS Grid controlled via --mg-col-min and --mg-gap | modifiers: `.mg-cols-1`, `.mg-cols-12`, `.mg-cols-2`, `.mg-cols-3`, `.mg-cols-4`, `.mg-cols-6`, `.mg-grid--auto`, `.mg-grid--dense` | slots: `.mg-col-span-full`, `.mg-col-span-2`, `.mg-col-span-3`, `.mg-col-span-4`, `.mg-col-span-6`, `.mg-row-span-2`, `.mg-row-span-3`
   Template: `<div class="mg-grid" style="--mg-col-min: 24rem">...</div>`
 - **icon** (`<i>` / `.mg-icon`): Pure-CSS, SVG, or emoji icon container with xs..5xl size modifiers and bold stroke option | modifiers: `.mg-icon--2xl`, `.mg-icon--3xl`, `.mg-icon--4xl`, `.mg-icon--5xl`, `.mg-icon--action`, `.mg-icon--bold`, `.mg-icon--lg`, `.mg-icon--md`, `.mg-icon--sm`, `.mg-icon--xl`, `.mg-icon--xs`
   Template: `<i class="mg-icon icon-search" aria-hidden="true"></i>`

@@ -105,7 +105,7 @@
 // @tag div
 // @selector .mg-grid
 // @extraModifiers .mg-cols-1, .mg-cols-2, .mg-cols-3, .mg-cols-4, .mg-cols-6, .mg-cols-12
-// @slots .mg-col-span-full, .mg-col-span-2, .mg-col-span-3, .mg-col-span-4, .mg-col-span-6
+// @slots .mg-col-span-full, .mg-col-span-2, .mg-col-span-3, .mg-col-span-4, .mg-col-span-6, .mg-row-span-2, .mg-row-span-3
 // @description Intrinsic auto-fit CSS Grid controlled via --mg-col-min and --mg-gap
 // @template <div class="mg-grid" style="--mg-col-min: 24rem">...</div>
 .mg-grid,
@@ -124,6 +124,10 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mg-col-min, 18rem)), 1fr));
 }
 
+.mg-grid--dense {
+  grid-auto-flow: dense;
+}
+
 .mg-cols-1 { grid-template-columns: repeat(1, 1fr); }
 .mg-cols-2 { grid-template-columns: repeat(2, 1fr); }
 .mg-cols-3 { grid-template-columns: repeat(3, 1fr); }
@@ -136,6 +140,9 @@
 .mg-col-span-3 { grid-column: span 3; }
 .mg-col-span-4 { grid-column: span 4; }
 .mg-col-span-6 { grid-column: span 6; }
+
+.mg-row-span-2 { grid-row: span 2; }
+.mg-row-span-3 { grid-row: span 3; }
 
 // Fluid Flex Primitives
 .mg-flex {

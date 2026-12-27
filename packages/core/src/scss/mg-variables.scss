@@ -6,8 +6,11 @@ $package-version: '' !default;
 // Typography scale
 $base-font-size: var(--mg-base-font-size);
 $font-sans: var(--mg-font-sans);
+$font-display: var(--mg-font-display, var(--mg-font-sans));
 $font-mono: var(--mg-font-mono);
 $line-height: var(--mg-line-height);
+$heading-weight: var(--mg-heading-weight, 650);
+$control-font-weight: var(--mg-control-font-weight, 600);
 
 $font-size-xs: calc(#{$base-font-size} * 0.75);
 $font-size-sm: calc(#{$base-font-size} * 0.875);
@@ -40,6 +43,8 @@ $text: var(--mg-text);
 $text-muted: var(--mg-text-muted);
 $border: var(--mg-border);
 $border-subtle: var(--mg-border-subtle);
+$control-border: var(--mg-control-border, var(--mg-accent));
+$card-border: var(--mg-card-border, var(--mg-border-subtle));
 
 // Radii, borders, elevation & inputs
 $radius: var(--mg-radius);
