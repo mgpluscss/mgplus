@@ -49,24 +49,23 @@
     </div>
   </div>
 
-  <h3>Opt-in UI Skins &amp; Named Color Palettes (<code>skins.css</code>, <code>palettes.css</code>, <code>themes.css</code>)</h3>
+  <h3>Opt-in UI Skins &amp; Color Palettes (<code>skins.css</code>, <code>palettes.css</code>, <code>themes.css</code>)</h3>
   <p>
-    UI design styles (<code>data-skin</code>) and color palettes (<code>data-palette</code>) are completely separate,
-    composable axes — both orthogonal to <code>data-theme="light | dark | auto"</code>. Import
-    <code>@mgplus/core/skins.css</code>, <code>@mgplus/core/palettes.css</code>, or both together via
-    <code>@mgplus/core/themes.css</code>.
+    Core <code>mgplus.css</code> ships only the default theme and colors. Combine any opt-in
+    <code>data-skin</code> and <code>data-palette</code> below (or from the Settings toolbar) — changes apply
+    directly to this page.
   </p>
 
-  <div class="mg-stack" style="margin-bottom: 1.6rem;">
+  <div class="mg-stack" style="max-width: 52rem;">
     <div class="mg-cluster mg-cluster--sm" data-size="sm">
       <label class="mg-cluster mg-cluster--sm">
         <span>Skin</span>
-        <select id="demo-skin-select" aria-label="Preview UI Skin">
+        <select id="demo-skin-select" data-demo-skin aria-label="UI Skin">
           <option value="">Default</option>
           <option value="minimal">Minimal</option>
           <option value="glass">Glass</option>
           <option value="bento">Bento</option>
-          <option value="brutal" selected>Brutal</option>
+          <option value="brutal">Brutal</option>
           <option value="material">Material</option>
           <option value="editorial">Editorial</option>
           <option value="terminal">Terminal</option>
@@ -75,7 +74,7 @@
 
       <label class="mg-cluster mg-cluster--sm">
         <span>Palette</span>
-        <select id="demo-palette-select" aria-label="Preview Color Palette">
+        <select id="demo-palette-select" data-demo-palette aria-label="Color Palette">
           <option value="">Default</option>
           <option value="catppuccin">Catppuccin (Adaptive)</option>
           <option value="catppuccin-latte">Catppuccin Latte</option>
@@ -92,131 +91,27 @@
           <option value="solarized">Solarized</option>
           <option value="night-owl">Night Owl</option>
           <option value="oled">OLED</option>
-          <option value="pop" selected>Pop (Signature)</option>
-          <option value="paper">Paper (Signature)</option>
-          <option value="phosphor">Phosphor (Signature)</option>
+          <option value="pop">Pop</option>
+          <option value="paper">Paper</option>
+          <option value="phosphor">Phosphor</option>
         </select>
       </label>
-
-      <label class="mg-toggle">
-        <input type="checkbox" id="demo-apply-page" />
-        Apply to page
-      </label>
     </div>
 
-    <div
-      id="demo-theme-stage"
-      data-skin="brutal"
-      data-palette="pop"
-      style="background: radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--mg-primary) 26%, transparent), transparent 48%), radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--mg-info) 24%, transparent), transparent 45%), var(--mg-surface); color: var(--mg-text); padding: 2rem; border-radius: var(--mg-radius); border: 1px solid var(--mg-border-subtle);"
-    >
-      <div class="mg-grid mg-grid--dense" style="--mg-col-min: 22rem;">
-        <article class="mg-card">
-          <header>
-            <h4>Composable Surface</h4>
-            <span class="mg-badge">Live</span>
-          </header>
-          <p>Mix any <code>data-skin</code> with any <code>data-palette</code> and <mark>highlighted text</mark>.</p>
-          <div class="mg-cluster mg-cluster--sm" data-size="sm">
-            <button type="button" class="mg-button">Primary</button>
-            <button type="button" class="mg-button mg-button--outline">Outline</button>
-            <button type="button" class="mg-button mg-button--soft">Soft</button>
-          </div>
-        </article>
-
-        <article class="mg-card">
-          <header>
-            <h4>Controls &amp; Status</h4>
-            <span class="mg-badge mg-badge--soft mg-badge--success">Synced</span>
-          </header>
-          <div class="mg-stack mg-stack--sm" data-size="sm">
-            <input type="text" placeholder="Adaptive input..." aria-label="Adaptive input preview" />
-            <div class="mg-alert mg-alert--info" role="status">Semantic tokens cascade automatically.</div>
-          </div>
-        </article>
+    <article class="mg-card">
+      <header>
+        <h4>Theme Preview</h4>
+        <span class="mg-badge">Live</span>
+      </header>
+      <p>
+        Switch <code>data-skin</code> and <code>data-palette</code> independently — including
+        <mark>highlighted text</mark>, borders, elevation, and controls.
+      </p>
+      <div class="mg-cluster mg-cluster--sm" data-size="sm">
+        <button type="button" class="mg-button">Primary</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
       </div>
-    </div>
-  </div>
-
-  <div data-toggle="htmlpreview">
-    <div class="mg-grid">
-      <div data-skin="brutal" data-palette="pop" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
-        <article class="mg-card">
-          <header>
-            <h4>Brutal × Pop</h4>
-            <span class="mg-badge">Playful</span>
-          </header>
-          <p>Thick ink borders, hard shadows, and <mark>highlighted text</mark> driven purely by tokens.</p>
-          <footer>
-            <button type="button" class="mg-button mg-button--sm">Play Now →</button>
-          </footer>
-        </article>
-      </div>
-
-      <div data-skin="glass" data-palette="tokyo-night" data-theme="dark" style="background: radial-gradient(circle at 20% 20%, rgb(122 162 247 / 35%), transparent 60%), var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
-        <article class="mg-card">
-          <header>
-            <h4>Glass × Tokyo Night</h4>
-            <span class="mg-badge">Frosted</span>
-          </header>
-          <p>Translucent layers with <code>backdrop-filter</code> and <mark>neon accents</mark>.</p>
-          <footer>
-            <button type="button" class="mg-button mg-button--sm">Explore</button>
-          </footer>
-        </article>
-      </div>
-
-      <div data-skin="bento" data-palette="catppuccin-mocha" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
-        <article class="mg-card">
-          <header>
-            <h4>Bento × Catppuccin</h4>
-            <span class="mg-badge">Mocha</span>
-          </header>
-          <p>Large rounded cards, tight grid spacing, and <mark>warm pastel contrast</mark>.</p>
-          <footer>
-            <button type="button" class="mg-button mg-button--sm">Open Grid</button>
-          </footer>
-        </article>
-      </div>
-
-      <div data-skin="minimal" data-palette="oled" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
-        <article class="mg-card">
-          <header>
-            <h4>Minimal × OLED</h4>
-            <span class="mg-badge">True Black</span>
-          </header>
-          <p>Hairline borders, high whitespace, and <mark>pure #000000</mark> canvas.</p>
-          <footer>
-            <button type="button" class="mg-button mg-button--sm">Launch</button>
-          </footer>
-        </article>
-      </div>
-
-      <div data-skin="editorial" data-palette="paper" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
-        <article class="mg-card">
-          <header>
-            <h4>Editorial × Paper</h4>
-            <span class="mg-badge">Print</span>
-          </header>
-          <p>Warm paper surfaces, serif display headings, and <mark>subtle highlights</mark>.</p>
-          <footer>
-            <button type="button" class="mg-button mg-button--sm">Read Article</button>
-          </footer>
-        </article>
-      </div>
-
-      <div data-skin="terminal" data-palette="phosphor" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
-        <article class="mg-card">
-          <header>
-            <h4>Terminal × Phosphor</h4>
-            <span class="mg-badge">CLI</span>
-          </header>
-          <p>Sharp 0px corners, monospace typography, and <mark>crisp phosphor contrast</mark>.</p>
-          <footer>
-            <button type="button" class="mg-button mg-button--sm">Run Build</button>
-          </footer>
-        </article>
-      </div>
-    </div>
+    </article>
   </div>
 </section>

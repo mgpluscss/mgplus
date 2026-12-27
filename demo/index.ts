@@ -194,37 +194,45 @@ function registerDemoFeatures() {
 }
 
 function initSkinPalettePlayground() {
-    const skinSelect = document.getElementById("demo-skin-select") as HTMLSelectElement | null;
-    const paletteSelect = document.getElementById("demo-palette-select") as HTMLSelectElement | null;
-    const applyPageCheckbox = document.getElementById("demo-apply-page") as HTMLInputElement | null;
-    const stage = document.getElementById("demo-theme-stage");
-    if (!skinSelect || !paletteSelect || !stage) return;
+    const skinSelects = qsa<HTMLSelectElement>("[data-demo-skin]");
+    const paletteSelects = qsa<HTMLSelectElement>("[data-demo-palette]");
+    if (!skinSelects.length && !paletteSelects.length) return;
 
-    const syncStage = () => {
-        const skin = skinSelect.value;
-        const palette = paletteSelect.value;
-        const applyToPage = Boolean(applyPageCheckbox?.checked);
-
-        if (skin) stage.setAttribute("data-skin", skin);
-        else stage.removeAttribute("data-skin");
-
-        if (palette) stage.setAttribute("data-palette", palette);
-        else stage.removeAttribute("data-palette");
-
-        if (applyToPage) {
-            if (skin) document.documentElement.setAttribute("data-skin", skin);
-            else document.documentElement.removeAttribute("data-skin");
-            if (palette) document.documentElement.setAttribute("data-palette", palette);
-            else document.documentElement.removeAttribute("data-palette");
-        } else {
-            document.documentElement.removeAttribute("data-skin");
-            document.documentElement.removeAttribute("data-palette");
+    const applySkin = (skin: string, persist: boolean) => {
+        if (skin) document.documentElement.setAttribute("data-skin", skin);
+        else document.documentElement.removeAttribute("data-skin");
+        skinSelects.forEach((sel) => {
+            if (sel.value !== skin) sel.value = skin;
+        });
+        if (persist && typeof localStorage !== "undefined") {
+            if (skin) localStorage.setItem("mg-skin", skin);
+            else localStorage.removeItem("mg-skin");
         }
     };
 
-    skinSelect.addEventListener("change", syncStage);
-    paletteSelect.addEventListener("change", syncStage);
-    applyPageCheckbox?.addEventListener("change", syncStage);
+    const applyPalette = (palette: string, persist: boolean) => {
+        if (palette) document.documentElement.setAttribute("data-palette", palette);
+        else document.documentElement.removeAttribute("data-palette");
+        paletteSelects.forEach((sel) => {
+            if (sel.value !== palette) sel.value = palette;
+        });
+        if (persist && typeof localStorage !== "undefined") {
+            if (palette) localStorage.setItem("mg-palette", palette);
+            else localStorage.removeItem("mg-palette");
+        }
+    };
+
+    const savedSkin = typeof localStorage !== "undefined" ? localStorage.getItem("mg-skin") || "" : "";
+    const savedPalette = typeof localStorage !== "undefined" ? localStorage.getItem("mg-palette") || "" : "";
+    applySkin(savedSkin, false);
+    applyPalette(savedPalette, false);
+
+    skinSelects.forEach((sel) => {
+        sel.addEventListener("change", () => applySkin(sel.value, true));
+    });
+    paletteSelects.forEach((sel) => {
+        sel.addEventListener("change", () => applyPalette(sel.value, true));
+    });
 }
 
 function initThemeSwitcher() {
