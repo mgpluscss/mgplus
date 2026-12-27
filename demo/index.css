@@ -34,6 +34,12 @@ header nav .mg-dropdown > summary {
 #demo-toolbar .mg-dropdown--content {
   font-size: 1.3rem;
   line-height: 1.35;
+  text-align: left;
+}
+
+#demo-toolbar .mg-dropdown--content:has(select) {
+  width: min(26rem, 90vw);
+  min-width: 0;
 }
 
 #demo-toolbar .mg-dropdown--content .demo-toolbar-title {
@@ -46,9 +52,20 @@ header nav .mg-dropdown > summary {
 }
 
 #demo-toolbar .mg-dropdown--content label {
+  display: block;
+  width: 100%;
+  min-width: 0;
   font-size: 1.25rem;
   font-weight: 600;
   margin-bottom: 0.2rem;
+}
+
+#demo-toolbar .mg-dropdown--content select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 0.3rem;
 }
 
 #demo-toolbar .mg-dropdown--content .mg-nav li {

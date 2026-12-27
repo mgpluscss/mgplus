@@ -6,12 +6,11 @@
 *,
 *::after,
 *::before {
-  box-sizing: inherit;
+  box-sizing: border-box;
 }
 
 // 62.5% makes 1rem = 10px (1.6rem = 16px) at default 16px browser root
 html {
-  box-sizing: border-box;
   font-size: 62.5%;
 }
 

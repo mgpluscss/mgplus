@@ -41,12 +41,14 @@ select {
   border: mg-variables.$border-width solid mg-variables.$border;
   border-radius: mg-variables.$input-radius;
   box-shadow: none;
-  box-sizing: inherit;
+  box-sizing: border-box;
   color: mg-variables.$text;
   font-size: var(--mg-control-fs, #{mg-variables.$font-size-md});
   height: mg-variables.$control-height;
   padding: 0.6rem var(--mg-control-px, 1.1rem);
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
