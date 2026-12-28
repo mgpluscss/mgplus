@@ -480,6 +480,41 @@
       "template": "<div class=\"mg-input\"><i class=\"mg-icon icon-search\"></i><input type=\"search\" placeholder=\"Filter...\" /></div>"
     },
     {
+      "name": "list",
+      "tag": "ol",
+      "selector": "ol",
+      "description": "Semantic lists (<ul>, <ol>, <dl>) with vertical or horizontal steps variant (.mg-list--steps) and size modifiers",
+      "modifiers": [
+        ".mg-list--horizontal",
+        ".mg-list--lg",
+        ".mg-list--sm",
+        ".mg-list--steps"
+      ],
+      "tones": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral"
+      ],
+      "states": [
+        "[aria-current=\"step\"]",
+        "[data-state=\"current\"]",
+        "[data-state=\"done\"]"
+      ],
+      "tokens": [
+        "--mg-accent",
+        "--mg-accent-contrast",
+        "--mg-border",
+        "--mg-border-subtle",
+        "--mg-steps-bullet-size",
+        "--mg-surface-elevated",
+        "--mg-surface-subtle"
+      ],
+      "template": "<ol class=\"mg-list--steps\"><li data-state=\"done\">Step 1</li><li aria-current=\"step\">Step 2</li><li>Step 3</li></ol>"
+    },
+    {
       "name": "modal",
       "tag": "dialog",
       "selector": ".mg-modal",
@@ -789,40 +824,6 @@
         "--mg-control-radius"
       ],
       "template": "<div class=\"mg-tabs\"><div class=\"mg-tabs--list\" role=\"tablist\"><label class=\"mg-tabs--tab\"><input type=\"radio\" name=\"tabs\" checked />Tab 1</label><label class=\"mg-tabs--tab\"><input type=\"radio\" name=\"tabs\" />Tab 2</label></div><div class=\"mg-tabs--panel\">Panel 1</div><div class=\"mg-tabs--panel\">Panel 2</div></div>"
-    },
-    {
-      "name": "timeline",
-      "tag": "ol",
-      "selector": ".mg-timeline",
-      "description": "Single-element vertical or horizontal stepper timeline on <ol> or <ul>",
-      "modifiers": [
-        ".mg-timeline--horizontal",
-        ".mg-timeline--lg",
-        ".mg-timeline--sm"
-      ],
-      "tones": [
-        "primary",
-        "success",
-        "warning",
-        "danger",
-        "info",
-        "neutral"
-      ],
-      "states": [
-        "[aria-current=\"step\"]",
-        "[data-state=\"current\"]",
-        "[data-state=\"done\"]"
-      ],
-      "tokens": [
-        "--mg-accent",
-        "--mg-accent-contrast",
-        "--mg-border",
-        "--mg-border-subtle",
-        "--mg-surface-elevated",
-        "--mg-surface-subtle",
-        "--mg-timeline-bullet-size"
-      ],
-      "template": "<ol class=\"mg-timeline\"><li data-state=\"done\">Step 1</li><li aria-current=\"step\">Step 2</li><li>Step 3</li></ol>"
     },
     {
       "name": "toggle",

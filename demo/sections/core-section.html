@@ -70,7 +70,13 @@
   </div>
 
   <div id="lists">
-    <h3>Lists</h3>
+    <h3>Lists &amp; Steps</h3>
+    <p>
+      Semantic <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, and <code>&lt;dl&gt;</code> lists out of the box,
+      plus the <code>mg-list--steps</code> variant with <code>data-state="done"</code>,
+      <code>aria-current="step"</code>, <code>mg-list--horizontal</code>, <code>mg-list--sm</code>,
+      and <code>mg-list--lg</code>.
+    </p>
     <div data-toggle="htmlpreview">
       <div class="mg-grid">
         <ul>
@@ -86,6 +92,49 @@
           <dd>Interactive via native browser capabilities.</dd>
         </dl>
       </div>
+    </div>
+
+    <div class="mg-grid">
+      <div>
+        <h4>Vertical Ordered Steps (<code>mg-list--steps</code>)</h4>
+        <div data-toggle="htmlpreview">
+          <ol class="mg-list--steps">
+            <li data-state="done">
+              <strong>v1.0 — Milligram Roots</strong>
+              <div>Minimalist CSS foundation.</div>
+            </li>
+            <li data-state="done">
+              <strong>v1.6 — Zero-JS Primitives</strong>
+              <div>Native dialog, details, popover, and light-dark().</div>
+            </li>
+            <li aria-current="step">
+              <strong>v2.0 — Agentic &amp; Composable</strong>
+              <div>Pure semantic tokens, UnoCSS preset, and Ark adapters.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div>
+        <h4>Compact Unordered Steps (<code>mg-list--steps mg-list--sm</code>)</h4>
+        <div data-toggle="htmlpreview">
+          <ul class="mg-list--steps mg-list--sm">
+            <li data-state="done">Tokens generated</li>
+            <li data-state="done">Manifest validated</li>
+            <li aria-current="step">Ready for deployment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h4>Horizontal Steps (<code>mg-list--steps mg-list--horizontal</code>)</h4>
+    <div data-toggle="htmlpreview">
+      <ol class="mg-list--steps mg-list--horizontal">
+        <li data-state="done">Cart</li>
+        <li data-state="done">Billing</li>
+        <li aria-current="step">Review</li>
+        <li>Complete</li>
+      </ol>
     </div>
   </div>
 

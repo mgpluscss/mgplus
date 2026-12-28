@@ -18,7 +18,7 @@ Every MgPlus v2 component shares the same three composable modifier axes:
   - Alerts: default (soft + accent bar), `.mg-alert--outline`, `.mg-alert--solid`.
   - Cards: default (elevated), `.mg-card--flat`, `.mg-card--outline`.
 - **Size (`sm | lg`):**
-  - Apply `data-size="sm"` or `data-size="lg"` on a toolbar, form, cluster, or table to cascade control sizing, OR `.mg-<component>--sm` / `.mg-<component>--lg` directly (`button`, `input`, `badge`, `card`, `modal`, `table`, `timeline`, `progress`, `spinner`, `icon`).
+  - Apply `data-size="sm"` or `data-size="lg"` on a toolbar, form, cluster, or table to cascade control sizing, OR `.mg-<component>--sm` / `.mg-<component>--lg` directly (`button`, `input`, `badge`, `card`, `modal`, `table`, `list`, `progress`, `spinner`, `icon`).
 
 ## 2. Layout Composition (No Utility Classes Needed)
 
@@ -60,7 +60,7 @@ Compose pages and components cleanly using core layout primitives included in `@
   </div>
   ```
 - **Nav:** `<nav class="mg-nav mg-nav--inline"><a href="#home" aria-current="page">Home</a><a href="#docs">Docs</a></nav>` (or `<ul class="mg-nav"><li><a>...</a></li></ul>`; modifiers: `--inline`, `--pills`).
-- **Timeline:** `<ol class="mg-timeline"><li data-state="done">Step 1</li><li aria-current="step">Step 2</li><li>Step 3</li></ol>` (`--horizontal`, `--sm`, `--lg`).
+- **List & Steps:** Native `<ul>`, `<ol>`, `<dl>`, or steps variant: `<ol class="mg-list--steps"><li data-state="done">Step 1</li><li aria-current="step">Step 2</li><li>Step 3</li></ol>` (`--horizontal`, `--sm`, `--lg`).
 - **Table / Progress / Spinner:** `<table class="mg-table--striped mg-table--hover">` | `<progress class="mg-progress mg-progress--success" value="80" max="100"></progress>` | `<span class="mg-spinner" role="status" aria-label="Loading"></span>`.
 
 ## 4. Semantic Design Tokens & Theming

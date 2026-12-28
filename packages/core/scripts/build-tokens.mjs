@@ -89,7 +89,7 @@ const scss = `// AUTO-GENERATED from packages/core/src/tokens.json — DO NOT ED
     --mg-gap: ${d.spacing.gap.$value};
     --mg-container-max: ${d.spacing.containerMax.$value};
     --mg-icon-border-width: ${d.spacing.iconBorderWidth.$value};
-    --mg-timeline-bullet-size: ${d.spacing.timelineBullet.$value};
+    --mg-steps-bullet-size: ${d.spacing.stepsBullet.$value};
 
     // Elevation
     --mg-shadow-sm: ${e.sm.$value};
