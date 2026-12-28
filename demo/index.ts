@@ -458,7 +458,7 @@ function setDemoMode(mode: DemoMode) {
         if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">⚡</i>`;
         if (modeBadge) {
             modeBadge.className = "mg-badge";
-            modeBadge.innerHTML = "⚡ Active Mode: Pure CSS (Zero-JS)";
+            modeBadge.innerHTML = "⚡ Active Mode: Pure CSS";
         }
         if (compatInfo) {
             compatInfo.classList.add("mg-none");
