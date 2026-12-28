@@ -5,16 +5,68 @@
     When <code>utilities.css</code> or <code>@mgplus/unocss</code> is loaded, color helpers map directly to these tokens.
   </p>
 
-  <h3>Semantic Token Swatches</h3>
-  <div class="mg-grid" style="--mg-col-min: 18rem">
-    <div class="mg-card mg-card--sm mg-bg-surface"><code>--mg-surface</code></div>
-    <div class="mg-card mg-card--sm mg-bg-surface-subtle"><code>--mg-surface-subtle</code></div>
-    <div class="mg-card mg-card--sm mg-bg-surface-elevated"><code>--mg-surface-elevated</code></div>
-    <div class="mg-card mg-card--sm mg-bg-primary mg-accent-contrast"><code>--mg-primary</code></div>
-    <div class="mg-card mg-card--sm mg-bg-success mg-accent-contrast"><code>--mg-success</code></div>
-    <div class="mg-card mg-card--sm mg-bg-warning mg-accent-contrast"><code>--mg-warning</code></div>
-    <div class="mg-card mg-card--sm mg-bg-danger mg-accent-contrast"><code>--mg-danger</code></div>
-    <div class="mg-card mg-card--sm mg-bg-info mg-accent-contrast"><code>--mg-info</code></div>
+  <h3>Current Colors (Primary → Quinary &amp; Semantic)</h3>
+  <div class="mg-grid" style="--mg-col-min: 16rem">
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-primary); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Primary</strong>
+      <code>--mg-primary</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-text); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Secondary (Text)</strong>
+      <code>--mg-text</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-text-muted); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Tertiary (Muted)</strong>
+      <code>--mg-text-muted</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-border); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Quaternary (Border)</strong>
+      <code>--mg-border</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-surface-subtle); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Quinary (Subtle)</strong>
+      <code>--mg-surface-subtle</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-surface); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Surface</strong>
+      <code>--mg-surface</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-surface-elevated); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Elevated</strong>
+      <code>--mg-surface-elevated</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-border-subtle); border: 0.1rem solid var(--mg-border);"></div>
+      <strong>Border Subtle</strong>
+      <code>--mg-border-subtle</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-success); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Success</strong>
+      <code>--mg-success</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-warning); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Warning</strong>
+      <code>--mg-warning</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-danger); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Danger</strong>
+      <code>--mg-danger</code>
+    </article>
+    <article class="mg-card mg-card--sm">
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-info); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <strong>Info</strong>
+      <code>--mg-info</code>
+    </article>
   </div>
 
   <h3>Theme-Conditional Visibility</h3>
