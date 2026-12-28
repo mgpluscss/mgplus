@@ -37,8 +37,9 @@ header nav .mg-dropdown > summary {
   text-align: left;
 }
 
-#demo-toolbar .mg-dropdown--content:has(select) {
-  width: min(26rem, 90vw);
+#demo-toolbar .demo-settings-menu {
+  width: 26rem;
+  max-width: 90vw;
   min-width: 0;
 }
 

@@ -44,7 +44,7 @@ function collectScssFiles(dir) {
     } else if (
       entry.isFile() &&
       entry.name.endsWith('.scss') &&
-      !['utilities.scss', 'grid-12.scss', 'icons.scss', 'print.scss', 'skins.scss', 'palettes.scss', 'themes.scss', 'full.scss', '_generated-tokens.scss', 'mg-variables.scss'].includes(
+      !['utilities.scss', 'grid-12.scss', 'icons.scss', 'print.scss', 'palettes.scss', 'full.scss', '_generated-tokens.scss', 'mg-variables.scss'].includes(
         entry.name
       )
     ) {
@@ -385,7 +385,7 @@ const llmsTxt = `# MgPlus v${pkg.version}
 
 - \`@mgplus/core/css\`: Lean semantic core (< 10.5 kB gzip) — tokens, base, 28 components, composable layout (\`.mg-container\`, \`.mg-stack\`, \`.mg-cluster\`, \`.mg-grid\`), and \`.mg-icon\` wrapper.
 - \`@mgplus/core/icons.css\`, \`@mgplus/core/print.css\`, \`@mgplus/core/utilities.css\`, \`@mgplus/core/grid-12.css\`: Modular opt-in stylesheets.
-- \`@mgplus/core/skins.css\`, \`@mgplus/core/palettes.css\`, \`@mgplus/core/themes.css\`: Opt-in color-agnostic UI skins (\`data-skin="minimal|glass|bento|brutal|material|editorial|terminal"\`) and named color palettes (\`data-palette="catppuccin|dracula|tokyo-night|nord|one-dark|github|rose-pine|solarized|night-owl|oled|pop|paper|phosphor"\` + Catppuccin/Rosé Pine flavor pins), orthogonal to \`data-theme="light|dark|auto"\`.
+- \`@mgplus/core/palettes.css\`: Opt-in named color palettes (\`data-palette="catppuccin|dracula|tokyo-night|nord|one-dark|github|rose-pine|solarized|night-owl|oled|pop|paper|phosphor"\` + Catppuccin/Rosé Pine flavor pins), orthogonal to \`data-theme="light|dark|auto"\`.
 - \`mgplus/css\` (\`dist/mgplus.css\`): Batteries-included single-file CDN bundle (core + icons + print + utilities + 12-column grid); \`mgplus/core.css\` exposes the lean core.
 - \`@mgplus/unocss\`: Official UnoCSS preset wired to \`@mgplus/core\` semantic CSS custom properties.
 - \`@mgplus/ark/css\`: Drop-in CSS attribute adapters (\`[data-scope][data-part]\`) for Ark UI / Zag.js headless primitives.
