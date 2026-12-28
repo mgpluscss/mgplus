@@ -69,6 +69,32 @@ header nav .mg-dropdown > summary {
   margin-top: 0.3rem;
 }
 
+#demo-toolbar .demo-color-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 0.6rem;
+}
+
+#demo-toolbar .demo-color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--mg-text);
+  white-space: nowrap;
+}
+
+#demo-toolbar .demo-color-chip > i {
+  display: inline-block;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  border: 0.1rem solid var(--mg-border);
+  flex-shrink: 0;
+}
+
 #demo-toolbar .mg-dropdown--content .mg-nav li {
   font-size: 1.3rem;
   font-weight: 500;

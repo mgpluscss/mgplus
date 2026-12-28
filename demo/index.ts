@@ -211,6 +211,7 @@ function initSkinPalettePlayground() {
     };
 
     const applyPalette = (palette: string, persist: boolean) => {
+        if (persist) document.documentElement.style.removeProperty("--mg-primary");
         if (palette) document.documentElement.setAttribute("data-palette", palette);
         else document.documentElement.removeAttribute("data-palette");
         paletteSelects.forEach((sel) => {
