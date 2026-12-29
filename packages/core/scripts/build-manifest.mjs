@@ -233,18 +233,7 @@ function escapeRegExp(str) {
 }
 
 // 4. Extract live modifiers, slots, states, global tokens, and local CSS variables from PostCSS AST
-const UNIVERSAL_TONES = [
-  'primary',
-  'secondary',
-  'tertiary',
-  'quaternary',
-  'quinary',
-  'success',
-  'warning',
-  'danger',
-  'info',
-  'neutral',
-];
+const UNIVERSAL_TONES = ['primary', 'secondary', 'success', 'warning', 'danger', 'info', 'neutral'];
 const components = [];
 
 for (const doc of [...docs.values()].sort((a, b) => a.name.localeCompare(b.name))) {
@@ -408,7 +397,7 @@ const llmsTxt = `# MgPlus v${pkg.version}
 | Token | Default (Light / Dark) | Purpose |
 | --- | --- | --- |
 | \`--mg-primary\` | \`${c.primary.$value}\` | Brand primary color |
-| \`--mg-secondary\` .. \`--mg-quinary\` | \`var(--mg-text)\` / \`var(--mg-text-muted)\` / \`var(--mg-border)\` / \`var(--mg-surface-subtle)\` | Mapped brand accent scale (adapts automatically to active theme & palette) |
+| \`--mg-secondary\` | \`${c.secondary.$value}\` | Brand secondary accent (mapped from \`--mg-text\` by default; overridable) |
 | \`--mg-accent\` | \`var(--mg-primary)\` | Active scoped accent consumed by all components |
 | \`--mg-accent-contrast\` | \`${c.accentContrast.$value}\` | Foreground text on solid \`--mg-accent\` fills |
 | \`--mg-success\` / \`--mg-warning\` / \`--mg-danger\` / \`--mg-info\` | \`${c.success.$value}\` / \`${c.warning.$value}\` / \`${c.danger.$value}\` / \`${c.info.$value}\` | Status intent colors |
@@ -425,7 +414,7 @@ const llmsTxt = `# MgPlus v${pkg.version}
 
 ## Orthogonal Modifier Grammar
 
-1. **Tone:** \`data-tone="primary|secondary|tertiary|quaternary|quinary|success|warning|danger|info|neutral"\` on any element/container OR \`.mg-<component>--<tone>\` scopes \`--mg-accent\`.
+1. **Tone:** \`data-tone="primary|secondary|success|warning|danger|info|neutral"\` on any element/container OR \`.mg-<component>--<tone>\` scopes \`--mg-accent\`.
 2. **Surface:** \`--outline\`, \`--soft\`, \`--ghost\`, \`--flat\` (per component contract below).
 3. **Size:** \`data-size="sm|lg"\` on any container OR \`.mg-<component>--sm\` / \`.mg-<component>--lg\`.
 

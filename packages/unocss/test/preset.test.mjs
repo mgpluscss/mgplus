@@ -26,9 +26,6 @@ test('presetMgPlus exposes Wind4 + Wind3 semantic v2 theme tokens and step scale
   assert.equal(preset.theme.colors.accent, 'var(--mg-accent)');
   assert.equal(preset.theme.colors.primary, 'var(--mg-primary)');
   assert.equal(preset.theme.colors.secondary, 'var(--mg-secondary)');
-  assert.equal(preset.theme.colors.tertiary, 'var(--mg-tertiary)');
-  assert.equal(preset.theme.colors.quaternary, 'var(--mg-quaternary)');
-  assert.equal(preset.theme.colors.quinary, 'var(--mg-quinary)');
 
   // Wind4 theme keys + Wind3 aliases
   assert.equal(preset.theme.spacing.DEFAULT, 'var(--mg-spacing, 0.4rem)');
@@ -96,15 +93,8 @@ test('Wind4 spacing, sizing, tone, color, typography, radius, shadow, border, an
     '--mg-accent': 'var(--mg-secondary)',
     '--mg-accent-contrast': 'var(--mg-secondary-contrast, var(--mg-surface))',
   });
-  assert.deepEqual(matchRule(rules, 'mg-tone-quinary'), {
-    '--mg-accent': 'var(--mg-quinary)',
-    '--mg-accent-contrast': 'var(--mg-quinary-contrast, var(--mg-text))',
-  });
-  assert.deepEqual(matchRule(rules, 'mg-bg-quinary'), {
-    'background-color': 'var(--mg-quinary)',
-  });
-  assert.deepEqual(matchRule(rules, 'mg-border-quaternary'), {
-    'border-color': 'var(--mg-quaternary)',
+  assert.deepEqual(matchRule(rules, 'mg-bg-secondary'), {
+    'background-color': 'var(--mg-secondary)',
   });
   assert.deepEqual(matchRule(rules, 'mg-bg-surface-elevated'), {
     'background-color': 'var(--mg-surface-elevated)',

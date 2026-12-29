@@ -51,9 +51,6 @@ const scss = `// AUTO-GENERATED from packages/core/src/tokens.json — DO NOT ED
     // Brand & semantic intent colors
     --mg-primary: ${c.primary.$value};
     --mg-secondary: ${c.secondary.$value};
-    --mg-tertiary: ${c.tertiary.$value};
-    --mg-quaternary: ${c.quaternary.$value};
-    --mg-quinary: ${c.quinary.$value};
     --mg-accent: var(--mg-primary);
     --mg-accent-contrast: ${c.accentContrast.$value};
     --mg-success: ${c.success.$value};
@@ -132,9 +129,6 @@ export const MG_TOKENS = {
   color: {
     primary: ${JSON.stringify(c.primary.$value)},
     secondary: ${JSON.stringify(c.secondary.$value)},
-    tertiary: ${JSON.stringify(c.tertiary.$value)},
-    quaternary: ${JSON.stringify(c.quaternary.$value)},
-    quinary: ${JSON.stringify(c.quinary.$value)},
     accentContrast: ${JSON.stringify(c.accentContrast.$value)},
     success: ${JSON.stringify(c.success.$value)},
     warning: ${JSON.stringify(c.warning.$value)},
@@ -185,9 +179,6 @@ export const MG_TOKENS = {
   cssVars: {
     primary: '--mg-primary',
     secondary: '--mg-secondary',
-    tertiary: '--mg-tertiary',
-    quaternary: '--mg-quaternary',
-    quinary: '--mg-quinary',
     accent: '--mg-accent',
     accentContrast: '--mg-accent-contrast',
     success: '--mg-success',

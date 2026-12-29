@@ -65,7 +65,7 @@ Compose pages and components cleanly using core layout primitives included in `@
 
 ## 4. Semantic Design Tokens & Theming
 
-- **Colors:** `--mg-primary`, `--mg-secondary` (`var(--mg-text)`), `--mg-tertiary` (`var(--mg-text-muted)`), `--mg-quaternary` (`var(--mg-border)`), `--mg-quinary` (`var(--mg-surface-subtle)`), `--mg-accent`, `--mg-accent-contrast`, `--mg-success`, `--mg-warning`, `--mg-danger`, `--mg-info`, `--mg-surface`, `--mg-surface-subtle`, `--mg-surface-elevated`, `--mg-text`, `--mg-text-muted`, `--mg-border`, `--mg-border-subtle`.
+- **Colors:** `--mg-primary`, `--mg-secondary` (`var(--mg-text)`), `--mg-accent`, `--mg-accent-contrast`, `--mg-success`, `--mg-warning`, `--mg-danger`, `--mg-info`, `--mg-surface`, `--mg-surface-subtle`, `--mg-surface-elevated`, `--mg-text`, `--mg-text-muted`, `--mg-border`, `--mg-border-subtle`.
 - **Geometry & Typography:** `--mg-radius` (`--mg-control-radius` / `--mg-input-radius` optional overrides), `--mg-control-height` (`-sm`, `-lg`), `--mg-border-width`, `--mg-control-border`, `--mg-card-border`, `--mg-input-bg`, `--mg-backdrop-filter`, `--mg-gap`, `--mg-container-max`, `--mg-font-sans`, `--mg-font-display`, `--mg-font-mono`, `--mg-base-font-size`, `--mg-heading-weight`, `--mg-control-font-weight`, `--mg-mark-bg`, `--mg-mark-color`, `--mg-shadow-sm`, `--mg-shadow`, `--mg-shadow-lg`, `--mg-btn-hover-transform`, `--mg-btn-active-transform`, `--mg-btn-active-shadow`.
 - **Orthogonal Theme Axes:**
   - **Mode:** `<html data-theme="auto | light | dark">`

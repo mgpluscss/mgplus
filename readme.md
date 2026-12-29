@@ -9,7 +9,7 @@
 ## 🎯 Highlights
 
 - **Zero-JS Semantic HTML5:** Native `<dialog>`, `<details>`, `[popover]`, `<progress>`, and CSS `:has()` power interactive components with zero runtime framework lock-in.
-- **Agentic Zero-Hallucination Grammar:** One orthogonal modifier vocabulary across every component — **Tone** (`data-tone` or `--primary|secondary|tertiary|quaternary|quinary|success|warning|danger|info|neutral`), **Surface** (`--outline`, `--soft`, `--ghost`, `--flat`), and **Size** (`data-size="sm|lg"` or `--sm`, `--lg`).
+- **Agentic Zero-Hallucination Grammar:** One orthogonal modifier vocabulary across every component — **Tone** (`data-tone` or `--primary|secondary|success|warning|danger|info|neutral`), **Surface** (`--outline`, `--soft`, `--ghost`, `--flat`), and **Size** (`data-size="sm|lg"` or `--sm`, `--lg`).
 - **True Scoped Customization:** Pure semantic v2 CSS custom properties (`--mg-accent`, `--mg-surface`, `--mg-surface-elevated`, `--mg-text`, `--mg-border`, `--mg-radius`, `--mg-gap`) with native `light-dark()` adaptive dark mode and legacy hex fallbacks.
 - **Composable Layout Primitives:** `.mg-container`, `.mg-stack`, `.mg-cluster`, and intrinsic `.mg-grid` eliminate margin collisions and wrapper soup.
 - **Hybrid Ecosystem Packages:**

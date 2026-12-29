@@ -20,18 +20,6 @@ const TONE_MAP: Record<string, CSSObject> = {
     '--mg-accent': 'var(--mg-secondary)',
     '--mg-accent-contrast': 'var(--mg-secondary-contrast, var(--mg-surface))',
   },
-  tertiary: {
-    '--mg-accent': 'var(--mg-tertiary)',
-    '--mg-accent-contrast': 'var(--mg-tertiary-contrast, var(--mg-surface))',
-  },
-  quaternary: {
-    '--mg-accent': 'var(--mg-quaternary)',
-    '--mg-accent-contrast': 'var(--mg-quaternary-contrast, #ffffff)',
-  },
-  quinary: {
-    '--mg-accent': 'var(--mg-quinary)',
-    '--mg-accent-contrast': 'var(--mg-quinary-contrast, var(--mg-text))',
-  },
   success: { '--mg-accent': 'var(--mg-success)' },
   warning: { '--mg-accent': 'var(--mg-warning)' },
   danger: { '--mg-accent': 'var(--mg-danger)' },

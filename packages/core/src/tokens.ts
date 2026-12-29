@@ -5,9 +5,6 @@ export const MG_TOKENS = {
   color: {
     primary: "#2b62ef",
     secondary: "var(--mg-text)",
-    tertiary: "var(--mg-text-muted)",
-    quaternary: "var(--mg-border)",
-    quinary: "var(--mg-surface-subtle)",
     accentContrast: "#ffffff",
     success: "#23a136",
     warning: "#f07900",
@@ -58,9 +55,6 @@ export const MG_TOKENS = {
   cssVars: {
     primary: '--mg-primary',
     secondary: '--mg-secondary',
-    tertiary: '--mg-tertiary',
-    quaternary: '--mg-quaternary',
-    quinary: '--mg-quinary',
     accent: '--mg-accent',
     accentContrast: '--mg-accent-contrast',
     success: '--mg-success',
