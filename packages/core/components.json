@@ -507,12 +507,14 @@
     {
       "name": "list",
       "tag": "ol",
-      "selector": "ol",
-      "description": "Semantic lists (<ul>, <ol>, <dl>) with vertical or horizontal steps variant (.mg-list--steps) and size modifiers",
+      "selector": ".mg-list",
+      "description": "Stylized lists (.mg-list) for <ul> and <ol> with circular bullets, surface/size/horizontal modifiers, and connected steps variant (.mg-list--steps)",
       "modifiers": [
         ".mg-list--horizontal",
         ".mg-list--lg",
+        ".mg-list--outline",
         ".mg-list--sm",
+        ".mg-list--soft",
         ".mg-list--steps"
       ],
       "tones": [
@@ -538,10 +540,14 @@
         "--mg-border",
         "--mg-border-subtle",
         "--mg-steps-bullet-size",
+        "--mg-surface",
         "--mg-surface-elevated",
         "--mg-surface-subtle"
       ],
-      "template": "<ol class=\"mg-list--steps\"><li data-state=\"done\">Step 1</li><li aria-current=\"step\">Step 2</li><li>Step 3</li></ol>"
+      "localVars": [
+        "--mg-list-bullet-size"
+      ],
+      "template": "<ol class=\"mg-list\"><li>Item 1</li><li>Item 2</li><li>Item 3</li></ol>"
     },
     {
       "name": "modal",

@@ -186,6 +186,48 @@
         </div>
       </dialog>
     </section>
+
+    <section id="lists-and-steps" class="mg-stack">
+      <h2>Stylized Lists &amp; Steps</h2>
+
+      <div class="mg-grid">
+        <ol class="mg-list" data-testid="list-ordered">
+          <li>First item</li>
+          <li>Second item</li>
+        </ol>
+        <ul class="mg-list mg-list--sm" data-testid="list-unordered-sm">
+          <li>Compact bullet</li>
+          <li>Second bullet</li>
+        </ul>
+        <ol class="mg-list mg-list--outline" data-testid="list-outline">
+          <li>Outlined item</li>
+        </ol>
+        <ol class="mg-list mg-list--soft" data-testid="list-soft">
+          <li>Soft item</li>
+        </ol>
+      </div>
+
+      <div class="mg-grid">
+        <ol class="mg-list--steps" data-testid="steps-standalone">
+          <li data-state="done">Done step</li>
+          <li aria-current="step">Current step</li>
+          <li>Pending step</li>
+        </ol>
+        <ol class="mg-list mg-list--steps" data-testid="steps-composed">
+          <li data-state="done">Done step</li>
+          <li>Pending step</li>
+        </ol>
+      </div>
+
+      <ol class="mg-list mg-list--horizontal" data-testid="list-horizontal">
+        <li>Alpha</li>
+        <li>Beta</li>
+      </ol>
+      <ol class="mg-list--steps mg-list--horizontal" data-testid="steps-horizontal">
+        <li data-state="done">Alpha</li>
+        <li>Beta</li>
+      </ol>
+    </section>
   </main>
 </body>
 </html>

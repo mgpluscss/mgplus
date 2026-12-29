@@ -60,7 +60,7 @@ Compose pages and components cleanly using core layout primitives included in `@
   </div>
   ```
 - **Nav:** `<nav class="mg-nav mg-nav--inline"><a href="#home" aria-current="page">Home</a><a href="#docs">Docs</a></nav>` (or `<ul class="mg-nav"><li><a>...</a></li></ul>`; modifiers: `--inline`, `--pills`).
-- **List & Steps:** Native `<ul>`, `<ol>`, `<dl>`, or steps variant: `<ol class="mg-list--steps"><li data-state="done">Step 1</li><li aria-current="step">Step 2</li><li>Step 3</li></ol>` (`--horizontal`, `--sm`, `--lg`).
+- **List & Steps:** Native `<ul>`, `<ol>`, `<dl>`, stylized list `<ol class="mg-list"><li>Item 1</li><li>Item 2</li></ol>` / `<ul class="mg-list">` (`--soft`, `--outline`, `--sm`, `--lg`, `--horizontal`, tones), or connected steps variant: `<ol class="mg-list--steps"><li data-state="done">Step 1</li><li aria-current="step">Step 2</li><li>Step 3</li></ol>`.
 - **Table / Progress / Spinner:** `<table class="mg-table--striped mg-table--hover">` | `<progress class="mg-progress mg-progress--success" value="80" max="100"></progress>` | `<span class="mg-spinner" role="status" aria-label="Loading"></span>`.
 
 ## 4. Semantic Design Tokens & Theming

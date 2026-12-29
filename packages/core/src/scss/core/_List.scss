@@ -2,11 +2,10 @@
 
 // @component list
 // @tag ol
-// @selector ol
-// @matchPrefix .mg-list
+// @selector .mg-list
 // @tones true
-// @description Semantic lists (<ul>, <ol>, <dl>) with vertical or horizontal steps variant (.mg-list--steps) and size modifiers
-// @template <ol class="mg-list--steps"><li data-state="done">Step 1</li><li aria-current="step">Step 2</li><li>Step 3</li></ol>
+// @description Stylized lists (.mg-list) for <ul> and <ol> with circular bullets, surface/size/horizontal modifiers, and connected steps variant (.mg-list--steps)
+// @template <ol class="mg-list"><li>Item 1</li><li>Item 2</li><li>Item 3</li></ol>
 
 // List
 // ––––––––––––––––––––––––––––––––––––––––––––––––––
@@ -53,12 +52,13 @@ nav ol {
   padding-left: 0;
 }
 
-// Steps variant (.mg-list--steps)
-$bullet-size: var(--mg-steps-bullet-size, 2.4rem);
+// Stylized list (.mg-list) and connected steps variant (.mg-list--steps)
+$bullet-size: var(--mg-list-bullet-size, var(--mg-steps-bullet-size, 2.4rem));
 
 /* stylelint-disable no-descending-specificity */
+.mg-list,
 .mg-list--steps {
-  counter-reset: mg-step;
+  counter-reset: mg-list;
   position: relative;
   list-style: none;
   margin: 0 0 2rem;
@@ -66,22 +66,67 @@ $bullet-size: var(--mg-steps-bullet-size, 2.4rem);
   line-height: 1.5;
 
   &.mg-list--sm {
-    --mg-steps-bullet-size: 1.8rem;
+    --mg-list-bullet-size: 1.8rem;
   }
 
   &.mg-list--lg {
-    --mg-steps-bullet-size: 3.2rem;
+    --mg-list-bullet-size: 3.2rem;
   }
 
   > li {
-    counter-increment: mg-step;
+    counter-increment: mg-list;
     position: relative;
     margin-bottom: 0;
-    padding-bottom: 1.6rem;
+    padding-bottom: 1rem;
 
     &:last-child {
       padding-bottom: 0;
     }
+
+    // Bullet / numbered badge
+    &::after {
+      content: "";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: calc((#{$bullet-size} * -1) - 1.4rem);
+      width: #{$bullet-size};
+      height: #{$bullet-size};
+      border: 0.25rem solid mg-variables.$accent;
+      border-radius: 50%;
+      background-color: mg-variables.$accent;
+      color: mg-variables.$accent-contrast;
+      font-size: calc(#{$bullet-size} * 0.52);
+      font-weight: 600;
+      line-height: 1;
+    }
+  }
+}
+
+ol.mg-list > li::after,
+ol.mg-list--steps > li::after {
+  content: counter(mg-list);
+}
+
+.mg-list.mg-list--soft > li::after {
+  border-color: transparent;
+  background-color: mg-variables.$surface-subtle;
+  background-color: color-mix(in srgb, #{mg-variables.$accent} 16%, #{mg-variables.$surface});
+  color: mg-variables.$accent;
+}
+
+.mg-list.mg-list--outline > li::after {
+  border-color: mg-variables.$accent;
+  background-color: mg-variables.$surface-elevated;
+  color: mg-variables.$accent;
+}
+
+// Steps variant (.mg-list--steps) adds connecting lines and pending/done/current states
+.mg-list--steps {
+  > li {
+    padding-bottom: 1.6rem;
 
     // Connector line
     &::before {
@@ -98,23 +143,11 @@ $bullet-size: var(--mg-steps-bullet-size, 2.4rem);
       display: none;
     }
 
-    // Step bullet
+    // Pending step bullet (overridden by done/active/current states)
     &::after {
-      content: "";
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      position: absolute;
-      top: 0;
-      left: calc((#{$bullet-size} * -1) - 1.4rem);
-      width: #{$bullet-size};
-      height: #{$bullet-size};
-      border: 0.25rem solid mg-variables.$border;
-      border-radius: 50%;
+      border-color: mg-variables.$border;
       background-color: mg-variables.$surface-elevated;
-      font-size: calc(#{$bullet-size} * 0.52);
-      font-weight: 600;
-      line-height: 1;
+      color: inherit;
     }
 
     &.active::before,
@@ -138,11 +171,8 @@ $bullet-size: var(--mg-steps-bullet-size, 2.4rem);
   }
 }
 
-ol.mg-list--steps > li::after {
-  content: counter(mg-step);
-}
-
-// Horizontal steps modifier (.mg-list--steps.mg-list--horizontal)
+// Horizontal list / steps modifier (.mg-list--horizontal)
+.mg-list.mg-list--horizontal,
 .mg-list--steps.mg-list--horizontal {
   display: flex;
   flex-flow: row nowrap;
@@ -155,25 +185,27 @@ ol.mg-list--steps > li::after {
     padding-top: calc((#{$bullet-size} * 0.5) + 0.8rem);
     padding-right: 1rem;
 
-    &::before {
-      top: 0;
-      bottom: auto;
-      left: #{$bullet-size};
-      right: 0;
-      width: auto;
-      border-left: 0;
-      border-top: 0.25rem solid mg-variables.$border-subtle;
-    }
-
     &::after {
       top: calc(#{$bullet-size} * -0.5);
       left: 0;
     }
+  }
+}
 
-    &.active::before,
-    &[data-state="done"]::before {
-      border-top-color: mg-variables.$accent;
-    }
+.mg-list--steps.mg-list--horizontal > li {
+  &::before {
+    top: 0;
+    bottom: auto;
+    left: #{$bullet-size};
+    right: 0;
+    width: auto;
+    border-left: 0;
+    border-top: 0.25rem solid mg-variables.$border-subtle;
+  }
+
+  &.active::before,
+  &[data-state="done"]::before {
+    border-top-color: mg-variables.$accent;
   }
 }
 /* stylelint-enable no-descending-specificity */

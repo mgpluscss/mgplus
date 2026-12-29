@@ -156,5 +156,76 @@ for (const vp of VIEWPORTS) {
       await expect(modal).toBeVisible();
       await assertAllVisibleComposedInputs(page);
     });
+
+    test(".mg-list renders stylized bullets without connectors and .mg-list--steps adds connectors", async ({ page }) => {
+      await page.goto("/tests/fixtures/composition.html");
+
+      const metrics = await page.evaluate(() => {
+        const inspectItem = (selector: string, idx = 0) => {
+          const li = document.querySelectorAll<HTMLLIElement>(`${selector} > li`)[idx];
+          const before = getComputedStyle(li, "::before");
+          const after = getComputedStyle(li, "::after");
+          return {
+            beforeContent: before.content,
+            beforeDisplay: before.display,
+            afterContent: after.content,
+            afterWidth: parseFloat(after.width),
+            afterRadius: after.borderRadius,
+            afterBg: after.backgroundColor,
+            afterBorderColor: after.borderTopColor,
+          };
+        };
+
+        const listEl = document.querySelector<HTMLElement>('[data-testid="list-horizontal"]')!;
+        const stepsH = document.querySelector<HTMLElement>('[data-testid="steps-horizontal"]')!;
+
+        return {
+          orderedFirst: inspectItem('[data-testid="list-ordered"]', 0),
+          unorderedSmFirst: inspectItem('[data-testid="list-unordered-sm"]', 0),
+          outlineFirst: inspectItem('[data-testid="list-outline"]', 0),
+          softFirst: inspectItem('[data-testid="list-soft"]', 0),
+          stepsDone: inspectItem('[data-testid="steps-standalone"]', 0),
+          stepsPending: inspectItem('[data-testid="steps-standalone"]', 2),
+          stepsLast: inspectItem('[data-testid="steps-standalone"]', 2),
+          composedDone: inspectItem('[data-testid="steps-composed"]', 0),
+          composedPending: inspectItem('[data-testid="steps-composed"]', 1),
+          listHorizontalDisplay: getComputedStyle(listEl).display,
+          listHorizontalFirst: inspectItem('[data-testid="list-horizontal"]', 0),
+          stepsHorizontalDisplay: getComputedStyle(stepsH).display,
+          stepsHorizontalFirst: inspectItem('[data-testid="steps-horizontal"]', 0),
+        };
+      });
+
+      // .mg-list has stylized circular bullets and NO connector wire
+      expect(metrics.orderedFirst.beforeContent).toBe("none");
+      expect(metrics.orderedFirst.afterRadius).toBe("50%");
+      expect(Math.round(metrics.orderedFirst.afterWidth)).toBe(24);
+      expect(metrics.orderedFirst.afterContent).toContain("counter(mg-list)");
+
+      // .mg-list--sm scales bullets down to 18px without connectors
+      expect(metrics.unorderedSmFirst.beforeContent).toBe("none");
+      expect(Math.round(metrics.unorderedSmFirst.afterWidth)).toBe(18);
+      expect(metrics.unorderedSmFirst.afterBg).toBe(metrics.orderedFirst.afterBg);
+
+      // Surface variants change bullet background/border
+      expect(metrics.outlineFirst.afterBg).not.toBe(metrics.orderedFirst.afterBg);
+      expect(metrics.softFirst.afterBg).not.toBe(metrics.orderedFirst.afterBg);
+
+      // Standalone .mg-list--steps and composed .mg-list.mg-list--steps both have connector wires & pending/done states
+      expect(metrics.stepsDone.beforeContent).toBe('""');
+      expect(metrics.stepsDone.afterBg).toBe(metrics.orderedFirst.afterBg);
+      expect(metrics.stepsPending.afterBg).not.toBe(metrics.stepsDone.afterBg);
+      expect(metrics.stepsLast.beforeDisplay).toBe("none");
+
+      expect(metrics.composedDone.beforeContent).toBe('""');
+      expect(metrics.composedDone.afterBg).toBe(metrics.stepsDone.afterBg);
+      expect(metrics.composedPending.afterBg).toBe(metrics.stepsPending.afterBg);
+
+      // Horizontal layout works for both .mg-list (no wire) and .mg-list--steps (with wire)
+      expect(metrics.listHorizontalDisplay).toBe("flex");
+      expect(metrics.listHorizontalFirst.beforeContent).toBe("none");
+      expect(metrics.stepsHorizontalDisplay).toBe("flex");
+      expect(metrics.stepsHorizontalFirst.beforeContent).toBe('""');
+    });
   });
 }
