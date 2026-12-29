@@ -17,6 +17,8 @@
   border: mg-variables.$border-width solid mg-variables.$border-subtle;
   border-left: 0.35rem solid mg-variables.$accent;
   border-radius: mg-variables.$control-radius;
+  border-top-left-radius: var(--mg-alert-radius-left, 0);
+  border-bottom-left-radius: var(--mg-alert-radius-left, 0);
   background-color: mg-variables.$surface-subtle;
   background-color: color-mix(in srgb, #{mg-variables.$accent} 9%, #{mg-variables.$surface-elevated});
   color: mg-variables.$text;
@@ -39,6 +41,8 @@
   }
 
   &.mg-alert--solid {
+    --mg-alert-radius-left: #{mg-variables.$control-radius};
+
     background-color: mg-variables.$accent;
     border-color: mg-variables.$accent;
     color: mg-variables.$accent-contrast;

@@ -10,6 +10,7 @@
 .mg-nav {
   --mg-nav-active-color: #{mg-variables.$accent};
   --mg-nav-active-bg: #{mg-variables.$surface-subtle};
+  --mg-nav-active-radius-left: 0;
 
   display: flex;
   flex-direction: column;
@@ -69,6 +70,8 @@
     color: var(--mg-nav-active-color);
     background-color: var(--mg-nav-active-bg);
     border-left: 0.3rem solid mg-variables.$accent;
+    border-top-left-radius: var(--mg-nav-active-radius-left);
+    border-bottom-left-radius: var(--mg-nav-active-radius-left);
   }
 
   > li:has(> a[aria-current="page"], > a.active) {
@@ -76,6 +79,8 @@
     color: var(--mg-nav-active-color);
     background-color: var(--mg-nav-active-bg);
     border-left: 0.3rem solid mg-variables.$accent;
+    border-top-left-radius: var(--mg-nav-active-radius-left);
+    border-bottom-left-radius: var(--mg-nav-active-radius-left);
   }
 }
 
@@ -110,6 +115,7 @@
 .mg-nav--pills {
   --mg-nav-active-color: #{mg-variables.$accent-contrast};
   --mg-nav-active-bg: #{mg-variables.$accent};
+  --mg-nav-active-radius-left: #{mg-variables.$control-radius};
 
   flex-direction: row;
   flex-wrap: wrap;

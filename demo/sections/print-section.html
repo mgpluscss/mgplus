@@ -1,0 +1,112 @@
+<section id="print">
+  <h2>Print</h2>
+  <p>
+    Opt-in print stylesheet (<code>@mgplus/core/print.css</code>, also bundled in full <code>mgplus/css</code>)
+    automatically switches dark themes to high-contrast black-on-white ink, hides fixed navigation and overlays, strips
+    card/alert shadows, and provides print layout helpers:
+    <code>mg-print-hidden</code>, <code>mg-print-only</code>, <code>mg-avoid-break</code>,
+    <code>mg-page-break-before</code>, <code>mg-page-break-after</code>, and <code>mg-printable</code> (for printable
+    modals).
+  </p>
+
+  <div class="mg-print-preview-host" data-toggle="htmlpreview">
+    <button type="button" class="mg-button" onclick="document.getElementById('dialog-print-preview').showModal()">
+      Open Printable Document
+    </button>
+
+    <dialog class="mg-modal mg-modal--fullscreen mg-printable" id="dialog-print-preview" closedby="any">
+      <div class="mg-modal--header mg-print-hidden">
+        <h3>Printable Document Preview</h3>
+        <div class="mg-cluster mg-cluster--sm">
+          <button type="button" class="mg-button mg-button--sm" onclick="window.print()">
+            Print / Save PDF
+          </button>
+          <form method="dialog" class="mg-marg0">
+            <button type="submit" class="mg-button--icon" data-action="close" aria-label="Close print preview">
+              <i class="mg-icon icon-close"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mg-modal--body">
+        <div class="mg-container mg-stack">
+          <div class="mg-print-only">
+            <p class="mg-text-sm"><strong>Printed via MgPlus</strong> — Automatic light-mode ink &amp; clean margins</p>
+            <hr />
+          </div>
+
+          <div class="mg-row mg-x--between mg-x--middle">
+            <div>
+              <h3 class="mg-marg0">Invoice #MG-2026-042</h3>
+              <p class="mg-marg0">Issued: Dec 29, 2026 &middot; Due: Jan 28, 2027</p>
+            </div>
+            <span class="mg-badge" data-tone="success">Paid</span>
+          </div>
+
+          <div class="mg-alert mg-print-hidden" data-tone="info">
+            This notice uses <code>.mg-print-hidden</code> and will not appear in print or PDF output. Try switching to
+            Dark Mode before clicking <strong>Print / Save PDF</strong> — print output automatically renders in light
+            mode.
+          </div>
+
+          <article class="mg-card mg-avoid-break">
+            <header>
+              <h4>Summary</h4>
+            </header>
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Unit Price</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MgPlus Core CSS Design System</td>
+                  <td>1</td>
+                  <td>$0.00</td>
+                  <td>$0.00</td>
+                </tr>
+                <tr>
+                  <td>Semantic Tokens &amp; Print Stylesheet</td>
+                  <td>1</td>
+                  <td>$0.00</td>
+                  <td>$0.00</td>
+                </tr>
+                <tr>
+                  <td>Zero-JS Native HTML5 Components</td>
+                  <td>1</td>
+                  <td>$0.00</td>
+                  <td>$0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="mg-card mg-avoid-break mg-page-break-before">
+            <header>
+              <h4>Terms &amp; Notes (Page Break)</h4>
+            </header>
+            <p>
+              This card uses <code>.mg-page-break-before</code> and <code>.mg-avoid-break</code> so it starts cleanly at
+              the top of the next printed page without splitting mid-card.
+            </p>
+            <p class="mg-print-only">
+              <em>End of printed document — generated with <code>@mgplus/core/print.css</code>.</em>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="mg-modal--footer mg-print-hidden">
+        <button type="button" class="mg-button" onclick="window.print()">Print / Save PDF</button>
+        <form method="dialog" class="mg-marg0">
+          <button type="submit" class="mg-button mg-button--outline">Close</button>
+        </form>
+      </div>
+    </dialog>
+  </div>
+</section>

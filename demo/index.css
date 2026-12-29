@@ -301,3 +301,13 @@ code .kwd,
 pre .kwd {
   color: #fff !important;
 }
+
+@media print {
+  body:has(#dialog-print-preview[open]) > header,
+  body:has(#dialog-print-preview[open]) > footer,
+  body:has(#dialog-print-preview[open]) main > :not(#print),
+  body:has(#dialog-print-preview[open]) #print > :not(.mg-print-preview-host),
+  body:has(#dialog-print-preview[open]) .mg-print-preview-host > :not(#dialog-print-preview) {
+    display: none !important;
+  }
+}

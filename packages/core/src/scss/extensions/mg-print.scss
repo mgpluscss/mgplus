@@ -30,10 +30,33 @@
   .mg-print-hidden,
   nav.mg-fixed-top,
   nav.mg-fixed-bottom,
-  .mg-modal,
+  .mg-modal:not(.mg-printable),
   .mg-popover,
   .mg-dropdown--content {
     display: none !important;
+  }
+
+  .mg-modal.mg-printable[open] {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    .mg-modal--body {
+      max-height: none !important;
+      overflow: visible !important;
+    }
   }
 
   .mg-print-only {
