@@ -140,6 +140,12 @@ header {
   background: linear-gradient(360deg, transparent 1%, #34237a 0%, #0cd4ef 90%);
 }
 
+.demo-hero-content,
+.demo-hero-content > h1,
+.demo-hero-content > h2 {
+  color: #fff;
+}
+
 .blue-cel {
   font-weight: 600;
   width: 100%;
