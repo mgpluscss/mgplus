@@ -1,58 +1,24 @@
 @use "../mg-variables";
 
-.mg-text-left {
-  text-align: left;
-}
+// Wind4 typography utilities
+.mg-text-left { text-align: left; }
+.mg-text-right { text-align: right; }
+.mg-text-center { text-align: center; }
+.mg-text-justify { text-align: justify; }
 
-.mg-text-right {
-  text-align: right;
-}
+.mg-whitespace-nowrap { white-space: nowrap; }
+.mg-lowercase { text-transform: lowercase; }
+.mg-uppercase { text-transform: uppercase; }
+.mg-capitalize { text-transform: capitalize; }
 
-.mg-text-center {
-  text-align: center;
-}
+.mg-underline { text-decoration: underline; }
+.mg-line-through { text-decoration: line-through; }
+.mg-overline { text-decoration: overline; }
+.mg-no-underline { text-decoration: none; }
 
-.mg-text-justify {
-  text-align: justify;
-}
+.mg-break-all { word-break: break-all; }
 
-.mg-text-nowrap {
-  white-space: nowrap;
-}
-
-.mg-text-lowercase {
-  text-transform: lowercase;
-}
-
-.mg-text-uppercase {
-  text-transform: uppercase;
-}
-
-.mg-text-capitalize {
-  text-transform: capitalize;
-}
-
-.mg-text-underline {
-  text-decoration: underline;
-}
-
-.mg-text-linethrough {
-  text-decoration: line-through;
-}
-
-.mg-text-overline {
-  text-decoration: overline;
-}
-
-.mg-text-none {
-  text-decoration: none;
-}
-
-.mg-text-break {
-  word-break: break-all;
-}
-
-.mg-text-ellipsis {
+.mg-truncate {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -70,14 +36,8 @@
   }
 }
 
-.mg-text-bold {
-  font-weight: bold;
-}
-
-.mg-text-bolder {
-  font-weight: bolder;
-}
-
-.mg-text-lighter {
-  font-weight: lighter;
-}
+.mg-font-light { font-weight: 300; }
+.mg-font-normal { font-weight: 400; }
+.mg-font-medium { font-weight: 500; }
+.mg-font-semibold { font-weight: 600; }
+.mg-font-bold { font-weight: 700; }

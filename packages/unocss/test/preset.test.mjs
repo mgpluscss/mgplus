@@ -36,28 +36,43 @@ test('presetMgPlus exposes pure semantic v2 theme tokens', () => {
   assert.equal(preset.theme.zIndex.max, 'var(--mg-zindex-max)');
 });
 
-test('dynamic spacing, sizing, tone, color, typography, and z-index rules resolve cleanly', () => {
+test('Wind4 spacing, sizing, tone, color, typography, radius, and z-index rules resolve cleanly', () => {
   const { rules } = presetMgPlus();
 
-  assert.deepEqual(matchRule(rules, 'mg-pad2'), { padding: '2rem' });
-  assert.deepEqual(matchRule(rules, 'mg-pad-x1.5'), {
-    'padding-left': '1.5rem',
-    'padding-right': '1.5rem',
+  assert.deepEqual(matchRule(rules, 'mg-p-4'), {
+    padding: 'calc(var(--mg-spacing, 0.4rem) * 4)',
   });
-  assert.deepEqual(matchRule(rules, 'mg-marg-t3'), { 'margin-top': '3rem' });
-  assert.deepEqual(matchRule(rules, 'mg-marg-xauto'), {
+  assert.deepEqual(matchRule(rules, 'mg-p-0'), { padding: '0' });
+  assert.deepEqual(matchRule(rules, 'mg-px-3'), {
+    'padding-left': 'calc(var(--mg-spacing, 0.4rem) * 3)',
+    'padding-right': 'calc(var(--mg-spacing, 0.4rem) * 3)',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-mt-6'), {
+    'margin-top': 'calc(var(--mg-spacing, 0.4rem) * 6)',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-mx-auto'), {
     'margin-left': 'auto',
     'margin-right': 'auto',
   });
-  assert.equal(matchRule(rules, 'mg-pad-auto'), undefined);
+  assert.equal(matchRule(rules, 'mg-p-auto'), undefined);
 
-  assert.deepEqual(matchRule(rules, 'mg-gap2'), { gap: '2rem', '--mg-gap': '2rem' });
-  assert.deepEqual(matchRule(rules, 'mg-row-gap1.5'), { 'row-gap': '1.5rem' });
-  assert.deepEqual(matchRule(rules, 'mg-col-gap3'), { 'column-gap': '3rem' });
+  assert.deepEqual(matchRule(rules, 'mg-gap-4'), {
+    gap: 'calc(var(--mg-spacing, 0.4rem) * 4)',
+    '--mg-gap': 'calc(var(--mg-spacing, 0.4rem) * 4)',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-gap-y-2'), {
+    'row-gap': 'calc(var(--mg-spacing, 0.4rem) * 2)',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-gap-x-3'), {
+    'column-gap': 'calc(var(--mg-spacing, 0.4rem) * 3)',
+  });
 
-  assert.deepEqual(matchRule(rules, 'mg-max-h80vh'), { 'max-height': '80vh' });
-  assert.deepEqual(matchRule(rules, 'mg-min-h100dvh'), { 'min-height': '100dvh' });
-  assert.deepEqual(matchRule(rules, 'mg-w50p'), { width: '50%' });
+  assert.deepEqual(matchRule(rules, 'mg-w-12'), {
+    width: 'calc(var(--mg-spacing, 0.4rem) * 12)',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-max-h-80vh'), { 'max-height': '80vh' });
+  assert.deepEqual(matchRule(rules, 'mg-min-h-screen'), { 'min-height': '100dvh' });
+  assert.deepEqual(matchRule(rules, 'mg-w-50p'), { width: '50%' });
   assert.deepEqual(matchRule(rules, 'mg-w-full'), { width: '100%' });
 
   assert.deepEqual(matchRule(rules, 'mg-tone-danger'), {
@@ -80,7 +95,7 @@ test('dynamic spacing, sizing, tone, color, typography, and z-index rules resolv
   assert.deepEqual(matchRule(rules, 'mg-bg-surface-elevated'), {
     'background-color': 'var(--mg-surface-elevated)',
   });
-  assert.deepEqual(matchRule(rules, 'mg-color-accent'), {
+  assert.deepEqual(matchRule(rules, 'mg-text-accent'), {
     color: 'var(--mg-accent)',
   });
   assert.deepEqual(matchRule(rules, 'mg-border-border-subtle'), {
@@ -92,21 +107,32 @@ test('dynamic spacing, sizing, tone, color, typography, and z-index rules resolv
   assert.deepEqual(matchRule(rules, 'mg-text-2xl'), {
     'font-size': 'calc(var(--mg-base-font-size) * 1.6)',
   });
-  assert.deepEqual(matchRule(rules, 'mg-radius-control'), {
+  assert.deepEqual(matchRule(rules, 'mg-rounded-control'), {
     'border-radius': 'var(--mg-control-radius, var(--mg-radius))',
   });
-  assert.deepEqual(matchRule(rules, 'mg-zmax'), {
+  assert.deepEqual(matchRule(rules, 'mg-rounded-full'), {
+    'border-radius': 'var(--mg-radius-full)',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-z-max'), {
     'z-index': 'var(--mg-zindex-max)',
   });
-  assert.deepEqual(matchRule(rules, 'mg-safe-b'), {
+  assert.deepEqual(matchRule(rules, 'mg-hidden'), {
+    display: 'none',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-font-bold'), {
+    'font-weight': '700',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-safe-bottom'), {
     'padding-bottom': 'env(safe-area-inset-bottom, 0)',
   });
 });
 
 test('custom prefix and shortcuts options work', () => {
   const custom = presetMgPlus({ prefix: 'ui-', shortcuts: false });
-  assert.deepEqual(matchRule(custom.rules, 'ui-pad4'), { padding: '4rem' });
-  assert.equal(matchRule(custom.rules, 'mg-pad4'), undefined);
+  assert.deepEqual(matchRule(custom.rules, 'ui-p-4'), {
+    padding: 'calc(var(--mg-spacing, 0.4rem) * 4)',
+  });
+  assert.equal(matchRule(custom.rules, 'mg-p-4'), undefined);
   assert.equal(custom.shortcuts, undefined);
 
   const withShortcuts = presetMgPlus();

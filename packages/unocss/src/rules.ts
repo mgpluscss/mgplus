@@ -43,12 +43,20 @@ function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function parseDimension(rawValue: string, unit?: string): string {
+function parseSpacing(rawValue: string): string {
+  if (rawValue === '0') return '0';
+  if (rawValue === 'auto') return 'auto';
+  return `calc(var(--mg-spacing, 0.4rem) * ${rawValue})`;
+}
+
+function parseDimension(axis: string, rawValue: string, unit?: string): string {
   if (rawValue === 'full') return '100%';
   if (rawValue === 'half') return '50%';
   if (rawValue === 'none') return '0';
   if (rawValue === 'auto') return 'auto';
-  if (!unit) return `${rawValue}rem`;
+  if (rawValue === 'fit') return 'fit-content';
+  if (rawValue === 'screen') return axis === 'w' ? '100vw' : '100dvh';
+  if (!unit) return parseSpacing(rawValue);
   if (unit === 'p') return `${rawValue}%`;
   return `${rawValue}${unit}`;
 }
@@ -60,13 +68,13 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
   const toneKeys = Object.keys(TONE_MAP).join('|');
 
   const rules: MgPlusRule[] = [
-    // Spacing: padding & margin (mg-pad2, mg-pad-t1.5, mg-marg-xauto, etc.)
+    // Wind4 spacing: padding & margin (mg-p-4, mg-px-3, mg-mt-6, mg-mx-auto)
     [
-      new RegExp(`^${p}(pad|marg)(?:-([trblxy]))?-?(\\d+(?:\\.\\d+)?|auto)$`),
+      new RegExp(`^${p}([pm])([trblxy])?-(\\d+(?:\\.\\d+)?|auto)$`),
       ([, kind, dir, val]) => {
-        if (val === 'auto' && kind === 'pad') return undefined;
-        const prop = kind === 'pad' ? 'padding' : 'margin';
-        const cssVal = val === 'auto' ? 'auto' : `${val}rem`;
+        if (val === 'auto' && kind === 'p') return undefined;
+        const prop = kind === 'p' ? 'padding' : 'margin';
+        const cssVal = parseSpacing(val);
         if (!dir) return { [prop]: cssVal };
         const result: CSSObject = {};
         for (const side of DIR_MAP[dir]) {
@@ -76,25 +84,25 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
       },
     ],
 
-    // Gap utilities (mg-gap2, mg-gap-1.5, mg-row-gap2, mg-col-gap2)
+    // Wind4 gap utilities (mg-gap-4, mg-gap-x-3, mg-gap-y-2)
     [
-      new RegExp(`^${p}(row-|col-)?gap-?(\\d+(?:\\.\\d+)?)$`),
+      new RegExp(`^${p}gap(?:-([xy]))?-(\\d+(?:\\.\\d+)?)$`),
       ([, axis, val]): CSSObject => {
-        const cssVal = `${val}rem`;
-        if (axis === 'row-') return { 'row-gap': cssVal };
-        if (axis === 'col-') return { 'column-gap': cssVal };
+        const cssVal = parseSpacing(val);
+        if (axis === 'y') return { 'row-gap': cssVal };
+        if (axis === 'x') return { 'column-gap': cssVal };
         return { gap: cssVal, '--mg-gap': cssVal };
       },
     ],
 
-    // Width & Height sizing (rem, %, vw, vh, dvw, dvh, plus full/half/none/auto)
+    // Wind4 width & height sizing (spacing units, %, vw, vh, dvw, dvh, plus full/half/none/auto/fit/screen)
     [
       new RegExp(
-        `^${p}(min-|max-)?([wh])(?:-?(full|half|none|auto)|-?(\\d+(?:\\.\\d+)?)(p|d?vw|d?vh)?)$`
+        `^${p}(min-|max-)?([wh])-(?:(full|half|none|auto|fit|screen)|(\\d+(?:\\.\\d+)?)(p|d?vw|d?vh)?)$`
       ),
       ([, bound, axis, keyword, num, unit]) => {
         const prop = `${bound || ''}${axis === 'w' ? 'width' : 'height'}`;
-        return { [prop]: parseDimension(keyword || num, unit) };
+        return { [prop]: parseDimension(axis, keyword || num, unit) };
       },
     ],
 
@@ -107,9 +115,9 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
       },
     ],
 
-    // Colors, backgrounds, and borders wired to @mgplus/core semantic custom properties
+    // Wind4 colors, backgrounds, and borders wired to @mgplus/core semantic custom properties
     [
-      new RegExp(`^${p}(color|bg|border)-(${colorKeys})$`),
+      new RegExp(`^${p}(text|bg|border)-(${colorKeys})$`),
       ([, kind, token]): CSSObject | undefined => {
         const cssVal = mgPlusColors[token];
         if (!cssVal) return undefined;
@@ -119,7 +127,7 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
       },
     ],
 
-    // Typography sizes
+    // Wind4 typography sizes
     [
       new RegExp(`^${p}text-(${sizeKeys})$`),
       ([, size]) => {
@@ -128,11 +136,11 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
       },
     ],
 
-    // Border radius
+    // Wind4 border radius (mg-rounded, mg-rounded-sm, mg-rounded-lg, mg-rounded-full, mg-rounded-none)
     [
-      new RegExp(`^${p}radius-(base|sm|lg|control|input|full|0)$`),
+      new RegExp(`^${p}rounded(?:-(none|sm|lg|control|input|full))?$`),
       ([, key]) => {
-        if (key === 'base') return { 'border-radius': 'var(--mg-radius)' };
+        if (!key) return { 'border-radius': 'var(--mg-radius)' };
         if (key === 'sm') return { 'border-radius': 'var(--mg-radius-sm)' };
         if (key === 'lg') return { 'border-radius': 'var(--mg-radius-lg)' };
         if (key === 'control') return { 'border-radius': 'var(--mg-control-radius, var(--mg-radius))' };
@@ -142,34 +150,41 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
       },
     ],
 
-    // Z-index
+    // Wind4 z-index (mg-z-0, mg-z-10..50, mg-z-max)
     [
-      new RegExp(`^${p}z-?([0-5]|max)$`),
+      new RegExp(`^${p}z-(0|10|20|30|40|50|max)$`),
       ([, level]) => {
         const cssVal = mgPlusZIndex[level];
         return cssVal ? { 'z-index': cssVal } : undefined;
       },
     ],
 
-    // Static typography, display, positioning, and mobile safe-area helpers
-    [`${prefix}text-bold`, { 'font-weight': '600' }],
+    // Wind4 static typography, display, visibility, positioning, and mobile safe-area helpers
+    [`${prefix}font-light`, { 'font-weight': '300' }],
+    [`${prefix}font-normal`, { 'font-weight': '400' }],
+    [`${prefix}font-medium`, { 'font-weight': '500' }],
+    [`${prefix}font-semibold`, { 'font-weight': '600' }],
+    [`${prefix}font-bold`, { 'font-weight': '700' }],
     [`${prefix}text-center`, { 'text-align': 'center' }],
     [`${prefix}text-left`, { 'text-align': 'left' }],
     [`${prefix}text-right`, { 'text-align': 'right' }],
     [
-      `${prefix}text-truncate`,
+      `${prefix}truncate`,
       { overflow: 'hidden', 'text-overflow': 'ellipsis', 'white-space': 'nowrap' },
     ],
-    [`${prefix}none`, { display: 'none' }],
+    [`${prefix}hidden`, { display: 'none' }],
+    [`${prefix}visible`, { visibility: 'visible' }],
+    [`${prefix}invisible`, { visibility: 'hidden' }],
     [`${prefix}block`, { display: 'block' }],
     [`${prefix}inline`, { display: 'inline' }],
     [`${prefix}inline-block`, { display: 'inline-block' }],
     [`${prefix}inline-flex`, { display: 'inline-flex' }],
+    [`${prefix}cursor-pointer`, { cursor: 'pointer' }],
     [`${prefix}fixed-top`, { position: 'fixed', top: '0', left: '0', right: '0', 'z-index': 'var(--mg-zindex-3)' }],
     [`${prefix}fixed-bottom`, { position: 'fixed', bottom: '0', left: '0', right: '0', 'z-index': 'var(--mg-zindex-3)' }],
     [`${prefix}sticky-top`, { position: 'sticky', top: '0', 'z-index': 'var(--mg-zindex-2)' }],
-    [`${prefix}safe-t`, { 'padding-top': 'env(safe-area-inset-top, 0)' }],
-    [`${prefix}safe-b`, { 'padding-bottom': 'env(safe-area-inset-bottom, 0)' }],
+    [`${prefix}safe-top`, { 'padding-top': 'env(safe-area-inset-top, 0)' }],
+    [`${prefix}safe-bottom`, { 'padding-bottom': 'env(safe-area-inset-bottom, 0)' }],
     [
       `${prefix}safe-x`,
       {

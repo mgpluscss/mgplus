@@ -94,18 +94,22 @@ $screen-m: $break-m + 1;
 $screen-l: $break-l + 1;
 $screen-xl: $break-xl + 1;
 
-$rem-map: (
+// UnoCSS Wind4 / Tailwind v4 spacing scale (1 unit = --mg-spacing = 0.4rem = 4px on 62.5% root)
+$spacing-unit: var(--mg-spacing, 0.4rem);
+$spacing-map: (
   0: 0,
-  1: 1rem,
-  2: 2rem,
-  3: 3rem,
-  4: 4rem,
-  5: 5rem,
-  6: 6rem,
-  7: 7rem,
-  8: 8rem,
-  9: 9rem,
-  10: 10rem,
+  1: calc(#{$spacing-unit} * 1),
+  2: calc(#{$spacing-unit} * 2),
+  3: calc(#{$spacing-unit} * 3),
+  4: calc(#{$spacing-unit} * 4),
+  5: calc(#{$spacing-unit} * 5),
+  6: calc(#{$spacing-unit} * 6),
+  8: calc(#{$spacing-unit} * 8),
+  10: calc(#{$spacing-unit} * 10),
+  12: calc(#{$spacing-unit} * 12),
+  16: calc(#{$spacing-unit} * 16),
+  20: calc(#{$spacing-unit} * 20),
+  24: calc(#{$spacing-unit} * 24),
 );
 
 $font-sizes: (

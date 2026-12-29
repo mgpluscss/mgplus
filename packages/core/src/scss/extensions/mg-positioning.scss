@@ -23,21 +23,28 @@
   padding-left: env(safe-area-inset-left, 0);
 }
 
-@each $key, $value in mg-variables.$rem-map {
-  .mg-pad#{$key} { padding: $value; }
-  .mg-pad-l#{$key} { padding-left: $value; }
-  .mg-pad-r#{$key} { padding-right: $value; }
-  .mg-pad-t#{$key} { padding-top: $value; }
-  .mg-pad-b#{$key} { padding-bottom: $value; }
-  .mg-marg#{$key} { margin: $value; }
-  .mg-marg-l#{$key} { margin-left: $value; }
-  .mg-marg-r#{$key} { margin-right: $value; }
-  .mg-marg-t#{$key} { margin-top: $value; }
-  .mg-marg-b#{$key} { margin-bottom: $value; }
+// Wind4 spacing utilities (padding & margin: 1 unit = --mg-spacing = 0.4rem = 4px)
+@each $key, $value in mg-variables.$spacing-map {
+  .mg-p-#{$key} { padding: $value; }
+  .mg-px-#{$key} { padding-inline: $value; }
+  .mg-py-#{$key} { padding-block: $value; }
+  .mg-pt-#{$key} { padding-top: $value; }
+  .mg-pr-#{$key} { padding-right: $value; }
+  .mg-pb-#{$key} { padding-bottom: $value; }
+  .mg-pl-#{$key} { padding-left: $value; }
+
+  .mg-m-#{$key} { margin: $value; }
+  .mg-mx-#{$key} { margin-inline: $value; }
+  .mg-my-#{$key} { margin-block: $value; }
+  .mg-mt-#{$key} { margin-top: $value; }
+  .mg-mr-#{$key} { margin-right: $value; }
+  .mg-mb-#{$key} { margin-bottom: $value; }
+  .mg-ml-#{$key} { margin-left: $value; }
 }
 
-.mg-marg-auto { margin: auto; }
-.mg-fit { min-width: 100%; }
+.mg-m-auto { margin: auto; }
+.mg-mx-auto { margin-inline: auto; }
+.mg-my-auto { margin-block: auto; }
 
 .mg-safe-top { padding-top: env(safe-area-inset-top, 0); }
 .mg-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0); }
@@ -52,64 +59,23 @@
     env(safe-area-inset-left, 0);
 }
 
-.mg-valign-middle { vertical-align: middle; }
+.mg-align-middle { vertical-align: middle; }
 .mg-relative { position: relative; }
 .mg-absolute { position: absolute; }
 .mg-fixed { position: fixed; }
 .mg-static { position: static; }
 .mg-sticky { position: sticky; }
 
-.mg-top { top: 0; }
-.mg-bottom { bottom: 0; }
-.mg-right { right: 0; }
-.mg-left { left: 0; }
+.mg-inset-0 { inset: 0; }
+.mg-top-0 { top: 0; }
+.mg-right-0 { right: 0; }
+.mg-bottom-0 { bottom: 0; }
+.mg-left-0 { left: 0; }
 
-.mg-center {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.mg-middle {
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.mg-top-left {
-  top: 0;
-  left: 0;
-}
-
-.mg-top-right {
-  top: 0;
-  right: 0;
-}
-
-.mg-bottom-left {
-  bottom: 0;
-  left: 0;
-}
-
-.mg-bottom-right {
-  bottom: 0;
-  right: 0;
-}
-
-@each $key, $value in mg-variables.$rem-map {
-  .mg-top#{$key} { top: #{$value}; }
-  .mg-left#{$key} { left: #{$value}; }
-  .mg-right#{$key} { right: #{$value}; }
-  .mg-bottom#{$key} { bottom: #{$value}; }
-}
-
-@include mg-mixins.build-none-half-full("mg-top", "top");
-@include mg-mixins.build-none-half-full("mg-left", "left");
-@include mg-mixins.build-none-half-full("mg-right", "right");
-@include mg-mixins.build-none-half-full("mg-bottom", "bottom");
-
-.mg-z0 { z-index: mg-variables.$zindex-0; }
-.mg-z1 { z-index: mg-variables.$zindex-1; }
-.mg-z2 { z-index: mg-variables.$zindex-2; }
-.mg-z3 { z-index: mg-variables.$zindex-3; }
-.mg-z4 { z-index: mg-variables.$zindex-4; }
-.mg-z5 { z-index: mg-variables.$zindex-5; }
+.mg-z-0 { z-index: mg-variables.$zindex-0; }
+.mg-z-10 { z-index: mg-variables.$zindex-1; }
+.mg-z-20 { z-index: mg-variables.$zindex-2; }
+.mg-z-30 { z-index: mg-variables.$zindex-3; }
+.mg-z-40 { z-index: mg-variables.$zindex-4; }
+.mg-z-50 { z-index: mg-variables.$zindex-5; }
 .mg-z-max { z-index: mg-variables.$zindex-max; }

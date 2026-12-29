@@ -44,11 +44,11 @@ export const mgPlusFontSizes: Record<string, string> = {
 
 export const mgPlusZIndex: Record<string, string> = {
   '0': 'var(--mg-zindex-0)',
-  '1': 'var(--mg-zindex-1)',
-  '2': 'var(--mg-zindex-2)',
-  '3': 'var(--mg-zindex-3)',
-  '4': 'var(--mg-zindex-4)',
-  '5': 'var(--mg-zindex-5)',
+  '10': 'var(--mg-zindex-1)',
+  '20': 'var(--mg-zindex-2)',
+  '30': 'var(--mg-zindex-3)',
+  '40': 'var(--mg-zindex-4)',
+  '50': 'var(--mg-zindex-5)',
   max: 'var(--mg-zindex-max)',
 };
 

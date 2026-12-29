@@ -1,4 +1,5 @@
 @use "mg-mixins";
 @include mg-mixins.build-for-colors("mg", "color");
+@include mg-mixins.build-for-colors("mg-text", "color");
 @include mg-mixins.build-for-colors("mg-bg", "background-color");
 @include mg-mixins.build-for-colors("mg-border", "border-color");

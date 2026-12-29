@@ -29,7 +29,7 @@
     <div class="mg-row  mg-x6 mg-x--offset3">
       <div class="blue-cel">x6 offset3</div>
     </div>
-    <div class="mg-col  mg-pad-t2">
+    <div class="mg-col mg-pt-4">
       <div class="mg-row mg-x--start">
         <div class="blue-cel mg-x6">x6 start</div>
       </div>
@@ -51,7 +51,7 @@
   </div>
   <h4>Row alignment</h4>
   <div class="mg-container" data-toggle="htmlpreview">
-    <div class="mg-col mg-gap1">
+    <div class="mg-col mg-gap-2">
       <div class="mg-row mg-x--start">
         <div class="blue-cel mg-x3">start</div>
         <div class="blue-cel mg-x3">start</div>
@@ -72,7 +72,7 @@
   </div>
   <h3>Vertical alignment <code>mg-col</code></h3>
   <div class="mg-container" data-toggle="htmlpreview">
-    <div class="mg-row mg-h30vh" >
+    <div class="mg-row" style="height: 30vh">
       <div class="mg-col mg-x2 mg-x--top">
         top
         <div class="blue-cel mg-block mg-row">x2</div>
@@ -103,7 +103,7 @@
   <h4>Row grow</h4>
   <code>mg-[x,m,s,l]--grow</code>
   <div class="mg-container" data-toggle="htmlpreview">
-    <div class="mg-row mg-h30vh">
+    <div class="mg-row" style="height: 30vh">
       <div class="mg-col mg-x4">
         <div class="blue-cel mg-x--grow">x4 grow</div>
         <div class="blue-cel mg-x--grow">x4</div>
@@ -119,27 +119,27 @@
     </div>
   </div>
   <h3>Gap</h3>
-  <p>Mg+ uses a modular system to define the gap between elements with rem based unit (0 to 10rem)
-    <code>mg-gap[0-10]</code>
-    <code>mg-row-gap[0-10]</code>
-    <code>mg-col-gap[0-10]</code>
+  <p>Mg+ uses Wind4 spacing units (<code>1 unit = --mg-spacing = 0.4rem = 4px</code>):
+    <code>mg-gap-*</code>
+    <code>mg-gap-x-*</code>
+    <code>mg-gap-y-*</code>
   </p>
   <div class="mg-container" data-toggle="htmlpreview">
-    <div class="mg-row mg-gap2">
-      <div class="mg-col mg-gap0 mg-x4">
+    <div class="mg-row mg-gap-4">
+      <div class="mg-col mg-gap-0 mg-x4">
         <div class="blue-cel">gap 0</div>
         <div class="blue-cel">gap 0</div>
         <div class="blue-cel">gap 0</div>
       </div>
-      <div class="mg-col mg-gap1 mg-x4">
-        <div class="blue-cel">gap 1</div>
-        <div class="blue-cel">gap 1</div>
-        <div class="blue-cel">gap 1</div>
+      <div class="mg-col mg-gap-2 mg-x4">
+        <div class="blue-cel">gap 2 (8px)</div>
+        <div class="blue-cel">gap 2 (8px)</div>
+        <div class="blue-cel">gap 2 (8px)</div>
       </div>
-      <div class="mg-col mg-gap2 mg-x4">
-        <div class="blue-cel">gap 2</div>
-        <div class="blue-cel">gap 2</div>
-        <div class="blue-cel">gap 2</div>
+      <div class="mg-col mg-gap-4 mg-x4">
+        <div class="blue-cel">gap 4 (16px)</div>
+        <div class="blue-cel">gap 4 (16px)</div>
+        <div class="blue-cel">gap 4 (16px)</div>
       </div>
     </div>
   </div>
@@ -153,7 +153,7 @@
 
   <h4>Auto-fit Intrinsic Grid (<code>mg-grid</code>)</h4>
   <div class="mg-container" data-toggle="htmlpreview">
-    <div class="mg-grid mg-gap2">
+    <div class="mg-grid mg-gap-4">
       <div class="blue-cel">Auto Card 1</div>
       <div class="blue-cel">Auto Card 2</div>
       <div class="blue-cel">Auto Card 3</div>
@@ -162,7 +162,7 @@
 
   <h4>Explicit Columns (<code>mg-cols-3</code>) with Spanning (<code>mg-col-span-2</code>)</h4>
   <div class="mg-container" data-toggle="htmlpreview">
-    <div class="mg-grid mg-cols-3 mg-gap1">
+    <div class="mg-grid mg-cols-3 mg-gap-2">
       <div class="blue-cel mg-col-span-2">Span 2 Columns</div>
       <div class="blue-cel">1 Column</div>
       <div class="blue-cel">1 Column</div>

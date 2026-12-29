@@ -134,7 +134,7 @@ function registerDemoFeatures() {
             const clipboardButton = document.createElement("button");
             const clipboardButtonIcon = document.createElement("i");
 
-            previewPan.classList.add("mg-collapse", "mg-pad-b3");
+            previewPan.classList.add("mg-collapse", "mg-pb-6");
             buttonCollapse.classList.add(
                 "mg-button",
                 "mg-button--ghost",
@@ -398,9 +398,9 @@ function renderCompatInfo(compatInfo: HTMLElement | null, result: ReturnType<typ
             ? `${browser.name} ${browser.version}`
             : browser.name;
 
-    compatInfo.classList.remove("mg-none");
+    compatInfo.classList.remove("mg-hidden");
     compatInfo.innerHTML = `
-        <div class="mg-col mg-gap1 mg-x--start">
+        <div class="mg-col mg-gap-2 mg-x--start">
             <span><strong>Browser:</strong> ${browserLabel}</span>
             <span>Dialog: ${support.dialog ? "Native" : "Polyfilled"}</span>
             <span>Popover: ${support.popover ? "Native" : "Polyfilled"}</span>
@@ -462,7 +462,7 @@ function setDemoMode(mode: DemoMode) {
             modeBadge.innerHTML = "⚡ Active Mode: Pure CSS";
         }
         if (compatInfo) {
-            compatInfo.classList.add("mg-none");
+            compatInfo.classList.add("mg-hidden");
             compatInfo.innerHTML = "";
         }
     } else if (mode === "compat") {

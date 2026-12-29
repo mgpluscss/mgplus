@@ -7,22 +7,29 @@
 @include mg-mixins.build-none-half-full("mg-max-w", "max-width");
 @include mg-mixins.build-none-half-full("mg-max-h", "max-height");
 
-@each $key, $value in mg-variables.$step-map {
-  .mg-w#{$key}vh { width: #{$key}vh; }
-  .mg-h#{$key}vh { height: #{$key}vh; }
-  .mg-min-w#{$key}vh { min-width: #{$key}vh; }
-  .mg-min-h#{$key}vh { min-height: #{$key}vh; }
-  .mg-max-w#{$key}vh { max-width: #{$key}vh; }
-  .mg-max-h#{$key}vh { max-height: #{$key}vh; }
+.mg-w-auto { width: auto; }
+.mg-h-auto { height: auto; }
+.mg-w-fit { width: fit-content; }
+.mg-h-fit { height: fit-content; }
+.mg-w-screen { width: 100vw; }
+
+.mg-h-screen {
+  height: 100vh;
+  height: 100dvh;
 }
 
-@each $key, $value in mg-variables.$rem-map {
-  .mg-h#{$key} { height: $value; }
-  .mg-w#{$key} { width: $value; }
-  .mg-min-h#{$key} { min-height: $value; }
-  .mg-max-h#{$key} { max-height: $value; }
-  .mg-min-w#{$key} { min-width: $value; }
-  .mg-max-w#{$key} { max-width: $value; }
+.mg-min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@each $key, $value in mg-variables.$spacing-map {
+  .mg-w-#{$key} { width: $value; }
+  .mg-h-#{$key} { height: $value; }
+  .mg-min-w-#{$key} { min-width: $value; }
+  .mg-max-w-#{$key} { max-width: $value; }
+  .mg-min-h-#{$key} { min-height: $value; }
+  .mg-max-h-#{$key} { max-height: $value; }
 }
 
 .mg-box-border { box-sizing: border-box; }
