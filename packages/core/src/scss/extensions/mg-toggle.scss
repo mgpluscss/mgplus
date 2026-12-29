@@ -25,7 +25,7 @@
     height: 1.8rem;
     border-radius: 50%;
     background-color: mg-variables.$accent-contrast;
-    box-shadow: mg-variables.$shadow-sm;
+    box-shadow: mg-variables.$thumb-shadow;
     transform: translateY(-50%);
     transition: transform 0.22s ease;
   }

@@ -687,8 +687,10 @@
       "tokens": [
         "--mg-accent",
         "--mg-border-subtle",
-        "--mg-radius-full",
-        "--mg-shadow-sm"
+        "--mg-radius-full"
+      ],
+      "localVars": [
+        "--mg-thumb-shadow"
       ],
       "template": "<input type=\"range\" min=\"0\" max=\"100\" value=\"50\" />"
     },
@@ -850,9 +852,11 @@
         "--mg-border-subtle",
         "--mg-input-bg",
         "--mg-radius-full",
-        "--mg-shadow-sm",
         "--mg-surface-subtle",
         "--mg-text"
+      ],
+      "localVars": [
+        "--mg-thumb-shadow"
       ],
       "template": "<label class=\"mg-toggle\"><input type=\"checkbox\" checked /> Notifications</label>"
     }

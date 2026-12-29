@@ -35,7 +35,7 @@ input[type="range"] {
     background: mg-variables.$accent;
     border: none;
     border-radius: 50%;
-    box-shadow: mg-variables.$shadow-sm;
+    box-shadow: mg-variables.$thumb-shadow;
     cursor: pointer;
     height: 1.8rem;
     width: 1.8rem;
@@ -64,7 +64,7 @@ input[type="range"] {
     background: mg-variables.$accent;
     border: none;
     border-radius: 50%;
-    box-shadow: mg-variables.$shadow-sm;
+    box-shadow: mg-variables.$thumb-shadow;
     cursor: pointer;
     height: 1.8rem;
     width: 1.8rem;
@@ -83,11 +83,11 @@ input[type="range"] {
     outline: none;
 
     &::-webkit-slider-thumb {
-      box-shadow: 0 0 0 0.3rem mg-variables.$border-subtle, mg-variables.$shadow-sm;
+      box-shadow: 0 0 0 0.3rem mg-variables.$border-subtle, mg-variables.$thumb-shadow;
     }
 
     &::-moz-range-thumb {
-      box-shadow: 0 0 0 0.3rem mg-variables.$border-subtle, mg-variables.$shadow-sm;
+      box-shadow: 0 0 0 0.3rem mg-variables.$border-subtle, mg-variables.$thumb-shadow;
     }
   }
 
