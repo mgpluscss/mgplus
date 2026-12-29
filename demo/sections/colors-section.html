@@ -6,6 +6,11 @@
   </p>
 
   <h3>Current Colors (Primary → Quinary &amp; Semantic)</h3>
+  <p>
+    Brand accent scale tokens (<code>--mg-secondary</code> through <code>--mg-quinary</code>) automatically map to the
+    active theme or palette's text, border, and subtle surface tokens — while remaining individually overridable and
+    usable via <code>data-tone</code> or color utilities.
+  </p>
   <div class="mg-grid" style="--mg-col-min: 16rem">
     <article class="mg-card mg-card--sm">
       <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-primary); border: 0.1rem solid var(--mg-border-subtle);"></div>
@@ -13,24 +18,28 @@
       <code>--mg-primary</code>
     </article>
     <article class="mg-card mg-card--sm">
-      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-text); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-secondary); border: 0.1rem solid var(--mg-border-subtle);"></div>
       <strong>Secondary (Text)</strong>
-      <code>--mg-text</code>
+      <code>--mg-secondary</code>
+      <small class="mg-text-muted">&rarr; --mg-text</small>
     </article>
     <article class="mg-card mg-card--sm">
-      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-text-muted); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-tertiary); border: 0.1rem solid var(--mg-border-subtle);"></div>
       <strong>Tertiary (Muted)</strong>
-      <code>--mg-text-muted</code>
+      <code>--mg-tertiary</code>
+      <small class="mg-text-muted">&rarr; --mg-text-muted</small>
     </article>
     <article class="mg-card mg-card--sm">
-      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-border); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-quaternary); border: 0.1rem solid var(--mg-border-subtle);"></div>
       <strong>Quaternary (Border)</strong>
-      <code>--mg-border</code>
+      <code>--mg-quaternary</code>
+      <small class="mg-text-muted">&rarr; --mg-border</small>
     </article>
     <article class="mg-card mg-card--sm">
-      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-surface-subtle); border: 0.1rem solid var(--mg-border-subtle);"></div>
+      <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-quinary); border: 0.1rem solid var(--mg-border-subtle);"></div>
       <strong>Quinary (Subtle)</strong>
-      <code>--mg-surface-subtle</code>
+      <code>--mg-quinary</code>
+      <small class="mg-text-muted">&rarr; --mg-surface-subtle</small>
     </article>
     <article class="mg-card mg-card--sm">
       <div style="height: 3.6rem; border-radius: var(--mg-radius-sm); background: var(--mg-surface); border: 0.1rem solid var(--mg-border-subtle);"></div>
@@ -67,6 +76,21 @@
       <strong>Info</strong>
       <code>--mg-info</code>
     </article>
+  </div>
+
+  <h3>Accent &amp; Status Tones (<code>data-tone</code> / <code>--&lt;tone&gt;</code>)</h3>
+  <div data-toggle="htmlpreview">
+    <div class="mg-cluster mg-cluster--sm" data-size="sm">
+      <button type="button" class="mg-button" data-tone="primary">Primary</button>
+      <button type="button" class="mg-button" data-tone="secondary">Secondary</button>
+      <button type="button" class="mg-button" data-tone="tertiary">Tertiary</button>
+      <button type="button" class="mg-button" data-tone="quaternary">Quaternary</button>
+      <button type="button" class="mg-button" data-tone="quinary">Quinary</button>
+      <button type="button" class="mg-button" data-tone="success">Success</button>
+      <button type="button" class="mg-button" data-tone="warning">Warning</button>
+      <button type="button" class="mg-button" data-tone="danger">Danger</button>
+      <button type="button" class="mg-button" data-tone="info">Info</button>
+    </div>
   </div>
 
   <h3>Theme-Conditional Visibility</h3>

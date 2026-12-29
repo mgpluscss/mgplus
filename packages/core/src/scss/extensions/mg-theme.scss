@@ -39,10 +39,46 @@
   }
 }
 
+// Re-evaluate mapped accent scale inside non-root scoped theme / palette containers
+// without touching :root specificity (so :root { --mg-secondary: ... } overrides still win)
+:not(:root).mg-theme-dark,
+:not(:root).mg-theme-light,
+:not(:root)[data-theme],
+:not(:root)[data-palette] {
+  --mg-secondary: var(--mg-text);
+  --mg-tertiary: var(--mg-text-muted);
+  --mg-quaternary: var(--mg-border);
+  --mg-quinary: var(--mg-surface-subtle);
+}
+
 // Universal composable semantic tone scopes (works on any component or container)
 [data-tone="primary"],
 [class*="--primary"] {
   --mg-accent: var(--mg-primary);
+}
+
+[data-tone="secondary"],
+[class*="--secondary"] {
+  --mg-accent: var(--mg-secondary);
+  --mg-accent-contrast: var(--mg-secondary-contrast, var(--mg-surface));
+}
+
+[data-tone="tertiary"],
+[class*="--tertiary"] {
+  --mg-accent: var(--mg-tertiary);
+  --mg-accent-contrast: var(--mg-tertiary-contrast, var(--mg-surface));
+}
+
+[data-tone="quaternary"],
+[class*="--quaternary"] {
+  --mg-accent: var(--mg-quaternary);
+  --mg-accent-contrast: var(--mg-quaternary-contrast, #ffffff);
+}
+
+[data-tone="quinary"],
+[class*="--quinary"] {
+  --mg-accent: var(--mg-quinary);
+  --mg-accent-contrast: var(--mg-quinary-contrast, var(--mg-text));
 }
 
 [data-tone="success"],

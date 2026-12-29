@@ -25,6 +25,10 @@ test('presetMgPlus exposes pure semantic v2 theme tokens', () => {
   assert.equal(preset.theme.colors['text-muted'], 'var(--mg-text-muted)');
   assert.equal(preset.theme.colors.accent, 'var(--mg-accent)');
   assert.equal(preset.theme.colors.primary, 'var(--mg-primary)');
+  assert.equal(preset.theme.colors.secondary, 'var(--mg-secondary)');
+  assert.equal(preset.theme.colors.tertiary, 'var(--mg-tertiary)');
+  assert.equal(preset.theme.colors.quaternary, 'var(--mg-quaternary)');
+  assert.equal(preset.theme.colors.quinary, 'var(--mg-quinary)');
   assert.equal(preset.theme.borderRadius.DEFAULT, 'var(--mg-radius)');
   assert.equal(preset.theme.borderRadius.control, 'var(--mg-control-radius, var(--mg-radius))');
   assert.equal(preset.theme.fontFamily.sans, 'var(--mg-font-sans)');
@@ -58,6 +62,20 @@ test('dynamic spacing, sizing, tone, color, typography, and z-index rules resolv
 
   assert.deepEqual(matchRule(rules, 'mg-tone-danger'), {
     '--mg-accent': 'var(--mg-danger)',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-tone-secondary'), {
+    '--mg-accent': 'var(--mg-secondary)',
+    '--mg-accent-contrast': 'var(--mg-secondary-contrast, var(--mg-surface))',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-tone-quinary'), {
+    '--mg-accent': 'var(--mg-quinary)',
+    '--mg-accent-contrast': 'var(--mg-quinary-contrast, var(--mg-text))',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-bg-quinary'), {
+    'background-color': 'var(--mg-quinary)',
+  });
+  assert.deepEqual(matchRule(rules, 'mg-border-quaternary'), {
+    'border-color': 'var(--mg-quaternary)',
   });
   assert.deepEqual(matchRule(rules, 'mg-bg-surface-elevated'), {
     'background-color': 'var(--mg-surface-elevated)',

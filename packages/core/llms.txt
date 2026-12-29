@@ -19,6 +19,7 @@
 | Token | Default (Light / Dark) | Purpose |
 | --- | --- | --- |
 | `--mg-primary` | `#2b62ef` | Brand primary color |
+| `--mg-secondary` .. `--mg-quinary` | `var(--mg-text)` / `var(--mg-text-muted)` / `var(--mg-border)` / `var(--mg-surface-subtle)` | Mapped brand accent scale (adapts automatically to active theme & palette) |
 | `--mg-accent` | `var(--mg-primary)` | Active scoped accent consumed by all components |
 | `--mg-accent-contrast` | `#ffffff` | Foreground text on solid `--mg-accent` fills |
 | `--mg-success` / `--mg-warning` / `--mg-danger` / `--mg-info` | `#23a136` / `#f07900` / `#e62b34` / `#0081f1` | Status intent colors |
@@ -35,7 +36,7 @@
 
 ## Orthogonal Modifier Grammar
 
-1. **Tone:** `data-tone="primary|success|warning|danger|info|neutral"` on any element/container OR `.mg-<component>--<tone>` scopes `--mg-accent`.
+1. **Tone:** `data-tone="primary|secondary|tertiary|quaternary|quinary|success|warning|danger|info|neutral"` on any element/container OR `.mg-<component>--<tone>` scopes `--mg-accent`.
 2. **Surface:** `--outline`, `--soft`, `--ghost`, `--flat` (per component contract below).
 3. **Size:** `data-size="sm|lg"` on any container OR `.mg-<component>--sm` / `.mg-<component>--lg`.
 

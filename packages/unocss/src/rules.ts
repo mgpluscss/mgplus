@@ -14,13 +14,29 @@ const DIR_MAP: Record<string, string[]> = {
   y: ['top', 'bottom'],
 };
 
-const TONE_MAP: Record<string, string> = {
-  primary: 'var(--mg-primary)',
-  success: 'var(--mg-success)',
-  warning: 'var(--mg-warning)',
-  danger: 'var(--mg-danger)',
-  info: 'var(--mg-info)',
-  neutral: 'var(--mg-text-muted)',
+const TONE_MAP: Record<string, CSSObject> = {
+  primary: { '--mg-accent': 'var(--mg-primary)' },
+  secondary: {
+    '--mg-accent': 'var(--mg-secondary)',
+    '--mg-accent-contrast': 'var(--mg-secondary-contrast, var(--mg-surface))',
+  },
+  tertiary: {
+    '--mg-accent': 'var(--mg-tertiary)',
+    '--mg-accent-contrast': 'var(--mg-tertiary-contrast, var(--mg-surface))',
+  },
+  quaternary: {
+    '--mg-accent': 'var(--mg-quaternary)',
+    '--mg-accent-contrast': 'var(--mg-quaternary-contrast, #ffffff)',
+  },
+  quinary: {
+    '--mg-accent': 'var(--mg-quinary)',
+    '--mg-accent-contrast': 'var(--mg-quinary-contrast, var(--mg-text))',
+  },
+  success: { '--mg-accent': 'var(--mg-success)' },
+  warning: { '--mg-accent': 'var(--mg-warning)' },
+  danger: { '--mg-accent': 'var(--mg-danger)' },
+  info: { '--mg-accent': 'var(--mg-info)' },
+  neutral: { '--mg-accent': 'var(--mg-text-muted)' },
 };
 
 function escapeRegExp(str: string): string {
@@ -86,8 +102,8 @@ export function createMgPlusRules(prefix = 'mg-'): MgPlusRule[] {
     [
       new RegExp(`^${p}tone-(${toneKeys})$`),
       ([, tone]): CSSObject | undefined => {
-        const cssVal = TONE_MAP[tone];
-        return cssVal ? { '--mg-accent': cssVal } : undefined;
+        const toneProps = TONE_MAP[tone];
+        return toneProps ? { ...toneProps } : undefined;
       },
     ],
 

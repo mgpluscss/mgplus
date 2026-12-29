@@ -29,6 +29,10 @@ $control-height-lg: var(--mg-control-height-lg);
 
 // Semantic colors (pure v2 tokens — scoped overrides cascade into every component!)
 $primary: var(--mg-primary);
+$secondary: var(--mg-secondary);
+$tertiary: var(--mg-tertiary);
+$quaternary: var(--mg-quaternary);
+$quinary: var(--mg-quinary);
 $accent: var(--mg-accent);
 $accent-contrast: var(--mg-accent-contrast);
 $success: var(--mg-success);
@@ -139,6 +143,10 @@ $color-map: (
   border: $border,
   border-subtle: $border-subtle,
   primary: $primary,
+  secondary: $secondary,
+  tertiary: $tertiary,
+  quaternary: $quaternary,
+  quinary: $quinary,
   accent: $accent,
   accent-contrast: $accent-contrast,
   success: $success,

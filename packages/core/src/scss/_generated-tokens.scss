@@ -30,6 +30,10 @@
 
     // Brand & semantic intent colors
     --mg-primary: #2b62ef;
+    --mg-secondary: var(--mg-text);
+    --mg-tertiary: var(--mg-text-muted);
+    --mg-quaternary: var(--mg-border);
+    --mg-quinary: var(--mg-surface-subtle);
     --mg-accent: var(--mg-primary);
     --mg-accent-contrast: #ffffff;
     --mg-success: #23a136;

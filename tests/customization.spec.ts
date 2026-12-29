@@ -80,6 +80,82 @@ for (const vp of VIEWPORTS) {
       expect(btnBgs.size).toBe(TONES.length);
     });
 
+    test("mapped brand accents (secondary..quinary) track semantic tokens across light, dark, and scoped palettes", async ({ page }) => {
+      await page.goto("/tests/fixtures/customization.html");
+
+      const readMappedAccents = () =>
+        page.evaluate(() => {
+          const probe = (cssVar: string) => {
+            const el = document.createElement("div");
+            el.style.backgroundColor = `var(${cssVar})`;
+            document.body.appendChild(el);
+            const c = getComputedStyle(el).backgroundColor;
+            el.remove();
+            return c;
+          };
+          const inspectTone = (testId: string) => {
+            const row = document.querySelector<HTMLElement>(`[data-testid="${testId}"]`)!;
+            const btn = row.querySelector<HTMLElement>(".mg-button")!;
+            const cs = getComputedStyle(btn);
+            return { bg: cs.backgroundColor, fg: cs.color };
+          };
+          return {
+            text: probe("--mg-text"),
+            textMuted: probe("--mg-text-muted"),
+            border: probe("--mg-border"),
+            surfaceSubtle: probe("--mg-surface-subtle"),
+            secondary: inspectTone("tone-secondary"),
+            tertiary: inspectTone("tone-tertiary"),
+            quaternary: inspectTone("tone-quaternary"),
+            quinary: inspectTone("tone-quinary"),
+          };
+        });
+
+      const light = await readMappedAccents();
+      expect(light.secondary.bg).toBe(light.text);
+      expect(light.tertiary.bg).toBe(light.textMuted);
+      expect(light.quaternary.bg).toBe(light.border);
+      expect(light.quinary.bg).toBe(light.surfaceSubtle);
+      expect(light.secondary.fg).not.toBe(light.secondary.bg);
+      expect(light.quinary.fg).toBe(light.text);
+
+      // Switch to dark mode and ensure mapped accents re-evaluate automatically with readable contrast
+      await page.evaluate(() => {
+        document.documentElement.dataset.theme = "dark";
+      });
+      // Wait for .mg-button's 0.18s background-color/color transition to settle
+      await expect(page.getByTestId("tone-secondary").locator(".mg-button")).toHaveCSS(
+        "background-color",
+        "rgb(225, 229, 235)"
+      );
+      const dark = await readMappedAccents();
+      expect(dark.secondary.bg).toBe(dark.text);
+      expect(dark.secondary.bg).not.toBe(light.secondary.bg);
+      expect(dark.tertiary.bg).toBe(dark.textMuted);
+      expect(dark.quaternary.bg).toBe(dark.border);
+      expect(dark.quinary.bg).toBe(dark.surfaceSubtle);
+      expect(dark.secondary.fg).not.toBe(dark.secondary.bg);
+      expect(dark.quinary.fg).toBe(dark.text);
+
+      // Scoped child [data-palette="dracula"] container also re-evaluates mapped accents
+      const scopedMatch = await page.evaluate(() => {
+        const scope = document.createElement("div");
+        scope.setAttribute("data-palette", "dracula");
+        const a = document.createElement("span");
+        a.style.color = "var(--mg-secondary)";
+        const b = document.createElement("span");
+        b.style.color = "var(--mg-text)";
+        scope.append(a, b);
+        document.body.appendChild(scope);
+        const sec = getComputedStyle(a).color;
+        const txt = getComputedStyle(b).color;
+        scope.remove();
+        return { sec, txt };
+      });
+      expect(scopedMatch.sec).toBe(scopedMatch.txt);
+      expect(scopedMatch.sec).toBe("rgb(248, 248, 242)");
+    });
+
     test("data-size cascades uniform control heights across button, input, select, .mg-input, and dropdown", async ({ page }) => {
       await page.goto("/tests/fixtures/customization.html");
 

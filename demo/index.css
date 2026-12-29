@@ -27,8 +27,7 @@ header nav .mg-dropdown > summary {
 }
 
 #demo-toolbar > .mg-dropdown > summary {
-  background-color: var(--mg-primary);
-  border-color: transparent;
+  --mg-control-border: transparent;
 }
 
 #demo-toolbar .mg-dropdown--content {
@@ -278,6 +277,7 @@ pre.prettyprint > code {
 }
 
 .grid-bg::before {
+  color:#fff;
   content: "";
   height: 100vh;
   width: 100vw;

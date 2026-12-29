@@ -58,8 +58,8 @@
 }
 
 [data-skin="glass"] :is(.mg-button, button, input[type="button"], input[type="reset"], input[type="submit"]):not(.mg-button--outline):not(.mg-button--soft):not(.mg-button--ghost):not(.mg-button--icon) {
-  background-color: color-mix(in srgb, var(--mg-accent) 78%, transparent);
-  border-color: color-mix(in srgb, var(--mg-accent-contrast) 32%, transparent);
+  --mg-btn-bg: color-mix(in srgb, var(--mg-accent) 78%, transparent);
+  --mg-btn-border: color-mix(in srgb, var(--mg-accent-contrast) 32%, transparent);
   -webkit-backdrop-filter: blur(10px) saturate(160%);
   backdrop-filter: blur(10px) saturate(160%);
   box-shadow:
