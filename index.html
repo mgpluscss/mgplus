@@ -191,8 +191,25 @@
       </p>
       <div class="mg-cluster mg-cluster--center">
         <a class="mg-button" href="#getting-started">Getting started</a>
-        <a id="download_button" data-last-cdn-uri="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css"
-          class="mg-button" download="cdn">Download</a>
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">Download</summary>
+          <div class="mg-dropdown--content">
+            <nav class="mg-nav">
+              <a
+                id="download_core_button"
+                href="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-core.css"
+                data-last-cdn-uri="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-core.css"
+                download="mgplus-core.css"
+              >mgplus-core.css <small class="mg-text-muted">(Core)</small></a>
+              <a
+                id="download_button"
+                href="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css"
+                data-last-cdn-uri="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css"
+                download="mgplus.css"
+              >mgplus.css <small class="mg-text-muted">(Full)</small></a>
+            </nav>
+          </div>
+        </details>
         <a class="mg-button" href="https://github.com/mgpluscss/mgplus">Github <i class="mg-icon svg-icon-github"></i></a>
       </div>
       <div class="mg-cluster mg-cluster--center mg-mt-5 mg-gap-5">

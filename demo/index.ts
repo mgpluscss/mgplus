@@ -39,13 +39,13 @@ function loadDemoSections() {
             navLinks.appendChild(navLink);
         });
     });
-    const download_button = document.getElementById("download_button");
-
-    //workaround to set the package version, this should be done in the build process
-    const dataLastCdnUri = download_button?.getAttribute("data-last-cdn-uri");
-    if (dataLastCdnUri) {
-        download_button?.setAttribute("href", dataLastCdnUri);
-    }
+    // Hydrate any CDN download links that carry data-last-cdn-uri
+    qsa<HTMLAnchorElement>("[data-last-cdn-uri]").forEach((link) => {
+        const uri = link.getAttribute("data-last-cdn-uri");
+        if (uri) {
+            link.setAttribute("href", uri);
+        }
+    });
 }
 
 function registerDemoFeatures() {

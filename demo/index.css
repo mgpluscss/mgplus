@@ -157,6 +157,10 @@ header {
   color: var(--mg-accent-contrast);
 }
 
+.demo-hero-content .mg-dropdown--content {
+  text-align: left;
+}
+
 .blue-cel {
   font-weight: 600;
   width: 100%;
