@@ -25,8 +25,20 @@ header nav .mg-dropdown > summary {
   margin-bottom: 0;
 }
 
-#demo-toolbar > .mg-dropdown > summary {
-  --mg-control-border: transparent;
+#demo-toolbar > .mg-dropdown > summary,
+#demo-global-menu > summary {
+  --mg-btn-bg: rgb(0 0 0 / 60%);
+  --mg-btn-border: transparent;
+  --mg-btn-color: #fff;
+  background-color: rgb(0 0 0 / 60%);
+  border-color: transparent;
+  color: #fff;
+}
+
+#demo-toolbar > .mg-dropdown > summary:hover,
+#demo-global-menu > summary:hover {
+  background-color: rgb(0 0 0 / 75%);
+  color: #fff;
 }
 
 #demo-toolbar .mg-dropdown--content {
