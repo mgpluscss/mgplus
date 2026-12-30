@@ -1,5 +1,5 @@
 :root {
-  --mg-primary: #475dca;
+  --mg-primary: #d1b736;
   --mg-radius: 1.2rem;
 }
 
@@ -244,21 +244,6 @@ pre.prettyprint > code {
   100% { transform: translate3d(85px, 0, 0); }
 }
 
-.logo-animation {
-  animation: drop-animation 2s linear;
-  height: 20vh;
-  pointer-events: none;
-}
-
-@keyframes drop-animation {
-  0% { transform: scale(1.2, 0.85) translateY(-200px); }
-  10% { transform: scale(1.1, 0.9) translateY(-150px); }
-  30% { transform: scale(0.9, 1.1) translateY(-50px); }
-  50% { transform: scale(1.1, 0.9) translateY(0); }
-  57% { transform: scale(1.2, 0.8) translateY(-7px); }
-  64%, 100% { transform: scale(1, 1) translateY(0); }
-}
-
 #picker {
   padding: 1rem;
 }
@@ -315,5 +300,295 @@ pre .kwd {
   body:has(#dialog-print-preview[open]) #print > :not(.mg-print-preview-host),
   body:has(#dialog-print-preview[open]) .mg-print-preview-host > :not(#dialog-print-preview) {
     display: none !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3D Perspective Scene & Grounded Shadow
+   -------------------------------------------------------------------------- */
+
+.mg-logo-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mg-logo-scene {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Direct perspective container for .mg-card-logo + smooth hover elevation */
+.mg-card-logo-hover {
+  display: block;
+  perspective: 920px;
+  perspective-origin: 50% 50%;
+  user-select: none;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mg-card-logo-hover:hover {
+  transform: scale3d(1.045, 1.045, 1.045);
+}
+
+/* Grounded oval cast shadow below the levitating tile */
+.mg-floor-shadow {
+  width: 240px;
+  height: 26px;
+  margin-top: 34px;
+  border-radius: 50%;
+  background: rgba(16, 22, 64, 0.38);
+  filter: blur(14px);
+  animation: mg-shadow-orbit 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3D Extruded Tile
+   -------------------------------------------------------------------------- */
+
+.mg-card-logo {
+  position: relative;
+  display: block;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+  animation: mg-orbit 9s ease-in-out infinite;
+  will-change: transform;
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Solid machined charcoal slab behind the front face (+7px) */
+.mg-card-logo__edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background-color: #222;
+  pointer-events: none;
+}
+
+.mg-card-logo__edge--1 {
+  background-color: #262626;
+  transform: translate3d(0, 0, 5px);
+}
+
+.mg-card-logo__edge--2 {
+  background-color: #212121;
+  transform: translate3d(0, 0, 3px);
+}
+
+.mg-card-logo__edge--3 {
+  background-color: #1c1c1c;
+  transform: translate3d(0, 0, 1px);
+}
+
+.mg-card-logo__edge--4 {
+  background-color: #181818;
+  transform: translate3d(0, 0, -1px);
+}
+
+.mg-card-logo__edge--5 {
+  background-color: #141414;
+  transform: translate3d(0, 0, -3px);
+}
+
+.mg-card-logo__edge--6 {
+  background-color: #111;
+  transform: translate3d(0, 0, -5px);
+}
+
+/* Front 3D Side Wrapper (preserve-3d for floating typography) */
+.mg-card-logo__side {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 7px);
+}
+
+/* Gold Tile Surface */
+.mg-card-logo__surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 5px solid #222;
+  background-color: #d1b736;
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -3px 2px rgba(0, 0, 0, 0.24),
+    0 6px 16px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+/* Precision recessed inner hairline bezel (nested radius: 22 - 5 - 7 = 10px) */
+.mg-card-logo__surface::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 34, 34, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  pointer-events: none;
+}
+
+/* Dynamic metallic specular sheen gliding across the gold face */
+.mg-card-logo__sheen {
+  position: absolute;
+  top: -45%;
+  left: -75%;
+  width: 68%;
+  height: 190%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 28%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.12) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: mg-sheen 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Animated Floating 3D Typography ("mg 2+")
+   -------------------------------------------------------------------------- */
+
+.mg-logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  color: #333;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Main "mg" wordmark floating & elevated in Z-depth */
+.mg-logo__word {
+  display: block;
+  font-size: 122px;
+  line-height: 0.88;
+  letter-spacing: -3px;
+  padding-top: 28px;
+  padding-right: 14px;
+  animation: mg-word-float 9s ease-in-out infinite;
+  /* Signature stepped 3D extrusion from original hsl(49, 5%, ...) ramp */
+  text-shadow:
+    0 1px 0 hsl(49, 5%, 30%),
+    0 2px 0 hsl(49, 5%, 22%),
+    0 3px 0 hsl(49, 5%, 18%),
+    0 4px 0 hsl(49, 5%, 15%),
+    0 5px 0 hsl(49, 5%, 12%),
+    0 6px 0 hsl(49, 5%, 9%),
+    0 7px 0 hsl(49, 5%, 5%),
+    0 8px 1px hsl(49, 5%, 0%),
+    0 10px 6px rgba(0, 0, 0, 0.22),
+    0 14px 16px rgba(0, 0, 0, 0.22),
+    0 18px 26px rgba(0, 0, 0, 0.24);
+}
+
+/* Ion-style "2+" superscript floating & elevated in Z-depth */
+.mg-logo__sup {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -1px;
+  vertical-align: baseline;
+  animation: mg-sup-float 9s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes: Calm 3D Orbit + Levitation (9s seamless loop)
+   -------------------------------------------------------------------------- */
+
+@keyframes mg-orbit {
+  0%, 100% {
+    transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotateY(10deg) rotateX(8deg) rotateZ(1deg) translate3d(4px, -8px, 0);
+  }
+}
+
+@keyframes mg-word-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 32px) scale3d(1, 1, 1);
+  }
+  50% {
+    transform: translate3d(4px, -5px, 46px) scale3d(1.04, 1.04, 1);
+  }
+}
+
+@keyframes mg-sup-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 32px) scale3d(1, 1, 1);
+  }
+  50% {
+    transform: translate3d(3px, -5px, 46px) scale3d(1.04, 1.04, 1);
+  }
+}
+
+@keyframes mg-shadow-orbit {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(6px, 0, 0) scale3d(0.9, 0.9, 1);
+    opacity: 0.5;
+  }
+}
+
+@keyframes mg-sheen {
+  0%, 100% {
+    transform: translate3d(10%, 0, 0) rotate(24deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(210%, 0, 0) rotate(24deg);
+    opacity: 0.85;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Scaling
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 420px) {
+  .mg-card-logo {
+    width: 240px;
+    height: 240px;
+  }
+
+  .mg-floor-shadow {
+    width: 196px;
+    margin-top: 26px;
+  }
+
+  .mg-logo__word {
+    font-size: 98px;
+    padding-top: 22px;
+    padding-right: 10px;
+  }
+
+  .mg-logo__sup {
+    top: 16px;
+    right: 20px;
+    font-size: 44px;
   }
 }
