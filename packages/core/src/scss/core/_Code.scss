@@ -10,6 +10,13 @@ kbd {
   border-radius: mg-variables.$radius-sm;
   font-size: 0.875em;
   padding: 0.15rem 0.5rem;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+kbd {
   white-space: nowrap;
 }
 

@@ -497,7 +497,7 @@ pre .kwd {
   align-items: center;
   font-family: Helvetica, Arial, sans-serif;
   font-weight: 700;
-  color: var(--mg-text);
+  color: var(--mg-accent-contrast);
   transform-style: preserve-3d;
   pointer-events: none;
 }
@@ -512,9 +512,9 @@ pre .kwd {
   padding-right: 12px;
   animation: mg-word-float 10s ease-in-out infinite;
   text-shadow:
-    0 1px 0 color-mix(in srgb, var(--mg-text) 65%, #000),
-    0 2px 0 color-mix(in srgb, var(--mg-text) 45%, #000),
-    0 3px 0 color-mix(in srgb, var(--mg-text) 28%, #000),
+    0 1px 0 color-mix(in srgb, var(--mg-accent-contrast) 65%, #000),
+    0 2px 0 color-mix(in srgb, var(--mg-accent-contrast) 45%, #000),
+    0 3px 0 color-mix(in srgb, var(--mg-accent-contrast) 28%, #000),
     0 4px 1px rgba(0, 0, 0, 0.22),
     0 5px 7px rgba(0, 0, 0, 0.13);
 }
@@ -530,8 +530,8 @@ pre .kwd {
   vertical-align: baseline;
   animation: mg-sup-float 10s ease-in-out infinite;
   text-shadow:
-    0 1px 0 color-mix(in srgb, var(--mg-text) 60%, #000),
-    0 2px 0 color-mix(in srgb, var(--mg-text) 35%, #000),
+    0 1px 0 color-mix(in srgb, var(--mg-accent-contrast) 60%, #000),
+    0 2px 0 color-mix(in srgb, var(--mg-accent-contrast) 35%, #000),
     0 4px 6px rgba(0, 0, 0, 0.14);
 }
 
