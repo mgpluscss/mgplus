@@ -323,25 +323,30 @@ pre .kwd {
 /* Direct perspective container for .mg-card-logo + smooth hover elevation */
 .mg-card-logo-hover {
   display: block;
-  perspective: 920px;
-  perspective-origin: 50% 50%;
+  perspective: 800px;
+  perspective-origin: 50% 45%;
   user-select: none;
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mg-card-logo-hover:hover {
-  transform: scale3d(1.045, 1.045, 1.045);
+  transform: scale3d(1.04, 1.04, 1.04);
 }
 
-/* Grounded oval cast shadow below the levitating tile */
+/* Grounded oval cast shadow with realistic ambient occlusion core */
 .mg-floor-shadow {
-  width: 240px;
-  height: 26px;
-  margin-top: 34px;
+  width: 248px;
+  height: 28px;
+  margin-top: 30px;
   border-radius: 50%;
-  background: rgba(16, 22, 64, 0.38);
-  filter: blur(14px);
-  animation: mg-shadow-orbit 9s ease-in-out infinite;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 14, 32, 0.44) 0%,
+    rgba(10, 14, 32, 0.22) 48%,
+    rgba(10, 14, 32, 0) 74%
+  );
+  filter: blur(8px);
+  animation: mg-shadow-orbit 10s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -355,13 +360,13 @@ pre .kwd {
   width: 300px;
   height: 300px;
   transform-style: preserve-3d;
-  animation: mg-orbit 9s ease-in-out infinite;
+  animation: mg-orbit 10s ease-in-out infinite;
   will-change: transform;
   background-color: transparent;
   border-color: transparent;
 }
 
-/* Solid machined charcoal slab behind the front face (+7px) */
+/* Solid machined charcoal slab behind the front face (+8px to -8px = 16px depth) */
 .mg-card-logo__edge {
   position: absolute;
   inset: 0;
@@ -371,60 +376,80 @@ pre .kwd {
 }
 
 .mg-card-logo__edge--1 {
-  background-color: #262626;
-  transform: translate3d(0, 0, 5px);
+  background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 50%, #1c1c1c 100%);
+  transform: translate3d(0, 0, 6px);
 }
 
 .mg-card-logo__edge--2 {
-  background-color: #212121;
-  transform: translate3d(0, 0, 3px);
+  background: linear-gradient(135deg, #353535 0%, #222 50%, #181818 100%);
+  transform: translate3d(0, 0, 4px);
 }
 
 .mg-card-logo__edge--3 {
-  background-color: #1c1c1c;
-  transform: translate3d(0, 0, 1px);
+  background: linear-gradient(135deg, #2e2e2e 0%, #1e1e1e 50%, #151515 100%);
+  transform: translate3d(0, 0, 2px);
 }
 
 .mg-card-logo__edge--4 {
-  background-color: #181818;
-  transform: translate3d(0, 0, -1px);
+  background-color: #1c1c1c;
+  transform: translate3d(0, 0, 0);
 }
 
 .mg-card-logo__edge--5 {
-  background-color: #141414;
-  transform: translate3d(0, 0, -3px);
+  background-color: #181818;
+  transform: translate3d(0, 0, -2px);
 }
 
 .mg-card-logo__edge--6 {
-  background-color: #111;
-  transform: translate3d(0, 0, -5px);
+  background-color: #151515;
+  transform: translate3d(0, 0, -4px);
 }
 
-/* Front 3D Side Wrapper (preserve-3d for floating typography) */
+.mg-card-logo__edge--7 {
+  background-color: #121212;
+  transform: translate3d(0, 0, -6px);
+}
+
+.mg-card-logo__edge--8 {
+  background-color: #0e0e0e;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28);
+  transform: translate3d(0, 0, -8px);
+}
+
+/* Front 3D Side Wrapper (preserve-3d for raised typography parallax) */
 .mg-card-logo__side {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: translate3d(0, 0, 7px);
+  transform: translate3d(0, 0, 8px);
 }
 
-/* Gold Tile Surface */
+/* Brushed Gold Tile Surface with directional specular rim & bevel */
 .mg-card-logo__surface {
   position: absolute;
   inset: 0;
   border-radius: 22px;
   border: 5px solid #222;
   background-color: #d1b736;
-  background-image: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.03) 45%,
-    rgba(0, 0, 0, 0.1) 100%
-  );
+  background-image:
+    radial-gradient(
+      circle at 22% 18%,
+      rgba(255, 252, 224, 0.32) 0%,
+      rgba(255, 252, 224, 0.06) 42%,
+      rgba(0, 0, 0, 0) 70%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.02) 44%,
+      rgba(0, 0, 0, 0.14) 100%
+    );
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.36),
-    inset 0 -3px 2px rgba(0, 0, 0, 0.24),
-    0 6px 16px rgba(0, 0, 0, 0.22);
+    inset 0 2px 1px rgba(255, 255, 255, 0.45),
+    inset 2px 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 -3px 3px rgba(0, 0, 0, 0.28),
+    inset -2px 0 2px rgba(0, 0, 0, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.18);
   overflow: hidden;
 }
 
@@ -434,32 +459,34 @@ pre .kwd {
   position: absolute;
   inset: 7px;
   border-radius: 10px;
-  border: 1px solid rgba(34, 34, 34, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(34, 34, 34, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.18);
   pointer-events: none;
 }
 
-/* Dynamic metallic specular sheen gliding across the gold face */
+/* Dynamic metallic specular sheen synchronized with the tile's 3D tilt */
 .mg-card-logo__sheen {
   position: absolute;
-  top: -45%;
-  left: -75%;
-  width: 68%;
-  height: 190%;
+  top: -50%;
+  left: -80%;
+  width: 64%;
+  height: 200%;
   background: linear-gradient(
     to right,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.14) 28%,
-    rgba(255, 255, 255, 0.38) 50%,
-    rgba(255, 255, 255, 0.12) 72%,
+    rgba(255, 255, 255, 0.12) 30%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.1) 70%,
     rgba(255, 255, 255, 0) 100%
   );
-  animation: mg-sheen 9s ease-in-out infinite;
+  animation: mg-sheen 10s ease-in-out infinite;
   pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
-   Animated Floating 3D Typography ("mg 2+")
+   Raised 3D Typography ("mg 2+")
    -------------------------------------------------------------------------- */
 
 .mg-logo {
@@ -471,97 +498,150 @@ pre .kwd {
   align-items: center;
   font-family: Helvetica, Arial, sans-serif;
   font-weight: 700;
-  color: #333;
+  color: #2b2b2b;
   transform-style: preserve-3d;
   pointer-events: none;
 }
 
-/* Main "mg" wordmark floating & elevated in Z-depth */
+/* Main "mg" wordmark — crisp shallow bevel & reduced contact shadow */
 .mg-logo__word {
   display: block;
   font-size: 122px;
   line-height: 0.88;
   letter-spacing: -3px;
-  padding-top: 28px;
-  padding-right: 14px;
-  animation: mg-word-float 9s ease-in-out infinite;
-  /* Signature stepped 3D extrusion from original hsl(49, 5%, ...) ramp */
+  padding-top: 26px;
+  padding-right: 12px;
+  animation: mg-word-float 10s ease-in-out infinite;
   text-shadow:
-    0 1px 0 hsl(49, 5%, 30%),
-    0 2px 0 hsl(49, 5%, 22%),
-    0 3px 0 hsl(49, 5%, 18%),
-    0 4px 0 hsl(49, 5%, 15%),
-    0 5px 0 hsl(49, 5%, 12%),
-    0 6px 0 hsl(49, 5%, 9%),
-    0 7px 0 hsl(49, 5%, 5%),
-    0 8px 1px hsl(49, 5%, 0%),
-    0 10px 6px rgba(0, 0, 0, 0.22),
-    0 14px 16px rgba(0, 0, 0, 0.22),
-    0 18px 26px rgba(0, 0, 0, 0.24);
+    0 1px 0 hsl(49, 6%, 24%),
+    0 2px 0 hsl(49, 6%, 16%),
+    0 3px 0 hsl(49, 6%, 9%),
+    0 4px 1px rgba(0, 0, 0, 0.22),
+    0 5px 7px rgba(0, 0, 0, 0.13);
 }
 
-/* Ion-style "2+" superscript floating & elevated in Z-depth */
+/* Ion-style "2+" superscript inset cleanly inside the inner bezel */
 .mg-logo__sup {
   position: absolute;
-  top: 22px;
-  right: 24px;
-  font-size: 46px;
+  top: 28px;
+  right: 30px;
+  font-size: 44px;
   line-height: 1;
   letter-spacing: -1px;
   vertical-align: baseline;
-  animation: mg-sup-float 9s ease-in-out infinite;
+  animation: mg-sup-float 10s ease-in-out infinite;
+  text-shadow:
+    0 1px 0 hsl(49, 6%, 22%),
+    0 2px 0 hsl(49, 6%, 11%),
+    0 4px 6px rgba(0, 0, 0, 0.14);
 }
 
 /* --------------------------------------------------------------------------
-   Keyframes: Calm 3D Orbit + Levitation (9s seamless loop)
+   Keyframes: Multi-axis 3D Orbit + Realistic Parallax (10s seamless loop)
    -------------------------------------------------------------------------- */
 
 @keyframes mg-orbit {
   0%, 100% {
-    transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg) translate3d(0, 0, 0);
+    transform: rotateY(-14deg) rotateX(7deg) rotateZ(-0.8deg) translate3d(-2px, 0, 0);
+  }
+  25% {
+    transform: rotateY(0deg) rotateX(11deg) rotateZ(0deg) translate3d(0, -6px, 0);
   }
   50% {
-    transform: rotateY(10deg) rotateX(8deg) rotateZ(1deg) translate3d(4px, -8px, 0);
+    transform: rotateY(14deg) rotateX(7deg) rotateZ(0.8deg) translate3d(2px, -2px, 0);
+  }
+  75% {
+    transform: rotateY(0deg) rotateX(-4deg) rotateZ(0deg) translate3d(0, -5px, 0);
   }
 }
 
 @keyframes mg-word-float {
   0%, 100% {
-    transform: translate3d(0, 0, 32px) scale3d(1, 1, 1);
+    transform: translate3d(-1px, 0, 14px);
+  }
+  25% {
+    transform: translate3d(0, -2px, 18px);
   }
   50% {
-    transform: translate3d(4px, -5px, 46px) scale3d(1.04, 1.04, 1);
+    transform: translate3d(1px, -1px, 15px);
+  }
+  75% {
+    transform: translate3d(0, -2px, 17px);
   }
 }
 
 @keyframes mg-sup-float {
   0%, 100% {
-    transform: translate3d(0, 0, 32px) scale3d(1, 1, 1);
+    transform: translate3d(-1px, 0, 10px);
+  }
+  25% {
+    transform: translate3d(0, -1px, 13px);
   }
   50% {
-    transform: translate3d(3px, -5px, 46px) scale3d(1.04, 1.04, 1);
+    transform: translate3d(1px, 0, 11px);
+  }
+  75% {
+    transform: translate3d(0, -1px, 12px);
   }
 }
 
 @keyframes mg-shadow-orbit {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-    opacity: 0.72;
+    transform: translate3d(-8px, 0, 0) scale3d(0.98, 1, 1);
+    opacity: 0.78;
+  }
+  25% {
+    transform: translate3d(0, 0, 0) scale3d(0.9, 0.9, 1);
+    opacity: 0.56;
   }
   50% {
-    transform: translate3d(6px, 0, 0) scale3d(0.9, 0.9, 1);
-    opacity: 0.5;
+    transform: translate3d(8px, 0, 0) scale3d(0.96, 0.98, 1);
+    opacity: 0.72;
+  }
+  75% {
+    transform: translate3d(0, 0, 0) scale3d(0.92, 0.92, 1);
+    opacity: 0.6;
   }
 }
 
 @keyframes mg-sheen {
   0%, 100% {
-    transform: translate3d(10%, 0, 0) rotate(24deg);
-    opacity: 0.35;
+    transform: translate3d(0%, 0, 0) rotate(24deg);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate3d(115%, 0, 0) rotate(24deg);
+    opacity: 0.75;
   }
   50% {
-    transform: translate3d(210%, 0, 0) rotate(24deg);
-    opacity: 0.85;
+    transform: translate3d(230%, 0, 0) rotate(24deg);
+    opacity: 0.35;
+  }
+  75% {
+    transform: translate3d(110%, 0, 0) rotate(24deg);
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-card-logo,
+  .mg-logo__word,
+  .mg-logo__sup,
+  .mg-floor-shadow,
+  .mg-card-logo__sheen {
+    animation: none;
+  }
+
+  .mg-card-logo {
+    transform: rotateY(-10deg) rotateX(6deg);
+  }
+
+  .mg-logo__word {
+    transform: translate3d(0, 0, 14px);
+  }
+
+  .mg-logo__sup {
+    transform: translate3d(0, 0, 10px);
   }
 }
 
@@ -576,8 +656,8 @@ pre .kwd {
   }
 
   .mg-floor-shadow {
-    width: 196px;
-    margin-top: 26px;
+    width: 200px;
+    margin-top: 24px;
   }
 
   .mg-logo__word {
@@ -587,8 +667,8 @@ pre .kwd {
   }
 
   .mg-logo__sup {
-    top: 16px;
-    right: 20px;
-    font-size: 44px;
+    top: 22px;
+    right: 24px;
+    font-size: 38px;
   }
 }
