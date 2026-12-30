@@ -26,7 +26,7 @@ textarea {
   resize: vertical;
 }
 
-$text-input: 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="image"]):not([type="hidden"])';
+$text-input: 'input:where(:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="image"]):not([type="hidden"]))';
 
 .mg-input,
 #{$text-input},
@@ -189,22 +189,11 @@ input[type="radio"] {
 }
 
 // Validation states (explicit aria-invalid / data-invalid + native :user-invalid)
-[aria-invalid="true"],
-[data-invalid] {
-  border-color: mg-variables.$danger;
-}
+:is(.mg-input, textarea, select, #{$text-input}):is([aria-invalid="true"], [data-invalid], :user-invalid),
+.mg-input:has(:user-invalid, [aria-invalid="true"], [data-invalid]),
+.mg-field[data-invalid] > :is(.mg-input, textarea, select, #{$text-input}) {
+  --mg-accent: #{mg-variables.$danger};
 
-:is(
-  .mg-input,
-  textarea,
-  select,
-  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="reset"]):not([type="submit"]):not([type="range"])
-):user-invalid {
-  border-color: mg-variables.$danger;
-}
-
-.mg-input:has(:user-invalid),
-.mg-input:has([aria-invalid="true"]) {
   border-color: mg-variables.$danger;
 }
 

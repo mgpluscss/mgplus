@@ -137,6 +137,25 @@ for (const vp of VIEWPORTS) {
 
       await expect(page.getByTestId("field-valid").locator(".mg-field--error")).toBeHidden();
       await expect(page.getByTestId("field-invalid").locator(".mg-field--error")).toBeVisible();
+
+      const borderColors = await page.evaluate(() => {
+        const probe = document.createElement("span");
+        probe.style.color = "var(--mg-danger)";
+        document.body.appendChild(probe);
+        const dangerRgb = getComputedStyle(probe).color;
+        probe.remove();
+
+        const validInput = document.querySelector<HTMLElement>('[data-testid="field-valid"] input')!;
+        const invalidInput = document.querySelector<HTMLElement>('[data-testid="field-invalid"] input')!;
+        return {
+          dangerRgb,
+          validBorder: getComputedStyle(validInput).borderTopColor,
+          invalidBorder: getComputedStyle(invalidInput).borderTopColor,
+        };
+      });
+
+      expect(borderColors.invalidBorder).toBe(borderColors.dangerRgb);
+      expect(borderColors.validBorder).not.toBe(borderColors.dangerRgb);
     });
 
     test(".mg-tabs switches panels and .mg-modal opens with valid composed .mg-input", async ({ page }) => {
