@@ -142,7 +142,7 @@ header {
 .demo-hero-content,
 .demo-hero-content > h1,
 .demo-hero-content > h2 {
-  color: #fff;
+  color: var(--mg-accent-contrast);
 }
 
 .blue-cel {
