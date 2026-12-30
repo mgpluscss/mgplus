@@ -11,6 +11,11 @@ inputs:
     default: "false"
     required: false
     type: boolean
+  base_prefix:
+    description: "Public URL path prefix where the versioned demo folder is hosted"
+    default: "/mgplus/demo"
+    required: false
+    type: string
 outputs:
   package_base_version:
     description: "Package main version related to given stage"
@@ -35,8 +40,8 @@ runs:
       run: |
         npm install
         npm run lint
-        npm run build:lib        
-        npx vite build --outDir demo_build --base v${{ steps.package-version.outputs.current-version }}-${{ inputs.stage }}
+        npm run build:lib
+        npx vite build --outDir demo_build --base "${{ inputs.base_prefix }}/v${{ steps.package-version.outputs.current-version }}-${{ inputs.stage }}/"
         npm run test --if-present
       shell: bash
     - name: "RELEASE - build minified main css library, js plugins and demo in standalone mode"
@@ -46,8 +51,8 @@ runs:
       run: |
         npm install
         npm run lint
-        npm run build:lib         
-        npx vite build --outDir demo_build --base v${{ steps.package-version.outputs.current-version }}
+        npm run build:lib
+        npx vite build --outDir demo_build --base "${{ inputs.base_prefix }}/v${{ steps.package-version.outputs.current-version }}/"
         npm run test --if-present
       shell: bash
     - name: "RELEASE - update only release demo page"
