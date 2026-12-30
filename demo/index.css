@@ -540,7 +540,7 @@ pre .kwd {
   position: absolute;
   top: 28px;
   right: 30px;
-  font-size: 44px;
+  font-size: 34px;
   line-height: 1;
   letter-spacing: -1px;
   vertical-align: baseline;
@@ -549,6 +549,20 @@ pre .kwd {
     0 1px 0 color-mix(in srgb, var(--mg-accent-contrast) 60%, #000),
     0 2px 0 color-mix(in srgb, var(--mg-accent-contrast) 35%, #000),
     0 4px 6px rgba(0, 0, 0, 0.14);
+}
+.mg-logo__bot {
+  position: absolute;
+  bottom: 28px;
+  right: 30px;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -1px;
+  vertical-align: baseline;
+  animation: mg-sup-float 10s ease-in-out infinite;
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--mg-accent-contrast) 60%, #000),
+    0 1px 0 color-mix(in srgb, var(--mg-accent-contrast) 35%, #000),
+    0 2px 3px rgba(0, 0, 0, 0.14);
 }
 
 /* --------------------------------------------------------------------------
