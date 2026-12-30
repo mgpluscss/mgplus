@@ -623,28 +623,6 @@ pre .kwd {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mg-card-logo,
-  .mg-logo__word,
-  .mg-logo__sup,
-  .mg-floor-shadow,
-  .mg-card-logo__sheen {
-    animation: none;
-  }
-
-  .mg-card-logo {
-    transform: rotateY(-10deg) rotateX(6deg);
-  }
-
-  .mg-logo__word {
-    transform: translate3d(0, 0, 14px);
-  }
-
-  .mg-logo__sup {
-    transform: translate3d(0, 0, 10px);
-  }
-}
-
 /* --------------------------------------------------------------------------
    Responsive Scaling
    -------------------------------------------------------------------------- */
