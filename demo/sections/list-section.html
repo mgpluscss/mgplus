@@ -1,0 +1,93 @@
+<section id="list">
+  <h2>Lists &amp; Steps</h2>
+  <p>
+    Stylized <code>mg-list</code> for circular/numbered bullets without connectors (with <code>mg-list--soft</code>,
+    <code>mg-list--outline</code>, <code>mg-list--sm</code>, <code>mg-list--lg</code>, <code>mg-list--horizontal</code>,
+    and tones), plus the connected <code>mg-list--steps</code> variant with <code>data-state="done"</code> and
+    <code>aria-current="step"</code>.
+  </p>
+
+  <div class="mg-grid">
+    <div>
+      <h3>Stylized Ordered List (<code>mg-list</code>)</h3>
+      <div data-toggle="htmlpreview">
+        <ol class="mg-list">
+          <li>
+            <strong>Install <code>mgplus</code></strong>
+            <div>Single stylesheet with zero runtime dependencies.</div>
+          </li>
+          <li>
+            <strong>Compose semantic HTML</strong>
+            <div>Combine tones, surfaces, and size modifiers cleanly.</div>
+          </li>
+          <li>
+            <strong>Ship adaptive UI</strong>
+            <div>Automatic light/dark surfaces and palette switching.</div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div>
+      <h3>Stylized Unordered &amp; Surface Variants</h3>
+      <div data-toggle="htmlpreview">
+        <ul class="mg-list mg-list--sm">
+          <li>Solid accent bullets (<code>mg-list mg-list--sm</code>)</li>
+          <li data-tone="success">Per-item tone override (<code>data-tone="success"</code>)</li>
+          <li data-tone="warning">Warning highlight (<code>data-tone="warning"</code>)</li>
+        </ul>
+        <ol class="mg-list mg-list--soft mg-list--sm">
+          <li>Soft numbered badge (<code>mg-list--soft</code>)</li>
+          <li>Consistent accent tinting</li>
+        </ol>
+        <ol class="mg-list mg-list--outline mg-list--sm">
+          <li>Outlined numbered badge (<code>mg-list--outline</code>)</li>
+          <li>Clean high-contrast ring</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="mg-grid">
+    <div>
+      <h3>Vertical Ordered Steps (<code>mg-list--steps</code>)</h3>
+      <div data-toggle="htmlpreview">
+        <ol class="mg-list--steps">
+          <li data-state="done">
+            <strong>v1.0 — Milligram Roots</strong>
+            <div>Minimalist CSS foundation.</div>
+          </li>
+          <li data-state="done">
+            <strong>v1.6 — Zero-JS Primitives</strong>
+            <div>Native dialog, details, popover, and light-dark().</div>
+          </li>
+          <li aria-current="step">
+            <strong>v2.0 — Agentic &amp; Composable</strong>
+            <div>Pure semantic tokens, UnoCSS preset, and Ark adapters.</div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div>
+      <h3>Compact Unordered Steps (<code>mg-list--steps mg-list--sm</code>)</h3>
+      <div data-toggle="htmlpreview">
+        <ul class="mg-list--steps mg-list--sm">
+          <li data-state="done">Tokens generated</li>
+          <li data-state="done">Manifest validated</li>
+          <li aria-current="step">Ready for deployment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Horizontal Steps (<code>mg-list--steps mg-list--horizontal</code>)</h3>
+  <div data-toggle="htmlpreview">
+    <ol class="mg-list--steps mg-list--horizontal">
+      <li data-state="done">Cart</li>
+      <li data-state="done">Billing</li>
+      <li aria-current="step">Review</li>
+      <li>Complete</li>
+    </ol>
+  </div>
+</section>
