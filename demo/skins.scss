@@ -11,6 +11,7 @@
 // Skin: minimal (Clean Utility — crisp hairline borders, generous whitespace, zero card shadow)
 // ----------------------------------------------------------------------------
 [data-skin="minimal"] {
+  --mg-logo-sheen: 0;
   --mg-radius: 0.6rem;
   --mg-border-width: 0.1rem;
   --mg-card-border: var(--mg-border-subtle);
@@ -57,7 +58,8 @@
   background-color: color-mix(in srgb, var(--mg-surface-subtle) 56%, transparent);
 }
 
-[data-skin="glass"] :is(.mg-button, button, input[type="button"], input[type="reset"], input[type="submit"]):not(.mg-button--outline):not(.mg-button--soft):not(.mg-button--ghost):not(.mg-button--icon) {
+[data-skin="glass"] :is(.mg-button, button, input[type="button"], input[type="reset"], input[type="submit"]):not(.mg-button--outline):not(.mg-button--soft):not(.mg-button--ghost):not(.mg-button--icon),
+[data-skin="glass"] .mg-card-logo__surface {
   --mg-btn-bg: color-mix(in srgb, var(--mg-accent) 78%, transparent);
   --mg-btn-border: color-mix(in srgb, var(--mg-accent-contrast) 32%, transparent);
   -webkit-backdrop-filter: blur(10px) saturate(160%);
@@ -157,9 +159,11 @@
   background-image: var(--mg-glossy-surface-sheen);
 }
 
-[data-skin="glossy"] :is(.mg-button, button, input[type="button"], input[type="reset"], input[type="submit"]):not(.mg-button--outline):not(.mg-button--soft):not(.mg-button--ghost):not(.mg-button--icon) {
+[data-skin="glossy"] :is(.mg-button, button, input[type="button"], input[type="reset"], input[type="submit"]):not(.mg-button--outline):not(.mg-button--soft):not(.mg-button--ghost):not(.mg-button--icon),
+[data-skin="glossy"] .mg-card-logo__surface {
   --mg-btn-bg: color-mix(in srgb, var(--mg-accent) 86%, transparent);
   --mg-btn-border: rgb(255 255 255 / 24%);
+  --mg-logo-gloss: 1;
   background-image: var(--mg-glossy-sheen);
   -webkit-backdrop-filter: blur(10px) saturate(150%);
   backdrop-filter: blur(10px) saturate(150%);
@@ -247,6 +251,7 @@
 // Skin: brutal (Neobrutalism 2.0 — thick ink borders, hard offset shadows, tactile press)
 // ----------------------------------------------------------------------------
 [data-skin="brutal"] {
+  --mg-logo-sheen: 0;
   --mg-radius: 0.8rem;
   --mg-border-width: 0.2rem;
   --mg-control-border: var(--mg-text);
@@ -287,6 +292,7 @@
 // Skin: editorial (Magazine / Print — serif display headings, subtle radius, hairline borders, zero shadow)
 // ----------------------------------------------------------------------------
 [data-skin="editorial"] {
+  --mg-logo-sheen: 0;
   --mg-font-display: Georgia, "Times New Roman", serif;
   --mg-heading-weight: 700;
   --mg-radius: 0.25rem;
@@ -302,6 +308,7 @@
 // Skin: terminal (CLI / Retro — monospace typography, sharp 0px corners, crisp borders)
 // ----------------------------------------------------------------------------
 [data-skin="terminal"] {
+  --mg-logo-sheen: 0;
   --mg-font-sans: var(--mg-font-mono);
   --mg-font-display: var(--mg-font-mono);
   --mg-heading-weight: 700;
