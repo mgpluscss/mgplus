@@ -4,7 +4,7 @@
 
 // ============================================================================
 // Pure UI Design Styles (100% color-agnostic — compose with any data-palette & data-theme)
-// Available skins: minimal | glass | bento | brutal | material | editorial | terminal
+// Available skins: minimal | glass | glossy | bento | brutal | material | editorial | terminal
 // ============================================================================
 
 // ----------------------------------------------------------------------------
@@ -101,6 +101,126 @@
   border-color: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+// ----------------------------------------------------------------------------
+// Skin: glossy (Glossy Glass — glassmorphism with curved glass-cap radial sheen & beveled rim)
+// ----------------------------------------------------------------------------
+[data-skin="glossy"] {
+  --mg-radius: 1.4rem;
+  --mg-border-width: 0.1rem;
+  --mg-heading-weight: 650;
+  --mg-control-font-weight: 600;
+  --mg-backdrop-filter: blur(14px) saturate(160%);
+  --mg-shadow-sm:
+    0 2px 8px rgb(0 0 0 / 16%),
+    inset 0 2px 1px rgb(255 255 255 / 52%),
+    inset 0 -2px 3px rgb(0 0 0 / 26%);
+  --mg-shadow:
+    0 8px 28px rgb(0 0 0 / 14%),
+    inset 0 2px 1px rgb(255 255 255 / 45%),
+    inset 0 -3px 4px rgb(0 0 0 / 20%);
+  --mg-shadow-lg:
+    0 16px 40px rgb(0 0 0 / 22%),
+    inset 0 2px 1px rgb(255 255 255 / 48%),
+    inset 0 -3px 4px rgb(0 0 0 / 24%);
+  --mg-glossy-sheen: radial-gradient(
+    136% 74% at 50% -16%,
+    rgb(255 255 255 / 10%) 0%,
+    rgb(255 255 255 / 20%) 58%,
+    rgb(255 255 255 / 50%) 92%,
+    rgb(255 255 255 / 60%) 99%,
+    transparent 100%
+  );
+  --mg-glossy-surface-sheen: radial-gradient(
+    136% 74% at 50% -16%,
+    rgb(255 255 255 / 6%) 0%,
+    rgb(255 255 255 / 12%) 58%,
+    rgb(255 255 255 / 22%) 92%,
+    rgb(255 255 255 / 28%) 99%,
+    transparent 100%
+  );
+}
+
+[data-skin="glossy"] :is(.mg-card, dialog.mg-modal, dialog.mg-dialog, [popover].mg-popover, .mg-dropdown--content),
+[data-skin="glossy"].mg-card,
+[data-skin="glossy"].mg-modal,
+[data-skin="glossy"].mg-popover {
+  background-color: color-mix(in srgb, var(--mg-surface-elevated) 68%, transparent);
+  background-image: var(--mg-glossy-surface-sheen);
+  border-color: color-mix(in srgb, var(--mg-border) 38%, rgb(255 255 255 / 28%));
+}
+
+[data-skin="glossy"] .mg-card.mg-card--flat,
+[data-skin="glossy"].mg-card.mg-card--flat {
+  background-color: color-mix(in srgb, var(--mg-surface-subtle) 60%, transparent);
+  background-image: var(--mg-glossy-surface-sheen);
+}
+
+[data-skin="glossy"] :is(.mg-button, button, input[type="button"], input[type="reset"], input[type="submit"]):not(.mg-button--outline):not(.mg-button--soft):not(.mg-button--ghost):not(.mg-button--icon) {
+  --mg-btn-bg: color-mix(in srgb, var(--mg-accent) 84%, transparent);
+  --mg-btn-border: rgb(255 255 255 / 32%);
+  background-image: var(--mg-glossy-sheen);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 62%),
+    inset 1px 0 1px rgb(255 255 255 / 22%),
+    inset 0 -3px 4px rgb(0 0 0 / 34%),
+    inset -1px 0 2px rgb(0 0 0 / 20%),
+    0 2px 8px rgb(0 0 0 / 22%);
+}
+
+[data-skin="glossy"] .mg-badge:not(.mg-badge--outline):not(.mg-badge--soft) {
+  background-image: var(--mg-glossy-sheen);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 55%),
+    inset 0 -2px 2px rgb(0 0 0 / 26%),
+    0 1px 4px rgb(0 0 0 / 16%);
+}
+
+[data-skin="glossy"] :is(.mg-button--outline, .mg-button--soft) {
+  background-image: var(--mg-glossy-surface-sheen);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 38%),
+    inset 0 -1px 2px rgb(0 0 0 / 14%);
+}
+
+[data-skin="glossy"] .mg-button--outline {
+  background-color: color-mix(in srgb, var(--mg-surface-elevated) 44%, transparent);
+  border-color: color-mix(in srgb, var(--mg-accent) 48%, transparent);
+}
+
+[data-skin="glossy"] .mg-button--soft {
+  background-color: color-mix(in srgb, var(--mg-accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--mg-accent) 24%, transparent);
+}
+
+[data-skin="glossy"] :is(.mg-button--ghost, .mg-button--icon):hover {
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  backdrop-filter: blur(8px) saturate(150%);
+  background-color: color-mix(in srgb, var(--mg-surface-elevated) 48%, transparent);
+  background-image: var(--mg-glossy-surface-sheen);
+}
+
+[data-skin="glossy"] :is(.mg-input, select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="image"]):not([type="hidden"])) {
+  background-color: color-mix(in srgb, var(--mg-surface-elevated) 55%, transparent);
+  border-color: color-mix(in srgb, var(--mg-border) 42%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 32%),
+    inset 0 -1px 2px rgb(0 0 0 / 12%);
+}
+
+[data-skin="glossy"] .mg-input > input {
+  background-color: transparent;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
 }
 
 // ----------------------------------------------------------------------------
