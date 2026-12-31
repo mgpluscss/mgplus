@@ -27,5 +27,5 @@ runs:
         azcliversion: 2.30.0
         inlineScript: |
           az extension add -n storage-preview -y
-          az storage blob upload-batch -s  $DEMO_SOURCE_DIR -d $DEMO_DEST_DIR --account-name $ACCOUNT_NAME
-          az storage blob upload-batch -s  $DIST_SOURCE_DIR -d $DIST_DEST_DIR --account-name $ACCOUNT_NAME
+          az storage blob upload-batch --overwrite -s $DEMO_SOURCE_DIR -d $DEMO_DEST_DIR --account-name $ACCOUNT_NAME
+          az storage blob upload-batch --overwrite -s $DIST_SOURCE_DIR -d $DIST_DEST_DIR --account-name $ACCOUNT_NAME
