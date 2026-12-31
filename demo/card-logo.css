@@ -73,7 +73,6 @@
   position: absolute;
   inset: 0;
   border-radius: 22px;
-  border: 5px solid rgba(35, 35, 35, 0);
   background-color: var(--mg-primary);
   background-image:
     radial-gradient(
@@ -97,12 +96,12 @@
   overflow: hidden;
 }
 
-/* Precision recessed inner hairline bezel (nested radius: 22 - 5 - 7 = 10px) */
+/* Precision recessed inner hairline bezel (nested radius: 22 - 10 = 12px) */
 .mg-card-logo__surface::after {
   content: "";
   position: absolute;
-  inset: 7px;
-  border-radius: 10px;
+  inset: 10px;
+  border-radius: 12px;
   border: 1px solid rgba(34, 34, 34, 0.22);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
