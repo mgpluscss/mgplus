@@ -1,66 +1,65 @@
 <section id="helpers">
-    <div class="mg-container">
-        <h2>CSS Helpers (Wind4-Aligned)</h2>
-        <p>
-            Opt-in <code>utilities.css</code> and <code>@mgplus/unocss</code> follow UnoCSS Wind4 / Tailwind v4 naming
-            with the <code>mg-</code> prefix and a <code>4px</code> spacing step
-            (<code>--mg-spacing: 0.4rem</code> on MgPlus's <code>62.5%</code> root). Static scale steps:
-            <code>0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24</code> (arbitrary numbers in <code>@mgplus/unocss</code>).
-        </p>
+  <h2>CSS Helpers</h2>
+  <h3>Wind4-Aligned</h3>
+  <p>
+    Opt-in <code>utilities.css</code> and <code>@mgplus/unocss</code> follow UnoCSS Wind4 / Tailwind v4 naming
+    with the <code>mg-</code> prefix and a <code>4px</code> spacing step
+    (<code>--mg-spacing: 0.4rem</code> on MgPlus's <code>62.5%</code> root). Static scale steps:
+    <code>0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24</code> (arbitrary numbers in <code>@mgplus/unocss</code>).
+  </p>
 
-        <details class="mg-accordion" name="helpers-accordion">
-            <summary>Spacing &amp; Positioning</summary>
-            <h4>Padding &amp; Margin</h4>
-            <div class="mg-col">
-                <span><code>.mg-p-{n}</code> / <code>.mg-px-{n}</code> / <code>.mg-py-{n}</code> / <code>.mg-pt|pr|pb|pl-{n}</code> { padding: calc(var(--mg-spacing) * n); }</span>
-                <span><code>.mg-m-{n}</code> / <code>.mg-mx-{n}</code> / <code>.mg-my-{n}</code> / <code>.mg-mt|mr|mb|ml-{n}</code> { margin: calc(var(--mg-spacing) * n); }</span>
-                <span><code>.mg-m-auto</code> / <code>.mg-mx-auto</code> / <code>.mg-my-auto</code> { auto margins }</span>
-                <span><code>.mg-gap-{n}</code> / <code>.mg-gap-x-{n}</code> / <code>.mg-gap-y-{n}</code> { gap / column-gap / row-gap }</span>
-            </div>
-            <h4>Positioning &amp; Safe Area</h4>
-            <div class="mg-col">
-                <span><code>.mg-relative</code> / <code>.mg-absolute</code> / <code>.mg-fixed</code> / <code>.mg-static</code> / <code>.mg-sticky</code></span>
-                <span><code>.mg-fixed-top</code> / <code>.mg-fixed-bottom</code> (safe-area aware fixed bars)</span>
-                <span><code>.mg-inset-0</code> / <code>.mg-top-0</code> / <code>.mg-right-0</code> / <code>.mg-bottom-0</code> / <code>.mg-left-0</code></span>
-                <span><code>.mg-safe-top</code> / <code>.mg-safe-bottom</code> / <code>.mg-safe-left</code> / <code>.mg-safe-right</code> / <code>.mg-safe-area</code></span>
-                <span><code>.mg-align-middle</code> { vertical-align: middle; }</span>
-            </div>
-        </details>
-
-        <details class="mg-accordion" name="helpers-accordion">
-            <summary>Sizing</summary>
-            <div class="mg-col">
-                <span><code>.mg-w-{n}</code> / <code>.mg-h-{n}</code> / <code>.mg-min-w-{n}</code> / <code>.mg-max-w-{n}</code> / <code>.mg-min-h-{n}</code> / <code>.mg-max-h-{n}</code></span>
-                <span><code>.mg-w-full</code> / <code>.mg-w-half</code> / <code>.mg-w-auto</code> / <code>.mg-w-fit</code> / <code>.mg-w-screen</code> / <code>.mg-w-none</code></span>
-                <span><code>.mg-h-full</code> / <code>.mg-h-half</code> / <code>.mg-h-auto</code> / <code>.mg-h-fit</code> / <code>.mg-h-screen</code> / <code>.mg-min-h-screen</code></span>
-                <span><code>.mg-box-border</code> / <code>.mg-box-content</code></span>
-            </div>
-        </details>
-
-        <details class="mg-accordion" name="helpers-accordion">
-            <summary>Display, Visibility, Borders, Radius &amp; Z-Index</summary>
-            <div class="mg-col">
-                <span><code>.mg-block</code> / <code>.mg-inline</code> / <code>.mg-inline-block</code> / <code>.mg-inline-flex</code> / <code>.mg-hidden</code> (display: none)</span>
-                <span><code>.mg-visible</code> / <code>.mg-invisible</code> (visibility)</span>
-                <span><code>.mg-flex-wrap</code> / <code>.mg-flex-nowrap</code> / <code>.mg-cursor-pointer</code></span>
-                <span><code>.mg-overflow-auto</code> / <code>.mg-overflow-hidden</code> / <code>.mg-overflow-x-auto</code> / <code>.mg-overflow-y-auto</code></span>
-                <span><code>.mg-shadow-none</code> / <code>.mg-shadow-sm</code> / <code>.mg-shadow</code> / <code>.mg-shadow-lg</code></span>
-                <span><code>.mg-rounded-none</code> / <code>.mg-rounded-sm</code> / <code>.mg-rounded</code> / <code>.mg-rounded-lg</code> / <code>.mg-rounded-full</code></span>
-                <span><code>.mg-border</code> / <code>.mg-border-0</code> / <code>.mg-border-t</code> / <code>.mg-border-r</code> / <code>.mg-border-b</code> / <code>.mg-border-l</code></span>
-                <span><code>.mg-z-0</code> / <code>.mg-z-10</code> / <code>.mg-z-20</code> / <code>.mg-z-30</code> / <code>.mg-z-40</code> / <code>.mg-z-50</code> / <code>.mg-z-max</code></span>
-            </div>
-        </details>
-
-        <details class="mg-accordion" name="helpers-accordion">
-            <summary>Typography</summary>
-            <div class="mg-col">
-                <span><code>.mg-text-left</code> / <code>.mg-text-center</code> / <code>.mg-text-right</code> / <code>.mg-text-justify</code></span>
-                <span><code>.mg-text-xs</code> .. <code>.mg-text-5xl</code></span>
-                <span><code>.mg-font-light</code> / <code>.mg-font-normal</code> / <code>.mg-font-medium</code> / <code>.mg-font-semibold</code> / <code>.mg-font-bold</code></span>
-                <span><code>.mg-uppercase</code> / <code>.mg-lowercase</code> / <code>.mg-capitalize</code></span>
-                <span><code>.mg-underline</code> / <code>.mg-line-through</code> / <code>.mg-overline</code> / <code>.mg-no-underline</code></span>
-                <span><code>.mg-truncate</code> / <code>.mg-whitespace-nowrap</code> / <code>.mg-break-all</code> / <code>.mg-text-clip</code></span>
-            </div>
-        </details>
+  <details class="mg-accordion" name="helpers-accordion">
+    <summary>Spacing &amp; Positioning</summary>
+    <h4>Padding &amp; Margin</h4>
+    <div class="mg-col">
+      <span><code>.mg-p-{n}</code> / <code>.mg-px-{n}</code> / <code>.mg-py-{n}</code> / <code>.mg-pt|pr|pb|pl-{n}</code> { padding: calc(var(--mg-spacing) * n); }</span>
+      <span><code>.mg-m-{n}</code> / <code>.mg-mx-{n}</code> / <code>.mg-my-{n}</code> / <code>.mg-mt|mr|mb|ml-{n}</code> { margin: calc(var(--mg-spacing) * n); }</span>
+      <span><code>.mg-m-auto</code> / <code>.mg-mx-auto</code> / <code>.mg-my-auto</code> { auto margins }</span>
+      <span><code>.mg-gap-{n}</code> / <code>.mg-gap-x-{n}</code> / <code>.mg-gap-y-{n}</code> { gap / column-gap / row-gap }</span>
     </div>
+    <h4>Positioning &amp; Safe Area</h4>
+    <div class="mg-col">
+      <span><code>.mg-relative</code> / <code>.mg-absolute</code> / <code>.mg-fixed</code> / <code>.mg-static</code> / <code>.mg-sticky</code></span>
+      <span><code>.mg-fixed-top</code> / <code>.mg-fixed-bottom</code> (safe-area aware fixed bars)</span>
+      <span><code>.mg-inset-0</code> / <code>.mg-top-0</code> / <code>.mg-right-0</code> / <code>.mg-bottom-0</code> / <code>.mg-left-0</code></span>
+      <span><code>.mg-safe-top</code> / <code>.mg-safe-bottom</code> / <code>.mg-safe-left</code> / <code>.mg-safe-right</code> / <code>.mg-safe-area</code></span>
+      <span><code>.mg-align-middle</code> { vertical-align: middle; }</span>
+    </div>
+  </details>
+
+  <details class="mg-accordion" name="helpers-accordion">
+    <summary>Sizing</summary>
+    <div class="mg-col">
+      <span><code>.mg-w-{n}</code> / <code>.mg-h-{n}</code> / <code>.mg-min-w-{n}</code> / <code>.mg-max-w-{n}</code> / <code>.mg-min-h-{n}</code> / <code>.mg-max-h-{n}</code></span>
+      <span><code>.mg-w-full</code> / <code>.mg-w-half</code> / <code>.mg-w-auto</code> / <code>.mg-w-fit</code> / <code>.mg-w-screen</code> / <code>.mg-w-none</code></span>
+      <span><code>.mg-h-full</code> / <code>.mg-h-half</code> / <code>.mg-h-auto</code> / <code>.mg-h-fit</code> / <code>.mg-h-screen</code> / <code>.mg-min-h-screen</code></span>
+      <span><code>.mg-box-border</code> / <code>.mg-box-content</code></span>
+    </div>
+  </details>
+
+  <details class="mg-accordion" name="helpers-accordion">
+    <summary>Display, Visibility, Borders, Radius &amp; Z-Index</summary>
+    <div class="mg-col">
+      <span><code>.mg-block</code> / <code>.mg-inline</code> / <code>.mg-inline-block</code> / <code>.mg-inline-flex</code> / <code>.mg-hidden</code> (display: none)</span>
+      <span><code>.mg-visible</code> / <code>.mg-invisible</code> (visibility)</span>
+      <span><code>.mg-flex-wrap</code> / <code>.mg-flex-nowrap</code> / <code>.mg-cursor-pointer</code></span>
+      <span><code>.mg-overflow-auto</code> / <code>.mg-overflow-hidden</code> / <code>.mg-overflow-x-auto</code> / <code>.mg-overflow-y-auto</code></span>
+      <span><code>.mg-shadow-none</code> / <code>.mg-shadow-sm</code> / <code>.mg-shadow</code> / <code>.mg-shadow-lg</code></span>
+      <span><code>.mg-rounded-none</code> / <code>.mg-rounded-sm</code> / <code>.mg-rounded</code> / <code>.mg-rounded-lg</code> / <code>.mg-rounded-full</code></span>
+      <span><code>.mg-border</code> / <code>.mg-border-0</code> / <code>.mg-border-t</code> / <code>.mg-border-r</code> / <code>.mg-border-b</code> / <code>.mg-border-l</code></span>
+      <span><code>.mg-z-0</code> / <code>.mg-z-10</code> / <code>.mg-z-20</code> / <code>.mg-z-30</code> / <code>.mg-z-40</code> / <code>.mg-z-50</code> / <code>.mg-z-max</code></span>
+    </div>
+  </details>
+
+  <details class="mg-accordion" name="helpers-accordion">
+    <summary>Typography</summary>
+    <div class="mg-col">
+      <span><code>.mg-text-left</code> / <code>.mg-text-center</code> / <code>.mg-text-right</code> / <code>.mg-text-justify</code></span>
+      <span><code>.mg-text-xs</code> .. <code>.mg-text-5xl</code></span>
+      <span><code>.mg-font-light</code> / <code>.mg-font-normal</code> / <code>.mg-font-medium</code> / <code>.mg-font-semibold</code> / <code>.mg-font-bold</code></span>
+      <span><code>.mg-uppercase</code> / <code>.mg-lowercase</code> / <code>.mg-capitalize</code></span>
+      <span><code>.mg-underline</code> / <code>.mg-line-through</code> / <code>.mg-overline</code> / <code>.mg-no-underline</code></span>
+      <span><code>.mg-truncate</code> / <code>.mg-whitespace-nowrap</code> / <code>.mg-break-all</code> / <code>.mg-text-clip</code></span>
+    </div>
+  </details>
 </section>
