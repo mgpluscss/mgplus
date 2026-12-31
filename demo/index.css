@@ -11,7 +11,7 @@ section > h2 {
   border-bottom: 0.3rem solid var(--mg-accent);
 }
 
-header nav {
+header > nav {
   pointer-events: none;
 }
 
@@ -20,8 +20,8 @@ header nav {
   pointer-events: auto;
 }
 
-header nav .mg-dropdown,
-header nav .mg-dropdown > summary {
+header > nav .mg-dropdown,
+header > nav .mg-dropdown > summary {
   margin-bottom: 0;
 }
 
