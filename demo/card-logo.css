@@ -1,0 +1,311 @@
+/* --------------------------------------------------------------------------
+   3D Perspective Scene & Grounded Shadow
+   -------------------------------------------------------------------------- */
+
+.mg-logo-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mg-logo-scene {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Direct perspective container for .mg-card-logo + smooth hover elevation */
+.mg-card-logo-hover {
+  display: block;
+  perspective: 800px;
+  perspective-origin: 50% 45%;
+  user-select: none;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mg-card-logo-hover:hover {
+  transform: scale3d(1.04, 1.04, 1.04);
+}
+
+/* Grounded oval cast shadow with realistic ambient occlusion core */
+.mg-floor-shadow {
+  width: 248px;
+  height: 28px;
+  margin-top: 30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 14, 32, 0.44) 0%,
+    rgba(10, 14, 32, 0.22) 48%,
+    rgba(10, 14, 32, 0) 74%
+  );
+  filter: blur(8px);
+  animation: mg-shadow-orbit 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3D Extruded Tile
+   -------------------------------------------------------------------------- */
+
+.mg-card-logo {
+  position: relative;
+  display: block;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+  animation: mg-orbit 10s ease-in-out infinite;
+  will-change: transform;
+  background-color: transparent;
+  border-color: transparent;
+} 
+
+/* Front 3D Side Wrapper (preserve-3d for raised typography parallax) */
+.mg-card-logo__side {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 8px);
+}
+
+/* Primary Tile Surface with directional specular rim & bevel */
+.mg-card-logo__surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 5px solid rgba(35, 35, 35, 0);
+  background-color: var(--mg-primary);
+  background-image:
+    radial-gradient(
+      circle at 22% 18%,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.05) 42%,
+      rgba(0, 0, 0, 0) 70%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.02) 44%,
+      rgba(0, 0, 0, 0.16) 100%
+    );
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.45),
+    inset 2px 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 -3px 3px rgba(0, 0, 0, 0.28),
+    inset -2px 0 2px rgba(0, 0, 0, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+/* Precision recessed inner hairline bezel (nested radius: 22 - 5 - 7 = 10px) */
+.mg-card-logo__surface::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 34, 34, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+/* Dynamic metallic specular sheen synchronized with the tile's 3D tilt */
+.mg-card-logo__sheen {
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 64%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.12) 30%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.1) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: mg-sheen 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Raised 3D Typography ("mg 2+")
+   -------------------------------------------------------------------------- */
+
+.mg-logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  color: var(--mg-accent-contrast);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Main "mg" wordmark — crisp shallow bevel & reduced contact shadow */
+.mg-logo__word {
+  display: block;
+  font-size: 122px;
+  line-height: 0.88;
+  letter-spacing: -3px;
+  padding-top: 26px;
+  padding-right: 12px;
+  animation: mg-word-float 10s ease-in-out infinite;
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--mg-accent-contrast) 65%, #000),
+    0 2px 0 color-mix(in srgb, var(--mg-accent-contrast) 45%, #000),
+    0 3px 0 color-mix(in srgb, var(--mg-accent-contrast) 28%, #000),
+    0 4px 1px rgba(0, 0, 0, 0.22),
+    0 5px 7px rgba(0, 0, 0, 0.13);
+}
+
+/* Ion-style "2+" superscript inset cleanly inside the inner bezel */
+.mg-logo__sup {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -1px;
+  vertical-align: baseline;
+  animation: mg-sup-float 10s ease-in-out infinite;
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--mg-accent-contrast) 60%, #000),
+    0 2px 0 color-mix(in srgb, var(--mg-accent-contrast) 35%, #000),
+    0 4px 6px rgba(0, 0, 0, 0.14);
+}
+
+.mg-logo__bot {
+  position: absolute;
+  bottom: 28px;
+  right: 30px;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -1px;
+  vertical-align: baseline;
+  animation: mg-sup-float 10s ease-in-out infinite;
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--mg-accent-contrast) 60%, #000),
+    0 1px 0 color-mix(in srgb, var(--mg-accent-contrast) 35%, #000),
+    0 2px 3px rgba(0, 0, 0, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes: Multi-axis 3D Orbit + Realistic Parallax (10s seamless loop)
+   -------------------------------------------------------------------------- */
+
+@keyframes mg-orbit {
+  0%, 100% {
+    transform: rotateY(-14deg) rotateX(7deg) rotateZ(-0.8deg) translate3d(-2px, 0, 0);
+  }
+  25% {
+    transform: rotateY(0deg) rotateX(11deg) rotateZ(0deg) translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: rotateY(14deg) rotateX(7deg) rotateZ(0.8deg) translate3d(2px, -2px, 0);
+  }
+  75% {
+    transform: rotateY(0deg) rotateX(-4deg) rotateZ(0deg) translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes mg-word-float {
+  0%, 100% {
+    transform: translate3d(-1px, 0, 14px);
+  }
+  25% {
+    transform: translate3d(0, -2px, 18px);
+  }
+  50% {
+    transform: translate3d(1px, -1px, 15px);
+  }
+  75% {
+    transform: translate3d(0, -2px, 17px);
+  }
+}
+
+@keyframes mg-sup-float {
+  0%, 100% {
+    transform: translate3d(-1px, 0, 10px);
+  }
+  25% {
+    transform: translate3d(0, -1px, 13px);
+  }
+  50% {
+    transform: translate3d(1px, 0, 11px);
+  }
+  75% {
+    transform: translate3d(0, -1px, 12px);
+  }
+}
+
+@keyframes mg-shadow-orbit {
+  0%, 100% {
+    transform: translate3d(-8px, 0, 0) scale3d(0.98, 1, 1);
+    opacity: 0.78;
+  }
+  25% {
+    transform: translate3d(0, 0, 0) scale3d(0.9, 0.9, 1);
+    opacity: 0.56;
+  }
+  50% {
+    transform: translate3d(8px, 0, 0) scale3d(0.96, 0.98, 1);
+    opacity: 0.72;
+  }
+  75% {
+    transform: translate3d(0, 0, 0) scale3d(0.92, 0.92, 1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes mg-sheen {
+  0%, 100% {
+    transform: translate3d(0%, 0, 0) rotate(24deg);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate3d(115%, 0, 0) rotate(24deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(230%, 0, 0) rotate(24deg);
+    opacity: 0.35;
+  }
+  75% {
+    transform: translate3d(110%, 0, 0) rotate(24deg);
+    opacity: 0.65;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Scaling
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 420px) {
+  .mg-card-logo {
+    width: 240px;
+    height: 240px;
+  }
+
+  .mg-floor-shadow {
+    width: 200px;
+    margin-top: 24px;
+  }
+
+  .mg-logo__word {
+    font-size: 98px;
+    padding-top: 22px;
+    padding-right: 10px;
+  }
+
+  .mg-logo__sup {
+    top: 22px;
+    right: 24px;
+    font-size: 38px;
+  }
+}

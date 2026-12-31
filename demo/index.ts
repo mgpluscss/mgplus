@@ -238,10 +238,21 @@ function initSkinPalettePlayground() {
 
 function initThemeSwitcher() {
     const themeItems = qsa("[data-toggle~=theme]");
+    const themeIcon = document.querySelector<HTMLElement>('#demo-toolbar summary[title="theme-switcher"] > i');
     const syncThemeActive = (theme: string) => {
         themeItems.forEach((item) => {
             item.classList.toggle("active", item.getAttribute("data-value") === theme);
         });
+        if (themeIcon) {
+            themeIcon.classList.remove("svg-icon-darkmode", "svg-icon-dark", "svg-icon-light");
+            if (theme === "dark") {
+                themeIcon.classList.add("svg-icon-dark");
+            } else if (theme === "light") {
+                themeIcon.classList.add("svg-icon-light");
+            } else {
+                themeIcon.classList.add("svg-icon-darkmode");
+            }
+        }
     };
 
     const savedTheme = typeof localStorage !== "undefined" ? localStorage.getItem("mg-theme") : null;
@@ -439,7 +450,7 @@ function setDemoMode(mode: DemoMode) {
                 : "";
 
         if (currentModeBtn) {
-            currentModeBtn.innerHTML = `<i class="mg-icon">${hasPolyfills ? "🛡️" : "⚡"}</i>`;
+            currentModeBtn.innerHTML = '<i class="mg-icon mg-icon--lg">⚡</i>';
         }
         if (modeBadge) {
             if (hasPolyfills) {
@@ -456,10 +467,10 @@ function setDemoMode(mode: DemoMode) {
         renderCompatInfo(compatInfo, result);
     } else if (mode === "pure-css") {
         modeBtnPure?.classList.add("active");
-        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">⚡</i>`;
+        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon mg-icon--2xl svg-icon-css"></i>`;
         if (modeBadge) {
             modeBadge.className = "mg-badge";
-            modeBadge.innerHTML = "⚡ Active Mode: Pure CSS";
+            modeBadge.innerHTML = '<i class="mg-icon svg-icon-css"></i> Active Mode: Pure CSS';
         }
         if (compatInfo) {
             compatInfo.classList.add("mg-hidden");
@@ -467,7 +478,7 @@ function setDemoMode(mode: DemoMode) {
         }
     } else if (mode === "compat") {
         modeBtnCompat?.classList.add("active");
-        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon">🛡️</i>`;
+        if (currentModeBtn) currentModeBtn.innerHTML = `<i class="mg-icon mg-icon--lg">🛡️</i>`;
         if (modeBadge) {
             modeBadge.className = "mg-badge mg-badge--warning";
             modeBadge.innerHTML = "🛡️ Compatibility Mode (Forced)";

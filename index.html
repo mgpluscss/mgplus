@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/packages/core/src/scss/grid-12.scss" />
   <link rel="stylesheet" href="/demo/skins.scss" />
   <link rel="stylesheet" href="/demo/index.css" />
+  <link rel="stylesheet" href="/demo/card-logo.css" />
   <link rel="stylesheet" href="/demo/icons.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic" />
   <link rel="stylesheet" type="text/css"
@@ -30,8 +31,8 @@
         <div class="mg-row mg-x--between mg-x--middle mg-flex-nowrap">
           <div id="demo-toolbar" class="mg-cluster mg-cluster--sm">
             <details class="mg-dropdown">
-              <summary title="theme-switcher" class="mg-button mg-button--neutral mg-button--sm mg-w-12 mg-p-0">
-                <i class="mg-icon svg-icon-darkmode"></i>
+              <summary title="theme-switcher" class="mg-button mg-button--neutral mg-w-12 mg-p-0">
+                <i class="mg-icon svg-icon-darkmode mg-icon--2xl"></i>
               </summary>
               <div class="mg-dropdown--content mg-p-2">
                 <div class="demo-toolbar-title">Theme</div>
@@ -47,7 +48,7 @@
               </div>
             </details>
             <details class="mg-dropdown">
-              <summary title="settings" class="mg-button mg-button--neutral mg-button--sm mg-w-12 mg-p-0">
+              <summary title="settings" class="mg-button mg-button--neutral mg-w-12 mg-p-0">
                 <i class="mg-icon svg-icon-gears"></i>
               </summary>
               <div class="mg-dropdown--content mg-p-2 demo-settings-menu">
@@ -118,20 +119,20 @@
             </details>
 
             <details class="mg-dropdown" id="demo-mode-dropdown">
-              <summary id="demo-mode-current" title="Demo Runtime Mode" class="mg-button mg-button--neutral mg-button--sm mg-w-12 mg-p-0">
-                <i class="mg-icon mg-icon--lg">✨</i>
+              <summary id="demo-mode-current" title="Demo Runtime Mode" class="mg-button mg-button--neutral mg-w-12 mg-p-0">
+                <i class="mg-icon mg-icon--lg">⚡</i>
               </summary>
               <div class="mg-dropdown--content mg-p-2">
                 <div class="demo-toolbar-title">Runtime Mode</div>
                 <ul class="mg-nav" role="menu">
                   <li id="mode-btn-auto" class="active" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <i class="mg-icon mg-icon--lg">✨</i> Auto
+                   Auto
                   </li>
                   <li id="mode-btn-pure" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <i class="mg-icon mg-icon--lg icon-css"></i> Pure CSS
+                  Pure CSS
                   </li>
                   <li id="mode-btn-compat" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <i class="mg-icon mg-icon--lg icon-js"></i> Compat (Forced)
+                   Compat (Forced)
                   </li>
                 </ul>
                 <div id="compat-info" class="mg-border-t mg-hidden"></div>
@@ -152,17 +153,7 @@
       <div class="mg-logo-stage">
         <h1 class="mg-logo-scene">
           <span class="mg-card-logo-hover">
-            <span class="mg-card-logo">
-              <!-- Extruded 3D charcoal casing thickness -->
-              <span class="mg-card-logo__edge mg-card-logo__edge--1" aria-hidden="true"></span>
-              <span class="mg-card-logo__edge mg-card-logo__edge--2" aria-hidden="true"></span>
-              <span class="mg-card-logo__edge mg-card-logo__edge--3" aria-hidden="true"></span>
-              <span class="mg-card-logo__edge mg-card-logo__edge--4" aria-hidden="true"></span>
-              <span class="mg-card-logo__edge mg-card-logo__edge--5" aria-hidden="true"></span>
-              <span class="mg-card-logo__edge mg-card-logo__edge--6" aria-hidden="true"></span>
-              <span class="mg-card-logo__edge mg-card-logo__edge--7" aria-hidden="true"></span>
-              <span class="mg-card-logo__edge mg-card-logo__edge--8" aria-hidden="true"></span>
-
+            <span class="mg-card-logo">              
               <!-- Front Face: "mg 2+" -->
               <span class="mg-card-logo__side">
                 <span class="mg-card-logo__surface" aria-hidden="true">
