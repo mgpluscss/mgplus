@@ -41,7 +41,7 @@ export interface MgPlusUnoPreset {
 
 /**
  * Official UnoCSS preset wired to `@mgplus/core` CSS custom properties.
- * Replaces static `utilities.css` with on-demand Wind4-aligned atomic utilities
+ * Replaces static utilities from the full bundle with on-demand Wind4-aligned atomic utilities
  * while keeping `@mgplus/core` semantic tokens as the single source of truth.
  */
 export function presetMgPlus(options: PresetMgPlusOptions = {}): MgPlusUnoPreset {

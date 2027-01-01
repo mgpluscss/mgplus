@@ -27,7 +27,7 @@ fs.copyFileSync(
   path.join(targetDist, 'mgplus-core.css')
 );
 
-// Build batteries-included single-file CDN bundle (core + icons + print + utilities + grid-12)
+// Build batteries-included single-file full bundle (core + palettes + icons + print + utilities + grid-12)
 const fullScssPath = path.join(coreDir, 'src/scss/full.scss');
 const compiledFull = sass.compile(fullScssPath, {
   style: 'compressed',

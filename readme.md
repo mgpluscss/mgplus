@@ -13,7 +13,7 @@
 - **True Scoped Customization:** Pure semantic v2 CSS custom properties (`--mg-accent`, `--mg-surface`, `--mg-surface-elevated`, `--mg-text`, `--mg-border`, `--mg-radius`, `--mg-gap`) with native `light-dark()` adaptive dark mode and legacy hex fallbacks.
 - **Composable Layout Primitives:** `.mg-container`, `.mg-stack`, `.mg-cluster`, and intrinsic `.mg-grid` eliminate margin collisions and wrapper soup.
 - **Hybrid Ecosystem Packages:**
-  - `@mgplus/core` (`mgplus`): Lean semantic core CSS (< 10 kB gzip), W3C `tokens.json`, `components.json` manifest, `SKILL.md`, `llms.txt`, opt-in `utilities.css` / `grid-12.css`, and optional `registerCompat()` legacy runtime.
+  - `mgplus` / `@mgplus/core`: Choose either **Core** (`@mgplus/core/css` / `mgplus/core.css`, < 10.5 kB gzip) or **Full** (`mgplus/css`, batteries-included with palettes, icons, print, utilities, and 12-column grid), plus W3C `tokens.json`, `components.json` manifest, `SKILL.md`, `llms.txt`, and optional `registerCompat()` legacy runtime.
   - `@mgplus/unocss`: Official UnoCSS preset wired to `@mgplus/core` CSS custom properties.
   - `@mgplus/ark`: Drop-in CSS attribute adapters (`[data-scope][data-part]`) for Ark UI / Zag.js headless components.
 
@@ -22,7 +22,11 @@
 ### CDN
 
 ```html
+<!-- Full bundle (core + palettes + icons + print + utilities + 12-column grid) -->
 <link rel="stylesheet" href="https://cdn.mgpluscss.com/v2.0.0/mgplus.css" />
+<!-- Or lean Core only (< 10.5 kB gzip) -->
+<!-- <link rel="stylesheet" href="https://cdn.mgpluscss.com/v2.0.0/mgplus-core.css" /> -->
+
 <!-- Optional legacy browser auto-compat (Firefox 50+, Chrome 66+, Safari 14+) -->
 <script type="module" src="https://cdn.mgpluscss.com/v2.0.0/mgplus-vanilla.js?autocompat"></script>
 ```
@@ -34,7 +38,7 @@ npm install mgplus
 ```
 
 ```ts
-import "mgplus/css";
+import "mgplus/css";      // Full bundle (or "mgplus/core.css" / "@mgplus/core/css" for lean core)
 import tokens from "mgplus/tokens";
 import { autoCompat } from "mgplus";
 ```
@@ -61,13 +65,12 @@ Scope tones or sizes anywhere in the DOM without extra CSS:
 </div>
 ```
 
-### Opt-in Named Color Palettes
+### Named Color Palettes (Full Bundle)
 
-Named color palettes (`data-palette`) compose cleanly with `data-theme="light | dark | auto"`:
+Named color palettes (`data-palette`) are included in the full `mgplus/css` bundle and compose cleanly with `data-theme="light | dark | auto"`:
 
 ```ts
 import "mgplus/css";
-import "mgplus/palettes.css";
 ```
 
 ```html

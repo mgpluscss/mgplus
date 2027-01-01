@@ -44,7 +44,7 @@ function collectScssFiles(dir) {
     } else if (
       entry.isFile() &&
       entry.name.endsWith('.scss') &&
-      !['utilities.scss', 'grid-12.scss', 'icons.scss', 'print.scss', 'palettes.scss', 'full.scss', '_generated-tokens.scss', 'mg-variables.scss'].includes(
+      !['utilities.scss', 'grid-12.scss', 'palettes.scss', 'full.scss', '_generated-tokens.scss', 'mg-variables.scss'].includes(
         entry.name
       )
     ) {
@@ -133,6 +133,14 @@ const NON_COMPONENT_BASES = new Set([
   'page-break-before',
   'page-break-after',
   'sr-only',
+  's-show',
+  'm-show',
+  'l-show',
+  'xl-show',
+  's-hide',
+  'm-hide',
+  'l-hide',
+  'xl-hide',
   'flex',
   'flex-nowrap',
   'row',
@@ -383,10 +391,8 @@ const llmsTxt = `# MgPlus v${pkg.version}
 
 ## Packages & Entrypoints
 
-- \`@mgplus/core/css\`: Lean semantic core (< 10.5 kB gzip) — tokens, base, 28 components, composable layout (\`.mg-container\`, \`.mg-stack\`, \`.mg-cluster\`, \`.mg-grid\`), and \`.mg-icon\` wrapper.
-- \`@mgplus/core/icons.css\`, \`@mgplus/core/print.css\`, \`@mgplus/core/utilities.css\`, \`@mgplus/core/grid-12.css\`: Modular opt-in stylesheets.
-- \`@mgplus/core/palettes.css\`: Opt-in named color palettes (\`data-palette="catppuccin|dracula|tokyo-night|nord|one-dark|github|rose-pine|solarized|night-owl|oled|pop|paper|phosphor"\` + Catppuccin/Rosé Pine flavor pins), orthogonal to \`data-theme="light|dark|auto"\`.
-- \`mgplus/css\` (\`dist/mgplus.css\`): Batteries-included single-file CDN bundle (core + icons + print + utilities + 12-column grid); \`mgplus/core.css\` exposes the lean core.
+- \`@mgplus/core/css\` (or \`mgplus/core.css\`): Lean semantic core (< 10.5 kB gzip) — tokens, base, 28 components, composable layout (\`.mg-container\`, \`.mg-stack\`, \`.mg-cluster\`, \`.mg-grid\`), responsive visibility helpers (\`mg-s-hide\`..\`mg-xl-hide\`, \`mg-s-show\`..\`mg-xl-show\`), and \`.mg-icon\` wrapper.
+- \`mgplus/css\` (\`dist/mgplus.css\`): Batteries-included full single-file bundle — core + named color palettes (\`data-palette="catppuccin|dracula|tokyo-night|nord|one-dark|github|rose-pine|solarized|night-owl|oled|pop|paper|phosphor"\` + Catppuccin/Rosé Pine flavor pins), icons, print styles, static utilities, and 12-column grid.
 - \`@mgplus/unocss\`: Official UnoCSS preset wired to \`@mgplus/core\` semantic CSS custom properties.
 - \`@mgplus/ark/css\`: Drop-in CSS attribute adapters (\`[data-scope][data-part]\`) for Ark UI / Zag.js headless primitives.
 - \`@mgplus/core/tokens\` & \`@mgplus/core/components.json\`: W3C DTCG design tokens and auto-generated machine-readable component manifest.

@@ -235,6 +235,39 @@
   border: 0;
 }
 
+// Responsive viewport visibility helpers
+@media screen and (min-width: mg-variables.$screen-s) {
+  .mg-s-show { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-m) {
+  .mg-m-show { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-l) {
+  .mg-l-show { display: none !important; }
+}
+
+@media screen and (min-width: mg-variables.$screen-xl) {
+  .mg-xl-show { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-s) {
+  .mg-s-hide { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-m) {
+  .mg-m-hide { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-l) {
+  .mg-l-hide { display: none !important; }
+}
+
+@media screen and (max-width: mg-variables.$break-xl) {
+  .mg-xl-hide { display: none !important; }
+}
+
 // Fallback for flex containers in browsers without Flexbox gap (Firefox < 63, Chrome < 84, Safari < 14.1)
 @supports not (inset: 0) {
   .mg-flex > * + *,

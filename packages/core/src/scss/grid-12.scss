@@ -98,40 +98,16 @@ $offset-selectors: ();
 
 @media screen and (min-width: mg-variables.$screen-s) {
   @include responsive-grid(mg-variables.$name-s);
-
-  .mg-s-show { display: none !important; }
 }
 
 @media screen and (min-width: mg-variables.$screen-m) {
   @include responsive-grid(mg-variables.$name-m);
-
-  .mg-m-show { display: none !important; }
 }
 
 @media screen and (min-width: mg-variables.$screen-l) {
   @include responsive-grid(mg-variables.$name-l);
-
-  .mg-l-show { display: none !important; }
 }
 
 @media screen and (min-width: mg-variables.$screen-xl) {
   @include responsive-grid(mg-variables.$name-xl);
-
-  .mg-xl-show { display: none !important; }
-}
-
-@media screen and (max-width: mg-variables.$break-s) {
-  .mg-s-hide { display: none !important; }
-}
-
-@media screen and (max-width: mg-variables.$break-m) {
-  .mg-m-hide { display: none !important; }
-}
-
-@media screen and (max-width: mg-variables.$break-l) {
-  .mg-l-hide { display: none !important; }
-}
-
-@media screen and (max-width: mg-variables.$break-xl) {
-  .mg-xl-hide { display: none !important; }
 }

@@ -28,6 +28,7 @@ Compose pages and components cleanly using core layout primitives included in `@
 - `.mg-stack` (`--sm`, `--lg`) — vertical flex stack (`--mg-gap`) that zeroes direct child margins.
 - `.mg-cluster` (`--sm`, `--lg`, `--between`, `--center`, `--end`, `--nowrap`) — horizontal wrapping bar for toolbars, headers, badges, and actions (`--mg-gap`).
 - `.mg-grid` / `.mg-grid--auto` / `.mg-grid--dense` — intrinsic responsive CSS Grid (`style="--mg-col-min: 22rem; --mg-gap: 1.6rem"`), plus `.mg-cols-1..4|6|12`, `.mg-col-span-2..6|full`, and `.mg-row-span-2|3` (Bento Grid layouts).
+- Responsive visibility helpers: `.mg-s-hide`..`.mg-xl-hide` (hide below breakpoint) and `.mg-s-show`..`.mg-xl-show` (show up to breakpoint).
 
 ## 3. Canonical Zero-JS HTML5 Component Markup
 
@@ -69,6 +70,6 @@ Compose pages and components cleanly using core layout primitives included in `@
 - **Geometry & Typography:** `--mg-radius` (`--mg-control-radius` / `--mg-input-radius` optional overrides), `--mg-control-height` (`-sm`, `-lg`), `--mg-border-width`, `--mg-control-border`, `--mg-card-border`, `--mg-input-bg`, `--mg-backdrop-filter`, `--mg-gap`, `--mg-container-max`, `--mg-font-sans`, `--mg-font-display`, `--mg-font-mono`, `--mg-base-font-size`, `--mg-heading-weight`, `--mg-control-font-weight`, `--mg-mark-bg`, `--mg-mark-color`, `--mg-shadow-sm`, `--mg-shadow`, `--mg-shadow-lg`, `--mg-btn-hover-transform`, `--mg-btn-active-transform`, `--mg-btn-active-shadow`.
 - **Orthogonal Theme Axes:**
   - **Mode:** `<html data-theme="auto | light | dark">`
-  - **Color Palette (`@mgplus/core/palettes.css`):** Named `data-palette="..."` — dual-mode adaptive (`catppuccin`, `github`, `rose-pine`, `solarized`, `tokyo-night`, `nord`, `night-owl`, `pop`, `paper`, `phosphor`), dark-native (`dracula`, `one-dark`, `oled`), and explicit flavor pins (`catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `catppuccin-mocha`, `rose-pine-moon`).
+  - **Color Palette (Full bundle `mgplus/css`):** Named `data-palette="..."` — dual-mode adaptive (`catppuccin`, `github`, `rose-pine`, `solarized`, `tokyo-night`, `nord`, `night-owl`, `pop`, `paper`, `phosphor`), dark-native (`dracula`, `one-dark`, `oled`), and explicit flavor pins (`catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `catppuccin-mocha`, `rose-pine-moon`).
   - Combine any `data-palette` × `data-theme` on `<html>` or any section.
-- **Entrypoints:** `@mgplus/core/css` (core), `@mgplus/core/palettes.css` (named color palettes), `@mgplus/unocss` (on-demand atomic utilities), `@mgplus/ark/css` (Ark UI / Zag.js headless adapters), `@mgplus/core/utilities.css` & `@mgplus/core/grid-12.css` (optional static CDN helpers), `registerCompat()` from `@mgplus/core` (legacy browsers).
+- **Entrypoints:** `@mgplus/core/css` / `mgplus/core.css` (lean core), `mgplus/css` (full bundle: core + palettes + icons + print + utilities + 12-column grid), `@mgplus/unocss` (on-demand atomic utilities), `@mgplus/ark/css` (Ark UI / Zag.js headless adapters), `registerCompat()` from `@mgplus/core` (legacy browsers).
