@@ -12,18 +12,10 @@
     .#{$prefix}--offset#{$i} {
       --mg-offset: #{$i};
     }
-
-    .#{$prefix}--order#{$i} {
-      order: $i;
-    }
   }
 
   .#{$prefix}--offset0 {
     --mg-offset: 0;
-  }
-
-  .#{$prefix}--order0 {
-    order: 0;
   }
 
   .mg-row.#{$prefix}--start,
@@ -79,6 +71,11 @@ $grid-prefixes: (
   mg-variables.$name-xl
 );
 $span-selectors: ();
+$offset-selectors: ();
+
+@each $p in $grid-prefixes {
+  $offset-selectors: list.append($offset-selectors, '[class*="#{$p}--offset"]', comma);
+}
 
 @for $i from 1 through 12 {
   @each $p in $grid-prefixes {
@@ -93,7 +90,7 @@ $span-selectors: ();
   max-width: calc(100% * var(--mg-span) / 12);
 }
 
-[class*="--offset"] {
+#{$offset-selectors} {
   margin-left: calc(100% * var(--mg-offset, 0) / 12);
 }
 
