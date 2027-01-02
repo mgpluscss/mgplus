@@ -1,20 +1,5 @@
 :root {
-  --mg-color-primary: #475dca;
-  --mg-color-secondary: #34237a;
-  --mg-control-radius: 1.5rem;
-  --mg-input-radius: 1.5rem;
-  --mg-control-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.2);
-}
-
-:root[data-theme="dark"],
-.mg-theme-dark {
-  --mg-color-secondary: #e6e2f5;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --mg-color-secondary: #e6e2f5;
-  }
+  --mg-radius: 1.2rem;
 }
 
 html {
@@ -22,18 +7,11 @@ html {
 }
 
 section > h2 {
-  padding-top: 10rem;
-  border-bottom: var(--mg-color-primary) 3px solid;
-}
-code {
-  font-family:
-    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
-}
-nav {
-  transition: all 1s ease-in-out;
+  padding-top: 8rem;
+  border-bottom: 0.3rem solid var(--mg-accent);
 }
 
-header nav {
+header > nav {
   pointer-events: none;
 }
 
@@ -42,19 +20,42 @@ header nav {
   pointer-events: auto;
 }
 
-header nav .mg-dropdown,
-header nav .mg-dropdown > button {
+header > nav .mg-dropdown,
+header > nav .mg-dropdown > summary {
   margin-bottom: 0;
 }
 
-#demo-toolbar > .mg-dropdown > button {
-  background-color: var(--mg-color-primary);
+#demo-toolbar > .mg-dropdown > summary,
+#demo-global-menu > summary {
+  --mg-btn-bg: rgb(0 0 0 / 60%);
+  --mg-btn-border: transparent;
+  --mg-btn-color: #fff;
+  background-color: rgb(0 0 0 / 60%);
   border-color: transparent;
+  color: #fff;
+}
+
+#demo-toolbar > .mg-dropdown > summary:hover,
+#demo-global-menu > summary:hover {
+  background-color: rgb(0 0 0 / 75%);
+  color: #fff;
+}
+
+#demo-mode-current {
+  min-width: 4.8rem;
+  gap: 0.25rem;
 }
 
 #demo-toolbar .mg-dropdown--content {
   font-size: 1.3rem;
   line-height: 1.35;
+  text-align: left;
+}
+
+#demo-toolbar .demo-settings-menu {
+  width: 26rem;
+  max-width: 90vw;
+  min-width: 0;
 }
 
 #demo-toolbar .mg-dropdown--content .demo-toolbar-title {
@@ -62,24 +63,57 @@ header nav .mg-dropdown > button {
   font-weight: 700;
   letter-spacing: 0.04rem;
   text-transform: uppercase;
-  color: var(--mg-color-tertiary);
+  color: var(--mg-text-muted);
   padding: 0.2rem 0.6rem 0.5rem;
 }
 
 #demo-toolbar .mg-dropdown--content label {
+  display: block;
+  width: 100%;
+  min-width: 0;
   font-size: 1.25rem;
   font-weight: 600;
   margin-bottom: 0.2rem;
+}
+
+#demo-toolbar .mg-dropdown--content select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 0.3rem;
+}
+
+#demo-toolbar .demo-color-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 0.6rem;
+}
+
+#demo-toolbar .demo-color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--mg-text);
+  white-space: nowrap;
+}
+
+#demo-toolbar .demo-color-chip > i {
+  display: inline-block;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  border: 0.1rem solid var(--mg-border);
+  flex-shrink: 0;
 }
 
 #demo-toolbar .mg-dropdown--content .mg-nav li {
   font-size: 1.3rem;
   font-weight: 500;
   padding: 0.45rem 0.8rem;
-}
-
-#demo-toolbar .mg-dropdown--content .mg-nav li.active {
-  font-weight: 700;
 }
 
 #demo-toolbar #compat-info {
@@ -91,23 +125,27 @@ header nav .mg-dropdown > button {
   gap: 0.25rem;
 }
 
-#demo-global-menu > button {
+#demo-global-menu > summary {
   padding: 0;
 }
 
 @media screen and (min-width: 1441px) {
+  #demo-global-menu > summary,
+  #demo-global-menu[open] > summary::before {
+    display: none;
+  }
+
   #demo-global-menu > .demo-global-nav {
     display: block;
-    opacity: 1;
-    visibility: visible;
     position: fixed;
     top: 5rem;
     right: 1rem;
+    left: auto;
     width: auto;
     max-height: 80vh;
-    padding: 1rem;
-    border: 0.07rem solid var(--mg-color-quaternary);
-    box-shadow: none;
+    padding: 0.8rem;
+    border: 0.1rem solid var(--mg-border-subtle);
+    box-shadow: var(--mg-shadow);
   }
 }
 
@@ -118,23 +156,34 @@ header {
   background: linear-gradient(360deg, transparent 1%, #34237a 0%, #0cd4ef 90%);
 }
 
-.blue-cel {
-  font-weight: bold;
-  width: 100%;
-  background-color: var(--mg-color-primary);
-  color: var(--mg-color-light);
-  border: 1px solid var(--mg-color-initial);
-  padding: 4px;
+.demo-hero-content,
+.demo-hero-content > h1,
+.demo-hero-content > h2 {
+  color: var(--mg-accent-contrast);
 }
 
-/*override*/
+.demo-hero-content .mg-dropdown--content {
+  text-align: left;
+}
+
+.blue-cel {
+  font-weight: 600;
+  width: 100%;
+  background-color: var(--mg-accent);
+  color: var(--mg-accent-contrast);
+  border: 0.1rem solid var(--mg-surface);
+  border-radius: var(--mg-radius-sm);
+  padding: 0.6rem;
+}
+
+/* Code preview overrides */
 code.prettyprint,
 pre.prettyprint {
   width: auto !important;
   white-space: pre !important;
   font-size: smaller;
   background-color: #081e40 !important;
-  border-radius: 0 !important;
+  border-radius: var(--mg-radius-sm) !important;
 }
 
 pre.prettyprint > code {
@@ -158,17 +207,17 @@ pre.prettyprint > code {
   top: 0.6rem;
   right: 0.6rem;
   z-index: 1;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgb(255 255 255 / 75%);
 }
 
 .demo-copy-btn:hover,
 .demo-copy-btn:focus-visible {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgb(255 255 255 / 14%);
   color: #fff;
 }
 
 .demo-copy-btn.copied {
-  color: var(--mg-color-green);
+  color: var(--mg-success);
 }
 
 .waves {
@@ -176,14 +225,14 @@ pre.prettyprint > code {
   left: 0;
   height: 20vh;
   width: 100%;
-  margin-bottom: -7px; /*Fix for safari gap*/
+  margin-bottom: -7px;
   min-height: 100px;
   max-height: 150px;
 }
 
 .animated-waves > use {
   animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
-  fill: var(--mg-color-initial);
+  fill: var(--mg-surface);
 }
 
 .animated-waves > use:nth-child(1) {
@@ -191,73 +240,28 @@ pre.prettyprint > code {
   animation-duration: 7s;
   opacity: 0.9;
 }
+
 .animated-waves > use:nth-child(2) {
   animation-delay: -3s;
   animation-duration: 10s;
   opacity: 0.7;
 }
+
 .animated-waves > use:nth-child(3) {
   animation-delay: -4s;
   animation-duration: 13s;
   opacity: 0.3;
 }
+
 .animated-waves > use:nth-child(4) {
   animation-delay: -5s;
   animation-duration: 20s;
   opacity: 0.2;
 }
+
 @keyframes move-forever {
-  0% {
-    transform: translate3d(-90px, 0, 0);
-  }
-  100% {
-    transform: translate3d(85px, 0, 0);
-  }
-}
-
-.logo-animation {
-  animation: drop-animation 2s linear;
-  height: 20vh;
-  pointer-events: none;
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes drop-animation {
-  0% {
-    transform: scale(1.2, 0.85) translateY(-200px);
-  }
-
-  10% {
-    transform: scale(1.1, 0.9) translateY(-150px);
-  }
-
-  30% {
-    transform: scale(0.9, 1.1) translateY(-50px);
-  }
-
-  50% {
-    transform: scale(1.1, 0.9) translateY(0);
-  }
-
-  57% {
-    transform: scale(1.2, 0.8) translateY(-7px);
-  }
-
-  64% {
-    transform: scale(1, 1) translateY(0);
-  }
-
-  100% {
-    transform: scale(1, 1) translateY(0);
-  }
+  0% { transform: translate3d(-90px, 0, 0); }
+  100% { transform: translate3d(85px, 0, 0); }
 }
 
 #picker {
@@ -271,28 +275,20 @@ pre.prettyprint > code {
   align-items: center;
   width: 10rem;
   height: 10rem;
-  content: "";
+  color: var(--mg-accent-contrast);
   border-radius: 54% 46% 42% 58% / 60% 58% 42% 40%;
   animation: wave 5s linear infinite;
 }
+
 @keyframes wave {
-  20% {
-    border-radius: 45% 55% 62% 38% / 53% 51% 49% 47%;
-  }
-  40% {
-    border-radius: 45% 55% 49% 51% / 36% 51% 49% 64%;
-  }
-  60% {
-    border-radius: 60% 40% 57% 43% / 47% 62% 38% 53%;
-  }
-  80% {
-    border-radius: 60% 40% 32% 68% / 38% 36% 64% 62%;
-  }
+  20% { border-radius: 45% 55% 62% 38% / 53% 51% 49% 47%; }
+  40% { border-radius: 45% 55% 49% 51% / 36% 51% 49% 64%; }
+  60% { border-radius: 60% 40% 57% 43% / 47% 62% 38% 53%; }
+  80% { border-radius: 60% 40% 32% 68% / 38% 36% 64% 62%; }
 }
 
-.grid-bg {
-}
 .grid-bg::before {
+  color:#fff;
   content: "";
   height: 100vh;
   width: 100vw;
@@ -300,14 +296,14 @@ pre.prettyprint > code {
   left: 0;
   top: 30vh;
   background:
-    linear-gradient(90deg, var(--mg-color-quinary) 1px, transparent 1px 10vmin)
+    linear-gradient(90deg, var(--mg-border-subtle) 1px, transparent 1px 10vmin)
       0 10vmin / 10vmin 10vmin,
-    linear-gradient(var(--mg-color-quinary) 1px, transparent 1px 10vmin) 0
+    linear-gradient(var(--mg-border-subtle) 1px, transparent 1px 10vmin) 0
       10vmin / 10vmin 10vmin;
   mask: linear-gradient(
     180deg,
     transparent 10% 0%,
-    var(--mg-color-quinary) 100%
+    var(--mg-border-subtle) 100%
   );
   z-index: -2;
 }
@@ -315,4 +311,14 @@ pre.prettyprint > code {
 code .kwd,
 pre .kwd {
   color: #fff !important;
+}
+
+@media print {
+  body:has(#dialog-print-preview[open]) > header,
+  body:has(#dialog-print-preview[open]) > footer,
+  body:has(#dialog-print-preview[open]) main > :not(#print),
+  body:has(#dialog-print-preview[open]) #print > :not(.mg-print-preview-host),
+  body:has(#dialog-print-preview[open]) .mg-print-preview-host > :not(#dialog-print-preview) {
+    display: none !important;
+  }
 }

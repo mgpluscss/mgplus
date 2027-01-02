@@ -1,0 +1,48 @@
+@use "../mg-variables";
+
+// @component progress
+// @tag progress
+// @selector .mg-progress
+// @tones true
+// @description Single-element native <progress> bar supporting semantic tones and sizes
+// @template <progress class="mg-progress mg-progress--success" value="75" max="100"></progress>
+
+progress,
+.mg-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 1rem;
+  margin-bottom: 1.2rem;
+  border: none;
+  border-radius: mg-variables.$radius-full;
+  background-color: mg-variables.$border-subtle;
+  color: mg-variables.$accent;
+  overflow: hidden;
+  vertical-align: middle;
+
+  &.mg-progress--sm {
+    height: 0.6rem;
+  }
+
+  &.mg-progress--lg {
+    height: 1.5rem;
+  }
+}
+
+progress::-webkit-progress-bar {
+  background-color: mg-variables.$border-subtle;
+  border-radius: mg-variables.$radius-full;
+}
+
+progress::-webkit-progress-value {
+  background-color: currentcolor;
+  border-radius: mg-variables.$radius-full;
+  transition: width 0.25s ease;
+}
+
+progress::-moz-progress-bar {
+  background-color: currentcolor;
+  border-radius: mg-variables.$radius-full;
+}

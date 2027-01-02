@@ -1,0 +1,36 @@
+@use "../mg-variables";
+@use "mg-mixins";
+@include mg-mixins.build-none-half-full("mg-w", "width");
+@include mg-mixins.build-none-half-full("mg-h", "height");
+@include mg-mixins.build-none-half-full("mg-min-w", "min-width");
+@include mg-mixins.build-none-half-full("mg-min-h", "min-height");
+@include mg-mixins.build-none-half-full("mg-max-w", "max-width");
+@include mg-mixins.build-none-half-full("mg-max-h", "max-height");
+
+.mg-w-auto { width: auto; }
+.mg-h-auto { height: auto; }
+.mg-w-fit { width: fit-content; }
+.mg-h-fit { height: fit-content; }
+.mg-w-screen { width: 100vw; }
+
+.mg-h-screen {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.mg-min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@each $key, $value in mg-variables.$spacing-map {
+  .mg-w-#{$key} { width: $value; }
+  .mg-h-#{$key} { height: $value; }
+  .mg-min-w-#{$key} { min-width: $value; }
+  .mg-max-w-#{$key} { max-width: $value; }
+  .mg-min-h-#{$key} { min-height: $value; }
+  .mg-max-h-#{$key} { max-height: $value; }
+}
+
+.mg-box-border { box-sizing: border-box; }
+.mg-box-content { box-sizing: content-box; }

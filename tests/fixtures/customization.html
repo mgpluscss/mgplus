@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MgPlus — Customization Test Matrix</title>
+  <link rel="stylesheet" href="/packages/core/src/scss/full.scss" />
+  <link rel="stylesheet" href="/demo/skins.scss" />
+</head>
+<body>
+  <main class="mg-container mg-stack" style="padding-block: 2rem;">
+    <header class="mg-cluster mg-cluster--between">
+      <h1>Customization Matrix</h1>
+      <div class="mg-cluster mg-cluster--sm" data-size="sm">
+        <button type="button" class="mg-button mg-button--outline" onclick="document.documentElement.dataset.theme='light'">Light</button>
+        <button type="button" class="mg-button mg-button--outline" onclick="document.documentElement.dataset.theme='dark'">Dark</button>
+      </div>
+    </header>
+
+    <section id="tone-matrix" class="mg-stack">
+      <h2>Tone Cascading (<code>data-tone</code>)</h2>
+
+      <div class="mg-cluster" data-testid="tone-primary" data-tone="primary">
+        <button type="button" class="mg-button">Primary</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-success" data-tone="success">
+        <button type="button" class="mg-button">Success</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-warning" data-tone="warning">
+        <button type="button" class="mg-button">Warning</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-danger" data-tone="danger">
+        <button type="button" class="mg-button">Danger</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-info" data-tone="info">
+        <button type="button" class="mg-button">Info</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-neutral" data-tone="neutral">
+        <button type="button" class="mg-button">Neutral</button>
+        <button type="button" class="mg-button mg-button--outline">Outline</button>
+        <button type="button" class="mg-button mg-button--soft">Soft</button>
+        <span class="mg-badge">Badge</span>
+        <progress class="mg-progress" value="60" max="100" style="width: 8rem;"></progress>
+        <label class="mg-toggle"><input type="checkbox" checked /> Toggle</label>
+      </div>
+
+      <div class="mg-cluster" data-testid="tone-secondary" data-tone="secondary">
+        <button type="button" class="mg-button">Secondary</button>
+        <span class="mg-badge">Badge</span>
+      </div>
+    </section>
+
+    <section id="size-matrix" class="mg-stack">
+      <h2>Size Cascading (<code>data-size</code>)</h2>
+
+      <div class="mg-cluster mg-cluster--sm" data-testid="size-sm" data-size="sm">
+        <button type="button" class="mg-button">Small Btn</button>
+        <input type="text" placeholder="Small input" aria-label="Small input" style="width: 16rem;" />
+        <select aria-label="Small select" style="width: 14rem;">
+          <option>Option A</option>
+        </select>
+        <div class="mg-input" style="width: 16rem;">
+          <i class="mg-icon icon-search"></i>
+          <input type="text" placeholder="Composed sm" aria-label="Composed sm" />
+        </div>
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">Menu</summary>
+          <div class="mg-dropdown--content">
+            <nav class="mg-nav"><a href="#a">Item A</a></nav>
+          </div>
+        </details>
+      </div>
+
+      <div class="mg-cluster mg-cluster--sm" data-testid="size-md">
+        <button type="button" class="mg-button">Default Btn</button>
+        <input type="text" placeholder="Default input" aria-label="Default input" style="width: 16rem;" />
+        <select aria-label="Default select" style="width: 14rem;">
+          <option>Option A</option>
+        </select>
+        <div class="mg-input" style="width: 16rem;">
+          <i class="mg-icon icon-search"></i>
+          <input type="text" placeholder="Composed md" aria-label="Composed md" />
+        </div>
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">Menu</summary>
+          <div class="mg-dropdown--content">
+            <nav class="mg-nav"><a href="#a">Item A</a></nav>
+          </div>
+        </details>
+      </div>
+
+      <div class="mg-cluster mg-cluster--sm" data-testid="size-lg" data-size="lg">
+        <button type="button" class="mg-button">Large Btn</button>
+        <input type="text" placeholder="Large input" aria-label="Large input" style="width: 16rem;" />
+        <select aria-label="Large select" style="width: 14rem;">
+          <option>Option A</option>
+        </select>
+        <div class="mg-input" style="width: 16rem;">
+          <i class="mg-icon icon-search"></i>
+          <input type="text" placeholder="Composed lg" aria-label="Composed lg" />
+        </div>
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">Menu</summary>
+          <div class="mg-dropdown--content">
+            <nav class="mg-nav"><a href="#a">Item A</a></nav>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section
+      id="token-override"
+      data-testid="token-override"
+      class="mg-stack"
+      style="--mg-accent: #d946ef; --mg-radius: 0px; --mg-control-radius: 0px; --mg-input-radius: 0px; --mg-control-h: 48px; --mg-gap: 24px;"
+    >
+      <h2>Custom Token Overrides</h2>
+      <div class="mg-cluster" data-testid="token-cluster">
+        <button type="button" class="mg-button">Custom Token Button</button>
+        <input type="text" placeholder="Custom token input" aria-label="Custom token input" style="width: 18rem;" />
+        <div class="mg-input" style="width: 18rem;">
+          <i class="mg-icon icon-search"></i>
+          <input type="text" placeholder="Custom composed" aria-label="Custom composed" />
+        </div>
+      </div>
+    </section>
+
+    <section id="skin-matrix" class="mg-stack">
+      <h2>Opt-in UI Skins × Color Palettes (<code>data-skin</code> + <code>data-palette</code>)</h2>
+      <div class="mg-grid mg-grid--dense" data-testid="bento-grid">
+        <div data-skin="brutal" data-palette="pop" data-testid="skin-brutal" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
+          <article class="mg-card">
+            <header>
+              <h4>Brutal × Pop</h4>
+              <span class="mg-badge">New</span>
+            </header>
+            <p>Play on <mark>Android TV</mark> or desktop.</p>
+            <footer>
+              <button type="button" class="mg-button mg-button--sm">Join Game</button>
+            </footer>
+          </article>
+        </div>
+
+        <div data-skin="editorial" data-palette="paper" data-testid="skin-editorial" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
+          <article class="mg-card">
+            <header>
+              <h4>Editorial × Paper</h4>
+              <span class="mg-badge">Essay</span>
+            </header>
+            <p>Clean serif display and <mark>warm highlights</mark>.</p>
+            <footer>
+              <button type="button" class="mg-button mg-button--sm">Read More</button>
+            </footer>
+          </article>
+        </div>
+
+        <div data-skin="terminal" data-palette="phosphor" data-testid="skin-terminal" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
+          <article class="mg-card">
+            <header>
+              <h4>Terminal × Phosphor</h4>
+              <span class="mg-badge">v2</span>
+            </header>
+            <p>Sharp corners and <mark>mono text</mark>.</p>
+            <footer>
+              <button type="button" class="mg-button mg-button--sm">Execute</button>
+            </footer>
+          </article>
+        </div>
+
+        <div data-skin="glass" data-palette="tokyo-night" data-testid="skin-glass" style="background: radial-gradient(circle at 20% 20%, rgb(122 162 247 / 35%), transparent 60%), var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
+          <article class="mg-card">
+            <header>
+              <h4>Glass × Tokyo Night</h4>
+              <span class="mg-badge">Frosted</span>
+            </header>
+            <p>Backdrop blur and <mark>translucent surfaces</mark>.</p>
+            <footer>
+              <button type="button" class="mg-button mg-button--sm">Inspect</button>
+            </footer>
+          </article>
+        </div>
+
+        <div data-skin="bento" data-palette="catppuccin-mocha" data-testid="skin-bento" class="mg-row-span-2" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
+          <article class="mg-card">
+            <header>
+              <h4>Bento × Catppuccin Mocha</h4>
+              <span class="mg-badge">Modular</span>
+            </header>
+            <p>Rounded modular cards with <mark>tight gaps</mark>.</p>
+            <footer>
+              <button type="button" class="mg-button mg-button--sm">Open</button>
+            </footer>
+          </article>
+        </div>
+
+        <div data-skin="minimal" data-palette="oled" data-testid="skin-minimal-oled" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
+          <article class="mg-card">
+            <header>
+              <h4>Minimal × OLED</h4>
+              <span class="mg-badge">Black</span>
+            </header>
+            <p>True black canvas with <mark>hairline borders</mark>.</p>
+            <footer>
+              <button type="button" class="mg-button mg-button--sm">Launch</button>
+            </footer>
+          </article>
+        </div>
+
+        <div data-skin="material" data-palette="github" data-testid="skin-material" style="background: var(--mg-surface); color: var(--mg-text); padding: 1.6rem; border-radius: var(--mg-radius);">
+          <article class="mg-card">
+            <header>
+              <h4>Material × GitHub</h4>
+              <span class="mg-badge">Elevated</span>
+            </header>
+            <p>Pill buttons and <mark>layered elevation</mark>.</p>
+            <footer>
+              <button type="button" class="mg-button mg-button--sm">Continue</button>
+            </footer>
+          </article>
+        </div>
+      </div>
+
+      <div class="mg-grid" data-testid="palette-matrix">
+        <div data-palette="catppuccin" data-testid="palette-catppuccin" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Catppuccin Adaptive</div>
+        <div data-palette="catppuccin-latte" data-testid="palette-catppuccin-latte" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Catppuccin Latte</div>
+        <div data-palette="catppuccin-frappe" data-testid="palette-catppuccin-frappe" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Catppuccin Frappé</div>
+        <div data-palette="catppuccin-macchiato" data-testid="palette-catppuccin-macchiato" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Catppuccin Macchiato</div>
+        <div data-palette="catppuccin-mocha" data-testid="palette-catppuccin-mocha" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Catppuccin Mocha</div>
+        <div data-palette="dracula" data-testid="palette-dracula" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Dracula</div>
+        <div data-palette="tokyo-night" data-testid="palette-tokyo-night" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Tokyo Night</div>
+        <div data-palette="nord" data-testid="palette-nord" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Nord</div>
+        <div data-palette="one-dark" data-testid="palette-one-dark" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">One Dark</div>
+        <div data-palette="github" data-testid="palette-github" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">GitHub</div>
+        <div data-palette="rose-pine" data-testid="palette-rose-pine" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Rosé Pine</div>
+        <div data-palette="rose-pine-moon" data-testid="palette-rose-pine-moon" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Rosé Pine Moon</div>
+        <div data-palette="solarized" data-testid="palette-solarized" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Solarized</div>
+        <div data-palette="night-owl" data-testid="palette-night-owl" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">Night Owl</div>
+        <div data-palette="oled" data-testid="palette-oled" style="background: var(--mg-surface); color: var(--mg-text); padding: 1rem;">OLED</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

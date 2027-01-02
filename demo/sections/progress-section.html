@@ -1,15 +1,15 @@
 <section id="progress">
   <h2>Progress</h2>
   <p>
-    Use native HTML5 <code>&lt;progress&gt;</code> for single-element, accessible progress bars. Add
-    <code>mg-progress</code> for full width and color utilities (<code>mg-secondary</code>, <code>mg-success</code>,
-    <code>mg-warning</code>, <code>mg-danger</code>) to change the bar color.
+    Single-element native <code>&lt;progress class="mg-progress"&gt;</code> with composable tones
+    (<code>--success</code>, <code>--warning</code>, <code>--danger</code>, <code>--info</code>) and sizes
+    (<code>--sm</code>, <code>--lg</code>).
   </p>
   <div data-toggle="htmlpreview">
-    <progress class="mg-progress" value="75" max="100"></progress>
-    <progress class="mg-progress mg-secondary" value="60" max="100"></progress>
-    <progress class="mg-progress mg-success" value="90" max="100"></progress>
-    <progress class="mg-progress mg-warning" value="45" max="100"></progress>
-    <progress class="mg-progress mg-danger" value="25" max="100"></progress>
+    <progress class="mg-progress mg-progress--sm" value="75" max="100"></progress>
+    <progress class="mg-progress mg-progress--info" value="60" max="100"></progress>
+    <progress class="mg-progress mg-progress--success" value="90" max="100"></progress>
+    <progress class="mg-progress mg-progress--warning" value="45" max="100"></progress>
+    <progress class="mg-progress mg-progress--danger mg-progress--lg" value="25" max="100"></progress>
   </div>
 </section>

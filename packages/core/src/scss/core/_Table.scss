@@ -1,0 +1,67 @@
+@use "../mg-variables";
+
+// @component table
+// @tag table
+// @selector table
+// @matchPrefix .mg-table
+// @description Semantic data table with striped, hover, bordered, size, and responsive scroll modifiers
+// @template <table class="mg-table--striped mg-table--hover"><thead><tr><th>Name</th></tr></thead><tbody><tr><td>Ada</td></tr></tbody></table>
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 0.1rem solid mg-variables.$border-subtle;
+  padding: 1rem 1.2rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: mg-variables.$text-muted;
+  font-size: mg-variables.$font-size-sm;
+  font-weight: 600;
+}
+
+.mg-table--sm {
+  th,
+  td {
+    padding: 0.6rem 0.8rem;
+    font-size: mg-variables.$font-size-sm;
+  }
+}
+
+.mg-table--lg {
+  th,
+  td {
+    padding: 1.4rem 1.6rem;
+  }
+}
+
+.mg-table--bordered {
+  border: 0.1rem solid mg-variables.$border-subtle;
+
+  th,
+  td {
+    border: 0.1rem solid mg-variables.$border-subtle;
+  }
+}
+
+.mg-table--responsive {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mg-table--striped tbody tr:nth-child(even) {
+  background-color: mg-variables.$surface-subtle;
+}
+
+.mg-table--hover tbody tr:hover {
+  background-color: mg-variables.$surface-subtle;
+}

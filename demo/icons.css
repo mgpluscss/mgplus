@@ -34,6 +34,15 @@
   background-image: url("./images/github.svg");
 }
 
+@supports (mask-image: none) or (-webkit-mask-image: none) {
+  .mg-button .svg-icon-github {
+    background-image: none;
+    background-color: currentcolor;
+    -webkit-mask: url("./images/github.svg") center / contain no-repeat;
+    mask: url("./images/github.svg") center / contain no-repeat;
+  }
+}
+
 .svg-icon-night {
   background-image: url("./images/night-fog.svg");
 }
@@ -120,8 +129,8 @@
   background-image: url("./images/popup-icon.svg");
   transform: rotate(90deg);
 }
-.icon-css {
-  background-image: url("./images/css.png");
+.svg-icon-css {
+  background-image: url("./images/css3.svg");
 }
 
 .icon-js {
@@ -130,4 +139,11 @@
 
 .icon-html {
   background-image: url("./images/html.png");
+}
+
+.svg-icon-dark {
+  background-image: url("./images/dark.svg");
+}
+.svg-icon-light {
+  background-image: url("./images/light.svg");
 }

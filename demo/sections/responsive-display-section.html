@@ -1,77 +1,27 @@
 <section id="responsive-display">
-  <h2>Responsive display</h2>
+  <h2>Responsive Display</h2>
   <p>
-    Responsive display classes allow you to show or hide elements based on the
-    screen size. This is useful for creating a responsive layout that adapts to
-    different screen sizes.
+    Viewport visibility classes included in core <code>mgplus-core.css</code> and full <code>mgplus.css</code>
+    (<code>mg-s-hide</code>..<code>mg-xl-hide</code> and <code>mg-s-show</code>..<code>mg-xl-show</code>).
   </p>
-  <i>no JS required, following rules works only with CSS</i>
-  <i>Resize your browser or switch to virutal mobile mode to check changes</i>
-  <h5>Hidden effect (s,m,l,xl)</h5>
-  <div class="mg-col">
-    <div><code>mg-s-hidden</code>hidden for small screen</div>
-    <div><code>mg-m-hidden</code>hidden until medium screen</div>
-    <div><code>mg-l-hidden</code>hidden until large screen</div>
-    <div><code>mg-xl-hidden</code>hidden until extra large screen</div>
-  </div>
-  <h5>Display effect (s,m,l,xl)</h5>
-  <div class="mg-col">
-    <div><code>mg-s-display</code>display for small screen</div>
-    <div><code>mg-m-display</code>display until medium screen</div>
-    <div><code>mg-l-display</code>display until large screen</div>
-    <div><code>mg-xl-display</code>display until extra large screen</div>
-  </div>
-  <div>
-    <h5>Progressive display example</h5>
-    <p>
-      This example demonstrates how elements can be progressively revealed based
-      on the screen size.
-    </p>
-    <i>Resize your browser or switch to virtual mobile mode to check changes</i>
 
-    <div
-      class="mg-row mg-gap1"
-      data-toggle="htmlpreview"
-    >
-      <div class="mg-badge success">
-        <i class="mg-icon svg-icon-screen-s"></i>
-      </div>
-      <div class="mg-badge success mg-s-hidden">
-        <i class="mg-icon svg-icon-screen-m"></i>
-      </div>
-      <div class="mg-badge success mg-m-hidden">
-        <i class="mg-icon svg-icon-screen-l"></i>
-      </div>
-      <div class="mg-badge success mg-l-hidden">
-        <i class="mg-icon svg-icon-screen-xl"></i>
-      </div>
-
-      <div class="mg-badge danger mg-s-display">
-        <i class="mg-icon svg-icon-screen-m"></i>
-      </div>
-      <div class="mg-badge danger mg-m-display">
-        <i class="mg-icon svg-icon-screen-l"></i>
-      </div>
-      <div class="mg-badge danger mg-l-display">
-        <i class="mg-icon svg-icon-screen-xl"></i>
-      </div>
+  <h3>Hide below breakpoint</h3>
+  <div data-toggle="htmlpreview">
+    <div class="mg-cluster">
+      <span class="mg-badge mg-badge--success"><i class="mg-icon svg-icon-screen-s"></i> s+</span>
+      <span class="mg-badge mg-badge--success mg-s-hide"><i class="mg-icon svg-icon-screen-m"></i> m+</span>
+      <span class="mg-badge mg-badge--success mg-m-hide"><i class="mg-icon svg-icon-screen-l"></i> l+</span>
+      <span class="mg-badge mg-badge--success mg-l-hide"><i class="mg-icon svg-icon-screen-xl"></i> xl+</span>
     </div>
-    <h5>Exclusive display example</h5>
-    <p>It shows only icon with current screen size</p>
-    <i>Resize your browser or switch to virtual mobile mode to check changes</i>
-    <div class="mg-row" data-toggle="htmlpreview">
-      <div class="mg-badge success mg-s-display">
-        <i class="mg-icon svg-icon-screen-s"></i>
-      </div>
-      <div class="mg-badge success mg-s-hidden mg-m-display">
-        <i class="mg-icon svg-icon-screen-m"></i>
-      </div>
-      <div class="mg-badge success mg-m-hidden mg-l-display">
-        <i class="mg-icon svg-icon-screen-l"></i>
-      </div>
-      <div class="mg-badge success mg-l-hidden">
-        <i class="mg-icon svg-icon-screen-xl"></i>
-      </div>
+  </div>
+
+  <h3>Show up to breakpoint</h3>
+  <div data-toggle="htmlpreview">
+    <div class="mg-cluster">
+      <span class="mg-badge mg-badge--info mg-s-show"><i class="mg-icon svg-icon-screen-s"></i> &le; s</span>
+      <span class="mg-badge mg-badge--info mg-m-show"><i class="mg-icon svg-icon-screen-m"></i> &le; m</span>
+      <span class="mg-badge mg-badge--info mg-l-show"><i class="mg-icon svg-icon-screen-l"></i> &le; l</span>
+      <span class="mg-badge mg-badge--info mg-xl-show"><i class="mg-icon svg-icon-screen-xl"></i> &le; xl</span>
     </div>
   </div>
 </section>

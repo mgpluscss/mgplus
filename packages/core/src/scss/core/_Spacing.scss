@@ -1,0 +1,30 @@
+// Spacing (Prose & Standalone Flow)
+// ––––––––––––––––––––––––––––––––––––––––––––––––––
+// Interactive controls (button, .mg-button, input, select, textarea, .mg-input,
+// .mg-badge, .mg-icon) intentionally carry zero bottom margin so flex/grid/cluster/field
+// compositions align effortlessly.
+
+dd,
+li {
+  margin-bottom: 0.5rem;
+}
+
+nav li {
+  margin-bottom: 0;
+}
+
+fieldset {
+  margin-bottom: 1.5rem;
+}
+
+blockquote,
+dl,
+figure,
+form,
+ol,
+p,
+pre,
+table,
+ul {
+  margin-bottom: 2rem;
+}

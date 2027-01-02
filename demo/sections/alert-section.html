@@ -1,32 +1,25 @@
 <section id="alert">
   <h2>Alert</h2>
-  <code>mg-alert</code>
   <p>
-    Combine the <code>mg-alert</code> class with other classes to create different types of alerts.
-    You can use the <code>mg-alert</code> class to create a basic alert box, and then add additional classes
-    to change its appearance. The following classes are available:
-    <code>mg-alert danger</code>, <code>mg-alert success</code>, <code>mg-alert warning</code>.
-    
-    You can also add an icon to the alert box by using the <code>mg-icon</code> class.
-    The icon can be closed by using the <code>icon-close</code> class.
+    Semantic status banners built on <code>.mg-alert</code> with orthogonal tones
+    (<code>mg-alert--info</code>, <code>mg-alert--success</code>, <code>mg-alert--warning</code>,
+    <code>mg-alert--danger</code>, <code>mg-alert--neutral</code>) and surface variants
+    (default soft, <code>mg-alert--outline</code>, <code>mg-alert--solid</code>).
   </p>
   <div data-toggle="htmlpreview">
-    <div class="mg-alert">
-      <i class="mg-icon icon-close mg-icon--action mg-right"></i>
-      This is an default alert box. </a>
-    </div>
-    <div class="mg-alert danger" id="danger-alert-example">
-      <i class="mg-icon icon-close mg-icon--action mg-right"></i>
-      This is an danger alert box.
-    </div>
-    <div class="mg-alert success" id="success-alert-example">
-      <i class="mg-icon icon-close mg-icon--action mg-right"></i>
-      <span>This is an success alert box.</span>
-
-    </div>
-    <div class="mg-alert warning" id="warning-alert-example">
-      <i class="mg-icon icon-close mg-icon--action mg-right"></i>
-      This is an warning alert box.
+    <div class="mg-stack">
+      <div class="mg-alert" role="alert">
+        Default accent alert notification.
+      </div>
+      <div class="mg-alert mg-alert--success" role="alert">
+        Deployment succeeded across all edge regions.
+      </div>
+      <div class="mg-alert mg-alert--warning mg-alert--outline" role="alert">
+        API rate limit is at 85% capacity.
+      </div>
+      <div class="mg-alert mg-alert--danger" role="alert">
+        Failed to connect to database replica.
+      </div>
     </div>
   </div>
 </section>

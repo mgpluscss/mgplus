@@ -1,0 +1,150 @@
+@use "../mg-variables";
+@use "sass:list";
+
+// @component tabs
+// @tag div
+// @selector .mg-tabs
+// @tones true
+// @slots .mg-tabs--list, .mg-tabs--tab, .mg-tabs--panel
+// @description Zero-JS CSS :has() radio tabs supporting flat or list markup and segmented pills
+// @template <div class="mg-tabs"><div class="mg-tabs--list" role="tablist"><label class="mg-tabs--tab"><input type="radio" name="tabs" checked />Tab 1</label><label class="mg-tabs--tab"><input type="radio" name="tabs" />Tab 2</label></div><div class="mg-tabs--panel">Panel 1</div><div class="mg-tabs--panel">Panel 2</div></div>
+/* stylelint-disable no-descending-specificity */
+.mg-tabs > .mg-tabs--list,
+.mg-tabs > [role="tablist"],
+.mg-tabs > ul {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: mg-variables.$border-width solid mg-variables.$border-subtle;
+  overflow-x: auto;
+}
+
+.mg-tabs--tab,
+.mg-tabs > ul > li {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.7rem 1.2rem;
+  font-size: mg-variables.$font-size-sm;
+  font-weight: 600;
+  color: mg-variables.$text-muted;
+  border-bottom: 0.25rem solid transparent;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+
+  &:hover {
+    color: mg-variables.$text;
+  }
+
+  &.active,
+  &[aria-selected="true"] {
+    color: mg-variables.$accent;
+    border-bottom-color: mg-variables.$accent;
+  }
+}
+
+.mg-tabs > ul > li {
+  padding: 0;
+
+  > label,
+  > a {
+    display: block;
+    padding: 0.7rem 1.2rem;
+    margin: 0;
+    font-weight: inherit;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+}
+
+// Automatically hide radio inputs inside tab labels (no .mg-tabs--radio class required!)
+.mg-tabs--radio,
+.mg-tabs--tab > input[type="radio"],
+.mg-tabs > ul > li label > input[type="radio"] {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+// Pill variant
+.mg-tabs--pills {
+  > .mg-tabs--list,
+  > [role="tablist"],
+  > ul {
+    padding: 0.35rem;
+    background-color: mg-variables.$surface-subtle;
+    border-bottom: 0;
+    border-radius: mg-variables.$control-radius;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .mg-tabs--tab,
+  > ul > li {
+    border-bottom: 0;
+    border-radius: calc(#{mg-variables.$control-radius} - 0.2rem);
+
+    &.active,
+    &[aria-selected="true"] {
+      background-color: mg-variables.$surface-elevated;
+      color: mg-variables.$text;
+      box-shadow: mg-variables.$shadow-sm;
+    }
+  }
+}
+
+.mg-tabs--panel,
+.mg-tabs--content {
+  padding: 1.4rem 0;
+
+  &:not(.active) {
+    display: none;
+  }
+}
+
+// Native Zero-JS :has() Tab Activation (any browser supporting :has() also supports :is())
+$tab-panel-selectors: ();
+
+@for $i from 1 through 8 {
+  $panel-child: $i + 1;
+  $tab-panel-selectors: list.append(
+    $tab-panel-selectors,
+    ".mg-tabs:has(> :is(.mg-tabs--list, [role='tablist'], ul) > :nth-child(#{$i}) input[type='radio']:checked) > :is(.mg-tabs--panel, .mg-tabs--content):nth-child(#{$panel-child})",
+    comma
+  );
+}
+
+.mg-tabs--tab:has(> input[type="radio"]:checked),
+.mg-tabs > ul > li:has(input[type="radio"]:checked) {
+  color: mg-variables.$accent;
+  border-bottom-color: mg-variables.$accent;
+}
+
+.mg-tabs--pills :is(.mg-tabs--tab, ul > li):has(input[type="radio"]:checked) {
+  background-color: mg-variables.$surface-elevated;
+  color: mg-variables.$text;
+  box-shadow: mg-variables.$shadow-sm;
+}
+
+#{$tab-panel-selectors} {
+  display: block;
+}
+
+.mg-tabs--panel:target,
+.mg-tabs--content:target {
+  display: block;
+}
+
+.mg-tabs:has(.mg-tabs--content:target) > .mg-tabs--content.active:not(:target),
+.mg-tabs:has(.mg-tabs--panel:target) > .mg-tabs--panel.active:not(:target) {
+  display: none;
+}
+/* stylelint-enable no-descending-specificity */

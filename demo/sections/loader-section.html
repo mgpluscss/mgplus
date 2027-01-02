@@ -1,32 +1,17 @@
 <section id="loader">
-  <h2>Loader</h2>
+  <h2>Spinner &amp; Loading State</h2>
   <p>
-    Loaders are used to indicate that a process is in progress. Below, you will
-    find examples of how to use the loader system to create a variety of loading
-    states.
-  </p>
-  <p>Place <code>mg-loader</code> class to a div element to create a loader.</p>
-  <p>
-    Place <code>mg-loader--status</code> just after mg-loader class to a div
-    element to create a loading status message.
-  </p>
-  <p>
-    If needed place <code>mg-loader--result</code> class to a div element to
-    create a loading result message after the loading process is completed.
+    Indicate progress with a single-element <code>.mg-spinner</code> (supporting <code>--sm</code>,
+    <code>--lg</code>, and semantic tones) or toggle native <code>aria-busy="true"</code> directly on any button.
   </p>
 
-  <i>Loader needs few js code to toggle state of loader</i>
-  <div class="mg-container" data-toggle="htmlpreview">
-    <div class="mg-loader">
-      <button class="loader" id="loader-button">
-        Load
-        <i class="mg-icon icon-spinner mg-loader--status"></i>
-      </button>
+  <div data-toggle="htmlpreview">
+    <div class="mg-cluster">
+      <span class="mg-spinner mg-spinner--sm" role="status" aria-label="Loading"></span>
+      <span class="mg-spinner" role="status" aria-label="Loading"></span>
+      <span class="mg-spinner mg-spinner--lg mg-spinner--success" role="status" aria-label="Loading"></span>
+      <button type="button" class="mg-button" id="loader-button">Save Changes</button>
+      <button type="button" class="mg-button mg-button--soft" aria-busy="true">Processing…</button>
     </div>
-    <div class="mg-loader--status">
-      Loading...
-      <i class="mg-icon icon-spinner mg-loader--status"></i>
-    </div>
-    <div class="mg-loader--result">Loaded</div>
   </div>
 </section>

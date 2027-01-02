@@ -1,51 +1,27 @@
 <section id="inputs">
   <h2>Input</h2>
-  <p>MgPlus provides a variety of input styles to enhance user experience</p>
-  <p>Different sizing and icon integration options are available to accommodate various design needs</p>
-  <div class="mg-container" data-toggle="htmlpreview">
-    <h3>Input sizing</h3> 
-    <input
-      class="mg-input--small"
-      title="input"
-      type="text"
-      placeholder="mg-input--small"
-    />
-    <input
-      class="mg-input--large"
-      title="input"
-      type="text"
-      placeholder="mg-input--large"
-    /> 
-    <select id="ageRangeFieldSmall" class="mg-input--small" aria-label="Small age range">
-      <option value="0-13">0-13</option>
-      <option value="14-17">14-17</option>
-      <option value="18-23">18-23</option>
-      <option value="24+">24+</option>
-    </select>
-    <select id="ageRangeFieldLarge" class="mg-input--large" aria-label="Large age range">
-      <option value="0-13">0-13</option>
-      <option value="14-17">14-17</option>
-      <option value="18-23">18-23</option>
-      <option value="24+">24+</option>
-    </select>
+  <p>
+    Size modifiers (<code>mg-input--sm</code>, <code>mg-input--lg</code>) and inline icon/action wrappers
+    (<code>.mg-input</code>).
+  </p>
+  <div data-toggle="htmlpreview">
+    <div class="mg-stack">
+      <input class="mg-input--sm" type="text" placeholder="Small input (mg-input--sm)" aria-label="Small input" />
+      <input type="text" placeholder="Default input" aria-label="Default input" />
+      <input class="mg-input--lg" type="text" placeholder="Large input (mg-input--lg)" aria-label="Large input" />
 
-    <h3>Styled inputs</h3>
-    <div class="mg-input mg-input--small">
-      <i class="mg-icon icon-search"></i>
-      <input placeholder="small input action" id="numberFieldSmall" aria-label="Small input action" type="text" />
-    </div>
-    <div class="mg-input">
-      <input placeholder="input action" id="numberFieldAction" aria-label="Input action" type="text" />
-      <i class="mg-icon icon-close mg-icon--action"></i>
-    </div>
-    <div class="mg-input mg-input--large">
-      <input
-        placeholder="input large with status"
-        id="numberFieldStatus"
-        aria-label="Input large with status"
-        type="text"
-      />
-      <span class="mg-icon icon-check mg-success"></span>
+      <div class="mg-input mg-input--sm">
+        <i class="mg-icon icon-search"></i>
+        <input placeholder="Filter items…" aria-label="Small input action" type="text" />
+      </div>
+      <div class="mg-input">
+        <input placeholder="Clearable input" aria-label="Input action" type="text" />
+        <i class="mg-icon icon-close mg-icon--action"></i>
+      </div>
+      <div class="mg-input mg-input--lg">
+        <input placeholder="Verified input" aria-label="Input large with status" type="text" />
+        <span class="mg-icon icon-check mg-success"></span>
+      </div>
     </div>
   </div>
 </section>

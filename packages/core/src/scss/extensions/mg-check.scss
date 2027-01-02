@@ -1,0 +1,41 @@
+@use "../mg-variables";
+
+// @component check
+// @tag label
+// @selector .mg-check
+// @tones true
+// @description Direct native checkbox label without extra icon wrappers
+// @template <label class="mg-check"><input type="checkbox" /> Accept terms</label>
+
+.mg-check input[type="checkbox"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4rem;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+
+  &::after {
+    content: "";
+    width: 0.55rem;
+    height: 1.05rem;
+    margin-bottom: 0.15rem;
+    border: solid mg-variables.$accent-contrast;
+    border-width: 0 0.22rem 0.22rem 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.15s ease;
+  }
+
+  &:checked {
+    background-color: mg-variables.$accent;
+    border-color: mg-variables.$accent;
+
+    &::after {
+      transform: rotate(45deg) scale(1);
+    }
+  }
+
+  &:checked:disabled {
+    background-color: mg-variables.$border;
+    border-color: mg-variables.$border;
+  }
+}

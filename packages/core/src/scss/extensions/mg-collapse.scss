@@ -1,0 +1,92 @@
+@use "../mg-variables";
+
+// @component accordion
+// @tag details
+// @selector .mg-accordion
+// @slots summary
+// @description Boxed disclosure card built on native <details>; group with name="..." for mutually exclusive accordions
+// @template <details class="mg-accordion" name="faq"><summary>Question</summary><p>Answer</p></details>
+
+// @component collapse
+// @tag details
+// @selector .mg-collapse
+// @slots summary, .mg-collapse--content
+// @description Minimal disclosure panel built on native <details> and <summary>
+// @template <details class="mg-collapse"><summary>More details</summary><div class="mg-collapse--content">Hidden content</div></details>
+/* stylelint-disable no-descending-specificity */
+details.mg-collapse,
+details.mg-accordion {
+  margin-bottom: 0.8rem;
+
+  > summary {
+    cursor: pointer;
+    list-style: none;
+    outline: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid mg-variables.$accent;
+      outline-offset: 0.2rem;
+      border-radius: mg-variables.$radius-sm;
+    }
+  }
+}
+
+details.mg-accordion > summary,
+details.mg-collapse.mg-collapse--card > summary,
+details.mg-collapse > summary:not(.mg-button):not(.mg-icon-collapse):not(.mg-icon-dropdown) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  color: mg-variables.$text;
+
+  &::after {
+    width: 0.7rem;
+    height: 0.7rem;
+    flex-shrink: 0;
+    content: "";
+    border-right: 0.2rem solid currentcolor;
+    border-bottom: 0.2rem solid currentcolor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+}
+
+details.mg-accordion[open] > summary,
+details.mg-collapse.mg-collapse--card[open] > summary {
+  margin-bottom: 0.8rem;
+}
+
+details.mg-accordion[open] > summary::after,
+details.mg-collapse.mg-collapse--card[open] > summary::after,
+details.mg-collapse[open] > summary:not(.mg-button):not(.mg-icon-collapse):not(.mg-icon-dropdown)::after {
+  transform: rotate(-135deg);
+}
+
+details.mg-accordion,
+details.mg-collapse.mg-collapse--card {
+  padding: 1.1rem 1.5rem;
+  background-color: mg-variables.$surface-elevated;
+  border: mg-variables.$border-width solid mg-variables.$border-subtle;
+  border-radius: mg-variables.$control-radius;
+  transition: border-color 0.2s ease;
+
+  &[open] {
+    border-color: mg-variables.$border;
+  }
+
+  > *:last-child:not(summary) {
+    margin-bottom: 0;
+  }
+}
+
+.mg-collapse--content {
+  padding-top: 0.6rem;
+}
+/* stylelint-enable no-descending-specificity */

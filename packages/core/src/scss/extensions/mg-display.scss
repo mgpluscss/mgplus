@@ -1,0 +1,41 @@
+@use "../mg-variables";
+
+// Wind4 display & visibility utilities
+.mg-block { display: block; }
+.mg-inline { display: inline; }
+.mg-inline-block { display: inline-block; }
+.mg-inline-table { display: inline-table; }
+.mg-inline-flex { display: inline-flex; }
+.mg-hidden { display: none; }
+.mg-visible { visibility: visible; }
+.mg-invisible { visibility: hidden; }
+
+.mg-flex-wrap { flex-wrap: wrap; }
+.mg-flex-nowrap { flex-wrap: nowrap; }
+
+.mg-shadow-none { box-shadow: none; }
+.mg-shadow-sm { box-shadow: mg-variables.$shadow-sm; }
+.mg-shadow { box-shadow: mg-variables.$shadow; }
+.mg-shadow-lg { box-shadow: mg-variables.$shadow-lg; }
+
+.mg-overflow-auto { overflow: auto; }
+.mg-overflow-hidden { overflow: hidden; }
+.mg-overflow-x-auto { overflow-x: auto; }
+.mg-overflow-y-auto { overflow-y: auto; }
+.mg-overflow-x-hidden { overflow-x: hidden; }
+.mg-overflow-y-hidden { overflow-y: hidden; }
+
+.mg-rounded-none { border-radius: 0; }
+.mg-rounded-sm { border-radius: mg-variables.$radius-sm; }
+.mg-rounded { border-radius: mg-variables.$control-radius; }
+.mg-rounded-lg { border-radius: mg-variables.$radius-lg; }
+.mg-rounded-full { border-radius: mg-variables.$radius-full; }
+
+.mg-border { border: mg-variables.$border-width solid mg-variables.$border-subtle; }
+.mg-border-0 { border: 0; }
+.mg-border-t { border-top: mg-variables.$border-width solid mg-variables.$border-subtle; }
+.mg-border-r { border-right: mg-variables.$border-width solid mg-variables.$border-subtle; }
+.mg-border-b { border-bottom: mg-variables.$border-width solid mg-variables.$border-subtle; }
+.mg-border-l { border-left: mg-variables.$border-width solid mg-variables.$border-subtle; }
+
+.mg-cursor-pointer { cursor: pointer; }

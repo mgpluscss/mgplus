@@ -9,8 +9,10 @@
     content="Micro css library based on milligram to build minimalist websites and pages efficiency, based on pure css helpers, you can either integrate it to any UI framework like react, nextjs, angularjs, svelte, solidjs, php or in pure html pages like this demo" />
   <title>MgPlus | A micro CSS library based on milligram</title>
   <link rel="icon" href="demo/images/logo.svg" />
-  <link rel="stylesheet" href="/src/scss/main.scss" />
+  <link rel="stylesheet" href="/packages/core/src/scss/full.scss" />
+  <link rel="stylesheet" href="/demo/skins.scss" />
   <link rel="stylesheet" href="/demo/index.css" />
+  <link rel="stylesheet" href="/demo/card-logo.css" />
   <link rel="stylesheet" href="/demo/icons.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic" />
   <link rel="stylesheet" type="text/css"
@@ -19,15 +21,15 @@
 
 <body>
   <header class="grid-bg">
-    <nav class="mg-fixed-top mg-w-full mg-pad-t1">
+    <nav class="mg-fixed-top mg-w-full mg-pt-3">
       <div class="mg-container">
         <div class="mg-row mg-x--between mg-x--middle mg-flex-nowrap">
-          <div id="demo-toolbar" class="mg-group">
-            <div class="mg-dropdown">
-              <button title="theme-switcher" class="mg-button--small mg-w5 mg-pad0">
-                <i class="mg-icon svg-icon-darkmode"></i>
-              </button>
-              <div class="mg-dropdown--content mg-pad1">
+          <div id="demo-toolbar" class="mg-cluster mg-cluster--sm">
+            <details class="mg-dropdown">
+              <summary title="theme-switcher" class="mg-button mg-button--neutral mg-w-12 mg-p-0">
+                <i class="mg-icon svg-icon-darkmode mg-icon--2xl"></i>
+              </summary>
+              <div class="mg-dropdown--content mg-p-2">
                 <div class="demo-toolbar-title">Theme</div>
                 <ul class="mg-nav" role="menu">
                   <li data-toggle="theme" data-value="auto" class="active" role="menuitem" tabindex="0"
@@ -39,86 +41,181 @@
                   </li>
                 </ul>
               </div>
-            </div>
-            <div class="mg-dropdown">
-              <button title="settings" class="mg-button--small mg-w5 mg-pad0">
+            </details>
+            <details class="mg-dropdown">
+              <summary title="settings" class="mg-button mg-button--neutral mg-w-12 mg-p-0">
                 <i class="mg-icon svg-icon-gears"></i>
-              </button>
-              <div class="mg-dropdown--content mg-pad1">
-                <div class="demo-toolbar-title">Radius</div>
-                <div class="mg-col mg-x--start mg-pad-l1 mg-pad-r1">
+              </summary>
+              <div class="mg-dropdown--content mg-p-2 demo-settings-menu">
+                <div class="demo-toolbar-title">Skin &amp; Palette</div>
+                <div class="mg-stack mg-stack--sm mg-px-2 mg-pb-2" data-size="sm">
+                  <label>
+                    Skin
+                    <select data-demo-skin aria-label="UI Skin">
+                      <option value="">Default</option>
+                      <option value="minimal">Minimal</option>
+                      <option value="glass">Glass</option>
+                      <option value="glossy">Glossy</option>
+                      <option value="bento">Bento</option>
+                      <option value="brutal">Brutal</option>
+                      <option value="material">Material</option>
+                      <option value="editorial">Editorial</option>
+                      <option value="terminal">Terminal</option>
+                    </select>
+                  </label>
+                  <label>
+                    Palette
+                    <select data-demo-palette aria-label="Color Palette">
+                      <option value="">Default</option>
+                      <option value="catppuccin">Catppuccin (Adaptive)</option>
+                      <option value="catppuccin-latte">Catppuccin Latte</option>
+                      <option value="catppuccin-frappe">Catppuccin Frappé</option>
+                      <option value="catppuccin-macchiato">Catppuccin Macchiato</option>
+                      <option value="catppuccin-mocha">Catppuccin Mocha</option>
+                      <option value="dracula">Dracula</option>
+                      <option value="tokyo-night">Tokyo Night</option>
+                      <option value="nord">Nord</option>
+                      <option value="one-dark">One Dark Pro</option>
+                      <option value="github">GitHub</option>
+                      <option value="rose-pine">Rosé Pine</option>
+                      <option value="rose-pine-moon">Rosé Pine Moon</option>
+                      <option value="solarized">Solarized</option>
+                      <option value="night-owl">Night Owl</option>
+                      <option value="oled">OLED</option>
+                      <option value="pop">Pop</option>
+                      <option value="paper">Paper</option>
+                      <option value="phosphor">Phosphor</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="demo-toolbar-title mg-border-t mg-pt-2">Current Colors</div>
+                <div class="demo-color-swatches mg-px-2 mg-pb-2" aria-label="Current theme colors">
+                  <span class="demo-color-chip" title="--mg-primary"><i style="background: var(--mg-primary);"></i>Primary</span>
+                  <span class="demo-color-chip" title="--mg-surface"><i style="background: var(--mg-surface);"></i>Surface</span>
+                  <span class="demo-color-chip" title="--mg-surface-elevated"><i style="background: var(--mg-surface-elevated);"></i>Elevated</span>
+                  <span class="demo-color-chip" title="--mg-text"><i style="background: var(--mg-text);"></i>Text</span>
+                  <span class="demo-color-chip" title="--mg-border"><i style="background: var(--mg-border);"></i>Border</span>
+                  <span class="demo-color-chip" title="--mg-success"><i style="background: var(--mg-success);"></i>Success</span>
+                  <span class="demo-color-chip" title="--mg-warning"><i style="background: var(--mg-warning);"></i>Warning</span>
+                  <span class="demo-color-chip" title="--mg-danger"><i style="background: var(--mg-danger);"></i>Danger</span>
+                  <span class="demo-color-chip" title="--mg-info"><i style="background: var(--mg-info);"></i>Info</span>
+                </div>
+                <div class="demo-toolbar-title mg-border-t mg-pt-2">Radius</div>
+                <div class="mg-col mg-x--start mg-px-2">
                   <label for="control-radius-selector">Control radius</label>
                   <input type="range" min="0" max="20" value="2" id="control-radius-selector" />
                   <label for="input-radius-selector">Input radius</label>
                   <input type="range" min="0" max="20" value="2" id="input-radius-selector" />
                 </div>
-                <div class="demo-toolbar-title mg-border-t mg-pad-t1">Primary Color</div>
+                <div class="demo-toolbar-title mg-border-t mg-pt-2">Primary Color</div>
                 <div class="mg-row mg-x--center">
                   <div id="picker"></div>
                 </div>
               </div>
-            </div>
+            </details>
 
-            <div class="mg-dropdown" id="demo-mode-dropdown">
-              <button id="demo-mode-current" title="Demo Runtime Mode" class="mg-button--small mg-w5 mg-pad0">
-                <i class="mg-icon mg-icon--l">✨</i>
-              </button>
-              <div class="mg-dropdown--content mg-pad1">
+            <details class="mg-dropdown" id="demo-mode-dropdown">
+              <summary id="demo-mode-current" title="Demo Runtime Mode" class="mg-button mg-button--neutral mg-w-12 mg-p-0">
+                <i class="mg-icon mg-icon--lg">⚡</i>
+              </summary>
+              <div class="mg-dropdown--content mg-p-2">
                 <div class="demo-toolbar-title">Runtime Mode</div>
                 <ul class="mg-nav" role="menu">
                   <li id="mode-btn-auto" class="active" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <i class="mg-icon mg-icon--l">✨</i> Auto
+                   Auto
                   </li>
                   <li id="mode-btn-pure" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <i class="mg-icon mg-icon--l icon-css"></i> Pure CSS
+                  Pure CSS
                   </li>
                   <li id="mode-btn-compat" role="menuitem" tabindex="0" style="cursor: pointer;">
-                    <i class="mg-icon mg-icon--l icon-js"></i> Compat (Forced)
+                   Compat (Forced)
                   </li>
                 </ul>
-                <div id="compat-info" class="mg-border-t mg-none"></div>
+                <div id="compat-info" class="mg-border-t mg-hidden"></div>
               </div>
-            </div>
+            </details>
           </div>
-          <div id="demo-global-menu" class="mg-dropdown">
-            <button title="menu" class="mg-w7 mg-xl-display">
+          <details id="demo-global-menu" class="mg-dropdown">
+            <summary title="menu" class="mg-button mg-button--neutral mg-w-16 mg-xl-show">
               <i class="mg-icon mg-icon--2xl icon-menu"></i>
-            </button>
-            <div class="mg-dropdown--content mg-right demo-global-nav">
-              <ul data-toggle="navlinks" class="mg-nav mg-text-bold"></ul>
+            </summary>
+            <div class="mg-dropdown--content mg-dropdown--end demo-global-nav">
+              <ul data-toggle="navlinks" class="mg-nav mg-font-bold"></ul>
             </div>
-          </div>
+          </details>
         </div>
       </div>
     </nav>
-    <img alt="logo" class="logo-animation" src="./demo/images/logo.svg" height="120" />
-    <div class="mg-light">
+      <div class="mg-logo-stage">
+        <h1 class="mg-logo-scene">
+          <span class="mg-card-logo-hover">
+            <span class="mg-card-logo">              
+              <!-- Front Face: "mg 2+" -->
+              <span class="mg-card-logo__side">
+                <span class="mg-card-logo__surface" aria-hidden="true">
+                  <span class="mg-card-logo__sheen"></span>
+                </span>
+                <span class="mg-logo">
+                  <span class="mg-logo__word">mg</span>
+                  <sup class="mg-logo__sup">2+</sup>
+                  <span class="mg-logo__bot">css</span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </h1>
+
+        <!-- Grounded perspective floor shadow -->
+        <div class="mg-floor-shadow" aria-hidden="true"></div>
+      </div>
+
+
+    <div class="demo-hero-content">
       <h1>Mg+</h1>
-      <span class="mg-text-s mg-badge">$PACKAGE_VERSION</span>
+      <span class="mg-badge mg-badge--sm">$PACKAGE_VERSION</span>
       <h2>A micro CSS library</h2>
-      <p class="mg-text-bold mg-text-l">
+      <p class="mg-font-bold mg-text-lg">
         Build pretty websites with just a few drops of CSS
       </p>
-      <a class="mg-button" href="#getting-started">Getting started</a>
-      <a id="download_button" data-last-cdn-uri="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css"
-        class="mg-button" download="cdn">Download</a>
-      <a class="mg-button" href="https://github.com/mgpluscss/mgplus">Github <i class="mg-icon svg-icon-github"></i></a>
-      <div class="mg-row mg-gap2 mg-x--center">
-        <div class="mg-bg-danger mg-text-center mg-pad1 mg-text-bold liquid">
-          CSS variables
+      <div class="mg-cluster mg-cluster--center">
+        <a class="mg-button" href="#getting-started">Getting started</a>
+        <details class="mg-dropdown">
+          <summary class="mg-button mg-icon-dropdown">Download</summary>
+          <div class="mg-dropdown--content">
+            <nav class="mg-nav">
+              <a
+                id="download_core_button"
+                href="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-core.css"
+                data-last-cdn-uri="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus-core.css"
+                download="mgplus-core.css"
+              >mgplus-core.css <small class="mg-text-muted">(Core)</small></a>
+              <a
+                id="download_button"
+                href="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css"
+                data-last-cdn-uri="https://cdn.mgpluscss.com/$PACKAGE_VERSION/mgplus.css"
+                download="mgplus.css"
+              >mgplus.css <small class="mg-text-muted">(Full)</small></a>
+            </nav>
+          </div>
+        </details>
+        <a class="mg-button" href="https://github.com/mgpluscss/mgplus">Github <i class="mg-icon svg-icon-github"></i></a>
+      </div>
+      <div class="mg-cluster mg-cluster--center mg-mt-5 mg-gap-5">
+        <div class="mg-bg-danger mg-text-center mg-p-3 mg-font-bold liquid">
+          Semantic Tokens
         </div>
-        <div class="mg-bg-warning mg-text-center mg-pad1 mg-text-bold liquid">
+        <div class="mg-bg-warning mg-text-center mg-p-3 mg-font-bold liquid">
           Dark mode
         </div>
-        <div class="mg-bg-success mg-text-center mg-pad1 mg-text-bold liquid">
-          Fully responsive
+        <div class="mg-bg-success mg-text-center mg-p-3 mg-font-bold liquid">
+          Agent Ready
         </div>
-        <div class="mg-bg-primary mg-text-center mg-pad1 mg-text-bold liquid">
+        <div class="mg-bg-primary mg-text-center mg-p-3 mg-font-bold liquid">
           Pure CSS
         </div>
       </div>
-      <div class="mg-marg-t2">
-        <span id="active-mode-badge" class="mg-badge mg-bg-primary">⚡ Active Mode: Pure CSS (Zero-JS)</span>
+      <div class="mg-mt-5">
+        <span id="active-mode-badge" class="mg-badge">⚡ Active Mode: Pure CSS</span>
       </div>
     </div>
     <!--Waves-->
@@ -157,14 +254,15 @@
     <include src="demo/sections/colors-section.html"></include>
     <include src="demo/sections/dropdown-section.html"></include>
     <include src="demo/sections/form-section.html"></include>
-    <include src="demo/sections/group-section.html"></include>
     <include src="demo/sections/helpers-section.html"></include>
     <include src="demo/sections/icons-section.html"></include>
     <include src="demo/sections/input-section.html"></include>
+    <include src="demo/sections/list-section.html"></include>
     <include src="demo/sections/loader-section.html"></include>
     <include src="demo/sections/modal-section.html"></include>
     <include src="demo/sections/nav-section.html"></include>
     <include src="demo/sections/popover-section.html"></include>
+    <include src="demo/sections/print-section.html"></include>
     <include src="demo/sections/progress-section.html"></include>
     <include src="demo/sections/radio-section.html"></include>
     <include src="demo/sections/range-section.html"></include>
@@ -172,11 +270,10 @@
     <include src="demo/sections/responsive-display-section.html"></include>
     <include src="demo/sections/select-section.html"> </include>
     <include src="demo/sections/tab-section.html"></include>
-    <include src="demo/sections/timeline-section.html"></include>
     <include src="demo/sections/toggle-section.html"></include>
   </main>
-  <footer class="mg-container mg-pad3">
-    <div class="mg-row mg-x--evenly mg-text-m">
+  <footer class="mg-container mg-p-8">
+    <div class="mg-row mg-x--evenly mg-text-md">
       <span>Powered by Vite <span class="mg-icon svg-icon-vite"></span></span>
       <a href="https://github.com/mgpluscss/mgplus">Github <span class="mg-icon svg-icon-github mg-hidden-light"></span>
         <span class="mg-icon svg-icon-github-dark mg-hidden-dark"></span></a>
