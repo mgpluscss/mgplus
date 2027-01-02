@@ -16,7 +16,6 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
   margin-right: 1.6rem;
   margin-bottom: 0;
   font-weight: 400;
@@ -35,7 +34,7 @@
   flex-shrink: 0;
   width: 2rem;
   height: 2rem;
-  margin: 0;
+  margin: 0 0.7rem 0 0;
   border: 0.15rem solid mg-variables.$border;
   background-color: mg-variables.$input-bg;
   cursor: pointer;

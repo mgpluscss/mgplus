@@ -26,7 +26,7 @@ textarea {
   resize: vertical;
 }
 
-$text-input: 'input:where(:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="image"]):not([type="hidden"]))';
+$text-input: 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="image"]):not([type="hidden"])';
 
 .mg-input,
 #{$text-input},

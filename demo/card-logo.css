@@ -63,6 +63,10 @@
 /* Front 3D Side Wrapper (preserve-3d for raised typography parallax) */
 .mg-card-logo__side {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   transform-style: preserve-3d;
   transform: translate3d(0, 0, 8px);
@@ -71,7 +75,12 @@
 /* Primary Tile Surface — tracks active skinned button tokens */
 .mg-card-logo__surface {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
+  border-radius: calc(var(--mg-control-radius, var(--mg-radius)) * 1.8);
   border-radius: min(calc(var(--mg-control-radius, var(--mg-radius)) * 1.8), 3.6rem);
   background-color: var(--mg-btn-bg, var(--mg-primary));
   border: var(--mg-border-width, 0.1rem) solid var(--mg-btn-border, var(--mg-control-border, rgba(255, 255, 255, 0.28)));
@@ -106,8 +115,14 @@
 .mg-card-logo__surface::after {
   content: "";
   position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
   inset: 14px;
+  border-radius: calc(var(--mg-control-radius, var(--mg-radius)) * 1.1);
   border-radius: min(calc(var(--mg-control-radius, var(--mg-radius)) * 1.1), 2.4rem);
+  border: var(--mg-border-width, 0.1rem) solid rgba(255, 255, 255, 0.24);
   border: var(--mg-border-width, 0.1rem) solid color-mix(in srgb, var(--mg-accent-contrast) 24%, transparent);
   z-index: 1;
   pointer-events: none;
